@@ -222,29 +222,8 @@ body.focus .card-top { flex-direction: row; align-items: flex-start; gap: 12px; 
 body.focus .card-body { gap: 16px; padding: 22px 16px 0; }
 /* Banner image with a cut-out tab. Later: set --banner-image per theme, e.g.
    :root[data-skin="paper"] .banner { --banner-image: url(banner-paper.jpg); } */
-/* Mesh gradient: four soft color blobs in the card's palette drifting around */
-@property --m1x { syntax: "<percentage>"; inherits: false; initial-value: 15%; }
-@property --m1y { syntax: "<percentage>"; inherits: false; initial-value: 20%; }
-@property --m2x { syntax: "<percentage>"; inherits: false; initial-value: 85%; }
-@property --m2y { syntax: "<percentage>"; inherits: false; initial-value: 25%; }
-@property --m3x { syntax: "<percentage>"; inherits: false; initial-value: 30%; }
-@property --m3y { syntax: "<percentage>"; inherits: false; initial-value: 90%; }
-@property --m4x { syntax: "<percentage>"; inherits: false; initial-value: 75%; }
-@property --m4y { syntax: "<percentage>"; inherits: false; initial-value: 80%; }
-body.focus .banner { display: block; position: relative; height: 128px; border-radius: 16px 16px 0 16px;
-  background-color: var(--ea, var(--accent));
-  background-image: var(--banner-image,
-    radial-gradient(at var(--m1x) var(--m1y), var(--eb, var(--star)) 0, transparent 55%),
-    radial-gradient(at var(--m2x) var(--m2y), var(--ec, var(--accent)) 0, transparent 55%),
-    radial-gradient(at var(--m3x) var(--m3y), var(--eb, var(--star)) 0, transparent 50%),
-    radial-gradient(at var(--m4x) var(--m4y), rgba(255, 255, 255, .45) 0, transparent 40%));
-  animation: mesh-move 16s ease-in-out infinite; }
-@keyframes mesh-move {
-  0%, 100% { --m1x: 15%; --m1y: 20%; --m2x: 85%; --m2y: 25%; --m3x: 30%; --m3y: 90%; --m4x: 75%; --m4y: 80%; }
-  25% { --m1x: 45%; --m1y: 70%; --m2x: 70%; --m2y: 10%; --m3x: 10%; --m3y: 40%; --m4x: 90%; --m4y: 55%; }
-  50% { --m1x: 80%; --m1y: 40%; --m2x: 25%; --m2y: 15%; --m3x: 55%; --m3y: 85%; --m4x: 35%; --m4y: 30%; }
-  75% { --m1x: 35%; --m1y: 10%; --m2x: 90%; --m2y: 75%; --m3x: 15%; --m3y: 60%; --m4x: 60%; --m4y: 95%; }
-}
+body.focus .banner { display: block; position: relative; height: 128px; border-radius: 16px 16px 0 16px; overflow: hidden;
+  background-color: var(--ea, var(--accent)); background-image: var(--banner-image, none); background-size: cover; background-position: center; }
 .banner-chips { position: absolute; left: 14px; top: 14px; display: flex; gap: 6px; flex-wrap: wrap; }
 .banner-chip { position: relative; padding: 6px 12px; border-radius: 10px; background: rgba(255, 255, 255, .24); color: #fff;
   font-family: var(--display); font-size: 12px; font-weight: 500; letter-spacing: .01em; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); text-shadow: 0 1px 2px rgba(0, 0, 0, .15); }
@@ -286,6 +265,7 @@ body.focus .example { font-size: 15.5px; line-height: 1.55; padding: 14px 16px; 
 .sparks { position: fixed; inset: 0; pointer-events: none; z-index: 6; }
 /* Ad card (simulation) */
 body.focus .ad-banner { background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .10) 0 12px, rgba(255, 255, 255, 0) 12px 24px), linear-gradient(135deg, #8a94a6, #5d6b7a); animation: none; }
+body.focus .ad-banner .bfx { display: none; }
 .ad-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 220px; border-radius: 14px; border: 2px dashed var(--line); background: var(--bg); color: var(--muted); text-align: center; padding: 16px; }
 .ad-slot-size { font-family: var(--display); font-size: 22px; font-weight: 700; color: var(--line); }
 .ad-slot-text { font-size: 15px; color: var(--ink); }
@@ -309,47 +289,13 @@ body.focus .ad-banner { background-image: repeating-linear-gradient(-45deg, rgba
 body.focus .new-badge { display: none; }
 .chip-new { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 .chip-new::before { content: "✦ "; }
-/* Banner effect variants: body[data-banner] = mesh | lava | lavadark | aurora | swirl */
-.fx-row { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
-.bfx { display: none; position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
-.bfx i { position: absolute; display: block; border-radius: 50%; }
-body:not([data-banner="mesh"]).focus .banner { animation: none; background-image: none; }
-/* Lava lamp: gooey blobs rising and sinking, merging as they meet */
-body[data-banner="lava"].focus .banner { background: linear-gradient(165deg, var(--ea, var(--accent)), var(--ec, var(--accent))); }
-body[data-banner="lavadark"].focus .banner { background: radial-gradient(120% 140% at 50% 110%, #2a1640 0%, #120a1e 60%, #0a0612 100%); }
-body[data-banner="lava"] .bfx, body[data-banner="lavadark"] .bfx { display: block; filter: url(#goo); }
-body[data-banner="lava"] .bfx i, body[data-banner="lavadark"] .bfx i { bottom: -30%; animation: lava-rise var(--t, 14s) ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
-.bfx i:nth-child(1) { left: 6%;  width: 26%; aspect-ratio: 1; --t: 13s; --d: -2s; background: var(--eb, var(--star)); }
-.bfx i:nth-child(2) { left: 30%; width: 18%; aspect-ratio: 1; --t: 9s;  --d: -6s; background: var(--ec, var(--accent)); }
-.bfx i:nth-child(3) { left: 48%; width: 30%; aspect-ratio: 1; --t: 16s; --d: -9s; background: var(--eb, var(--star)); }
-.bfx i:nth-child(4) { left: 70%; width: 20%; aspect-ratio: 1; --t: 11s; --d: -3s; background: var(--ec, var(--accent)); }
-.bfx i:nth-child(5) { left: 84%; width: 14%; aspect-ratio: 1; --t: 8s;  --d: -5s; background: var(--eb, var(--star)); }
-.bfx i:nth-child(6) { left: 18%; width: 64%; height: 26%; bottom: -12% !important; border-radius: 40%; animation: none !important; background: var(--eb, var(--star)); }
-body[data-banner="lavadark"] .bfx i:nth-child(odd) { background: var(--eb, var(--star)); }
-body[data-banner="lavadark"] .bfx i:nth-child(even) { background: var(--ea, var(--accent)); }
-body[data-banner="lavadark"] .bfx i:nth-child(6) { background: var(--ea, var(--accent)); }
-@keyframes lava-rise {
-  0%   { bottom: -28%; transform: scale(1.06, .92); }
-  45%  { transform: scale(.92, 1.1); }
-  100% { bottom: 62%; transform: scale(1.04, .94); }
-}
-/* Aurora: wide soft bands sweeping across */
-body[data-banner="aurora"].focus .banner { background: linear-gradient(180deg, #0c1428, #18234a); }
-body[data-banner="aurora"] .bfx { display: block; filter: blur(16px); }
-body[data-banner="aurora"] .bfx i { width: 170%; height: 42%; left: -35%; border-radius: 50%; opacity: .85; animation: aurora-wave var(--t, 12s) ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
-body[data-banner="aurora"] .bfx i:nth-child(1) { top: 5%;  --t: 11s; background: var(--ea, var(--accent)); }
-body[data-banner="aurora"] .bfx i:nth-child(2) { top: 30%; --t: 14s; --d: -4s; background: var(--eb, var(--star)); }
-body[data-banner="aurora"] .bfx i:nth-child(3) { top: 55%; --t: 9s;  --d: -7s; background: var(--ec, var(--accent)); }
-body[data-banner="aurora"] .bfx i:nth-child(n+4) { display: none; }
-@keyframes aurora-wave { from { transform: translateX(-12%) rotate(-6deg) scaleY(.8); } to { transform: translateX(12%) rotate(5deg) scaleY(1.2); } }
-/* Swirl: a slowly turning blurred color wheel */
-body[data-banner="swirl"] .bfx { display: block; }
-body[data-banner="swirl"] .bfx i:nth-child(1) { width: 240%; aspect-ratio: 1; left: -70%; top: -280%; filter: blur(18px);
+/* Banner: a slowly turning, blurred color wheel in the card's palette. When real images arrive, set --banner-image and hide .bfx. */
+.bfx { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.bfx i { position: absolute; display: block; width: 240%; aspect-ratio: 1; left: -70%; top: -280%; border-radius: 50%; filter: blur(18px);
   background: conic-gradient(var(--ea, var(--accent)), var(--eb, var(--star)), var(--ec, var(--accent)), var(--eb, var(--star)), var(--ea, var(--accent)));
   animation: swirl-turn 14s linear infinite; }
-body[data-banner="swirl"] .bfx i:nth-child(n+2) { display: none; }
 @keyframes swirl-turn { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .bfx i { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .bfx i { animation: none; } }
 .ai-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .ai-label { font-family: var(--display); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
 .ai-link { display: inline-flex; align-items: center; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-family: var(--display); font-size: 12px; font-weight: 500; text-decoration: none; }
@@ -414,16 +360,6 @@ body[data-banner="swirl"] .bfx i:nth-child(n+2) { display: none; }
       <div class="topics-label" id="topics-label">Темы</div>
       <div class="chips" id="filter-chips"></div>
     </div>
-    <div class="fx-row">
-      <span class="topics-label">Баннер (выбор)</span>
-      <div class="chips" id="fx-chips">
-        <button class="chip" data-fx="mesh">Mesh</button>
-        <button class="chip" data-fx="lava">Lava</button>
-        <button class="chip" data-fx="lavadark">Lava dark</button>
-        <button class="chip" data-fx="aurora">Aurora</button>
-        <button class="chip" data-fx="swirl">Swirl</button>
-      </div>
-    </div>
     <div class="ads-row">
       <span class="ads-status" id="ads-status"></span>
       <button class="sync-copy" id="ads-toggle"></button>
@@ -443,9 +379,6 @@ body[data-banner="swirl"] .bfx i:nth-child(n+2) { display: none; }
 
   <section class="list" id="list" aria-live="polite"></section>
 
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
-  </svg>
   <div class="checkout" id="checkout" role="dialog" aria-modal="true" aria-labelledby="co-title" hidden>
     <div class="co-sheet">
       <div class="co-badge">$3</div>
@@ -757,19 +690,6 @@ function setAdFree(v) {
   if (v) ads.showing = null;
   render(); renderAdsRow();
 }
-// ===== Варианты анимации баннера (временный выбор) =====
-const FX = ["mesh", "lava", "lavadark", "aurora", "swirl"];
-let fx = FX.includes(store.get("wisdom-banner", "")) ? store.get("wisdom-banner", "") : "mesh";
-function applyFx() {
-  document.body.dataset.banner = fx;
-  document.querySelectorAll("#fx-chips .chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.fx === fx));
-}
-document.getElementById("fx-chips").addEventListener("click", e => {
-  const b = e.target.closest("[data-fx]"); if (!b) return;
-  fx = b.dataset.fx; store.set("wisdom-banner", fx); applyFx();
-});
-applyFx();
-
 function renderAdsRow() {
   const t = UI[lang];
   document.getElementById("ads-status").textContent = ads.free ? t.adsOff : t.adsOn;
@@ -798,7 +718,7 @@ function cardHTML(item, label) {
     <div class="stack">
     <div class="card-main">
     <div class="banner" aria-hidden="true">
-      <span class="bfx"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="bfx"><i></i></span>
       <span class="banner-chips"><span class="banner-chip">${esc(TAGS[item.tags[0]][lang])}</span>${isNew(item) ? `<span class="banner-chip new-chip">${t.newBadge}</span>` : ""}</span>
       <span class="banner-tab"><span class="tab-words"><em>${UI[lang].ofTotal} ${tabTotal(label)}</em><small>${tabLabel(label)}</small></span><b>${tabNum(label)}</b></span>
     </div>
