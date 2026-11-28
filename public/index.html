@@ -350,6 +350,10 @@ body[data-banner="swirl"] .bfx i:nth-child(1) { width: 240%; aspect-ratio: 1; le
 body[data-banner="swirl"] .bfx i:nth-child(n+2) { display: none; }
 @keyframes swirl-turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .bfx i { animation: none !important; } }
+.ai-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ai-label { font-family: var(--display); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+.ai-link { display: inline-flex; align-items: center; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-family: var(--display); font-size: 12px; font-weight: 500; text-decoration: none; }
+.ai-link:hover { background: var(--accent); color: #fff; }
 .empty { color: var(--muted); font-style: italic; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) {
@@ -473,7 +477,7 @@ body[data-banner="swirl"] .bfx i:nth-child(n+2) { display: none; }
 const UI = {
   ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи",
         favOn: "Убрать из избранного", favOff: "В избранное", emptyFavs: "Пока пусто. Нажми ★ на карточке, чтобы сохранить мудрость сюда.", empty: "Коллекция пуста.",
-        title: "Мудрости дня", locale: "ru-RU", audLabel: "Примеры", audAdult: "Взрослые", audTeen: "Подростки", newTag: "Новое", newBadge: "Новое", added: "добавлено", ofTotal: "всего",
+        title: "Мудрости дня", locale: "ru-RU", aiLabel: "Обсудить с ИИ", audLabel: "Примеры", audAdult: "Взрослые", audTeen: "Подростки", newTag: "Новое", newBadge: "Новое", added: "добавлено", ofTotal: "всего",
         adChip: "Реклама", adWord: "реклама", adSlot: "Здесь будет рекламное объявление", adDemo: "Демо: настоящей рекламы пока нет",
         adRemove: "Убрать рекламу навсегда — $3", adRemoveShort: "Убрать за $3", adSkip: "Нажми на карточку, чтобы продолжить",
         coTitle: "Мудрости без рекламы", coPoints: ["Больше никакой рекламы между карточками", "Один платёж, без подписки", "Поддерживает проект и новые статьи"],
@@ -487,7 +491,7 @@ const UI = {
         stats: (w, s, f) => `В коллекции ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
   en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From",
         favOn: "Remove from favorites", favOff: "Add to favorites", emptyFavs: "Nothing here yet. Tap ★ on a card to save it here.", empty: "The collection is empty.",
-        title: "Daily wisdoms", locale: "en-GB", audLabel: "Examples", audAdult: "Adults", audTeen: "Teens", newTag: "New", newBadge: "New", added: "added", ofTotal: "of",
+        title: "Daily wisdoms", locale: "en-GB", aiLabel: "Explore with AI", audLabel: "Examples", audAdult: "Adults", audTeen: "Teens", newTag: "New", newBadge: "New", added: "added", ofTotal: "of",
         adChip: "Ad", adWord: "ad", adSlot: "An ad will appear here", adDemo: "Demo: no real ads yet",
         adRemove: "Remove ads forever — $3", adRemoveShort: "Remove for $3", adSkip: "Tap the card to continue",
         coTitle: "Wisdoms without ads", coPoints: ["No more ads between cards", "One payment, no subscription", "Supports the project and new articles"],
@@ -773,6 +777,18 @@ function renderAdsRow() {
   b.textContent = ads.free ? t.adsReset : t.adRemoveShort;
 }
 
+// «Обсудить с ИИ»: ссылка открывает Claude или ChatGPT с готовым вопросом в поле ввода.
+// Ничего не отправляется само — человек читает, правит и нажимает «отправить» в своём аккаунте.
+function aiPrompt(w) {
+  const teen = audience === "teen";
+  if (lang === "ru") return `Мне попалась мысль: «${w.title}». ${w.essence}\n\n${w.why}\n\n` +
+    (teen ? "Я подросток (школа, друзья, спорт, хобби). Объясняй просто и с примерами из жизни подростка.\n\n" : "") +
+    "Помоги мне применить это в моей жизни. Сначала задай 2–3 коротких вопроса о моей ситуации, потом предложи один практичный шаг на эту неделю и как понять, что он работает. Отвечай по-русски.";
+  return `I came across this idea: "${w.title}". ${w.essence}\n\n${w.why}\n\n` +
+    (teen ? "I'm a teenager (school, friends, sport, hobbies). Keep it simple, with examples from a teen's life.\n\n" : "") +
+    "Help me apply this to my own life. First ask me 2–3 short questions about my situation, then suggest one practical step for this week and how I'll know it's working.";
+}
+
 function cardHTML(item, label) {
   const s = SOURCES[item.source];
   const w = item[lang], t = UI[lang];
@@ -799,6 +815,11 @@ function cardHTML(item, label) {
     </div>
     </div>
     <div class="card-refs">
+    <div class="ai-row">
+      <span class="ai-label">${t.aiLabel}</span>
+      <a class="ai-link" href="https://claude.ai/new?q=${encodeURIComponent(aiPrompt(w))}" target="_blank" rel="noopener">Claude ↗</a>
+      <a class="ai-link" href="https://chatgpt.com/?q=${encodeURIComponent(aiPrompt(w))}" target="_blank" rel="noopener">ChatGPT ↗</a>
+    </div>
     ${(RELATED[item.id] || []).length ? `<div class="related"><b>${t.related}</b>${RELATED[item.id].slice(0, 3).map(rid => {
       const r = WISDOMS.find(x => x.id === rid);
       return r ? `<button class="rel" data-rel="${rid}">${esc(r[lang].title)} →</button>` : "";
