@@ -148,13 +148,15 @@ body.favmode #fav-next { order: 3; }
 body.favmode .dice { position: absolute; left: calc(100% + 14px); top: 50%; transform: translateY(-50%); width: 52px; height: 52px; background: var(--card); color: var(--accent); border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(20, 30, 60, .18); }
 body.favmode .dice .die { width: 26px; height: 26px; }
 body.favmode .dice:active { transform: translateY(-50%) scale(.95); }
-.fav-dock { position: absolute; left: calc(100% + 18px); top: 50%; transform: translateY(-50%); width: 52px; height: 52px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 0; color: #fff; cursor: pointer; box-shadow: 0 6px 18px rgba(20, 30, 60, .22);
-  background: conic-gradient(from var(--edge), var(--da, var(--accent)), var(--db, var(--star)), var(--dc, var(--accent)), var(--da, var(--accent))); animation: edge-spin 8s linear infinite; }
-.fav-dock svg { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); }
+.fav-dock { position: absolute; left: calc(100% + 18px); top: 50%; transform: translateY(-50%); width: 52px; height: 52px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--star); cursor: pointer; box-shadow: 0 6px 18px rgba(20, 30, 60, .18); }
 @media (prefers-reduced-motion: reduce) { .fav-dock { animation: none; } }
 .fav-dock[hidden] { display: none; }
 .fav-dock svg { width: 24px; height: 24px; }
-.fav-dock[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--da, var(--accent)), 0 8px 24px rgba(20, 30, 60, .3); }
+/* active (favorites mode): the star takes the current card's palette */
+.fav-dock[aria-pressed="true"] { border: 0; color: #fff; animation: edge-spin 8s linear infinite;
+  background: conic-gradient(from var(--edge), var(--da, var(--accent)), var(--db, var(--star)), var(--dc, var(--accent)), var(--da, var(--accent)));
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--da, var(--accent)), 0 8px 24px rgba(20, 30, 60, .3); }
+.fav-dock[aria-pressed="true"] svg { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); }
 .fav-count { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--ink); color: var(--bg); font-family: var(--display); font-size: 11px; font-weight: 700; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
 .dice { position: relative; width: 76px; height: 76px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; color: #fff; cursor: pointer; box-shadow: 0 8px 24px rgba(20, 30, 60, .3);
   /* same colors as the current card's moving border */
