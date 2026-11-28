@@ -25,4 +25,5 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
 - Favorites sync across devices through the personal link (`worker/index.js`, see README). Language, text size, filter and the dice "bag" stay per device. No accounts.
 - The Claude preview has no API, so sync is off there (the menu says so); test sync with `npx wrangler dev`.
 - If `worker/` or `wrangler.jsonc` changed, run the Worker locally and check `/api/health` and `/api/favs/:key` before shipping.
+- Ads are a SIMULATION (`ADS_EVERY`, `adCardHTML`, checkout sheet in `public/index.html`): every 5th card in random mode is a placeholder ad card, "Remove ads — $3" opens a fake checkout that only sets `wisdom-ad-free` on the device. No real ad network or payment is wired in yet; favorites mode never shows ads.
 - Nik shares the site with his kid, so keep content suitable for a young reader.

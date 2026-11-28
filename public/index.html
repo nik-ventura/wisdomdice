@@ -254,6 +254,26 @@ body.focus .example { font-size: 15.5px; line-height: 1.55; padding: 14px 16px; 
 .related b { font-family: var(--display); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .rel { font-family: var(--body); font-size: 15px; text-align: left; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; text-decoration: underline; text-decoration-color: var(--accent-soft); text-underline-offset: 3px; }
 .sparks { position: fixed; inset: 0; pointer-events: none; z-index: 6; }
+/* Ad card (simulation) */
+body.focus .ad-banner { background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .10) 0 12px, rgba(255, 255, 255, 0) 12px 24px), linear-gradient(135deg, #8a94a6, #5d6b7a); animation: none; }
+.ad-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 220px; border-radius: 14px; border: 2px dashed var(--line); background: var(--bg); color: var(--muted); text-align: center; padding: 16px; }
+.ad-slot-size { font-family: var(--display); font-size: 22px; font-weight: 700; color: var(--line); }
+.ad-slot-text { font-size: 15px; color: var(--ink); }
+.ad-slot-note { font-size: 12px; }
+.ad-buy { align-self: stretch; padding: 14px 16px; border-radius: 14px; border: 0; background: var(--accent); color: #fff; font-family: var(--display); font-size: 14px; font-weight: 500; cursor: pointer; }
+.ad-skip { margin: 0; text-align: center; font-size: 13px; color: var(--muted); }
+.checkout { position: fixed; inset: 0; z-index: 9; display: flex; align-items: flex-end; justify-content: center; background: rgba(10, 14, 22, .45); padding: 12px; }
+.checkout[hidden] { display: none; }
+.co-sheet { position: relative; width: min(420px, 100%); padding: 26px 22px max(20px, env(safe-area-inset-bottom)); border-radius: 22px; background: var(--card); color: var(--ink); box-shadow: 0 -10px 40px rgba(10, 14, 22, .25); display: flex; flex-direction: column; gap: 12px; }
+.co-badge { align-self: flex-start; font-family: var(--display); font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.co-sheet h3 { margin: 0; font-family: var(--display); font-size: 21px; }
+.co-points { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.co-pay { padding: 15px; border-radius: 14px; border: 0; background: var(--ink); color: var(--bg); font-family: var(--display); font-size: 15px; font-weight: 500; cursor: pointer; }
+.co-later { padding: 10px; border: 0; background: none; color: var(--muted); font-family: var(--body); font-size: 15px; cursor: pointer; }
+.co-note { margin: 0; font-size: 12px; color: var(--muted); text-align: center; }
+@media (prefers-reduced-motion: no-preference) { .checkout:not([hidden]) .co-sheet { animation: sheet-up .3s cubic-bezier(.2,.8,.2,1); } @keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } } }
+.ads-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.ads-status { font-size: 13px; color: var(--muted); }
 .empty { color: var(--muted); font-style: italic; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) {
@@ -307,6 +327,10 @@ body.focus .example { font-size: 15.5px; line-height: 1.55; padding: 14px 16px; 
       <div class="topics-label" id="topics-label">Темы</div>
       <div class="chips" id="filter-chips"></div>
     </div>
+    <div class="ads-row">
+      <span class="ads-status" id="ads-status"></span>
+      <button class="sync-copy" id="ads-toggle"></button>
+    </div>
     <div class="sync" id="sync">
       <div class="topics-label" id="sync-label">Моё избранное на всех устройствах</div>
       <p class="sync-text" id="sync-text"></p>
@@ -322,6 +346,16 @@ body.focus .example { font-size: 15.5px; line-height: 1.55; padding: 14px 16px; 
 
   <section class="list" id="list" aria-live="polite"></section>
 
+  <div class="checkout" id="checkout" role="dialog" aria-modal="true" aria-labelledby="co-title" hidden>
+    <div class="co-sheet">
+      <div class="co-badge">$3</div>
+      <h3 id="co-title"></h3>
+      <ul class="co-points" id="co-points"></ul>
+      <button class="co-pay" id="co-pay"></button>
+      <button class="co-later" id="co-later"></button>
+      <p class="co-note" id="co-note"></p>
+    </div>
+  </div>
   <div class="hint" id="hint" role="status" hidden>
     <div class="hint-row"><span class="hint-ico tap" aria-hidden="true"><svg viewBox="0 0 32 32"><circle class="ring" cx="16" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 13.5V7.8a1.8 1.8 0 0 1 3.6 0v6l4.3.9a2.2 2.2 0 0 1 1.7 2.5l-.9 6.3a3 3 0 0 1-3 2.6h-4.6a3 3 0 0 1-2.4-1.2l-3.4-4.6a1.7 1.7 0 0 1 2.5-2.3l2.2 1.9" fill="var(--card)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span id="hint-tap"></span></div>
     <div class="hint-row"><span class="hint-ico swipe" aria-hidden="true"><svg viewBox="0 0 32 32"><path class="arrow" d="M5 9h12m0 0-3.5-3.5M17 9l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path class="hand" d="M14 17.5V11.8a1.8 1.8 0 0 1 3.6 0v6l4.3.9a2.2 2.2 0 0 1 1.7 2.5l-.9 6.3a3 3 0 0 1-3 2.6h-4.6" fill="var(--card)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span id="hint-swipe"></span></div>
@@ -343,7 +377,12 @@ body.focus .example { font-size: 15.5px; line-height: 1.55; padding: 14px 16px; 
 const UI = {
   ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи",
         favOn: "Убрать из избранного", favOff: "В избранное", emptyFavs: "Пока пусто. Нажми ★ на карточке, чтобы сохранить мудрость сюда.", empty: "Коллекция пуста.",
-        title: "Мудрости дня", locale: "ru-RU", hintTapToday: "Нажми на карточку — новая мудрость", hintTapFavs: "Нажми на карточку — следующая", hintSwipe: "Смахни вправо — предыдущая", wisdomWord: "мудрость", themeNames: { light: "светлая", dark: "тёмная", paper: "бумага" }, themeLabel: "Тема",
+        title: "Мудрости дня", locale: "ru-RU",
+        adChip: "Реклама", adWord: "реклама", adSlot: "Здесь будет рекламное объявление", adDemo: "Демо: настоящей рекламы пока нет",
+        adRemove: "Убрать рекламу навсегда — $3", adRemoveShort: "Убрать за $3", adSkip: "Нажми на карточку, чтобы продолжить",
+        coTitle: "Мудрости без рекламы", coPoints: ["Больше никакой рекламы между карточками", "Один платёж, без подписки", "Поддерживает проект и новые статьи"],
+        coPay: "Оплатить $3 (демо)", coLater: "Не сейчас", coNote: "Это симуляция: деньги не списываются, отключение рекламы сохранится только на этом устройстве.",
+        adsOn: "Реклама: каждая 5-я карточка (демо)", adsOff: "Без рекламы (демо-покупка)", adsReset: "Вернуть рекламу", hintTapToday: "Нажми на карточку — новая мудрость", hintTapFavs: "Нажми на карточку — следующая", hintSwipe: "Смахни вправо — предыдущая", wisdomWord: "мудрость", themeNames: { light: "светлая", dark: "тёмная", paper: "бумага" }, themeLabel: "Тема",
         syncLabel: "Моё избранное на всех устройствах",
         syncOff: "Синхронизация работает на wisdomdice.com. Здесь избранное хранится только на этом устройстве.",
         syncNoKey: "Отметь ★ первую мудрость, и здесь появится твоя личная ссылка. С ней избранное откроется на любом устройстве.",
@@ -352,7 +391,12 @@ const UI = {
         stats: (w, s, f) => `В коллекции ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
   en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From",
         favOn: "Remove from favorites", favOff: "Add to favorites", emptyFavs: "Nothing here yet. Tap ★ on a card to save it here.", empty: "The collection is empty.",
-        title: "Daily wisdoms", locale: "en-GB", hintTapToday: "Tap the card for a new wisdom", hintTapFavs: "Tap the card for the next one", hintSwipe: "Swipe right to go back", wisdomWord: "wisdom", themeNames: { light: "light", dark: "dark", paper: "paper" }, themeLabel: "Theme",
+        title: "Daily wisdoms", locale: "en-GB",
+        adChip: "Ad", adWord: "ad", adSlot: "An ad will appear here", adDemo: "Demo: no real ads yet",
+        adRemove: "Remove ads forever — $3", adRemoveShort: "Remove for $3", adSkip: "Tap the card to continue",
+        coTitle: "Wisdoms without ads", coPoints: ["No more ads between cards", "One payment, no subscription", "Supports the project and new articles"],
+        coPay: "Pay $3 (demo)", coLater: "Not now", coNote: "This is a simulation: no money is charged, and ads are switched off on this device only.",
+        adsOn: "Ads: every 5th card (demo)", adsOff: "Ad-free (demo purchase)", adsReset: "Bring ads back", hintTapToday: "Tap the card for a new wisdom", hintTapFavs: "Tap the card for the next one", hintSwipe: "Swipe right to go back", wisdomWord: "wisdom", themeNames: { light: "light", dark: "dark", paper: "paper" }, themeLabel: "Theme",
         syncLabel: "My favorites on every device",
         syncOff: "Sync works on wisdomdice.com. Here, favorites are kept on this device only.",
         syncNoKey: "Star your first wisdom and your personal link appears here. With it, your favorites open on any device.",
@@ -518,6 +562,7 @@ document.getElementById("hint").onclick = hideHint;
 const seenStack = [];
 function goBack() {
   if (view === "favs") return stepFav(-1);
+  if (ads.showing) { ads.showing = null; slideDir = -1; render(); window.scrollTo({ top: 0 }); return; }
   if (!seenStack.length) return;
   currentId = seenStack.pop();
   store.set("wisdom-current", currentId);
@@ -545,6 +590,54 @@ const tabNum = label => String(parseInt(label.replace(/^\D+/, ""), 10)).padStart
 const tabLabel = label => label.startsWith("★") ? UI[lang].favs.toLowerCase() : UI[lang].wisdomWord;
 
 function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+// ===== Реклама (СИМУЛЯЦИЯ): каждая 5-я карточка + «Убрать рекламу за $3» =====
+// Настоящих объявлений и платежей нет. Покупка в демо только запоминается на этом устройстве.
+const ADS_EVERY = 5;
+const ads = { count: store.get("wisdom-ad-count", 0), showing: null, free: store.get("wisdom-ad-free", false) === true };
+function adCardHTML(item) {
+  const t = UI[lang];
+  return `<article class="card">
+    <div class="stack">
+    <div class="card-main ad-card">
+    <div class="banner ad-banner" aria-hidden="true">
+      <span class="banner-chip">${t.adChip}</span>
+      <span class="banner-tab"><small>${t.adWord}</small><b>AD</b></span>
+    </div>
+    <div class="card-body">
+      <div class="ad-slot" role="img" aria-label="${t.adSlot}">
+        <span class="ad-slot-size">300 × 250</span>
+        <span class="ad-slot-text">${t.adSlot}</span>
+        <span class="ad-slot-note">${t.adDemo}</span>
+      </div>
+      <button class="ad-buy" id="ad-buy">${t.adRemove}</button>
+      <p class="ad-skip">${t.adSkip}</p>
+    </div>
+    </div>
+    </div>
+  </article>`;
+}
+function openCheckout() {
+  const t = UI[lang];
+  document.getElementById("co-title").textContent = t.coTitle;
+  document.getElementById("co-points").innerHTML = t.coPoints.map(x => `<li>${x}</li>`).join("");
+  document.getElementById("co-pay").textContent = t.coPay;
+  document.getElementById("co-later").textContent = t.coLater;
+  document.getElementById("co-note").textContent = t.coNote;
+  document.getElementById("checkout").hidden = false;
+}
+function closeCheckout() { document.getElementById("checkout").hidden = true; }
+function setAdFree(v) {
+  ads.free = v; store.set("wisdom-ad-free", v);
+  if (v) ads.showing = null;
+  render(); renderAdsRow();
+}
+function renderAdsRow() {
+  const t = UI[lang];
+  document.getElementById("ads-status").textContent = ads.free ? t.adsOff : t.adsOn;
+  const b = document.getElementById("ads-toggle");
+  b.textContent = ads.free ? t.adsReset : t.adRemoveShort;
+}
 
 function cardHTML(item, label) {
   const s = SOURCES[item.source];
@@ -593,8 +686,9 @@ function renderNow() {
   }
   else items = WISDOMS.filter(matches);
 
+  if (view === "today" && ads.showing) items = [{ id: ads.showing, ad: true }];
   list.innerHTML = items.length
-    ? items.map(w => cardHTML(w, view === "favs" ? `★ ${favIdx + 1} / ${favList().length}` : `${WISDOMS.indexOf(w) + 1} / ${WISDOMS.length}`)).join("")
+    ? items.map(w => w.ad ? adCardHTML(w) : cardHTML(w, view === "favs" ? `★ ${favIdx + 1} / ${favList().length}` : `${WISDOMS.indexOf(w) + 1} / ${WISDOMS.length}`)).join("")
     : `<p class="empty">${filter.size ? UI[lang].emptyFilter : view === "favs" ? UI[lang].emptyFavs : UI[lang].empty}</p>`;
   if (view === "today" || view === "favs") {
     const shown = items[0] && items[0].id;
@@ -609,6 +703,7 @@ function renderNow() {
   applySize();
   if (typeof renderSync === "function") renderSync();
   if (typeof applyTheme === "function") applyTheme();
+  if (typeof renderAdsRow === "function") renderAdsRow();
 
   const dockOn = true;
   document.getElementById("dock").hidden = !dockOn;
@@ -692,7 +787,15 @@ document.getElementById("dice").onclick = () => {
   btn.classList.remove("rolling"); void btn.offsetWidth; btn.classList.add("rolling");
   sparks.quietUntil = Date.now() + 700;
   setMenu(false);
+  const fromFavs = view !== "today";
   view = "today";
+  if (ads.showing) { ads.showing = null; }               // карточка с рекламой пропущена — дальше обычная
+  else if (!fromFavs && !ads.free && ++ads.count >= ADS_EVERY) {
+    ads.count = 0; ads.showing = "ad-" + Date.now();      // каждая 5-я карточка — реклама
+    store.set("wisdom-ad-count", 0);
+    render(); window.scrollTo({ top: 0 }); return;
+  }
+  store.set("wisdom-ad-count", ads.count);
   if (currentId) { seenStack.push(currentId); if (seenStack.length > 60) seenStack.shift(); }
   currentId = nextId(currentId);
   render();
@@ -715,6 +818,14 @@ listEl.addEventListener("pointerup", e => {
   }
 });
 listEl.addEventListener("pointercancel", () => { swipe.on = false; });
+
+document.getElementById("list").addEventListener("click", e => {
+  if (e.target.closest("#ad-buy")) { e.stopPropagation(); openCheckout(); }
+}, true);
+document.getElementById("co-pay").onclick = () => { closeCheckout(); setAdFree(true); };
+document.getElementById("co-later").onclick = closeCheckout;
+document.getElementById("checkout").addEventListener("click", e => { if (e.target.id === "checkout") closeCheckout(); });
+document.getElementById("ads-toggle").onclick = () => { if (ads.free) setAdFree(false); else { setMenu(false); openCheckout(); } };
 
 document.getElementById("fav-dock").onclick = () => {
   hideHint(); hintShownFor = null;
