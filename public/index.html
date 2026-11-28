@@ -159,6 +159,10 @@ body.favmode .dice:active { transform: translateY(-50%) scale(.95); }
 .fav-dock:active { transform: translateY(-50%) scale(.95); }
 .die { width: 38px; height: 38px; }
 body.has-dice .wrap { padding-bottom: 120px; }
+/* Fade under the bottom bar so it sits apart from the content */
+body.has-dice::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; pointer-events: none;
+  height: calc(140px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--bg) 0%, var(--bg) 38%, color-mix(in srgb, var(--bg) 75%, transparent) 62%, transparent 100%); }
 body:not(.focus) .wrap { padding-top: 60px; }
 @media (prefers-reduced-motion: no-preference) {
   .dice.rolling .die { animation: roll .5s ease-out; }
