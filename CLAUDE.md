@@ -18,8 +18,11 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
 - One wisdom per distinct idea; merge ideas that repeat within the article.
 - Check every idea fits the format before adding it. A wisdom is a principle you can apply to life in many ways
   ("one hard thing a day", "say no boldly"). Skip narrow tactics and to-dos tied to a specific tool, platform or
-  career move ("start a YouTube channel", "start a Substack", "record a video daily"), and skip ideas that duplicate an
-  existing wisdom. Tell Nik what was skipped and why.
+  career move ("start a YouTube channel", "start a Substack", "record a video daily"). Tell Nik what was skipped and why.
+- Duplicates: before skipping an idea that overlaps an existing wisdom, check whether it looks at the same thing
+  from a new angle, offers a fresh metaphor or a different practical method. If it does, keep it as its own wisdom
+  (word it around that new angle, not the shared core) and link it to the existing one in `RELATED_PAIRS`.
+  Skip only true repeats that add nothing new.
 - Every wisdom in Russian (default) and English: `title`, `essence` (one line), `why` (2–4 sentences, paraphrased, no long quotes), and two examples:
   `example` for adults (work, family, money, projects) and `exampleTeen` for teens (school, friends, sport, hobbies, phone).
   Title, essence and why must read well for both. The menu setting «Примеры: Взрослые / Подростки» picks which example shows (adults by default).
