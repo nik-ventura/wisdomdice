@@ -17,6 +17,7 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
 - Read the article (Medium is paywalled: open it in Nik's Chrome via Claude in Chrome, where he is signed in).
 - One wisdom per distinct idea; merge ideas that repeat within the article.
 - Every wisdom in Russian (default) and English: `title`, `essence` (one line), `why` (2–4 sentences, paraphrased, no long quotes), `example` (a concrete, everyday situation).
+- Give the article's `SOURCES` entry `added: "YYYY-MM-DD"` (today). Its wisdoms show as «Новое» for `NEW_DAYS` (7) days, get the ✦ Новое filter chip, and come first in each new dice round.
 - Tags from `TAGS` in `public/wisdoms.js`; add a new tag only if no existing one fits.
 - Link each new wisdom to 1–3 similar ones in `RELATED_PAIRS`, preferably from other articles.
 - Run `node tests/check.mjs`, then follow the Loop above. Tell Nik how many wisdoms were added and the new total.

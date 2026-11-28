@@ -1,35 +1,41 @@
-// Коллекция мудростей. Новые статьи добавляются сюда: источник в SOURCES, мудрости в WISDOMS, связи в RELATED_PAIRS, новые темы в TAGS.
+// Коллекция мудростей. У каждой статьи в SOURCES есть added — дата добавления (по ней работает метка «Новое»). Новые статьи добавляются сюда: источник в SOURCES, мудрости в WISDOMS, связи в RELATED_PAIRS, новые темы в TAGS.
 
 const SOURCES = {
   cheatcodes: {
     title: "12 Cheatcodes That Make It Impossible To Fail At Life",
     author: "Godfrey The Great",
-    url: "https://medium.com/@godfreythegreat/12-cheatcodes-that-make-it-impossible-to-fail-at-life-015aafe4bf9e"
+    url: "https://medium.com/@godfreythegreat/12-cheatcodes-that-make-it-impossible-to-fail-at-life-015aafe4bf9e",
+    added: "2026-11-18"
   },
   rules20: {
     title: "20 Tiny Rules I Follow That Quietly Make Life 10x Easier",
     author: "Olly Jay",
-    url: "https://medium.com/change-your-mind/20-tiny-rules-i-follow-that-quietly-make-life-10x-easier-d39191a13225"
+    url: "https://medium.com/change-your-mind/20-tiny-rules-i-follow-that-quietly-make-life-10x-easier-d39191a13225",
+    added: "2026-11-18"
   },
   gita: {
     title: "The Bhagavad Gita’s Most Powerful Secrets For Life",
     author: "Thomas Oppong",
-    url: "https://medium.com/personal-growth/the-bhagavad-gitas-most-powerful-secrets-for-life-aa2370ccad37"
+    url: "https://medium.com/personal-growth/the-bhagavad-gitas-most-powerful-secrets-for-life-aa2370ccad37",
+    added: "2026-11-18"
   },
   nietzsche: {
     title: "This is Nietzsche’s Best Life Advice I Ever Read",
     author: "Thomas Oppong",
-    url: "https://medium.com/personal-growth/this-is-nietzsches-best-life-advice-i-ever-read-0ca8aeeefde2"
+    url: "https://medium.com/personal-growth/this-is-nietzsches-best-life-advice-i-ever-read-0ca8aeeefde2",
+    added: "2026-11-28"
   },
   psy20: {
     title: "All the Best-Selling Psychology Books, Boiled Down to 20 Simple Rules",
     author: "Thomas Oppong",
-    url: "https://medium.com/personal-growth/all-the-best-selling-psychology-books-boiled-down-to-20-simple-rules-345a21437b6f"
+    url: "https://medium.com/personal-growth/all-the-best-selling-psychology-books-boiled-down-to-20-simple-rules-345a21437b6f",
+    added: "2026-11-18"
   },
   placethem: {
     title: "accept people as they are, but place them where they belong.",
     author: "cher",
-    url: "https://medium.com/@cherylkoo/accept-people-as-they-are-but-place-them-where-they-belong-d36087f4c28f"
+    url: "https://medium.com/@cherylkoo/accept-people-as-they-are-but-place-them-where-they-belong-d36087f4c28f",
+    added: "2026-11-18"
   }
 };
 

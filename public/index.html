@@ -232,7 +232,8 @@ body.focus .banner { display: block; position: relative; height: 128px; border-r
   background-size: cover, 160% 160%, 160% 160%, 220% 220%, cover;
   animation: banner-drift 14s ease-in-out infinite alternate; }
 @keyframes banner-drift { from { background-position: center, 0% 0%, 100% 100%, 0% 50%, center; } to { background-position: center, 100% 40%, 0% 60%, 100% 50%, center; } }
-.banner-chip { position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 10px; background: rgba(255, 255, 255, .24); color: #fff;
+.banner-chips { position: absolute; left: 14px; top: 14px; display: flex; gap: 6px; flex-wrap: wrap; }
+.banner-chip { position: relative; padding: 6px 12px; border-radius: 10px; background: rgba(255, 255, 255, .24); color: #fff;
   font-family: var(--display); font-size: 12px; font-weight: 500; letter-spacing: .01em; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); text-shadow: 0 1px 2px rgba(0, 0, 0, .15); }
 .banner-tab { position: absolute; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 10px 16px 0 22px; background: var(--card); border-top-left-radius: 22px; color: var(--muted); }
 .banner-tab::before, .banner-tab::after { content: ""; position: absolute; width: 22px; height: 22px; background: radial-gradient(circle at 0 0, transparent 21.5px, var(--card) 22px); }
@@ -290,6 +291,11 @@ body.focus .ad-banner { background-image: repeating-linear-gradient(-45deg, rgba
 @media (prefers-reduced-motion: no-preference) { .checkout:not([hidden]) .co-sheet { animation: sheet-up .3s cubic-bezier(.2,.8,.2,1); } @keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } } }
 .ads-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 .ads-status { font-size: 13px; color: var(--muted); }
+.new-chip { background: #fff; color: var(--ea, var(--accent)); text-shadow: none; font-weight: 700; }
+.new-badge { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: #fff; font-family: var(--display); font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+body.focus .new-badge { display: none; }
+.chip-new { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.chip-new::before { content: "✦ "; }
 .empty { color: var(--muted); font-style: italic; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) {
@@ -393,7 +399,7 @@ body.focus .ad-banner { background-image: repeating-linear-gradient(-45deg, rgba
 const UI = {
   ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи",
         favOn: "Убрать из избранного", favOff: "В избранное", emptyFavs: "Пока пусто. Нажми ★ на карточке, чтобы сохранить мудрость сюда.", empty: "Коллекция пуста.",
-        title: "Мудрости дня", locale: "ru-RU", ofTotal: "всего",
+        title: "Мудрости дня", locale: "ru-RU", newTag: "Новое", newBadge: "Новое", added: "добавлено", ofTotal: "всего",
         adChip: "Реклама", adWord: "реклама", adSlot: "Здесь будет рекламное объявление", adDemo: "Демо: настоящей рекламы пока нет",
         adRemove: "Убрать рекламу навсегда — $3", adRemoveShort: "Убрать за $3", adSkip: "Нажми на карточку, чтобы продолжить",
         coTitle: "Мудрости без рекламы", coPoints: ["Больше никакой рекламы между карточками", "Один платёж, без подписки", "Поддерживает проект и новые статьи"],
@@ -407,7 +413,7 @@ const UI = {
         stats: (w, s, f) => `В коллекции ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
   en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From",
         favOn: "Remove from favorites", favOff: "Add to favorites", emptyFavs: "Nothing here yet. Tap ★ on a card to save it here.", empty: "The collection is empty.",
-        title: "Daily wisdoms", locale: "en-GB", ofTotal: "of",
+        title: "Daily wisdoms", locale: "en-GB", newTag: "New", newBadge: "New", added: "added", ofTotal: "of",
         adChip: "Ad", adWord: "ad", adSlot: "An ad will appear here", adDemo: "Demo: no real ads yet",
         adRemove: "Remove ads forever — $3", adRemoveShort: "Remove for $3", adSkip: "Tap the card to continue",
         coTitle: "Wisdoms without ads", coPoints: ["No more ads between cards", "One payment, no subscription", "Supports the project and new articles"],
@@ -441,9 +447,15 @@ function applySize() {
   down.disabled = sizeIdx === 0; up.disabled = sizeIdx === SIZES.length - 1;
   down.setAttribute("aria-label", t.smaller); up.setAttribute("aria-label", t.bigger);
 }
-let filter = new Set(store.get("wisdom-filter", []).filter(t => TAGS[t]));
+// «Новое»: статьи, добавленные за последние NEW_DAYS дней. Метка зависит только от даты добавления,
+// а не от того, видел ли человек карточку, поэтому одинакова для всех и сама исчезает через неделю.
+const NEW_DAYS = 7;
+const addedAt = w => new Date((SOURCES[w.source].added || "2000-01-01") + "T00:00:00");
+const isNew = w => (Date.now() - addedAt(w)) < NEW_DAYS * 864e5;
+let filter = new Set(store.get("wisdom-filter", []).filter(t => t === "new" || TAGS[t]));
 // Фильтр: мудрость подходит, если у неё есть хотя бы один из выбранных тегов.
-const matches = w => !filter.size || w.tags.some(t => filter.has(t));
+const matches = w => !filter.size || w.tags.some(t => filter.has(t)) || (filter.has("new") && isNew(w));
+const tagName = tg => tg === "new" ? UI[lang].newTag : TAGS[tg][lang];
 const pool = () => WISDOMS.filter(matches);
 
 // Мешок без повторов: каждая мудрость выпадет один раз, прежде чем пойдёт новый круг.
@@ -454,6 +466,9 @@ function nextId(exclude) {
   if (!bag.length) {
     bag = ids.slice();
     for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
+    // новые мудрости — в начало каждого нового круга, чтобы их было легко встретить
+    const fresh = bag.filter(id => isNew(WISDOMS.find(w => w.id === id)));
+    if (fresh.length && fresh.length < bag.length) bag = [...fresh, ...bag.filter(id => !fresh.includes(id))];
     if (bag.length > 1 && bag[0] === exclude) bag.push(bag.shift());
   }
   const id = bag.shift();
@@ -666,13 +681,13 @@ function cardHTML(item, label) {
     <div class="stack">
     <div class="card-main">
     <div class="banner" aria-hidden="true">
-      <span class="banner-chip">${esc(TAGS[item.tags[0]][lang])}</span>
+      <span class="banner-chips"><span class="banner-chip">${esc(TAGS[item.tags[0]][lang])}</span>${isNew(item) ? `<span class="banner-chip new-chip">${t.newBadge}</span>` : ""}</span>
       <span class="banner-tab"><span class="tab-words"><em>${UI[lang].ofTotal} ${tabTotal(label)}</em><small>${tabLabel(label)}</small></span><b>${tabNum(label)}</b></span>
     </div>
     <div class="card-body">
     <div class="card-top">
       <span class="num" title="${t.counter}">${label}</span>
-      <h2>${esc(w.title)}</h2>
+      <h2>${esc(w.title)}${isNew(item) ? ` <span class="new-badge">${t.newBadge}</span>` : ""}</h2>
       <button class="fav" data-id="${item.id}" aria-pressed="${on}" aria-label="${on ? t.favOn : t.favOff}">★</button>
     </div>
     <p class="essence">${esc(w.essence)}</p>
@@ -687,7 +702,7 @@ function cardHTML(item, label) {
       return r ? `<button class="rel" data-rel="${rid}">${esc(r[lang].title)} →</button>` : "";
     }).join("")}</div>` : ""}
     <div class="card-tags">${item.tags.map(tg => `<button class="tag" data-tag="${tg}" aria-pressed="${filter.has(tg)}">${TAGS[tg][lang]}</button>`).join("")}</div>
-    <div class="src">${t.from} <a href="${s.url}">${esc(s.title)}</a>, ${esc(s.author)}</div>
+    <div class="src">${t.from} <a href="${s.url}">${esc(s.title)}</a>, ${esc(s.author)}${s.added ? ` · ${t.added} ${addedAt(item).toLocaleDateString(t.locale, { day: "numeric", month: "long" })}` : ""}</div>
     </div>
   </article>`;
 }
@@ -765,6 +780,7 @@ function renderFilter() {
   document.getElementById("topics-label").textContent = t.topics;
   document.getElementById("filter-chips").innerHTML =
     `<button class="chip" data-tag="" aria-pressed="${!filter.size}">${t.anyTopic}</button>` +
+    (WISDOMS.some(isNew) ? `<button class="chip chip-new" data-tag="new" aria-pressed="${filter.has("new")}">${t.newTag} <span>${WISDOMS.filter(isNew).length}</span></button>` : "") +
     Object.keys(TAGS).filter(tg => WISDOMS.some(w => w.tags.includes(tg))).map(tg => {
       const n = WISDOMS.filter(w => w.tags.includes(tg)).length;
       return `<button class="chip" data-tag="${tg}" aria-pressed="${filter.has(tg)}">${TAGS[tg][lang]} <span>${n}</span></button>`;
@@ -777,7 +793,7 @@ function renderFilter() {
   document.querySelectorAll("#pop-lang .pop-opt").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   const pill = document.getElementById("filter-pill");
   pill.hidden = !filter.size;
-  pill.textContent = [...filter].map(tg => TAGS[tg][lang]).join(", ") + "  ×";
+  pill.textContent = [...filter].map(tagName).join(", ") + "  ×";
   pill.setAttribute("aria-label", t.clear);
 }
 function setFilter(next) {

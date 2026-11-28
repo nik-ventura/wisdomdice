@@ -10,6 +10,8 @@ vm.runInContext(readFileSync(new URL("../public/wisdoms.js", import.meta.url), "
 const { SOURCES, WISDOMS, RELATED_PAIRS, TAGS } = ctx.out;
 
 const errors = [];
+for (const [key, src] of Object.entries(SOURCES))
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(src.added || "")) errors.push(`source ${key}: missing added date (YYYY-MM-DD)`);
 const ids = new Set();
 for (const w of WISDOMS) {
   if (ids.has(w.id)) errors.push(`duplicate id ${w.id}`);
