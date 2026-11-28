@@ -31,6 +31,12 @@ const SOURCES = {
     url: "https://medium.com/@iamalexmathers/nine-unusual-things-you-can-do-to-gain-a-significant-unfair-life-advantage-44d076948d82",
     added: "2026-11-28"
   },
+  excitement: {
+    title: "11 unconventional ideas for injecting more excitement into your monotonous day",
+    author: "Alex Mathers",
+    url: "https://medium.com/@iamalexmathers/11-unconventional-ideas-for-injecting-more-excitement-into-your-monotonous-day-df3f01204d10",
+    added: "2026-11-28"
+  },
   psy20: {
     title: "All the Best-Selling Psychology Books, Boiled Down to 20 Simple Rules",
     author: "Thomas Oppong",
@@ -1170,6 +1176,126 @@ const WISDOMS = [
       why: "One idea on its own changes little. But collide two and you may get a hybrid nobody had before. Real innovators keep combining things that seem unrelated. Writer James Altucher writes down ten ideas every day and lets them bump into each other.",
       example: "Love dinosaurs and coding? Combine them: make a dinosaur quiz for your friends. Write down a few ideas every day and look for pairs."
     }
+  },
+  {
+    id: "excitement-1", source: "excitement", tags: ["growth", "energy"],
+    ru: {
+      title: "Бюджет на приключения",
+      essence: "Откладывай немного каждый месяц именно на то, чего ещё никогда не делал.",
+      why: "Однообразие появляется, когда дни похожи друг на друга. Небольшая сумма, которую нельзя копить «на потом», а нужно потратить на новое, ломает этот шаблон: гончарный мастер-класс, скалодром, импровизация, странное кафе, мимо которого ходишь каждый день. Главное — обещание потратить её именно на новизну.",
+      example: "Договорись с семьёй: раз в месяц 20 евро на то, чего никто из вас ещё не пробовал. В этом месяце — скалодром, в следующем — мастер-класс по суши."
+    },
+    en: {
+      title: "An adventure fund",
+      essence: "Set aside a little each month for something you've never done before.",
+      why: "Monotony creeps in when days look alike. A small sum that you can't save 'for someday' but must spend on novelty breaks the pattern: a pottery class, rock climbing, improv, that odd restaurant you walk past every day. The key is the promise to spend it on something new.",
+      example: "Agree with your family: once a month, 20 euros for something none of you has tried. This month climbing, next month a sushi class."
+    }
+  },
+  {
+    id: "excitement-2", source: "excitement", tags: ["growth", "habits", "self-worth"],
+    ru: {
+      title: "Одно трудное дело в день",
+      essence: "Небольшой ежедневный выход из зоны комфорта даёт непропорционально большую награду.",
+      why: "Что считать трудным, решаешь сам: это то, что немного тянет тебя за пределы привычного и двигает жизнь вперёд. Такие шаги часто приносят и пользу больше ожидаемой, и глубокое чувство удовлетворения. Автор держит это как ежедневную галочку в своём списке дел.",
+      example: "Сегодня трудное — поднять руку на уроке и ответить, хотя страшно. Завтра — первым подойти поздороваться с новеньким в классе."
+    },
+    en: {
+      title: "One hard thing a day",
+      essence: "A small daily stretch out of your comfort zone brings an outsized reward.",
+      why: "What counts as hard is up to you: whatever stretches you a bit beyond the familiar and moves your life forward. Such steps often pay off more than expected and leave a deep sense of satisfaction. The author keeps it as a daily checkbox on his to-do list.",
+      example: "Today's hard thing: raise your hand in class and answer, even though it's scary. Tomorrow: be the first to say hi to the new kid."
+    }
+  },
+  {
+    id: "excitement-3", source: "excitement", tags: ["habits", "growth"],
+    ru: {
+      title: "Вызов на 30 дней",
+      essence: "Выбери одно дело, которое точно сделает жизнь лучше, и делай его 30 дней подряд.",
+      why: "Срок в 30 дней превращает полезное дело в игру с понятным финишем: проще начать и интереснее не сорваться. За месяц маленькое ежедневное действие успевает стать привычкой и показать результат.",
+      example: "30 дней по 10 минут на гитаре, или по странице книги на английском, или по одному письму другу. Отмечай крестиком каждый день на календаре."
+    },
+    en: {
+      title: "A 30-day challenge",
+      essence: "Pick one thing that will surely make life better and do it 30 days in a row.",
+      why: "A 30-day window turns a good habit into a game with a clear finish line: easier to start, more fun not to break. In a month, a small daily action has time to become a habit and show results.",
+      example: "30 days of 10 minutes on the guitar, or a page of an English book, or one message to a friend. Cross off each day on a calendar."
+    }
+  },
+  {
+    id: "excitement-4", source: "excitement", tags: ["relationships", "love", "energy"],
+    ru: {
+      title: "Неожиданная доброта раз в неделю",
+      essence: "Скуке часто способствует то, что мы делаем жизнь только про себя.",
+      why: "Выбери одного человека в неделю и удиви его доброй мелочью: записка от руки, оплаченный кофе для того, кто стоит за тобой, ободряющее сообщение соседу. Так ты ломаешь свои привычные шаблоны и запускаешь круги добра, которые возвращаются хорошим настроением.",
+      example: "Положи маме в сумку записку «Ты лучшая, хорошего дня!» или нарисуй открытку учительнице без повода."
+    },
+    en: {
+      title: "Unexpected kindness once a week",
+      essence: "We often get bored because we make life all about ourselves.",
+      why: "Pick one person a week and surprise them with a small kindness: a handwritten note, paying for the coffee of the person behind you, an encouraging message to a neighbor. You break your own patterns and start ripples of goodness that come back as a better mood.",
+      example: "Slip a note into your mom's bag saying 'You're the best, have a great day!', or draw a card for your teacher for no reason."
+    }
+  },
+  {
+    id: "excitement-5", source: "excitement", tags: ["growth", "focus"],
+    ru: {
+      title: "Стань мастером в маленьком",
+      essence: "Выбери то, о чём давно мечтал, и стань в этом по-настоящему хорош — хоть по 10 минут в день.",
+      why: "Фотография, рисование, сочинение историй — что угодно, к чему тайно тянет. Если времени совсем мало, сузь цель до крошечной: например, научиться идеально готовить яичницу. Даже 10 минут в день дают творческую отдушину, которой могло давно не хватать.",
+      example: "Хочешь рисовать, но времени мало? Научись идеально рисовать одного котика в разных позах. Через месяц у тебя будет настоящий навык."
+    },
+    en: {
+      title: "Master a small thing",
+      essence: "Pick something you've always secretly wanted and get truly good at it, even 10 minutes a day.",
+      why: "Photography, painting, writing stories: whatever quietly pulls at you. If you're very busy, narrow it right down, like learning to cook eggs perfectly. Even 10 minutes a day gives you a creative outlet you may have been missing.",
+      example: "Want to draw but have little time? Learn to draw one cat perfectly in different poses. In a month you'll have a real skill."
+    }
+  },
+  {
+    id: "excitement-6", source: "excitement", tags: ["habits", "energy", "health"],
+    ru: {
+      title: "Замени, а не просто брось",
+      essence: "Вместо того чтобы просто бороться с привычкой, которая крадёт силы, поставь на её место яркую противоположность.",
+      why: "Пустое место от брошенной привычки быстро заполняется ею же снова. Гораздо надёжнее заменить её на новую, захватывающую привычку, которая уравновешивает старую. Автор приводит пример: бросающий курить может начать тренироваться дольше задерживать дыхание под водой.",
+      example: "Вместо «не сидеть в телефоне перед сном» — «каждый вечер 15 минут собирать Лего-модель». Старой привычке просто не остаётся времени."
+    },
+    en: {
+      title: "Replace, don't just quit",
+      essence: "Instead of just fighting a habit that drains you, put a vivid opposite in its place.",
+      why: "The empty spot a dropped habit leaves quickly fills up with the same habit again. It's far more reliable to replace it with a new, exciting habit that counterbalances the old one. The author's example: someone quitting smoking could train to hold their breath longer underwater.",
+      example: "Instead of 'no phone before bed', try 'build a Lego model for 15 minutes every evening'. The old habit simply runs out of time."
+    }
+  },
+  {
+    id: "excitement-7", source: "excitement", tags: ["relationships", "love", "growth"],
+    ru: {
+      title: "Заведи того, о ком заботиться",
+      essence: "Иногда не хватает именно ответственности за кого-то живого.",
+      why: "Питомец, растение, рыбки в аквариуме, сад или хотя бы тамагочи — что-то, что требует ежедневного внимания и заботы. Это даёт чувство нужности, ответственности и маленького лидерства, а дни наполняются смыслом.",
+      example: "Посади фасоль в стаканчике на подоконнике: каждый день поливай и отмечай, на сколько сантиметров она выросла."
+    },
+    en: {
+      title: "Get something to care for",
+      essence: "Sometimes what's missing is responsibility for something alive.",
+      why: "A pet, a plant, fish in a tank, a garden, or even a Tamagotchi: something that needs daily attention and care. It brings a sense of being needed, of responsibility and a little leadership, and it fills days with meaning.",
+      example: "Plant a bean in a cup on the windowsill: water it every day and note how many centimeters it has grown."
+    }
+  },
+  {
+    id: "excitement-8", source: "excitement", tags: ["habits", "productivity", "growth"],
+    ru: {
+      title: "Твои 3–5 главных привычек",
+      essence: "Найди несколько ежедневных привычек, которые двигают тебя вперёд сильнее всего, и следи за ними.",
+      why: "Привычки — сердце успешной жизни. Спроси себя: какие 3–5 дел, если делать их каждый день, дадут самый большой рост? Запиши их на видном месте и отмечай каждый день. Так ты видишь, на чём держится твой прогресс.",
+      example: "Например: 20 минут чтения, прогулка, 10 минут английского, лечь до 22:00. Повесь список на холодильник и ставь галочки."
+    },
+    en: {
+      title: "Your 3–5 key habits",
+      essence: "Find the few daily habits that move you forward most, and track them.",
+      why: "Habits sit at the heart of a successful life. Ask yourself: which 3–5 things, done daily, would bring the biggest growth? Write them where you can see them and tick them off every day. That shows you what your progress actually rests on.",
+      example: "For example: 20 minutes of reading, a walk, 10 minutes of English, bed by 10 p.m. Stick the list on the fridge and tick it off."
+    }
   }
 ];
 
@@ -1205,7 +1331,13 @@ const RELATED_PAIRS = [
   ["unfair-4", "cheatcodes-4"], ["unfair-5", "rules20-4"], ["unfair-5", "psy-18"],
   ["unfair-6", "rules20-9"], ["unfair-6", "psy-12"], ["unfair-7", "psy-15"],
   ["unfair-7", "gita-1"], ["unfair-8", "cheatcodes-9"], ["unfair-8", "psy-8"],
-  ["unfair-9", "cheatcodes-4"], ["unfair-9", "nietzsche-2"]
+  ["unfair-9", "cheatcodes-4"], ["unfair-9", "nietzsche-2"],
+  ["excitement-1", "unfair-3"], ["excitement-1", "nietzsche-2"], ["excitement-2", "gita-7"],
+  ["excitement-2", "cheatcodes-2"], ["excitement-3", "cheatcodes-7"], ["excitement-3", "psy-17"],
+  ["excitement-4", "psy-10"], ["excitement-4", "psy-6"], ["excitement-5", "cheatcodes-5"],
+  ["excitement-5", "unfair-6"], ["excitement-6", "cheatcodes-3"], ["excitement-6", "psy-17"],
+  ["excitement-7", "psy-6"], ["excitement-7", "excitement-4"], ["excitement-8", "rules20-3"],
+  ["excitement-8", "cheatcodes-12"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });

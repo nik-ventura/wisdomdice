@@ -16,6 +16,10 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
 ## Adding an article
 - Read the article (Medium is paywalled: open it in Nik's Chrome via Claude in Chrome, where he is signed in).
 - One wisdom per distinct idea; merge ideas that repeat within the article.
+- Check every idea fits the format before adding it. A wisdom is a principle you can apply to life in many ways
+  ("one hard thing a day", "say no boldly"). Skip narrow tactics and to-dos tied to a specific tool, platform or
+  career move ("start a YouTube channel", "start a Substack", "record a video daily"), and skip ideas that duplicate an
+  existing wisdom. Tell Nik what was skipped and why.
 - Every wisdom in Russian (default) and English: `title`, `essence` (one line), `why` (2–4 sentences, paraphrased, no long quotes), `example` (a concrete, everyday situation).
 - Give the article's `SOURCES` entry `added: "YYYY-MM-DD"` (today). Its wisdoms show as «Новое» for `NEW_DAYS` (7) days, get the ✦ Новое filter chip, and come first in each new dice round.
 - Tags from `TAGS` in `public/wisdoms.js`; add a new tag only if no existing one fits.
