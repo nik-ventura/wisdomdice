@@ -164,6 +164,7 @@ body.focus .example { font-size: 17px; padding: 14px 16px; }
 .related { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 10px; border-top: 1px solid var(--line); }
 .related b { font-family: var(--display); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .rel { font-family: var(--body); font-size: 15px; text-align: left; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; text-decoration: underline; text-decoration-color: var(--accent-soft); text-underline-offset: 3px; }
+.sparks { position: fixed; inset: 0; pointer-events: none; z-index: 6; }
 .empty { color: var(--muted); font-style: italic; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) {
@@ -480,6 +481,7 @@ document.getElementById("tab-all").onclick = () => { view = "all"; setMenu(false
 document.getElementById("dice").onclick = () => {
   const btn = document.getElementById("dice");
   btn.classList.remove("rolling"); void btn.offsetWidth; btn.classList.add("rolling");
+  sparkle(btn);
   setMenu(false);
   view = "today";
   currentId = nextId(currentId);
@@ -509,6 +511,59 @@ document.getElementById("list").addEventListener("click", e => {
   saveFavs();
   render();
 });
+// ===== Искры из кубика =====
+const burst = { canvas: null, ctx: null, parts: [], running: false };
+function sparkle(el) {
+  if (reduceMotion()) return;
+  if (!burst.canvas) {
+    const c = document.createElement("canvas");
+    c.className = "sparks"; c.setAttribute("aria-hidden", "true");
+    document.body.appendChild(c);
+    burst.canvas = c; burst.ctx = c.getContext("2d");
+  }
+  const c = burst.canvas, dpr = window.devicePixelRatio || 1;
+  if (c.width !== innerWidth * dpr || c.height !== innerHeight * dpr) {
+    c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+    c.style.width = innerWidth + "px"; c.style.height = innerHeight + "px";
+  }
+  const css = getComputedStyle(document.documentElement);
+  const colors = [css.getPropertyValue("--accent").trim(), css.getPropertyValue("--star").trim(), "#ffffff"];
+  const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (let i = 0; i < 34; i++) {
+    const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.5;  // в основном вверх и в стороны
+    const v = 3 + Math.random() * 6;
+    burst.parts.push({
+      x: cx + Math.cos(a) * r.width * 0.4, y: cy + Math.sin(a) * r.height * 0.4,
+      vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+      size: 2 + Math.random() * 3.5, life: 1, decay: 0.014 + Math.random() * 0.02,
+      color: colors[i % colors.length], square: Math.random() < 0.35, rot: Math.random() * 6, spin: (Math.random() - 0.5) * 0.4
+    });
+  }
+  if (!burst.running) { burst.running = true; requestAnimationFrame(tickSparks); }
+}
+function tickSparks() {
+  const { ctx, canvas, parts } = burst, dpr = window.devicePixelRatio || 1;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const p = parts[i];
+    p.x += p.vx; p.y += p.vy; p.vy += 0.18; p.vx *= 0.985; p.rot += p.spin; p.life -= p.decay;
+    if (p.life <= 0) { parts.splice(i, 1); continue; }
+    ctx.globalAlpha = Math.min(1, p.life * 1.4);
+    ctx.fillStyle = p.color;
+    ctx.shadowColor = p.color; ctx.shadowBlur = 6;
+    if (p.square) {
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillRect(-p.size, -p.size, p.size * 2, p.size * 2); ctx.restore();
+    } else {
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+  if (parts.length) requestAnimationFrame(tickSparks);
+  else { burst.running = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+}
+
 // ===== Тема: светлая → тёмная → бумага =====
 const THEMES = ["light", "dark", "paper"];
 const THEME_ICONS = {
