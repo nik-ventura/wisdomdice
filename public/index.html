@@ -354,7 +354,8 @@ if (!pool().some(w => w.id === currentId)) currentId = nextId(null);
 
 // Избранное в порядке добавления (с учётом фильтра тем) и позиция в нём.
 let favIdx = 0;
-const favList = () => [...favs].map(id => WISDOMS.find(w => w.id === id)).filter(w => w && matches(w));
+// Избранное — своя коллекция: показываем все сохранённые, фильтр тем на него не действует
+const favList = () => [...favs].map(id => WISDOMS.find(w => w.id === id)).filter(Boolean);
 // ===== Анимации =====
 const reduceMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const DOCK_IDS = ["theme-btn", "dice", "fav-dock", "fav-prev", "fav-next"];
@@ -515,10 +516,11 @@ function renderNow() {
   document.getElementById("dock").hidden = !dockOn;
   document.body.classList.toggle("has-dice", dockOn);
   const favDock = document.getElementById("fav-dock");
-  favDock.hidden = !favs.size;
+  const favCount = favList().length;
+  favDock.hidden = !favCount;
   favDock.setAttribute("aria-pressed", view === "favs");
-  favDock.setAttribute("aria-label", `${UI[lang].favs}: ${favs.size}`);
-  document.getElementById("fav-count").textContent = favs.size;
+  favDock.setAttribute("aria-label", `${UI[lang].favs}: ${favCount}`);
+  document.getElementById("fav-count").textContent = favCount;
   document.body.classList.toggle("focus", view === "today" || view === "favs");
   document.body.classList.toggle("favmode", view === "favs");
   const nFav = view === "favs" ? favList().length : 0;
@@ -528,14 +530,14 @@ function renderNow() {
   document.getElementById("fav-next").setAttribute("aria-label", UI[lang].next);
   const nSrc = Object.keys(SOURCES).length;
   const t = UI[lang];
-  document.getElementById("stats").textContent = t.stats(WISDOMS.length, nSrc, favs.size);
+  document.getElementById("stats").textContent = t.stats(WISDOMS.length, nSrc, favList().length);
   document.documentElement.lang = lang;
   document.title = t.title;
   document.getElementById("h1").textContent = t.title;
   document.getElementById("tab-today").textContent = t.today;
   document.getElementById("tab-favs").textContent = t.favs;
   document.getElementById("tab-all").textContent = `${t.all} · ${WISDOMS.length}`;
-  document.getElementById("tab-favs").textContent = `${t.favs} · ${favs.size}`;
+  document.getElementById("tab-favs").textContent = `${t.favs} · ${favList().length}`;
     document.getElementById("dice").setAttribute("aria-label", t.reroll);
   document.getElementById("date").textContent = new Date().toLocaleDateString(t.locale, { weekday: "long", day: "numeric", month: "long" });
   document.getElementById("lang-ru").setAttribute("aria-pressed", lang === "ru");
