@@ -1820,6 +1820,57 @@ const WISDOMS = [
       example: "Swamped at work and at home? Ask a friend to pick up your kid or a colleague to take part of a task — and don't apologize three times.",
       exampleTeen: "Stuck on a math topic or upset about something? Tell a parent, a friend or a coach — they want to be there, not find out later."
     }
+  },
+  {
+    id: "surrender-5", source: "surrender", tags: ["mindset", "self-worth", "growth"],
+    ru: {
+      title: "Нет гонки, есть ритм",
+      essence: "«Я отстаю» имеет смысл только в гонке. А у жизни нет общей дистанции, есть твой ритм.",
+      why: "Мысль «к 30 у меня всё должно быть» превращает жизнь в забег по чужому расписанию: отстаёшь в карьере, в отношениях, в восстановлении. Но у каждого свой темп, и спешка заставляет проскакивать мимо того, что могло случиться вовремя. Перестань сверяться с воображаемым секундомером и прислушайся, какой темп нужен сейчас.",
+      example: "Друзья уже купили квартиры и сменили по три должности? Это их дистанция. Спроси себя, какой следующий шаг правильный для тебя, а не для таблицы сравнений.",
+      exampleTeen: "Одноклассник уже знает, кем будет, а ты нет? Ничего страшного: кто-то находит своё в 15, кто-то в 25. Ты не опоздал, ты в своём ритме."
+    },
+    en: {
+      title: "There's no race, only rhythm",
+      essence: "'I'm behind' only makes sense in a race. Life has no shared track, just your own rhythm.",
+      why: "'By 30 I should have it all together' turns life into a race on someone else's schedule: behind on career, on love, on healing. But everyone moves at their own pace, and rushing makes you speed past things that would have come at the right time. Stop checking an imaginary stopwatch and listen for the pace you need now.",
+      example: "Friends already bought apartments and changed jobs three times? That's their track. Ask which next step is right for you, not for a comparison chart.",
+      exampleTeen: "A classmate already knows what they want to be and you don't? That's fine: some people find their thing at 15, some at 25. You're not late, you're in your own rhythm."
+    }
+  },
+  {
+    id: "surrender-6", source: "surrender", tags: ["relationships", "love", "boundaries"],
+    ru: {
+      title: "Непостоянство — не загадка",
+      essence: "Не путай непостоянство с загадочностью, а холодность — с глубиной.",
+      why: "Когда человек то появляется, то пропадает, легко придумать ему интересную историю и продолжать ждать. Но чаще всего непостоянство значит ровно то, чем выглядит: тебя не выбирают. Отпустить тех, кто готов строить с тобой разве что вторник, а не будущее, — это уважение к себе, и это освобождает место для тех, кто останется.",
+      example: "Партнёр по проекту третий раз переносит встречу и молчит неделями? Это не «он просто очень занят творческой работой», а ответ на вопрос, насколько ему это важно.",
+      exampleTeen: "Друг пишет, только когда ему что-то нужно, и пропадает, когда нужен ты? Не надо придумывать, что он «сложный». Вкладывайся в тех, кто отвечает тем же."
+    },
+    en: {
+      title: "Inconsistency isn't mystery",
+      essence: "Don't mistake inconsistency for mystery, or coldness for depth.",
+      why: "When someone keeps appearing and disappearing, it's easy to invent an intriguing story and keep waiting. But inconsistency usually means exactly what it looks like: you're not being chosen. Letting go of people who barely want to build a Tuesday with you, let alone a future, is self-respect, and it makes room for people who will stay.",
+      example: "A project partner reschedules for the third time and goes quiet for weeks? It's not 'they're just deep in creative work' — it's an answer about how much it matters to them.",
+      exampleTeen: "A friend only texts when they need something and vanishes when you need them? Don't tell yourself they're 'complicated'. Invest in people who show up too."
+    }
+  },
+  {
+    id: "surrender-7", source: "surrender", tags: ["mindset", "emotions", "growth"],
+    ru: {
+      title: "Это или что-то лучше",
+      essence: "Когда что-то не случилось, это не отказ, а перенаправление.",
+      why: "Если держаться за мечту мёртвой хваткой и представлять её только в одном виде, любое отклонение ощущается как провал. Короткая фраза «это или что-то лучше» оставляет цель, но отпускает единственно правильный сценарий. То, чего мы хотим, не всегда то, что нам действительно нужно, и закрытая дверь часто разворачивает к лучшей.",
+      example: "Не взяли на работу мечты? Скажи себе «это или что-то лучше» и посмотри, какие варианты открылись, которых ты раньше не замечал.",
+      exampleTeen: "Не попал в основной состав или в кружок, куда хотел? «Это или что-то лучше»: может, именно сейчас время попробовать то, на что раньше не было времени."
+    },
+    en: {
+      title: "This or something better",
+      essence: "When something doesn't happen, it's not rejection but redirection.",
+      why: "Grip a dream with white knuckles and picture it only one way, and every deviation feels like failure. The short phrase 'this or something better' keeps the goal but lets go of the one 'right' script. What we want isn't always what we actually need, and a closed door often turns us toward a better one.",
+      example: "Didn't get the dream job? Tell yourself 'this or something better' and look at which options opened up that you hadn't noticed before.",
+      exampleTeen: "Didn't make the starting team or the club you wanted? 'This or something better': maybe it's the moment to try something you never had time for."
+    }
   }
 ];
 
@@ -1877,7 +1928,10 @@ const RELATED_PAIRS = [
   ["surrender-1", "nietzsche-2"], ["surrender-1", "gita-1"], ["surrender-1", "happy7-2"],
   ["surrender-2", "psy-20"], ["surrender-2", "unfair-1"], ["surrender-2", "psy-9"],
   ["surrender-3", "psy-7"], ["surrender-3", "psy-16"], ["surrender-4", "psy-6"],
-  ["surrender-4", "hill-6"], ["surrender-4", "excitement-7"]
+  ["surrender-4", "hill-6"], ["surrender-4", "excitement-7"],
+  ["surrender-5", "psy-20"], ["surrender-5", "happy7-4"], ["surrender-5", "gita-3"],
+  ["surrender-6", "placethem-1"], ["surrender-6", "placethem-2"], ["surrender-6", "psy-5"],
+  ["surrender-7", "gita-1"], ["surrender-7", "unfair-8"], ["surrender-7", "hill-5"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });
