@@ -25,6 +25,12 @@ const SOURCES = {
     url: "https://medium.com/personal-growth/this-is-nietzsches-best-life-advice-i-ever-read-0ca8aeeefde2",
     added: "2026-11-28"
   },
+  unfair: {
+    title: "Nine unusual things you can do to gain a significant ‘unfair’ life advantage",
+    author: "Alex Mathers",
+    url: "https://medium.com/@iamalexmathers/nine-unusual-things-you-can-do-to-gain-a-significant-unfair-life-advantage-44d076948d82",
+    added: "2026-11-28"
+  },
   psy20: {
     title: "All the Best-Selling Psychology Books, Boiled Down to 20 Simple Rules",
     author: "Thomas Oppong",
@@ -1029,6 +1035,141 @@ const WISDOMS = [
       why: "Your own path is scary: some won't understand, some will be upset, your family may find it strange. Someone else's path is comfy: just follow the steps, like assembling IKEA furniture. But life is more like a garage sale: you sort through things until you find what's worth keeping. That quiet 'wait, this isn't mine' when you say yes to something that feels dead inside is your own voice.",
       example: "You agree to a project or a club and something tightens inside. Don't brush it off: ask yourself what you actually want, and say it out loud."
     }
+  },
+  {
+    id: "unfair-1", source: "unfair", tags: ["relationships", "self-worth", "mindset"],
+    ru: {
+      title: "Радикальная честность",
+      essence: "Говори правду — это редкость, и она многое меняет.",
+      why: "Сказать настоящую правду — одно из самых трудных дел: кажется, что рискуешь чьими-то чувствами и своим спокойствием. Поэтому так мало людей на это решаются, и тот, кто решается, выделяется. Главное — честность без лишней резкости и без поиска неприятностей. И делай это шаг за шагом: с каждым честным разговором уверенности становится больше.",
+      example: "Друг спрашивает, понравился ли тебе его рисунок, а тебе понравилась только часть. Скажи честно: «Цвета классные, а лицо пока не получилось». Это полезнее вежливого «отлично»."
+    },
+    en: {
+      title: "Radical honesty",
+      essence: "Tell the truth: it's rare, and it changes a lot.",
+      why: "Saying the real truth is one of the hardest things: it feels like risking someone's feelings and your own peace. That's exactly why so few people do it, and why those who do stand out. The key is honesty without needless harshness and without looking for trouble. Take it one step at a time: every honest conversation builds confidence.",
+      example: "A friend asks if you liked their drawing, and you only liked part of it. Say it honestly: 'The colors are great, the face isn't there yet.' That helps more than a polite 'awesome'."
+    }
+  },
+  {
+    id: "unfair-2", source: "unfair", tags: ["mindset", "work", "productivity"],
+    ru: {
+      title: "Думай наоборот",
+      essence: "Вместо «как добиться цели» спроси «что точно всё испортит?».",
+      why: "Это способ решать задачи, который прославил инвестор Чарли Мангер. Смотришь на проблему с противоположной стороны: не ищешь путь к успеху, а находишь ошибки и ловушки, которые к нему не пускают, и обходишь их. Большинство людей бросают как раз из-за таких ловушек, а ты увидишь их заранее.",
+      example: "Хочешь подготовиться к контрольной? Спроси: «Как гарантированно её завалить?» Учить в последний вечер, не спать, не решать задачи. Теперь просто сделай наоборот."
+    },
+    en: {
+      title: "Think in reverse",
+      essence: "Instead of 'how do I reach the goal?', ask 'what would surely ruin it?'",
+      why: "This problem-solving approach was made famous by investor Charlie Munger. You look at the problem from the opposite side: instead of searching for the path to success, you find the mistakes and traps that block it, and avoid them. Most people quit because of exactly those traps; you'll see them coming.",
+      example: "Want to prepare for a test? Ask: 'How would I be sure to fail it?' Cram the night before, skip sleep, skip practice problems. Now just do the opposite."
+    }
+  },
+  {
+    id: "unfair-3", source: "unfair", tags: ["mindset", "habits"],
+    ru: {
+      title: "Дневник удачи",
+      essence: "Удачу начинаешь видеть, когда записываешь её.",
+      why: "Звучит несерьёзно, но работает: если никогда не замечать удачу, её как будто и нет. Записывая удачные случаи, ты тренируешь мозг замечать возможности, и их становится больше. Туда же можно записывать идеи, как устроить себе новую удачу.",
+      example: "Вечером запиши одну удачу дня: учитель похвалил, нашёл интересную книгу, друг позвал в новую игру. Через месяц удивишься, сколько их было."
+    },
+    en: {
+      title: "A luck journal",
+      essence: "You start seeing luck once you write it down.",
+      why: "It sounds silly, but it works: if you never notice luck, it's as if there isn't any. Writing down lucky moments trains your brain to spot opportunities, and you start finding more of them. You can also jot down ideas for creating new luck.",
+      example: "In the evening, write one lucky thing from the day: a teacher's praise, finding a great book, a friend inviting you to a new game. In a month you'll be surprised how many there were."
+    }
+  },
+  {
+    id: "unfair-4", source: "unfair", tags: ["work", "growth"],
+    ru: {
+      title: "Превосходи ожидания",
+      essence: "Спроси: что от меня ждут и как сделать неожиданно лучше?",
+      why: "Многие живут с убеждением, что жизнь должна быть трудной, и делают ровно то, чего от них ждут. Самое интересное начинается, когда ожидания превышены или выполнены так, как никто не ждал. Такой шаблон ломается, его замечают, и это открывает двери.",
+      example: "Попросили сделать доклад про вулканы. Все принесут слайды, а ты сделай модель вулкана, который «извергается» содой с уксусом. Это запомнят."
+    },
+    en: {
+      title: "Smash expectations",
+      essence: "Ask: what's expected of me, and how can I be unexpectedly better?",
+      why: "Many people go through life assuming it's supposed to be hard, and do exactly what's expected. Things get interesting when expectations are exceeded, or met in a way no one saw coming. That breaks the pattern, people notice, and doors open.",
+      example: "You're asked to give a talk about volcanoes. Everyone will bring slides; you bring a model volcano that 'erupts' with baking soda and vinegar. People will remember it."
+    }
+  },
+  {
+    id: "unfair-5", source: "unfair", tags: ["focus", "boundaries", "productivity"],
+    ru: {
+      title: "Смело говори «нет»",
+      essence: "Каждое «нет» — это громкое «да» тому, что важно.",
+      why: "Вокруг столько привлекательных вариантов, и многие из них нас затягивают. Но соглашаясь на двенадцать дел, ты отказываешь немногим важным в своём внимании и времени. А когда отдаёшь больше внимания меньшему числу дел, ты их «подкармливаешь» и делаешь что-то по-настоящему выдающееся.",
+      example: "Тебя зовут в три кружка сразу, а больше всего хочешь играть на гитаре. Скажи «нет» двум, и у гитары появится время, чтобы стать настоящим умением."
+    },
+    en: {
+      title: "Say no boldly",
+      essence: "Every 'no' is a loud 'yes' to what matters.",
+      why: "There are so many attractive options competing for attention, and many succeed in pulling us in. But when you say yes to twelve things, you say no to giving real time and attention to the few that matter. Give more attention to fewer things and you nourish them, and create something remarkable.",
+      example: "You're invited to three clubs at once, but what you most want is to play guitar. Say no to two, and the guitar gets the time to become a real skill."
+    }
+  },
+  {
+    id: "unfair-6", source: "unfair", tags: ["focus", "productivity"],
+    ru: {
+      title: "Предельный фокус",
+      essence: "Настоящий фокус — делать одно дело за раз и получать от этого удовольствие.",
+      why: "Кажется, что для глубокой сосредоточенности нужны годы практики и сложные системы. Но «предельным» фокус кажется лишь потому, что сейчас он редкость. Мы сами всё усложняем. Выключи телефон и интернет и целиком погрузись в самое важное дело. Смелость быть простым и получать удовольствие — вот и весь секрет.",
+      example: "Садишься за проект: телефон в другую комнату, одна вкладка, таймер на 40 минут. Только одна задача, а потом заслуженный перерыв."
+    },
+    en: {
+      title: "Extreme focus",
+      essence: "True focus is doing one thing at a time, and enjoying it.",
+      why: "It seems deep focus needs years of practice and clever systems. But focus only looks 'extreme' because it's rare these days. We complicate things ourselves. Turn off your phone and the internet and throw yourself fully into the most important task. Dare to be simple and to have fun: that's the whole secret.",
+      example: "Sitting down to a project: phone in another room, one browser tab, a 40-minute timer. Just one task, then a well-earned break."
+    }
+  },
+  {
+    id: "unfair-7", source: "unfair", tags: ["work", "relationships", "growth"],
+    ru: {
+      title: "Научись убеждать",
+      essence: "Мало сделать что-то ценное — нужно, чтобы об этом узнали.",
+      why: "Ещё тяжелее, чем сделать что-то нужное людям, — не уметь донести это до них. Убеждение — это умение сделать так, чтобы тебя слушали, читали и выбирали. Многие его избегают, потому что путают с манипуляцией. Но честное убеждение — это просто ясно показать, чем твоя вещь полезна людям.",
+      example: "Сделал классную игру, а друзья не хотят пробовать. Вместо «ну поиграйте» покажи 20 секунд самого интересного момента и скажи, чем она отличается от других."
+    },
+    en: {
+      title: "Learn to persuade",
+      essence: "Making something valuable isn't enough: people need to hear about it.",
+      why: "Harder than making something people need is not knowing how to get it to them. Persuasion is getting people to listen, read and choose you. Many avoid it because they confuse it with manipulation. But honest persuasion simply means clearly showing how your thing helps people.",
+      example: "You made a cool game, but friends won't try it. Instead of 'just play it', show them the best 20 seconds and say what makes it different."
+    }
+  },
+  {
+    id: "unfair-8", source: "unfair", tags: ["mindset", "emotions", "growth"],
+    ru: {
+      title: "Ищи решение в каждой проблеме",
+      essence: "Умение быстро подниматься после неудачи — один из самых недооценённых навыков.",
+      why: "Автор называет это быть «алхимиком решений»: каждая трещина на дороге — дверь куда-то ещё. Дело в настрое: замечать свои трудности и с любопытством искать в них выход. Так ты становишься устойчивее большинства, а проблемы перестают выглядеть просто проблемами.",
+      example: "На футболе тебя не взяли в основной состав. Вместо «я неудачник» подумай: что тренер хочет увидеть и как мне это натренировать к следующей игре?"
+    },
+    en: {
+      title: "Find the solution in every problem",
+      essence: "Bouncing back quickly after a setback is one of the most underrated skills.",
+      why: "The author calls it being a 'solutions alchemist': every crack in the road is a doorway somewhere. It's a mindset: notice your challenges and look for a way through them with curiosity. That makes you more resilient than most, and problems stop looking like just problems.",
+      example: "You didn't make the starting team in football. Instead of 'I'm a loser', think: what does the coach want to see, and how can I train it before the next game?"
+    }
+  },
+  {
+    id: "unfair-9", source: "unfair", tags: ["growth", "work", "habits"],
+    ru: {
+      title: "Скрещивай идеи",
+      essence: "Новое часто рождается на стыке двух идей, которые раньше не встречались.",
+      why: "Одна идея сама по себе мало что меняет. Но если столкнуть две, может получиться гибрид, которого раньше ни у кого не было. Настоящие изобретатели постоянно соединяют то, что на первый взгляд не связано. Писатель Джеймс Алтучер каждый день записывает десять идей и даёт им «сталкиваться» друг с другом.",
+      example: "Любишь динозавров и программирование? Соедини: сделай викторину про динозавров для друзей. Записывай каждый день по несколько идей и ищи пары."
+    },
+    en: {
+      title: "Cross-breed your ideas",
+      essence: "Something new is often born where two unrelated ideas meet.",
+      why: "One idea on its own changes little. But collide two and you may get a hybrid nobody had before. Real innovators keep combining things that seem unrelated. Writer James Altucher writes down ten ideas every day and lets them bump into each other.",
+      example: "Love dinosaurs and coding? Combine them: make a dinosaur quiz for your friends. Write down a few ideas every day and look for pairs."
+    }
   }
 ];
 
@@ -1058,7 +1199,13 @@ const RELATED_PAIRS = [
   ["nietzsche-1", "gita-3"], ["nietzsche-1", "cheatcodes-5"], ["nietzsche-2", "cheatcodes-7"],
   ["nietzsche-2", "cheatcodes-12"], ["nietzsche-3", "gita-3"], ["nietzsche-3", "psy-14"],
   ["nietzsche-4", "placethem-4"], ["nietzsche-4", "cheatcodes-11"], ["nietzsche-5", "psy-11"],
-  ["nietzsche-5", "nietzsche-1"], ["nietzsche-2", "nietzsche-3"]
+  ["nietzsche-5", "nietzsche-1"], ["nietzsche-2", "nietzsche-3"],
+  ["unfair-1", "placethem-3"], ["unfair-1", "psy-19"], ["unfair-2", "cheatcodes-9"],
+  ["unfair-2", "rules20-13"], ["unfair-3", "rules20-8"], ["unfair-3", "psy-12"],
+  ["unfair-4", "cheatcodes-4"], ["unfair-5", "rules20-4"], ["unfair-5", "psy-18"],
+  ["unfair-6", "rules20-9"], ["unfair-6", "psy-12"], ["unfair-7", "psy-15"],
+  ["unfair-7", "gita-1"], ["unfair-8", "cheatcodes-9"], ["unfair-8", "psy-8"],
+  ["unfair-9", "cheatcodes-4"], ["unfair-9", "nietzsche-2"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });
