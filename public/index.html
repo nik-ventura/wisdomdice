@@ -254,10 +254,6 @@ body.focus .why { font-size: 16.5px; line-height: 1.62; }
 body.focus .example { font-size: 15.5px; line-height: 1.55; padding: 14px 16px; }
 .size-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; border-top: 1px solid var(--line); }
 .size-row .topics-label { padding-top: 4px; }
-.size-ctl { display: flex; align-items: center; gap: 4px; padding-top: 4px; }
-.size-btn { font-family: var(--display); font-size: 14px; font-weight: 500; width: 44px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
-.size-btn:disabled { opacity: .35; cursor: default; }
-.size-val { min-width: 48px; text-align: center; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .list { zoom: var(--text-scale, 1); }
 .topics { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; border-top: 1px solid var(--line); }
 .topics-label { font-family: var(--display); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 8px; }
@@ -363,14 +359,6 @@ body.focus .new-badge { display: none; }
         <button class="lang-btn aud-btn" data-aud="teen" id="aud-teen">Подростки</button>
       </div>
     </div>
-    <div class="size-row">
-      <span class="topics-label" id="size-label">Размер текста</span>
-      <div class="size-ctl">
-        <button class="size-btn" id="size-down" aria-label="Меньше">A−</button>
-        <span class="size-val" id="size-val">100%</span>
-        <button class="size-btn" id="size-up" aria-label="Больше">A+</button>
-      </div>
-    </div>
     <div class="topics">
       <div class="topics-label" id="topics-label">Темы</div>
       <div class="chips" id="filter-chips"></div>
@@ -462,8 +450,6 @@ const store = {
 let favs = new Set(store.get("wisdom-favs", []));
 let view = "today";
 let lang = store.get("wisdom-lang", "ru") === "en" ? "en" : "ru";
-const SIZES = [0.7, 0.8, 0.9, 1, 1.1, 1.2];
-let sizeIdx = SIZES.indexOf(store.get("wisdom-size", 1)); if (sizeIdx < 0) sizeIdx = 3;
 // Примеры на карточках: для взрослых (по умолчанию) или для подростков. Сами мудрости одинаковые.
 let audience = store.get("wisdom-audience", "adult") === "teen" ? "teen" : "adult";
 // Режим ИИ-подсказки: "apply" — применить к своей жизни, "deep" — откуда идея, на чём держится и где её пределы.
@@ -480,15 +466,6 @@ document.getElementById("aud-group").addEventListener("click", e => {
   audience = b.dataset.aud; store.set("wisdom-audience", audience); render();
 });
 
-function applySize() {
-  const v = SIZES[sizeIdx], t = UI[lang];
-  document.documentElement.style.setProperty("--text-scale", v);
-  document.getElementById("size-val").textContent = Math.round(v * 100) + "%";
-  document.getElementById("size-label").textContent = t.size;
-  const down = document.getElementById("size-down"), up = document.getElementById("size-up");
-  down.disabled = sizeIdx === 0; up.disabled = sizeIdx === SIZES.length - 1;
-  down.setAttribute("aria-label", t.smaller); up.setAttribute("aria-label", t.bigger);
-}
 // «Новое»: статьи, добавленные за последние NEW_DAYS дней. Метка зависит только от даты добавления,
 // а не от того, видел ли человек карточку, поэтому одинакова для всех и сама исчезает через неделю.
 const NEW_DAYS = 7;
@@ -825,7 +802,6 @@ function renderNow() {
     }
   }
   renderFilter();
-  applySize();
   applyAudience();
   if (typeof renderSync === "function") renderSync();
   if (typeof applyTheme === "function") applyTheme();
@@ -1030,8 +1006,6 @@ document.querySelectorAll("#pop-lang .pop-opt").forEach(b => b.addEventListener(
 document.getElementById("filter-chips").addEventListener("click", e => {
   const c = e.target.closest(".chip"); if (c) toggleTag(c.dataset.tag);
 });
-document.getElementById("size-down").onclick = () => { if (sizeIdx > 0) { sizeIdx--; store.set("wisdom-size", SIZES[sizeIdx]); applySize(); } };
-document.getElementById("size-up").onclick = () => { if (sizeIdx < SIZES.length - 1) { sizeIdx++; store.set("wisdom-size", SIZES[sizeIdx]); applySize(); } };
 document.getElementById("filter-pill").onclick = () => setFilter(new Set());
 document.getElementById("list").addEventListener("click", e => {
   const rel = e.target.closest(".rel");
