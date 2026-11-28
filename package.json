@@ -1,0 +1,9 @@
+{
+  "name": "wisdomdice",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node tests/check.mjs",
+    "dev": "npx --yes serve public -l 5173"
+  }
+}

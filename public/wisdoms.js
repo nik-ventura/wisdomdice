@@ -1,0 +1,993 @@
+// Коллекция мудростей. Новые статьи добавляются сюда: источник в SOURCES, мудрости в WISDOMS, связи в RELATED_PAIRS, новые темы в TAGS.
+
+const SOURCES = {
+  cheatcodes: {
+    title: "12 Cheatcodes That Make It Impossible To Fail At Life",
+    author: "Godfrey The Great",
+    url: "https://medium.com/@godfreythegreat/12-cheatcodes-that-make-it-impossible-to-fail-at-life-015aafe4bf9e"
+  },
+  rules20: {
+    title: "20 Tiny Rules I Follow That Quietly Make Life 10x Easier",
+    author: "Olly Jay",
+    url: "https://medium.com/change-your-mind/20-tiny-rules-i-follow-that-quietly-make-life-10x-easier-d39191a13225"
+  },
+  gita: {
+    title: "The Bhagavad Gita’s Most Powerful Secrets For Life",
+    author: "Thomas Oppong",
+    url: "https://medium.com/personal-growth/the-bhagavad-gitas-most-powerful-secrets-for-life-aa2370ccad37"
+  },
+  psy20: {
+    title: "All the Best-Selling Psychology Books, Boiled Down to 20 Simple Rules",
+    author: "Thomas Oppong",
+    url: "https://medium.com/personal-growth/all-the-best-selling-psychology-books-boiled-down-to-20-simple-rules-345a21437b6f"
+  },
+  placethem: {
+    title: "accept people as they are, but place them where they belong.",
+    author: "cher",
+    url: "https://medium.com/@cherylkoo/accept-people-as-they-are-but-place-them-where-they-belong-d36087f4c28f"
+  }
+};
+
+const WISDOMS = [
+  {
+    id: "cheatcodes-1", source: "cheatcodes", tags: ["health","energy","productivity"],
+    ru: {
+      title: "Спи как лев",
+      essence: "Сон не лень, а топливо для больших усилий.",
+      why: "Львы спят до 21 часа в сутки, и это не слабость: охота требует столько сил, что без такого отдыха её просто не потянуть. Люди же гордятся тем, что спят по 6 часов, а потом удивляются, откуда туман в голове и срывы. Чем серьёзнее твоя «охота», тем важнее восстановление.",
+      example: "Перед важной встречей или запуском лучше лечь вовремя, чем доделывать слайды до 2 ночи. Свежая голова за час сделает больше, чем уставшая за вечер."
+    },
+    en: {
+      title: "Sleep like a lion",
+      essence: "Sleep isn't laziness. It's fuel for big efforts.",
+      why: "Lions sleep up to 21 hours a day, and that's no weakness: the hunt takes so much energy that they couldn't manage it without that rest. People brag about getting by on 6 hours, then wonder where the brain fog and breakdowns come from. The more serious your 'hunt', the more recovery matters.",
+      example: "Before an important meeting or a launch, go to bed on time instead of polishing slides until 2 a.m. A fresh mind gets more done in an hour than a tired one does in an evening."
+    }
+  },
+  {
+    id: "placethem-1", source: "placethem", tags: ["relationships","love","boundaries","mindset"],
+    ru: {
+      title: "Пусть показывают, кто они",
+      essence: "Верь поступкам людей, а не своему представлению о них.",
+      why: "Мы часто спорим с реальностью: человек раз за разом показывает, что ему всё равно, а мы придумываем ему оправдания. Принцип «пусть» (Let Them) предлагает перестать бороться: если тебя неправильно поняли, принимают как должное или возвращаются с извинениями после того, как бросили, просто дай этому случиться и прими поведение за чистую монету.",
+      example: "Знакомый в третий раз отменяет встречу в последний момент. Не нужно гадать, что у него «тяжёлый период». Он уже показал, сколько для него значат ваши планы."
+    },
+    en: {
+      title: "Let them show you who they are",
+      essence: "Trust what people do, not your picture of them.",
+      why: "We often argue with reality: someone shows again and again that they don't care, and we invent excuses for them. The 'Let Them' idea says stop fighting it. If people misread you, take you for granted, or come back begging after leaving, let them, and take their behavior at face value.",
+      example: "A friend cancels at the last minute for the third time. No need to guess they're 'going through a lot'. They've already shown how much your plans matter to them."
+    }
+  },
+  {
+    id: "placethem-2", source: "placethem", tags: ["relationships","boundaries","work"],
+    ru: {
+      title: "Прими, но размести по местам",
+      essence: "Принять человека не значит пустить его близко.",
+      why: "Одного «пусть» мало. Когда человек показал себя, следующий шаг — решить, где ему место в твоей жизни. Принимать можно всех, но близкий круг не обязан быть открыт каждому. Если с тобой обращаются плохо, понизь приоритет этого человека, а иногда и вовсе убери его из жизни.",
+      example: "Коллега, который присваивает твои идеи, может оставаться приятным собеседником на кухне. Но черновики и планы ты ему больше не показываешь."
+    },
+    en: {
+      title: "Accept them, then place them",
+      essence: "Accepting someone doesn't mean letting them close.",
+      why: "'Let them' isn't enough on its own. Once someone has shown who they are, the next step is deciding where they belong in your life. You can accept everyone, but your inner circle doesn't have to be open to all. If someone treats you badly, lower their priority, and sometimes remove them altogether.",
+      example: "A coworker who takes credit for your ideas can still be pleasant company in the kitchen. You just stop showing them your drafts and plans."
+    }
+  },
+  {
+    id: "placethem-3", source: "placethem", tags: ["love","self-worth","energy"],
+    ru: {
+      title: "Перестань оправдываться",
+      essence: "Силы на защиту себя лучше вложить в свою жизнь.",
+      why: "Доказывать человеку, который тебя ранил, что ты не такой, почти всегда бесполезно: он уже сделал выводы. Автор однажды написала длинное письмо-оправдание мужчине, который её обидел. Она его так и не отправила и теперь вспоминает о нём со стыдом. Время, которое уходило на объяснения, теперь уходит на важные для неё дела.",
+      example: "Вместо длинного сообщения бывшему партнёру с разбором «кто был прав» потрать этот вечер на свой проект или встречу с друзьями."
+    },
+    en: {
+      title: "Stop explaining yourself",
+      essence: "Put the energy you spend defending yourself into your own life.",
+      why: "Proving to someone who hurt you that you're not who they think is almost always pointless: they've already decided. The author once wrote a long essay defending herself to a man who hurt her. She never sent it and now looks back on it with embarrassment. The time she used to spend explaining herself now goes to things that matter to her.",
+      example: "Instead of a long message to an ex about who was right, spend that evening on your own project or with friends."
+    }
+  },
+  {
+    id: "placethem-4", source: "placethem", tags: ["relationships","boundaries","mindset","work"],
+    ru: {
+      title: "Управляй реакцией, а не людьми",
+      essence: "Других не изменить. В твоей власти только твой ответ.",
+      why: "Люди не любят, когда их контролируют, а попытки «починить» кого-то только портят отношения. Полезный вопрос к себе: хочу ли я рядом человека, которого нужно специально учить, как со мной обращаться? Если ответ «нет», дело не в том, чтобы переделать его, а в том, чтобы выбрать свою дистанцию.",
+      example: "Партнёр по проекту постоянно срывает сроки. Вместо пятого разговора «ну ты же обещал» поменяй процесс: дай ему задачи без жёстких дедлайнов или найди другого исполнителя."
+    },
+    en: {
+      title: "Manage your response, not people",
+      essence: "You can't change others. Your response is the only thing you control.",
+      why: "People resent being controlled, and trying to 'fix' someone only damages the relationship. A useful question: do I want someone around whom I have to explicitly teach how to treat me? If the answer is no, the job isn't to remake them but to choose your distance.",
+      example: "A project partner keeps missing deadlines. Instead of a fifth 'but you promised' talk, change the setup: give them tasks without hard deadlines, or find someone else."
+    }
+  },
+  {
+    id: "placethem-5", source: "placethem", tags: ["self-worth","mindset","relationships"],
+    ru: {
+      title: "Тишина не значит ненависть",
+      essence: "Долгий ответ — это чаще занятость, чем отношение к тебе.",
+      why: "Автор признаётся: когда ей несколько дней не отвечали, она накручивала себя, что её ненавидят, хотя сама иногда поступала так же. Желание, чтобы все тебя любили и оставались рядом, превращает любую паузу в катастрофу. Чужое молчание — не приговор твоей ценности.",
+      example: "Отправил предложение партнёру, а он молчит три дня. Вспомни, сколько непрочитанных сообщений висит у тебя самого, и займись следующим делом."
+    },
+    en: {
+      title: "Silence isn't hatred",
+      essence: "A slow reply is usually about their busyness, not about you.",
+      why: "The author admits that when people took days to reply, she spiraled into thinking they hated her, even though she has done the same to others. Needing everyone to like you and stay turns every pause into a disaster. Someone else's silence is no verdict on your worth.",
+      example: "You sent a proposal to a partner and three days later there's no reply. Remember how many unread messages you have yourself, and move on to the next task."
+    }
+  },
+  {
+    id: "cheatcodes-2", source: "cheatcodes", tags: ["productivity", "habits", "growth"],
+    ru: {
+      title: "Минимальный зачётный день",
+      essence: "Поставь планку победы так низко, чтобы взять её даже в плохой день.",
+      why: "Каждый день должен заканчиваться маленькой победой, хоть одним шагом вперёд. Планка нарочно низкая: её можно взять даже после бессонной ночи или в плохом настроении. Так ни один день не пропадает зря, а цепочка шагов не рвётся.",
+      example: "Для автора: «Написал хоть строчку — победил». Для проекта: «Сделал одно действие по продукту — день засчитан», даже если это одно письмо."
+    },
+    en: {
+      title: "Minimum viable day",
+      essence: "Set the bar for a win so low you can clear it even on a bad day.",
+      why: "Every day should end with a small win, at least one step forward. The bar is deliberately low: you can hit it after a sleepless night or in a bad mood. That way no day is wasted and the chain of steps never breaks.",
+      example: "For a writer: 'If I wrote a line, I won.' For a project: 'One action on the product and the day counts', even if it's a single email."
+    }
+  },
+  {
+    id: "cheatcodes-3", source: "cheatcodes", tags: ["focus", "habits", "mindset"],
+    ru: {
+      title: "Убери дешёвый дофамин",
+      essence: "Получай удовольствие от того, что приближает к целям, а не от ленты.",
+      why: "Дофамин сам по себе не враг: он награждает за то, что вышло лучше ожиданий. Беда в источниках. Телефон с утра выдаёт столько мгновенных наград, что на настоящие дела не остаётся мотивации. Убери дешёвые источники (сладкое, драмы, бесконечные ролики) и замени их тем, что двигает вперёд. Это трудно, и именно поэтому работает.",
+      example: "Удали TikTok с телефона на месяц, а освободившиеся вечерние полчаса отдай прототипу или спорту. Награда «сделал» постепенно станет приятнее, чем «досмотрел»."
+    },
+    en: {
+      title: "Cut cheap dopamine",
+      essence: "Get your rewards from what moves you toward your goals, not from the feed.",
+      why: "Dopamine isn't the enemy: it rewards things that turned out better than expected. The problem is the sources. Your phone floods you with instant rewards first thing in the morning, leaving no drive for real work. Remove the cheap sources (sugar, drama, endless clips) and replace them with things that move you forward. It's hard, and that's exactly why it works.",
+      example: "Delete TikTok for a month and give the freed-up half hour each evening to your prototype or a workout. Over time, 'I made it' starts to feel better than 'I finished watching'."
+    }
+  },
+  {
+    id: "cheatcodes-4", source: "cheatcodes", tags: ["growth", "focus", "habits"],
+    ru: {
+      title: "Создавай больше, чем потребляешь",
+      essence: "Потребляй с целью, а не чтобы убить скуку.",
+      why: "Сериалы, ролики и ленты дают удовольствие, но ничего не оставляют после себя. Если заменить часть потребления созданием (текстами, проектами, вещами), через пару лет жизнь станет неузнаваемой. Потреблять можно, но только когда это нужно для дела.",
+      example: "Вместо вечера на YouTube напиши пост о том, чему научился за неделю. Смотришь видео — потому что ищешь решение конкретной задачи, а не «просто так»."
+    },
+    en: {
+      title: "Create more than you consume",
+      essence: "Consume with a purpose, not to kill boredom.",
+      why: "Shows, clips and feeds feel good but leave nothing behind. Swap part of your consumption for creation (writing, projects, things you build), and in a few years your life will be unrecognizable. Consuming is fine, but only when it serves something.",
+      example: "Instead of an evening on YouTube, write a post about what you learned this week. You watch a video because you need it to solve a specific problem, not 'just because'."
+    }
+  },
+  {
+    id: "cheatcodes-5", source: "cheatcodes", tags: ["work", "growth"],
+    ru: {
+      title: "Следуй любопытству, а не моде на деньги",
+      essence: "Искренний интерес — лучший фундамент для карьеры, чем то, что сейчас приносит деньги.",
+      why: "Это мысль Навала Равиканта. Тренды на заработок быстро меняются, а интерес держит тебя в деле годами и даёт глубину, которую не догонят те, кто пришёл за быстрыми деньгами.",
+      example: "Выбирая следующий проект из нескольких идей, спроси себя: о какой из них мне интересно думать даже без гарантии дохода? С неё и начни."
+    },
+    en: {
+      title: "Follow curiosity, not the money trend",
+      essence: "Genuine interest is a better career foundation than whatever pays right now.",
+      why: "This is Naval Ravikant's idea. Money-making trends change fast, but curiosity keeps you at it for years and builds a depth that people chasing quick money can't match.",
+      example: "When choosing your next project from several ideas, ask: which one would I enjoy thinking about even with no guaranteed income? Start there."
+    }
+  },
+  {
+    id: "cheatcodes-6", source: "cheatcodes", tags: ["mindset", "health", "relationships"],
+    ru: {
+      title: "Фильтруй то, что впускаешь",
+      essence: "Ты то, что потребляешь: еда, контент и люди.",
+      why: "Звучит банально, но опровергнуть сложно. Еда, видео, разговоры и сплетни вокруг тебя влияют на настроение и мысли, хочешь ты того или нет. Если что-то тебя не наполняет, выплюнь это.",
+      example: "Отпишись от пяти аккаунтов, после которых чувствуешь себя хуже, и реже ходи на обеды с коллегой, который только жалуется."
+    },
+    en: {
+      title: "Curate your inputs",
+      essence: "You are what you consume: food, content and people.",
+      why: "It sounds cliché, but it's hard to disprove. Food, videos, conversations and gossip around you shape your mood and thinking whether you like it or not. If something doesn't nourish you, spit it out.",
+      example: "Unfollow five accounts that leave you feeling worse, and have fewer lunches with the coworker who only complains."
+    }
+  },
+  {
+    id: "cheatcodes-7", source: "cheatcodes", tags: ["growth", "work", "habits"],
+    ru: {
+      title: "Правило ста",
+      essence: "Сделай что-то 100 раз, прежде чем судить или бросать.",
+      why: "Мы бросаем новое после пары попыток, когда результат ещё и не мог появиться. Сто повторений дают честный ответ, подходит тебе это или нет. Автор сделал около 30 видео для YouTube и решил, что судить рано: осталось ещё 70.",
+      example: "100 холодных писем потенциальным клиентам, 100 постов, 100 звонков. Только после этого делай выводы, работает ли канал."
+    },
+    en: {
+      title: "The rule of 100",
+      essence: "Do something 100 times before judging it or quitting.",
+      why: "We drop new things after a few tries, before results could even show up. A hundred reps give you an honest answer about whether it's for you. The author had made about 30 YouTube videos and decided it was too early to judge: 70 to go.",
+      example: "100 cold emails to prospects, 100 posts, 100 calls. Only then decide whether the channel works."
+    }
+  },
+  {
+    id: "cheatcodes-8", source: "cheatcodes", tags: ["productivity", "energy"],
+    ru: {
+      title: "Закрывай открытые петли",
+      essence: "Если дело занимает пару минут, сделай его сразу.",
+      why: "Неотвеченное сообщение, несделанный звонок, гора посуды — каждая мелочь висит в голове фоновым грузом. Мы откладываем на дни то, что заняло бы минуты, и платим за это вниманием. Закрывая петли сразу, ты освобождаешь голову для важного.",
+      example: "Пришло письмо, на которое можно ответить в две строки, — ответь сейчас, а не ставь звёздочку «на потом»."
+    },
+    en: {
+      title: "Close open loops",
+      essence: "If something takes a couple of minutes, do it now.",
+      why: "An unanswered message, a call you haven't made, a pile of dishes: each little thing sits in your head as background load. We put off for days what would take minutes, and pay for it with attention. Closing loops right away frees your mind for what matters.",
+      example: "An email you can answer in two lines arrives. Answer it now instead of starring it 'for later'."
+    }
+  },
+  {
+    id: "cheatcodes-9", source: "cheatcodes", tags: ["mindset"],
+    ru: {
+      title: "Задавай лучшие вопросы",
+      essence: "Вместо «почему я?» спроси «чему это меня учит?».",
+      why: "Вопрос задаёт направление мысли. «Почему я?» делает тебя жертвой и ведёт в тупик. «Чему это меня учит?» превращает неудачу в материал для роста. Перспективу можно сменить всегда, а с ней и картину мира.",
+      example: "Инвестор отказал. Вместо «почему мне не везёт» спроси: «Какой вопрос он задал, на который у меня не было сильного ответа?»"
+    },
+    en: {
+      title: "Ask better questions",
+      essence: "Instead of 'why me?', ask 'what is this teaching me?'",
+      why: "The question sets the direction of your thinking. 'Why me?' makes you a victim and leads nowhere. 'What is this teaching me?' turns a setback into material for growth. You can always change your perspective, and with it your whole view.",
+      example: "An investor said no. Instead of 'why am I so unlucky', ask: 'Which of his questions didn't I have a strong answer to?'"
+    }
+  },
+  {
+    id: "cheatcodes-10", source: "cheatcodes", tags: ["health", "energy"],
+    ru: {
+      title: "Ходи пешком",
+      essence: "Тело — часть тебя, двигай его каждый день.",
+      why: "Автор проходит минимум 15 000 шагов в день. Ходьба — самый простой способ двигаться: не нужен зал, и после неё почти всегда лучше. Особенно если рядом природа, а в ушах подкаст.",
+      example: "Созвон, где не нужен экран, проведи на прогулке. Или выходи из дома на 20 минут раньше и иди часть пути пешком."
+    },
+    en: {
+      title: "Walk",
+      essence: "Your body is part of you. Move it every day.",
+      why: "The author walks at least 15,000 steps a day. Walking is the simplest way to move: no gym needed, and you almost always feel better afterwards. Even more so with nature nearby and a podcast on.",
+      example: "Take a call that doesn't need a screen as a walk. Or leave home 20 minutes earlier and walk part of the way."
+    }
+  },
+  {
+    id: "cheatcodes-11", source: "cheatcodes", tags: ["growth", "mindset"],
+    ru: {
+      title: "Будь человеком действия",
+      essence: "Меньше сомнений, больше дела.",
+      why: "Колебания съедают больше сил, чем само действие. Тот, кто делает, пусть и неидеально, со временем обгоняет того, кто ждёт идеального момента.",
+      example: "Неделю думаешь, писать ли человеку, с которым хочешь сотрудничать? Отправь сообщение сегодня до обеда. Худшее, что случится, — тебе не ответят."
+    },
+    en: {
+      title: "Be a doer",
+      essence: "Less hesitation, more action.",
+      why: "Hesitating drains more energy than acting. Someone who does things, even imperfectly, eventually overtakes the one waiting for the perfect moment.",
+      example: "Been wondering for a week whether to message someone you'd like to work with? Send it before lunch today. The worst case is no reply."
+    }
+  },
+  {
+    id: "cheatcodes-12", source: "cheatcodes", tags: ["growth", "mindset"],
+    ru: {
+      title: "Живи уже сейчас так, как хочешь жить потом",
+      essence: "Сегодняшние привычки и есть твоё будущее.",
+      why: "Если ты живёшь так, как не хотел бы жить через пять лет, — остановись. Будущее не наступит само: оно складывается из того, как ты проводишь обычные дни. Начни вести ту жизнь, которую хочешь видеть впереди.",
+      example: "Хочешь в будущем быть человеком, который запускает продукты? Запусти маленький уже в этом месяце, пусть даже для десяти пользователей."
+    },
+    en: {
+      title: "Live now the way you want to live later",
+      essence: "Today's habits are your future.",
+      why: "If you're living in a way you wouldn't want in five years, stop. The future doesn't just arrive: it's built from how you spend ordinary days. Start living the life you want ahead of you.",
+      example: "Want to be someone who launches products? Launch a small one this month, even if it's for ten users."
+    }
+  },
+  {
+    id: "rules20-1", source: "rules20", tags: ["focus", "energy", "habits"],
+    ru: {
+      title: "Утро без чужих задач",
+      essence: "Первые 30–60 минут дня — только твои: без почты, мессенджеров и решений.",
+      why: "Если день начинается с почты и Slack, ты сразу живёшь чужими приоритетами и весь день реагируешь вместо того, чтобы вести. Мозгу нужно «прогреться». Утро — время для себя: прогулка, вода, дневник, план на неделю. Даже 20 минут тишины создают буфер между твоим курсом и внешними требованиями.",
+      example: "Автор раньше проверял почту и Instagram сразу после пробуждения и думал, что так проактивен. Теперь он пьёт воду, сидит в тишине, пишет и только потом открывает Slack. В его календаре стали его приоритеты, а не чужие пожары."
+    },
+    en: {
+      title: "A morning free of other people's tasks",
+      essence: "The first 30–60 minutes of the day are yours: no email, no messages, no decisions.",
+      why: "When the day starts with email and Slack, you're living by other people's priorities from the first minute and spend the day reacting instead of leading. Your brain needs to warm up. The morning is for you: a walk, water, journaling, reviewing the week. Even 20 quiet minutes build a buffer between your own direction and outside demands.",
+      example: "The author used to check email and Instagram as soon as he woke up, thinking it was proactive. Now he drinks water, sits in silence, writes, and only then opens Slack. His calendar now reflects his priorities, not everyone else's fires."
+    }
+  },
+  {
+    id: "rules20-2", source: "rules20", tags: ["health", "energy", "habits"],
+    ru: {
+      title: "Сначала вода, потом кофе",
+      essence: "Выпей литр воды до второй чашки кофе.",
+      why: "Кофеин без воды — как газовать без масла в двигателе: работает, но быстро ломается. Обезвоживание — одна из самых частых и легко устранимых причин усталости и тумана в голове. Кофе бросать не нужно, просто пей его после воды.",
+      example: "Поставь бутылку воды около литра у кровати. Ритуал: проснулся — пару больших глотков воды — и только потом кофе. Вторую чашку — когда бутылка пуста."
+    },
+    en: {
+      title: "Water before coffee",
+      essence: "Finish about a litre of water before your second coffee.",
+      why: "Caffeine without hydration is like revving an engine with no oil: it works, but it breaks down faster. Dehydration is one of the most common and preventable causes of fatigue and brain fog. No need to quit coffee, just have it after water.",
+      example: "Keep a litre bottle by your bed. The ritual: wake up, a few big gulps of water, then coffee. The second cup comes when the bottle is empty."
+    }
+  },
+  {
+    id: "rules20-3", source: "rules20", tags: ["productivity", "work"],
+    ru: {
+      title: "План 3×3 на неделю",
+      essence: "В воскресенье выбери 3 рабочие цели и 3 личных приоритета.",
+      why: "Без плана понедельник начинается с почты и чужих просьб, и ты всю неделю тушишь пожары. Когда целей мало, ты заканчиваешь больше. Бонус: оцени в процентах, насколько выполнил «большую тройку» прошлой недели, — это даёт обратную связь.",
+      example: "Работа: выпустить лендинг, провести 5 интервью с пользователями, отправить инвестору апдейт. Жизнь: две пробежки, ужин с близкими, вечер без экрана."
+    },
+    en: {
+      title: "The 3×3 weekly plan",
+      essence: "On Sunday, pick 3 work goals and 3 personal priorities.",
+      why: "Without a plan, Monday starts with email and other people's requests, and you spend the week firefighting. Aim at fewer things and you finish more of them. Bonus: score last week's 'Big 3' in percent for a feedback loop.",
+      example: "Work: ship the landing page, run 5 user interviews, send an investor update. Life: two runs, dinner with family, one screen-free evening."
+    }
+  },
+  {
+    id: "rules20-4", source: "rules20", tags: ["productivity", "work"],
+    ru: {
+      title: "Распоряжайся временем как финдиректор",
+      essence: "Каждый блок времени должен давать деньги, восстановление или отношения.",
+      why: "Календарь — это бюджет. Финансовый директор не одобряет случайные расходы, а ты не должен соглашаться на случайные встречи и «быстрые созвоны». Раздели время на три категории: доход (главная работа), восстановление (отдых, спорт) и отношения (команда, семья). Встреча должна заслужить место в календаре.",
+      example: "Раскрась календарь: синий — доход, зелёный — восстановление, жёлтый — отношения. Перед каждой новой встречей спроси: это даёт результат или просто движение?"
+    },
+    en: {
+      title: "Budget your time like a CFO",
+      essence: "Every time block should serve revenue, renewal or relationships.",
+      why: "Your calendar is a budget. A CFO doesn't approve random expenses, and you shouldn't accept random meetings and 'quick chats'. Sort time into three buckets: revenue (your core work), renewal (rest, exercise) and relationships (team, family). A meeting has to earn its place.",
+      example: "Color-code your calendar: blue for revenue, green for renewal, yellow for relationships. Before each new meeting, ask: does this drive outcomes or just motion?"
+    }
+  },
+  {
+    id: "rules20-5", source: "rules20", tags: ["productivity", "focus"],
+    ru: {
+      title: "Три победы на день",
+      essence: "Планируй день вокруг трёх результатов, а не пятнадцати задач.",
+      why: "Длинный список дел создаёт иллюзию продуктивности и чувство вечного отставания. Начни с вопроса: что сделает этот день успешным? Хорошая тройка: одна задача двигает стратегическую цель, одна предотвращает пожар, одна бережёт твою энергию.",
+      example: "Основатель, с которым работал автор, каждый день писал список из 15 пунктов и всегда чувствовал, что отстаёт. Он перешёл на три победы, и через месяц команда сказала, что он стал спокойнее и увереннее."
+    },
+    en: {
+      title: "Three wins a day",
+      essence: "Plan the day around three outcomes, not fifteen tasks.",
+      why: "A long to-do list feels productive but leaves you permanently behind. Start with: what would make today a success? A good trio: one win that moves a strategic goal, one that prevents a fire, one that protects your energy.",
+      example: "A founder the author worked with wrote a 15-item list every day and always felt behind. He switched to three wins, and a month later his team said he seemed calmer and more confident."
+    }
+  },
+  {
+    id: "rules20-6", source: "rules20", tags: ["productivity", "habits"],
+    ru: {
+      title: "10 минут на сброс",
+      essence: "Заканчивай рабочий день уборкой стола и запиской на завтра.",
+      why: "Как ты заканчиваешь день, так начинаешь следующий. Беспорядок на столе и в голове переносит вчерашний хаос в завтра. Десятиминутный ритуал даёт чистую стартовую линию и чёткую границу между работой и отдыхом.",
+      example: "Будильник за 10 минут до конца работы: закрыть вкладки, убрать стол, написать на стикере первую задачу на завтра. Никакого «ещё чуть-чуть доделаю»."
+    },
+    en: {
+      title: "The 10-minute reset",
+      essence: "End the workday by clearing your desk and leaving a note for tomorrow.",
+      why: "How you end the day shapes how you start the next one. Clutter on your desk and in your head carries yesterday's chaos into tomorrow. A ten-minute ritual gives you a clean starting line and a clear boundary between work and rest.",
+      example: "An alarm 10 minutes before you stop: close tabs, clear the desk, write tomorrow's first task on a sticky note. No 'just one more thing'."
+    }
+  },
+  {
+    id: "rules20-7", source: "rules20", tags: ["health", "energy", "relationships"],
+    ru: {
+      title: "Вечер без телефона",
+      essence: "Последний час перед сном — без соцсетей, а телефон спит вне спальни.",
+      why: "Экран перед сном мешает выработке мелатонина и возбуждает мозг: ты теряешь не только сон, но и восстановление. Если телефон — последнее, что ты видишь вечером, и первое утром, нервная система привыкает к хаосу. Замени ленту книгой, разговором, музыкой или дневником.",
+      example: "Руководительница, с которой работал автор, постоянно просыпалась разбитой из-за ночного Slack. Она стала оставлять телефон на кухне в 9 вечера и спала лучше, чем за последние годы. А ещё улучшились отношения в браке: вечерами она стала по-настоящему рядом."
+    },
+    en: {
+      title: "A phone-free evening",
+      essence: "No social media in the last hour before bed, and the phone sleeps outside the bedroom.",
+      why: "Screens before bed suppress melatonin and stimulate your brain: you lose not just sleep but recovery. If your phone is the last thing you see at night and the first in the morning, your nervous system gets used to chaos. Swap the feed for a book, a conversation, music or a journal.",
+      example: "A leader the author coached kept waking up exhausted because of late-night Slack. She started leaving her phone in the kitchen at 9 p.m. and slept better than she had in years. Her marriage improved too, because she was actually present in the evenings."
+    }
+  },
+  {
+    id: "rules20-8", source: "rules20", tags: ["self-worth", "mindset", "growth"],
+    ru: {
+      title: "Записывай свои победы",
+      essence: "Мозг замечает, чего не хватает. Победы приходится отмечать вручную.",
+      why: "Без записи ты забываешь о прогрессе и уверен, что отстаёшь, а это подтачивает уверенность и радость. Утром за 5 минут запиши 5 маленьких побед за последние сутки-двое, а в конце недели выпиши 3–5 побед на доску у стола. Так ты опираешься на факты, а не на чужие аплодисменты.",
+      example: "Клиентка автора страдала от синдрома самозванца. Через 6 недель с доской побед она сказала: «Я поняла, что действительно делаю работу, просто не ставила себе это в заслугу». После этого она стала руководить командой увереннее."
+    },
+    en: {
+      title: "Write down your wins",
+      essence: "Your brain notices what's missing. Wins have to be logged by hand.",
+      why: "Without a record you forget your progress and assume you're behind, which erodes confidence and joy. Spend 5 minutes in the morning writing 5 small wins from the last day or two, and at the end of the week put 3–5 wins on a board by your desk. You lead from evidence, not from other people's applause.",
+      example: "A client of the author struggled with imposter syndrome. After 6 weeks with a board of wins she said: 'I realized I am doing the work. I just wasn't giving myself credit.' She started leading her team with more confidence."
+    }
+  },
+  {
+    id: "rules20-9", source: "rules20", tags: ["focus", "productivity"],
+    ru: {
+      title: "Режим без уведомлений",
+      essence: "Береги фокус, как актив на миллион.",
+      why: "Каждый звук и красная точка дробят внимание и держат мозг в ожидании. После переключения на уведомление нужно 11–23 минуты, чтобы вернуться к полной концентрации. Одно «гляну быстро» может стоить часа работы.",
+      example: "Выключи все уведомления, кроме календаря и звонков от важных людей. Почту и мессенджеры проверяй 2–3 раза в день в заранее выбранное время и предупреди об этом команду."
+    },
+    en: {
+      title: "Zero-notification mode",
+      essence: "Guard your focus like a million-dollar asset.",
+      why: "Every ding and red dot fractures your attention and keeps your brain waiting. After switching to a notification, it takes 11–23 minutes to get back to full focus. One 'quick check' can cost an hour of work.",
+      example: "Turn off every notification except calendar reminders and calls from key people. Check email and chat 2–3 times a day at set times, and tell your team."
+    }
+  },
+  {
+    id: "rules20-10", source: "rules20", tags: ["growth", "productivity", "relationships"],
+    ru: {
+      title: "Еженедельный разбор с напарником",
+      essence: "30 минут в неделю: что сработало, где застрял, что дальше.",
+      why: "Сам по себе мозг переоценивает успехи, не замечает провалов и придумывает оправдания. Регулярный разбор с человеком, которому доверяешь, превращает размытые усилия в конкретные выводы. Это не давление, а ясность и корректировка курса.",
+      example: "Каждое воскресенье созвон с другом или партнёром по три вопроса: «Что получилось?», «Где было трение?», «Какие 3 рабочих и 3 личных приоритета на неделю?». Записывай в Notion и оценивай неделю от 1 до 10."
+    },
+    en: {
+      title: "A weekly review with a partner",
+      essence: "30 minutes a week: what worked, where you got stuck, what's next.",
+      why: "Left alone, your brain overestimates what went well, ignores what didn't and invents excuses. A regular review with someone you trust turns vague effort into concrete insight. It's not pressure, it's clarity and course correction.",
+      example: "Every Sunday, a call with a friend or partner around three questions: 'What worked?', 'Where was the friction?', 'Which 3 work and 3 life priorities matter this week?' Log it in Notion and rate the week from 1 to 10."
+    }
+  },
+  {
+    id: "rules20-12", source: "rules20", tags: ["productivity", "focus", "work"],
+    ru: {
+      title: "Одно касание к письму",
+      essence: "Открыл письмо — сразу реши, что с ним делать.",
+      why: "Каждое повторное открытие одного и того же письма — скрытый налог на внимание. У каждого письма четыре судьбы: ответить сразу (если это меньше 2 минут), разложить по папкам, удалить или передать другому. Читай почту пачками 2–3 раза в день.",
+      example: "Вице-президент стартапа говорила, что почта — «как болото». После правила одного касания она освободила 8 часов в неделю и отдала их стратегии и команде."
+    },
+    en: {
+      title: "One-touch email",
+      essence: "Open an email, decide what to do with it right away.",
+      why: "Every time you reopen the same email, you pay a hidden tax on attention. Each email has four fates: reply now (if under 2 minutes), file it, delete it, or delegate it. Batch your inbox 2–3 times a day.",
+      example: "A startup VP said email was 'like wading through a swamp'. After adopting the one-touch rule she freed up 8 hours a week and put them into strategy and her team."
+    }
+  },
+  {
+    id: "rules20-13", source: "rules20", tags: ["work", "productivity"],
+    ru: {
+      title: "Нет цели — нет встречи",
+      essence: "Встреча без чёткого результата не должна случиться.",
+      why: "Многие встречи ставят по привычке. Без цели люди ходят по кругу и изображают работу, а время и мотивация утекают. Относись к встрече как к проекту: у неё должен быть ожидаемый результат.",
+      example: "В каждом приглашении пиши цель: «Решение: выбираем CRM». Встречи без цели вежливо отклоняй или проси сформулировать, что должно получиться."
+    },
+    en: {
+      title: "No goal, no meeting",
+      essence: "A meeting without a clear outcome shouldn't happen.",
+      why: "Many meetings are booked out of habit. Without a goal, people wander and perform, while time and morale leak away. Treat a meeting like a project: it needs a defined outcome.",
+      example: "Put the goal in every invite: 'Decision needed: choose a CRM'. Politely decline goal-less meetings, or ask what the meeting should produce."
+    }
+  },
+  {
+    id: "rules20-14", source: "rules20", tags: ["work", "mindset"],
+    ru: {
+      title: "Две минуты перед встречей",
+      essence: "Твоё состояние входит в комнату раньше тебя.",
+      why: "Если прийти на встречу, не отойдя от предыдущей, ты приносишь с собой её стресс. Две минуты перезагрузки превращают тебя из реагирующего участника в спокойного ведущего.",
+      example: "Перед созвоном встань, сделай 3–4 глубоких вдоха и проговори про себя цель встречи. Таймера на телефоне достаточно."
+    },
+    en: {
+      title: "Two minutes before a meeting",
+      essence: "Your state walks into the room before you do.",
+      why: "If you arrive still caught up in the last meeting, you bring its stress with you. A two-minute reset turns you from a reactive participant into a calm leader.",
+      example: "Before a call, stand up, take 3–4 deep breaths and restate the meeting's goal to yourself. A phone timer is all you need."
+    }
+  },
+  {
+    id: "rules20-15", source: "rules20", tags: ["work", "energy"],
+    ru: {
+      title: "Заканчивай встречи на 5 минут раньше",
+      essence: "Мозг не создан для календаря без зазоров.",
+      why: "Выгорание чаще вызывает не объём работы, а ощущение, что всё идёт без остановки. Когда встречи стыкуются впритык, некогда выдохнуть, обдумать и подготовиться. Запас времени — это не роскошь, а преимущество.",
+      example: "Поменяй длительность встреч по умолчанию на 25 и 55 минут. Последнюю минуту трать на то, чтобы зафиксировать следующие шаги."
+    },
+    en: {
+      title: "End meetings 5 minutes early",
+      essence: "Your brain isn't built for a zero-margin calendar.",
+      why: "Burnout usually comes not from how much you do but from how nonstop it feels. When meetings run back to back, there's no time to breathe, process or prepare. Buffer time isn't a luxury, it's an edge.",
+      example: "Change your default meeting length to 25 and 55 minutes. Use the last minute to confirm next steps."
+    }
+  },
+  {
+    id: "rules20-16", source: "rules20", tags: ["work", "health", "relationships"],
+    ru: {
+      title: "Встречи на ходу",
+      essence: "Двигай телом, чтобы разблокировать голову.",
+      why: "Сидячие встречи гасят творчество. На ходу меняется физиология: стресс снижается, идеи текут свободнее, а разговор становится ближе, особенно один на один. Так делал Стив Джобс.",
+      example: "Созвон один на один или без важных слайдов проведи на прогулке в наушниках. Основатель, которого консультировал автор, так проводил встречи с командой, и сотрудники сказали, что он стал «человечнее и внимательнее»."
+    },
+    en: {
+      title: "Walking meetings",
+      essence: "Move your body to unlock your mind.",
+      why: "Sitting meetings drain creativity. Walking changes your physiology: stress drops, ideas flow, and the conversation gets closer, especially in 1:1s. Steve Jobs did this.",
+      example: "Take a 1:1 or slide-free call on a walk with earphones. A founder the author coached did this with his leadership check-ins, and his team said he seemed 'more human and more present'."
+    }
+  },
+  {
+    id: "rules20-17", source: "rules20", tags: ["health", "energy"],
+    ru: {
+      title: "Активное восстановление",
+      essence: "Не просто отдыхай, а восстанавливайся.",
+      why: "Обычно мы либо падаем без сил перед сериалом, либо тренируемся как профессиональные спортсмены. Есть средний путь: мягкая активность, которая возвращает энергию и ничего от тебя не требует. Относись к восстановлению как к стратегическому вложению.",
+      example: "Раз в неделю поставь в календарь блок на 30 минут прогулки, йоги, дыхательной практики или растяжки под музыку и относись к нему как к важной встрече."
+    },
+    en: {
+      title: "Active recovery",
+      essence: "Don't just rest, regenerate.",
+      why: "We tend to either collapse in front of Netflix or train like pro athletes. There's a middle path: gentle activity that restores energy without demanding performance. Treat recovery as a strategic investment.",
+      example: "Once a week, block 30 minutes for a walk, yoga, breathwork or stretching to music, and treat it like an important meeting."
+    }
+  },
+  {
+    id: "rules20-18", source: "rules20", tags: ["health", "habits", "productivity"],
+    ru: {
+      title: "Один и тот же завтрак",
+      essence: "Упрости топливо, освободи голову.",
+      why: "Каждое решение отнимает силы, а вопрос «что съесть?» с утра — лишний лежачий полицейский. Выбери один сытный завтрак с белком и медленными углеводами и ешь его каждый день в одно время.",
+      example: "Три яйца со шпинатом и бататом или греческий йогурт с ягодами и чиа. Раз в неделю закупи продукты, и утром думать не о чем."
+    },
+    en: {
+      title: "The same breakfast every day",
+      essence: "Simplify your fuel, free your mind.",
+      why: "Every decision costs energy, and 'what should I eat?' first thing in the morning is a needless speed bump. Pick one high-protein, slow-carb breakfast and eat it at the same time every day.",
+      example: "Three eggs with spinach and sweet potato, or Greek yogurt with berries and chia. Shop once a week and there's nothing to decide in the morning."
+    }
+  },
+  {
+    id: "gita-1", source: "gita", tags: ["spirit", "mindset", "work", "focus"],
+    ru: {
+      title: "Делай дело, отпусти результат",
+      essence: "В твоей власти действие, а не его плоды.",
+      why: "Главное учение Гиты (стих 2.47). Когда зацикливаешься на исходе, появляется страх, и ты начинаешь делать хуже: теннисист, думающий только о победе, нервничает и чаще ошибается. Вкладывай все силы в то, что делаешь сейчас, а результат отпусти. Поэтому «а вдруг не получится?» — не повод не начинать: результат и так тебе не принадлежит, тебе принадлежит усилие.",
+      example: "Выпускаешь книгу или продукт: ты не решаешь, станет ли он хитом, но решаешь, сделаешь ли всё, чтобы о нём узнали. Займись этим, а проверять цифры каждый час перестань."
+    },
+    en: {
+      title: "Do the work, release the result",
+      essence: "You control the action, not its fruits.",
+      why: "This is the Gita's key teaching (verse 2.47). Obsessing over outcomes invites fear, and fear makes you perform worse: a tennis player fixated on winning is anxious and makes more mistakes. Pour everything into what you're doing now and let the result go. That's why 'what if it fails?' is no reason not to start: the result was never yours to own, the effort is.",
+      example: "You launch a book or a product. You don't decide whether it becomes a hit, but you do decide whether you do everything to get the word out. Do that, and stop checking the numbers every hour."
+    }
+  },
+  {
+    id: "gita-2", source: "gita", tags: ["spirit", "mindset", "focus"],
+    ru: {
+      title: "Управляй умом, или он управляет тобой",
+      essence: "Ты не пассажир своих мыслей, а тот, кто их замечает.",
+      why: "Гита сравнивает ум с колесницей, которую тянут пять диких коней — твои чувства. Видят соблазн и несутся к нему. Если возничий (разум) не держит поводья, колесница разбивается. Бороться с умом бесполезно, его можно только учить, раз за разом возвращая внимание к делу. И важный сдвиг: не «я тревожный», а «я замечаю тревогу». Это даёт немного воздуха.",
+      example: "Во время работы мысль улетает в старую обиду или в «а что если». Не ругай себя, просто мягко верни внимание к задаче. Каждое такое возвращение тренирует мышцу."
+    },
+    en: {
+      title: "Master your mind, or it runs your life",
+      essence: "You're not your thoughts' passenger. You're the one who notices them.",
+      why: "The Gita compares the mind to a chariot pulled by five wild horses, your senses. They see something tempting and bolt toward it. If the driver (your intellect) loses the reins, the chariot crashes. You can't fight the mind, only teach it, by bringing attention back to the task again and again. And a key shift: not 'I am anxious' but 'I notice anxiety'. That gives you room to breathe.",
+      example: "While working, your mind drifts to an old grievance or a 'what if'. Don't scold yourself, just gently bring your attention back. Every return trains the muscle."
+    }
+  },
+  {
+    id: "gita-3", source: "gita", tags: ["spirit", "growth", "work", "self-worth"],
+    ru: {
+      title: "Играй свою позицию",
+      essence: "Лучше несовершенно жить своим путём, чем безупречно чужим.",
+      why: "Дхарма — это не только долг, но и твоя природа, твой путь (стих 3.35). Сравнение быстрее всего уводит от себя: ты сравниваешь свою жизнь, которую видишь изнутри, с чужими, которые видишь только снаружи. Ты видишь чужой результат, но не цену. Определи свои стандарты и спроси: что значит для меня хорошо сделать свою работу сегодня? Оценивай себя только по этой мерке.",
+      example: "Человек с природой художника, который пошёл в банкиры ради денег, будет чувствовать пустоту, даже став лучшим банкиром. Листаешь чужие успехи в соцсетях — вернись к вопросу, какое дело твоё."
+    },
+    en: {
+      title: "Play your own position",
+      essence: "Better your own path done imperfectly than someone else's done well.",
+      why: "Dharma means not just duty but your nature, your rightful path (verse 3.35). Comparison is the fastest way to lose yourself: you measure the life you know from the inside against lives you only see from the outside. You see their result, not their cost. Define your own standards and ask: what does it mean for me to do my work well today? Judge yourself by that alone.",
+      example: "Someone wired to be an artist who becomes a banker for the money will feel empty even as the best banker in the world. Scrolling through other people's wins? Come back to the question of what your work is."
+    }
+  },
+  {
+    id: "gita-4", source: "gita", tags: ["spirit", "mindset", "self-worth"],
+    ru: {
+      title: "Найди свою середину",
+      essence: "Не взлетай от успеха и не ломайся от неудачи.",
+      why: "Жизнь — это волны: сегодня хвалят, завтра критикуют. Если счастье зависит от этой погоды, тебя постоянно укачивает. Мудрец с устойчивым умом (стих 2.56) радуется хорошему, но не раздувает от него эго, а плохое признаёт и называет свои чувства, но не даёт ему себя сломать. Эта устойчивость и позволяет сохранять контроль под давлением.",
+      example: "Большая сделка закрылась — отпразднуй, но не строй планы так, будто так будет всегда. Сорвалась — честно скажи себе «мне обидно» и спокойно разбери, что дальше."
+    },
+    en: {
+      title: "Find your steady middle",
+      essence: "Don't soar on success or break on failure.",
+      why: "Life comes in waves: praised today, criticized tomorrow. If your happiness depends on that weather, you'll always feel seasick. The sage of steady mind (verse 2.56) enjoys the good without letting it inflate the ego, and acknowledges the bad and names the feeling without letting it break them. That stability is what keeps you in control under pressure.",
+      example: "A big deal closes: celebrate, but don't plan as if it'll always be like this. A deal falls through: honestly tell yourself 'I'm upset', then calmly work out what's next."
+    }
+  },
+  {
+    id: "gita-5", source: "gita", tags: ["spirit", "self-worth", "mindset"],
+    ru: {
+      title: "В тебе есть то, что нельзя разрушить",
+      essence: "Ты больше любой своей роли.",
+      why: "Мы живём в страхе потерь: провала, чужого мнения, того, что мы недостаточно хороши. Но ты не только профессионал, родитель или друг. Есть часть тебя, которая наблюдает за всеми ролями и не определяется ни одной (стих 2.20). Её легко почувствовать в тишине или в полном погружении в дело, когда исчезает самокопание. Осознанность, которая замечает страх, сама не боится.",
+      example: "Когда кажется, что провал проекта разрушит тебя целиком, напомни себе: рухнуть может проект или репутация, но не ты. Действуй из этого места, а не из паники."
+    },
+    en: {
+      title: "There's a part of you that can't be destroyed",
+      essence: "You are more than any of your roles.",
+      why: "We live in fear of loss: of failure, of what others think, of not being enough. But you're not only a professional, a parent or a friend. There's a part of you that watches all those roles without being defined by any of them (verse 2.20). You can feel it in stillness or deep absorption, when self-consciousness disappears. The awareness that notices fear is not itself afraid.",
+      example: "When it feels like a failed project would destroy you entirely, remind yourself: the project or your reputation can fall, but not you. Act from that place, not from panic."
+    }
+  },
+  {
+    id: "gita-6", source: "gita", tags: ["spirit", "growth", "relationships"],
+    ru: {
+      title: "Знание тоже бывает ловушкой",
+      essence: "Мудрость, которая не меняет жизнь и ставит тебя выше других, бесполезна.",
+      why: "У знания две ловушки (стих 3.26). Первая — гордыня: навязывать своё понимание тем, кто к нему не готов, и стать жёстким и осуждающим. Вторая — можно прочитать все правильные книги и так и не начать меняться. Не привязывайся к образу мудрого человека. Знание, которое остаётся в голове, не помогает ни тебе, ни близким.",
+      example: "Прочитал книгу о привычках и тут же поучаешь друга — остановись. Лучше сам неделю поживи по одному правилу оттуда. Пусть видят результат, а не лекцию."
+    },
+    en: {
+      title: "Even knowledge can be a trap",
+      essence: "Wisdom that doesn't change your life, or sets you above others, is useless.",
+      why: "Knowledge has two traps (verse 3.26). The first is pride: forcing your understanding on people who aren't ready for it and becoming rigid and judgmental. The second: you can read all the right books and still never start changing. Don't get attached to being seen as wise. Knowledge that stays in your head helps neither you nor the people you love.",
+      example: "Read a book on habits and immediately lecturing a friend? Stop. Live by one rule from it for a week instead. Let people see results, not a lecture."
+    }
+  },
+  {
+    id: "gita-7", source: "gita", tags: ["spirit", "habits", "mindset", "relationships"],
+    ru: {
+      title: "Охраняй три врата",
+      essence: "Вожделение, гнев и жадность за один день разрушают месяцы работы.",
+      why: "Гита называет три входа, через которые мы теряем контроль над собой (стих 16.21): жгучее желание обладать чем-то или кем-то, взрыв злости, когда не получаешь желаемого, и бездонный голод «ещё», даже когда всего хватает. Эти петли крадут время, рушат отношения и мутят разум. Настоящее счастье, по Гите, сначала горькое, как яд, а в конце сладкое, как нектар (стих 18.37). Умение заставить себя сделать трудное сейчас — первая свобода.",
+      example: "Чувствуешь, что закипаешь в споре, — сделай паузу перед ответом. Хочешь купить ещё одну вещь, хотя всё есть, — подожди неделю и посмотри, останется ли желание."
+    },
+    en: {
+      title: "Guard the three gates",
+      essence: "Lust, anger and greed can wreck months of work in a single day.",
+      why: "The Gita names three entry points where we lose control of ourselves (verse 16.21): the burning urge to possess something or someone, the explosion of anger when you don't get it, and the bottomless hunger for more even when you have enough. These loops steal time, ruin relationships and cloud judgment. True happiness, the Gita says, is like poison at first and nectar in the end (verse 18.37). Being able to make yourself do the hard thing now is the first freedom.",
+      example: "Feel yourself boiling over in an argument? Pause before you answer. Want to buy one more thing though you have everything? Wait a week and see if the urge is still there."
+    }
+  },
+  {
+    id: "psy-1", source: "psy20", tags: ["mindset", "emotions"],
+    ru: {
+      title: "Мозг создан не для счастья",
+      essence: "Он создан для выживания. Пойми, как он устроен, и обнови настройки.",
+      why: "Мозг перестраховывается: преувеличивает угрозы и бросается защищать. Это не твоя вина, так он устроен. Но теперь управляешь ты. Это одна из главных мыслей книг «Биология добра и зла» Сапольски и «Тело помнит всё».",
+      example: "Резкое сообщение от клиента вызывает волну паники, будто всё рушится. Напомни себе: «Это включилась сигнализация, а не пожар», а потом спокойно ответь по делу."
+    },
+    en: {
+      title: "Your brain isn't built for happiness",
+      essence: "It's built for survival. Learn the system, then update it.",
+      why: "The brain overreacts: it exaggerates threats and rushes to protect you. That's not your fault, it's how it works. But now you're in charge. This is a core idea of books like Sapolsky's 'Behave' and 'The Body Keeps the Score'.",
+      example: "A curt message from a client sets off a wave of panic, as if everything is falling apart. Tell yourself: 'That's the alarm, not a fire', then calmly reply to the substance."
+    }
+  },
+  {
+    id: "psy-2", source: "psy20", tags: ["emotions", "mindset"],
+    ru: {
+      title: "Назови — и приручишь",
+      essence: "Говори «я чувствую тревогу», а не «я тревожный».",
+      why: "Слова создают дистанцию между тобой и эмоцией, а дистанция даёт выбор. Назови чувство, но не становись им. Так ты возвращаешь себе контроль. Это основа «Эмоциональной гибкости» Сьюзан Дэвид и «Атласа сердца» Брене Браун.",
+      example: "Вместо «я в бешенстве» скажи себе: «Я замечаю злость, потому что меня перебили». Злость остаётся, но решать, что делать, теперь тебе."
+    },
+    en: {
+      title: "Name it to tame it",
+      essence: "Say 'I feel anxious', not 'I am anxious'.",
+      why: "Language creates distance between you and the emotion, and distance gives you a choice. Label the feeling, but don't become it. That's how you take back control. This is the core of Susan David's 'Emotional Agility' and Brené Brown's 'Atlas of the Heart'.",
+      example: "Instead of 'I'm furious', tell yourself: 'I notice anger because I got interrupted.' The anger is still there, but now you decide what to do."
+    }
+  },
+  {
+    id: "psy-3", source: "psy20", tags: ["emotions", "health"],
+    ru: {
+      title: "Травма живёт в теле",
+      essence: "Нельзя просто «додумать» себя до здоровья. Тело тоже помнит.",
+      why: "Нервная система хранит пережитое, поэтому исцеление — это ещё и физический процесс. Работай с телом, чтобы отпускать напряжение. Чувства нужно прожить, чтобы отпустить, а не подавлять. Так пишут авторы «Тело помнит всё» и «Что с тобой случилось?».",
+      example: "После тяжёлого разговора тебя трясёт, а логика не помогает. Пройдись быстрым шагом, подыши медленно, потянись — дай телу закончить реакцию."
+    },
+    en: {
+      title: "Trauma lives in the body",
+      essence: "You can't just think your way better. The body remembers too.",
+      why: "Your nervous system stores what you've been through, so healing is physical too. Work with your body to release tension. Feel things in order to let them go, don't suppress them. This comes from 'The Body Keeps the Score' and 'What Happened to You?'.",
+      example: "After a hard conversation you're shaking and logic isn't helping. Take a brisk walk, breathe slowly, stretch: let your body finish the reaction."
+    }
+  },
+  {
+    id: "psy-4", source: "psy20", tags: ["mindset", "emotions"],
+    ru: {
+      title: "Мысли — не факты",
+      essence: "Не верь всему, что думаешь.",
+      why: "Ум постоянно сочиняет драмы, и эмоции тоже не факты. Всегда сомневайся в драме ума и не цепляйся за то, что проходит. Это одна из главных идей «Ловушки счастья» и книги Итана Кросса «Внутренний голос».",
+      example: "Мысль «презентация провалилась, все решили, что я дилетант» — это гипотеза, а не факт. Проверь её: спроси у одного участника, что он вынес со встречи."
+    },
+    en: {
+      title: "Thoughts are not facts",
+      essence: "Don't believe everything you think.",
+      why: "The mind keeps writing dramas, and emotions aren't facts either. Always question the mind's drama and don't hold on to what's passing. This is a key idea of 'The Happiness Trap' and Ethan Kross's 'Chatter'.",
+      example: "'The pitch flopped, everyone thinks I'm an amateur' is a hypothesis, not a fact. Test it: ask one attendee what they took away from the meeting."
+    }
+  },
+  {
+    id: "psy-5", source: "psy20", tags: ["relationships", "love", "growth"],
+    ru: {
+      title: "Что не исцелишь, то повторишь",
+      essence: "Непрожитые сценарии повторяются, пока ты их не заметишь.",
+      why: "Старые шаблоны в отношениях крутятся по кругу, пока ты их не осознаешь. Дальше начинается трудная работа. Не застревай в поиске виноватых: используй осознанность, чтобы исцелиться. У тебя есть право выбрать лучше.",
+      example: "Замечаешь, что третьи отношения подряд заканчиваются одинаково? Выпиши, что повторялось в начале каждых. Повторяющийся пункт и есть твой сценарий."
+    },
+    en: {
+      title: "What you don't repair, you repeat",
+      essence: "Unhealed patterns repeat until you notice them.",
+      why: "Old relationship patterns loop until you become aware of them. Then the hard work begins. Don't get stuck on blame: use awareness to heal. You get to choose better.",
+      example: "Notice your third relationship in a row ending the same way? Write down what repeated at the start of each one. The recurring item is your pattern."
+    }
+  },
+  {
+    id: "psy-6", source: "psy20", tags: ["love", "relationships"],
+    ru: {
+      title: "Надёжные отношения перестраивают мозг",
+      essence: "Безопасность лечит, а близость меняет всё.",
+      why: "Любовь в буквальном смысле меняет нейроны. Выбирай людей, рядом с которыми нервная система успокаивается, а не разгоняется. В отношениях важнее присутствие, чем попытки произвести впечатление. Об этом пишут в «Привязанности» и книгах о поливагальной теории.",
+      example: "После встречи с одним другом ты спокоен и полон сил, после другого — вымотан и на взводе. Чаще выбирай первого."
+    },
+    en: {
+      title: "Secure relationships rewire your brain",
+      essence: "Safety heals, and connection changes everything.",
+      why: "Love literally changes your neurons. Choose people who calm your nervous system, not ones who rev it up. In relationships, presence matters more than performance. This comes from 'Attached' and books on polyvagal theory.",
+      example: "After seeing one friend you feel calm and energized, after another you're drained and on edge. Choose the first one more often."
+    }
+  },
+  {
+    id: "psy-7", source: "psy20", tags: ["self-worth", "emotions"],
+    ru: {
+      title: "Самосострадание сильнее самокритики",
+      essence: "Обращайся с собой так, как с человеком, которым дорожишь.",
+      why: "Ругая себя, лучше не станешь: работает поддержка. Росту нужна доброта. Принцип простой: сначала успокой себя, потом ставь планку выше. Это основная идея книг Кристин Нефф о самосострадании.",
+      example: "Сорвал дедлайн. Вместо «я ни на что не способен» скажи себе то, что сказал бы другу: «Неделя была тяжёлая. Что поможет в следующий раз?»"
+    },
+    en: {
+      title: "Self-compassion beats self-criticism",
+      essence: "Treat yourself like someone you care about.",
+      why: "Beating yourself up doesn't make you better: encouragement does. Growth needs kindness. The principle is simple: soothe first, then stretch. This is the core idea of Kristin Neff's books on self-compassion.",
+      example: "You missed a deadline. Instead of 'I'm useless', say what you'd tell a friend: 'Rough week. What would help next time?'"
+    }
+  },
+  {
+    id: "psy-8", source: "psy20", tags: ["emotions", "mindset"],
+    ru: {
+      title: "Тревога — не опасность, а подготовка",
+      essence: "Это тело готовится к действию. Не бойся сигнала, используй его.",
+      why: "Тревога — не знак беды, а мобилизация. Дыши медленнее, чем кажется нужным. И главное: беспокойство растворяется в действии. Так считают авторы «Как перестать тревожиться» Джадсона Брюера и «Набора инструментов против тревоги».",
+      example: "Перед важным звонком колотится сердце. Скажи себе: «Тело готовится», сделай несколько медленных выдохов и набросай три пункта, с которых начнёшь."
+    },
+    en: {
+      title: "Anxiety isn't danger, it's preparation",
+      essence: "It's your body getting ready. Don't fear the signal, channel it.",
+      why: "Anxiety isn't a sign of disaster, it's mobilization. Breathe slower than you think you need to. And above all: action dissolves worry. This comes from Judson Brewer's 'Unwinding Anxiety' and 'The Anxiety Toolkit'.",
+      example: "Your heart pounds before an important call. Tell yourself 'my body is getting ready', take a few slow exhales and jot down the three points you'll open with."
+    }
+  },
+  {
+    id: "psy-9", source: "psy20", tags: ["self-worth", "growth"],
+    ru: {
+      title: "Ненавистью к себе не вырастешь",
+      essence: "Перемены из стыда не держатся. Перемены из любви остаются.",
+      why: "Принятие — это дверь, а не конечная точка. Можно любить себя и при этом хотеть большего: одно не мешает другому. Об этом «Радикальное принятие» Тары Брах и «Дары несовершенства» Брене Браун.",
+      example: "Начинаешь бегать не потому, что «я жирный и ленивый», а потому, что хочешь больше энергии для своих проектов. Вторая причина продержится дольше."
+    },
+    en: {
+      title: "You can't hate yourself into growth",
+      essence: "Change from shame doesn't last. Change from love sticks.",
+      why: "Acceptance is the door, not the end. You can love yourself and still want more: you're allowed both. This comes from Tara Brach's 'Radical Acceptance' and Brené Brown's 'The Gifts of Imperfection'.",
+      example: "Start running not because 'I'm fat and lazy' but because you want more energy for your projects. The second reason lasts longer."
+    }
+  },
+  {
+    id: "psy-10", source: "psy20", tags: ["relationships", "emotions", "work"],
+    ru: {
+      title: "Люди отражают твоё состояние",
+      essence: "Твоё спокойствие успокаивает других, а твой хаос заражает их.",
+      why: "Нервные системы людей подстраиваются друг под друга. Энергия заразительна, так что транслируй хорошую. Начинай разговор с ощущения безопасности. Об этом пишут в «Эмоциональном интеллекте 2.0» и «Ненасильственном общении».",
+      example: "Команда паникует из-за сорванного релиза. Если ты говоришь медленно и спокойно разбираешь шаги, через десять минут успокаиваются все."
+    },
+    en: {
+      title: "People mirror your emotional state",
+      essence: "Your calm regulates others, and so does your chaos.",
+      why: "Nervous systems sync up. Energy is contagious, so send the good kind. Lead with safety. This comes from 'Emotional Intelligence 2.0' and 'Nonviolent Communication'.",
+      example: "The team is panicking over a failed release. If you speak slowly and calmly walk through the steps, in ten minutes everyone settles down."
+    }
+  },
+  {
+    id: "psy-11", source: "psy20", tags: ["growth", "relationships", "habits"],
+    ru: {
+      title: "Детство пишет взрослые привычки",
+      essence: "Мы повторяем то, что казалось нормой, даже если было больно.",
+      why: "Привычное из детства кажется естественным, поэтому мы воспроизводим его во взрослой жизни. Осознанность разрывает этот круг. Ты не равен своему прошлому: ты — свой следующий выбор.",
+      example: "Если в семье конфликты замалчивали, тебе и сейчас хочется промолчать, когда что-то не так. Заметь этот порыв и один раз попробуй спокойно сказать, что тебя задело."
+    },
+    en: {
+      title: "Childhood writes adult habits",
+      essence: "We repeat what felt normal, even if it hurt.",
+      why: "What was familiar in childhood feels natural, so we recreate it as adults. Awareness breaks the loop. You're not your past: you're your next choice.",
+      example: "If conflicts were swept under the rug in your family, you probably still want to stay quiet when something's wrong. Notice the urge and try, just once, to calmly say what bothered you."
+    }
+  },
+  {
+    id: "psy-12", source: "psy20", tags: ["focus", "mindset"],
+    ru: {
+      title: "Внимание управляет жизнью",
+      essence: "Куда идёт фокус, туда идёт и жизнь.",
+      why: "То, на чём ты задерживаешь мысли, тем ты и становишься. Борись за своё внимание и убирай шум. Это одна из главных идей «Украденного фокуса» Йохана Хари и «Дофаминовой нации».",
+      example: "Если весь вечер думать о том, что не получилось, это и станет главным. Вечером выпиши одну вещь, которая сработала, и одну, которую двинешь завтра."
+    },
+    en: {
+      title: "Attention is in control",
+      essence: "Where focus goes, life follows.",
+      why: "What you dwell on, you become. Fight for your attention and cut the noise. This is a central idea of Johann Hari's 'Stolen Focus' and 'Dopamine Nation'.",
+      example: "Spend the evening dwelling on what went wrong and that becomes the main thing. Instead, write down one thing that worked and one thing you'll move forward tomorrow."
+    }
+  },
+  {
+    id: "psy-13", source: "psy20", tags: ["relationships", "mindset"],
+    ru: {
+      title: "Любое поведение логично в своём контексте",
+      essence: "Прежде чем осуждать, спроси: какая боль за этим стоит?",
+      why: "Люди не сломаны, они защищаются. Сострадание — суперсила, любопытство — тоже. Так считают авторы «Биологии добра и зла» и «Нет плохих частей».",
+      example: "Коллега огрызается на любое замечание. Вместо «он хам» подумай: возможно, его раньше жёстко критиковали. Начни разговор с того, что получилось хорошо."
+    },
+    en: {
+      title: "All behavior makes sense in context",
+      essence: "Before judging, ask: what pain is behind this?",
+      why: "People aren't broken, they're protecting themselves. Compassion is a superpower, and so is curiosity. This comes from 'Behave' and 'No Bad Parts'.",
+      example: "A coworker snaps at every remark. Instead of 'he's rude', consider that he may have been harshly criticized before. Start the conversation with what went well."
+    }
+  },
+  {
+    id: "psy-14", source: "psy20", tags: ["growth", "mindset"],
+    ru: {
+      title: "Личность не высечена в камне",
+      essence: "Ты не «плох в чём-то» — ты просто ещё этому не учился.",
+      why: "Черты характера меняются, ты не заперт в одной версии себя. Перепиши историю, которую рассказываешь себе в голове: рост заложен в твоей природе. Это идеи «Личность не навсегда» и «Гибкого сознания» Кэрол Дуэк.",
+      example: "«Я не умею продавать» замени на «я ещё не тренировал продажи». После двадцати звонков посмотри, кем ты стал."
+    },
+    en: {
+      title: "Identity is fluid, not fixed",
+      essence: "You're not 'bad at X'. You just haven't trained it yet.",
+      why: "Traits can change, you're not locked into one version of yourself. Rewrite the story in your head: growth is your nature. These ideas come from 'Personality Isn't Permanent' and Carol Dweck's 'Mindset'.",
+      example: "Replace 'I can't sell' with 'I haven't trained sales yet'. After twenty calls, see who you've become."
+    }
+  },
+  {
+    id: "psy-15", source: "psy20", tags: ["growth", "emotions", "work"],
+    ru: {
+      title: "Мозг учится через эмоции, а не логику",
+      essence: "Хочешь, чтобы запомнилось, — сделай это эмоциональным.",
+      why: "История всегда побеждает таблицу: чувство закрепляет обучение. Сначала чувствуем, потом понимаем, а мозг любит смысл. Об этом «Сила момента» братьев Хит и «Думай медленно… решай быстро» Канемана.",
+      example: "В питче для инвестора вместо слайда с цифрами начни с истории одного пользователя и его проблемы. Цифры покажи после: их запомнят, потому что уже понятно, зачем они."
+    },
+    en: {
+      title: "Your brain learns from emotion, not logic",
+      essence: "Want something to stick? Make it emotional.",
+      why: "Stories beat spreadsheets: feeling wires learning. We feel first and understand second, and the brain loves meaning. This comes from the Heath brothers' 'The Power of Moments' and Kahneman's 'Thinking, Fast and Slow'.",
+      example: "In an investor pitch, open with one user's story and their problem instead of a slide of numbers. Show the numbers after: they'll stick because the why is already clear."
+    }
+  },
+  {
+    id: "psy-16", source: "psy20", tags: ["health", "energy"],
+    ru: {
+      title: "Отдых — не награда",
+      essence: "Отдых — часть процесса, а не приз в конце.",
+      why: "Перестань чувствовать вину за безделье: это умно. Мозгу нужно время без задач, чтобы переварить пережитое. Работай с восстановлением, а не с чувством вины. Об этом «Отдых» и «Лени не существует».",
+      example: "Поставь в календарь вечер без дел так же, как встречу. Если мучает вина, напомни себе, что именно в паузах часто приходят лучшие идеи."
+    },
+    en: {
+      title: "Rest isn't a reward",
+      essence: "Rest is part of the process, not the payoff.",
+      why: "Stop feeling guilty for doing nothing: it's smart. Your brain needs downtime to process. Hustle with recovery, not guilt. This comes from 'Rest' and 'Laziness Does Not Exist'.",
+      example: "Book a do-nothing evening in your calendar like a meeting. If guilt creeps in, remind yourself that the best ideas often arrive in the pauses."
+    }
+  },
+  {
+    id: "psy-17", source: "psy20", tags: ["habits", "mindset", "growth"],
+    ru: {
+      title: "Повторение перепрошивает реальность",
+      essence: "Мозг верит тому, что слышит чаще всего.",
+      why: "Говори и думай то, во что хочешь верить, и делай это часто. Тренируй ум, как мышцу: что вводишь, тем и становишься. Это идея «Атомных привычек» Джеймса Клира и «Ловушки уверенности».",
+      example: "Каждый раз, закрывая маленькую задачу, говори себе: «Я человек, который доводит дела до конца». Через месяц это станет описанием, а не лозунгом."
+    },
+    en: {
+      title: "Repetition rewires reality",
+      essence: "Your brain believes what it hears most.",
+      why: "Say and think what you want to believe, often. Train your mind like a muscle: input becomes identity. This is an idea from James Clear's 'Atomic Habits' and 'The Confidence Gap'.",
+      example: "Every time you finish a small task, tell yourself: 'I'm someone who follows through.' In a month it becomes a description, not a slogan."
+    }
+  },
+  {
+    id: "psy-18", source: "psy20", tags: ["boundaries", "relationships", "love"],
+    ru: {
+      title: "Границы — мосты, а не стены",
+      essence: "Границы берегут отношения, а не разрушают их.",
+      why: "Ты сам учишь людей, как с тобой обращаться. Личное пространство не означает отдаление. Чувство вины не доказывает, что ты неправ. Держи линию. Об этом книги Недры Таваб и «Книга о границах».",
+      example: "«Я не отвечаю на рабочие сообщения после 21:00, утром первым делом посмотрю». Сказано один раз спокойно — и всем понятно."
+    },
+    en: {
+      title: "Boundaries are bridges, not walls",
+      essence: "Boundaries protect relationships, they don't destroy them.",
+      why: "You teach people how to treat you. Space doesn't mean distance. Guilt isn't proof you're wrong. Hold the line. This comes from Nedra Tawwab's 'Set Boundaries, Find Peace' and 'The Book of Boundaries'.",
+      example: "'I don't answer work messages after 9 p.m., I'll check first thing in the morning.' Said once, calmly, and everyone knows where they stand."
+    }
+  },
+  {
+    id: "psy-19", source: "psy20", tags: ["relationships", "mindset"],
+    ru: {
+      title: "Любопытство лечит лучше осуждения",
+      essence: "Спрашивай «почему», а не только «что».",
+      why: "Ищи причины, а не только результаты. Любопытство снимает оборону собеседника. Ты растёшь, когда слушаешь, особенно когда слушаешь себя. Это идеи «Подумай ещё раз» Адама Гранта и «Трудных разговоров».",
+      example: "Партнёр по проекту против твоей идеи. Вместо спора спроси: «Что тебя в этом беспокоит?» Часто за возражением стоит один конкретный страх, который легко снять."
+    },
+    en: {
+      title: "Curiosity heals more than judgment",
+      essence: "Ask why, not just what.",
+      why: "Seek reasons, not just results. Curiosity disarms defensiveness. You grow when you listen, especially to yourself. These ideas come from Adam Grant's 'Think Again' and 'Difficult Conversations'.",
+      example: "A project partner pushes back on your idea. Instead of arguing, ask: 'What worries you about it?' Often there's one specific fear behind the objection that's easy to address."
+    }
+  },
+  {
+    id: "psy-20", source: "psy20", tags: ["self-worth", "growth"],
+    ru: {
+      title: "Ты не сломан, ты в процессе",
+      essence: "Ты не отстаёшь. Ты учишься быть собой.",
+      why: "Исцеление и рост идут не по прямой. Ты не проваливаешься, ты учишься, и у тебя получается лучше, чем ты думаешь. Об этом «Гора — это ты» Брианны Вист и «Может, тебе стоит с кем-нибудь поговорить».",
+      example: "Откатился к старой привычке после хорошей недели? Это не возврат к нулю, а нормальная часть пути. Отметь, сколько дней держался, и начни снова завтра."
+    },
+    en: {
+      title: "You're not broken, you're becoming",
+      essence: "You're not behind. You're learning how to be you.",
+      why: "Healing and growth aren't a straight line. You're not failing, you're learning, and you're doing better than you think. This comes from Brianna Wiest's 'The Mountain Is You' and 'Maybe You Should Talk to Someone'.",
+      example: "Slipped back into an old habit after a good week? That's not a reset to zero, it's a normal part of the path. Note how many days you held on and start again tomorrow."
+    }
+  }
+];
+
+// Связи между похожими мудростями (работают в обе стороны).
+const RELATED_PAIRS = [
+  ["cheatcodes-2", "rules20-5"], ["cheatcodes-2", "rules20-8"], ["cheatcodes-2", "cheatcodes-12"],
+  ["cheatcodes-1", "rules20-7"], ["cheatcodes-10", "rules20-16"], ["cheatcodes-10", "rules20-17"],
+  ["cheatcodes-3", "rules20-9"], ["cheatcodes-3", "cheatcodes-4"], ["cheatcodes-3", "cheatcodes-6"],
+  ["cheatcodes-6", "placethem-2"], ["cheatcodes-8", "rules20-12"], ["cheatcodes-8", "rules20-6"],
+  ["cheatcodes-9", "placethem-4"], ["cheatcodes-11", "cheatcodes-7"], ["cheatcodes-5", "cheatcodes-4"],
+  ["rules20-1", "rules20-2"], ["rules20-2", "rules20-18"], ["rules20-3", "rules20-10"],
+  ["rules20-4", "rules20-13"], ["rules20-13", "rules20-15"], ["rules20-14", "rules20-15"],
+  ["placethem-1", "placethem-2"], ["placethem-3", "placethem-4"], ["placethem-5", "placethem-1"],
+  ["gita-1", "placethem-4"], ["gita-1", "gita-2"], ["gita-1", "cheatcodes-7"],
+  ["gita-2", "cheatcodes-9"], ["gita-2", "cheatcodes-3"], ["gita-3", "cheatcodes-5"],
+  ["gita-3", "cheatcodes-12"], ["gita-4", "placethem-5"], ["gita-4", "gita-5"],
+  ["gita-5", "rules20-8"], ["gita-6", "cheatcodes-11"], ["gita-6", "cheatcodes-4"],
+  ["gita-7", "cheatcodes-3"], ["gita-7", "placethem-4"],
+  ["psy-1", "psy-8"], ["psy-2", "gita-2"], ["psy-2", "psy-4"], ["psy-3", "psy-16"],
+  ["psy-4", "cheatcodes-9"], ["psy-4", "placethem-5"], ["psy-5", "psy-11"], ["psy-5", "placethem-1"],
+  ["psy-6", "cheatcodes-6"], ["psy-6", "placethem-2"], ["psy-7", "psy-9"], ["psy-7", "rules20-8"],
+  ["psy-8", "cheatcodes-11"], ["psy-9", "psy-20"], ["psy-10", "gita-4"], ["psy-10", "rules20-14"],
+  ["psy-12", "rules20-9"], ["psy-12", "cheatcodes-3"], ["psy-13", "psy-19"], ["psy-13", "placethem-1"],
+  ["psy-14", "cheatcodes-7"], ["psy-15", "psy-17"], ["psy-16", "rules20-17"], ["psy-16", "cheatcodes-1"],
+  ["psy-17", "cheatcodes-7"], ["psy-17", "rules20-8"], ["psy-18", "placethem-2"], ["psy-18", "placethem-4"],
+  ["psy-19", "cheatcodes-9"], ["psy-20", "gita-5"]
+];
+const RELATED = {};
+RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });
+
+// Таксономия тегов. Новый тег: добавь строку сюда и укажи его id в tags у мудрости.
+const TAGS = {
+  love:          { ru: "Любовь",        en: "Love" },
+  relationships: { ru: "Отношения",     en: "Relationships" },
+  boundaries:    { ru: "Границы",       en: "Boundaries" },
+  "self-worth":  { ru: "Самоценность",  en: "Self-worth" },
+  mindset:       { ru: "Мышление",      en: "Mindset" },
+  work:          { ru: "Работа",        en: "Work" },
+  productivity:  { ru: "Продуктивность", en: "Productivity" },
+  energy:        { ru: "Энергия",       en: "Energy" },
+  health:        { ru: "Здоровье",      en: "Health" },
+  focus:         { ru: "Фокус",         en: "Focus" },
+  habits:        { ru: "Привычки",      en: "Habits" },
+  growth:        { ru: "Рост",          en: "Growth" },
+  spirit:        { ru: "Духовность",    en: "Spirituality" },
+  emotions:      { ru: "Эмоции",        en: "Emotions" }
+};
+

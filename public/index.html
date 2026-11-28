@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Мудрости из прочитанных статей — по одной, со смыслом и примером. Wisdoms from great articles, one at a time.">
+<meta name="theme-color" content="#2346d8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Мудрости">
+<title>Мудрости дня</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: one narrow column of index cards; today's 5 on top, the library below. */
+  --bg: #eef1f4;
+  --card: #ffffff;
+  --ink: #18212b;
+  --muted: #5d6b7a;
+  --line: #d6dde4;
+  --accent: #2346d8;
+  --accent-soft: #e4e9fd;
+  --star: #c98a00;
+  --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10151b; --card: #18202a; --ink: #e8edf2; --muted: #93a2b2;
+    --line: #2a3542; --accent: #8aa2ff; --accent-soft: #1f2a4a; --star: #f0b429;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10151b; --card: #18202a; --ink: #e8edf2; --muted: #93a2b2;
+  --line: #2a3542; --accent: #8aa2ff; --accent-soft: #1f2a4a; --star: #f0b429;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; }
+.wrap { max-width: 640px; margin: 0 auto; padding: 12px 12px 40px; display: flex; flex-direction: column; gap: 14px; }
+.menu-btn { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 10px; z-index: 5; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+.menu-btn svg { width: 20px; height: 20px; }
+.menu-btn[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
+.panel { display: flex; flex-direction: column; gap: 10px; padding: 14px 58px 14px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.panel[hidden] { display: none; }
+h1 { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.15; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+.head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; flex: none; }
+.lang-btn { font-family: var(--display); font-size: 12px; font-weight: 500; padding: 7px 11px; border: 0; background: var(--card); color: var(--muted); cursor: pointer; }
+.lang-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.date { color: var(--muted); font-size: 15px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab { font-family: var(--display); font-size: 13px; font-weight: 500; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.tab[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.list { display: flex; flex-direction: column; gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; }
+.card-top { display: flex; align-items: flex-start; gap: 12px; }
+.num { font-family: var(--display); font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 4px 8px; flex: none; margin-top: 2px; font-variant-numeric: tabular-nums; }
+h2 { font-family: var(--display); font-weight: 500; font-size: 18px; line-height: 1.3; margin: 0; flex: 1; text-wrap: balance; }
+.fav { flex: none; background: none; border: 0; cursor: pointer; font-size: 22px; line-height: 1; color: var(--line); padding: 2px; }
+.fav[aria-pressed="true"] { color: var(--star); }
+.essence { font-weight: 600; margin: 0; }
+.why { margin: 0; color: var(--ink); }
+.example { margin: 0; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 16px; }
+.example b { font-family: var(--display); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 2px; }
+.src { font-size: 13px; color: var(--muted); }
+.src a { color: var(--muted); }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { font-family: var(--display); font-size: 13px; font-weight: 500; padding: 11px 16px; border-radius: 10px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+.btn:hover { background: var(--accent-soft); }
+.dice { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(18px, env(safe-area-inset-bottom)); width: 76px; height: 76px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--accent); color: #fff; cursor: pointer; box-shadow: 0 8px 24px rgba(20, 30, 60, .3); }
+.dice[hidden] { display: none; }
+.dice:active { transform: translateX(-50%) scale(.98); }
+.die { width: 38px; height: 38px; }
+body.has-dice .wrap { padding-bottom: 120px; }
+@media (prefers-reduced-motion: no-preference) {
+  .dice.rolling .die { animation: roll .5s ease-out; }
+  @keyframes roll { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+}
+.stats { font-size: 14px; color: var(--muted); }
+body.focus .card { border: 0; background: transparent; padding: 44px 6px 0; gap: 16px; }
+body.focus h2 { font-size: 26px; font-weight: 700; padding-right: 0; }
+body.focus .card-top { flex-direction: column; gap: 10px; }
+body.focus .fav { position: absolute; top: max(10px, env(safe-area-inset-top)); right: 58px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 20px; }
+body.focus .essence { font-size: 20px; line-height: 1.4; }
+body.focus .why { font-size: 18px; line-height: 1.6; }
+body.focus .example { font-size: 17px; padding: 14px 16px; }
+.size-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; border-top: 1px solid var(--line); }
+.size-row .topics-label { padding-top: 4px; }
+.size-ctl { display: flex; align-items: center; gap: 4px; padding-top: 4px; }
+.size-btn { font-family: var(--display); font-size: 14px; font-weight: 500; width: 44px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.size-btn:disabled { opacity: .35; cursor: default; }
+.size-val { min-width: 48px; text-align: center; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.list { zoom: var(--text-scale, 1); }
+.topics { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; border-top: 1px solid var(--line); }
+.topics-label { font-family: var(--display); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 8px; }
+.chips, .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip, .tag { font-family: var(--body); font-size: 14px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.chip span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"], .tag[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.tag { font-size: 13px; padding: 3px 10px; color: var(--muted); }
+.filter-pill { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 12px; z-index: 5; max-width: calc(100% - 140px); height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-family: var(--body); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.filter-pill[hidden] { display: none; }
+.related { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 10px; border-top: 1px solid var(--line); }
+.related b { font-family: var(--display); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.rel { font-family: var(--body); font-size: 15px; text-align: left; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; text-decoration: underline; text-decoration-color: var(--accent-soft); text-underline-offset: 3px; }
+.empty { color: var(--muted); font-style: italic; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .card { animation: in .25s ease-out both; }
+  @keyframes in { from { transform: translateY(4px); } to { transform: none; } }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="panel" aria-label="Меню / Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <div class="panel" id="panel" hidden>
+    <div class="head-row">
+      <h1 id="h1">Мудрости дня</h1>
+      <div class="lang" role="group" aria-label="Язык / Language">
+        <button class="lang-btn" id="lang-ru" aria-pressed="true">RU</button>
+        <button class="lang-btn" id="lang-en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <div class="date" id="date"></div>
+    <nav class="tabs" aria-label="Разделы">
+      <button class="tab" id="tab-today" aria-pressed="true">Мудрость</button>
+      <button class="tab" id="tab-favs" aria-pressed="false">Избранное</button>
+      <button class="tab" id="tab-all" aria-pressed="false">Вся коллекция</button>
+    </nav>
+    <div class="size-row">
+      <span class="topics-label" id="size-label">Размер текста</span>
+      <div class="size-ctl">
+        <button class="size-btn" id="size-down" aria-label="Меньше">A−</button>
+        <span class="size-val" id="size-val">100%</span>
+        <button class="size-btn" id="size-up" aria-label="Больше">A+</button>
+      </div>
+    </div>
+    <div class="topics">
+      <div class="topics-label" id="topics-label">Темы</div>
+      <div class="chips" id="filter-chips"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <button class="filter-pill" id="filter-pill" hidden></button>
+
+  <section class="list" id="list" aria-live="polite"></section>
+
+  <button class="dice" id="dice" aria-label="Случайная мудрость">
+    <svg class="die" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12.5" cy="12.5" r="3" fill="currentColor"/><circle cx="27.5" cy="12.5" r="3" fill="currentColor"/><circle cx="20" cy="20" r="3" fill="currentColor"/><circle cx="12.5" cy="27.5" r="3" fill="currentColor"/><circle cx="27.5" cy="27.5" r="3" fill="currentColor"/></svg>
+  </button>
+</div>
+
+<script src="wisdoms.js"></script>
+<script>
+const UI = {
+  ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи",
+        favOn: "Убрать из избранного", favOff: "В избранное", emptyFavs: "Пока пусто. Нажми ★ на карточке, чтобы сохранить мудрость сюда.", empty: "Коллекция пуста.",
+        title: "Мудрости дня", locale: "ru-RU", counter: "Номер мудрости из всех в коллекции", related: "Похожие", size: "Размер текста", smaller: "Меньше", bigger: "Больше", topics: "Темы", anyTopic: "Все темы", clear: "Сбросить фильтр", emptyFilter: "Нет мудростей с этими темами.",
+        stats: (w, s, f) => `В коллекции ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
+  en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From",
+        favOn: "Remove from favorites", favOff: "Add to favorites", emptyFavs: "Nothing here yet. Tap ★ on a card to save it here.", empty: "The collection is empty.",
+        title: "Daily wisdoms", locale: "en-GB", counter: "Wisdom number out of the whole collection", related: "Related", size: "Text size", smaller: "Smaller", bigger: "Bigger", topics: "Topics", anyTopic: "All topics", clear: "Clear filter", emptyFilter: "No wisdoms with these topics.",
+        stats: (w, s, f) => `${w} wisdom${w === 1 ? "" : "s"} from ${s} article${s === 1 ? "" : "s"} · ${f} in favorites` }
+};
+
+// ===== Логика =====
+const PER_DAY = 5;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let favs = new Set(store.get("wisdom-favs", []));
+let view = "today";
+let lang = store.get("wisdom-lang", "ru") === "en" ? "en" : "ru";
+const SIZES = [0.7, 0.8, 0.9, 1, 1.1, 1.2];
+let sizeIdx = SIZES.indexOf(store.get("wisdom-size", 1)); if (sizeIdx < 0) sizeIdx = 3;
+function applySize() {
+  const v = SIZES[sizeIdx], t = UI[lang];
+  document.documentElement.style.setProperty("--text-scale", v);
+  document.getElementById("size-val").textContent = Math.round(v * 100) + "%";
+  document.getElementById("size-label").textContent = t.size;
+  const down = document.getElementById("size-down"), up = document.getElementById("size-up");
+  down.disabled = sizeIdx === 0; up.disabled = sizeIdx === SIZES.length - 1;
+  down.setAttribute("aria-label", t.smaller); up.setAttribute("aria-label", t.bigger);
+}
+let filter = new Set(store.get("wisdom-filter", []).filter(t => TAGS[t]));
+// Фильтр: мудрость подходит, если у неё есть хотя бы один из выбранных тегов.
+const matches = w => !filter.size || w.tags.some(t => filter.has(t));
+const pool = () => WISDOMS.filter(matches);
+
+// Мешок без повторов: каждая мудрость выпадет один раз, прежде чем пойдёт новый круг.
+function nextId(exclude) {
+  const ids = pool().map(w => w.id);
+  if (!ids.length) return null;
+  let bag = store.get("wisdom-bag", []).filter(id => ids.includes(id));
+  if (!bag.length) {
+    bag = ids.slice();
+    for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
+    if (bag.length > 1 && bag[0] === exclude) bag.push(bag.shift());
+  }
+  const id = bag.shift();
+  store.set("wisdom-bag", bag);
+  store.set("wisdom-current", id);
+  return id;
+}
+let currentId = store.get("wisdom-current", null);
+if (!pool().some(w => w.id === currentId)) currentId = nextId(null);
+
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function cardHTML(item, n) {
+  const s = SOURCES[item.source];
+  const w = item[lang], t = UI[lang];
+  const on = favs.has(item.id);
+  
+  return `<article class="card">
+    <div class="card-top">
+      <span class="num" title="${t.counter}">${n} / ${WISDOMS.length}</span>
+      <h2>${esc(w.title)}</h2>
+      <button class="fav" data-id="${item.id}" aria-pressed="${on}" aria-label="${on ? t.favOn : t.favOff}">★</button>
+    </div>
+    <p class="essence">${esc(w.essence)}</p>
+    <p class="why">${esc(w.why)}</p>
+    <p class="example"><b>${t.example}</b>${esc(w.example)}</p>
+    ${(RELATED[item.id] || []).length ? `<div class="related"><b>${t.related}</b>${RELATED[item.id].slice(0, 3).map(rid => {
+      const r = WISDOMS.find(x => x.id === rid);
+      return r ? `<button class="rel" data-rel="${rid}">${esc(r[lang].title)} →</button>` : "";
+    }).join("")}</div>` : ""}
+    <div class="card-tags">${item.tags.map(tg => `<button class="tag" data-tag="${tg}" aria-pressed="${filter.has(tg)}">${TAGS[tg][lang]}</button>`).join("")}</div>
+    <div class="src">${t.from} <a href="${s.url}">${esc(s.title)}</a>, ${esc(s.author)}</div>
+  </article>`;
+}
+
+function render() {
+  const list = document.getElementById("list");
+  let items;
+  if (view === "today") items = currentId ? [WISDOMS.find(w => w.id === currentId)] : [];
+  else if (view === "favs") items = WISDOMS.filter(w => favs.has(w.id) && matches(w));
+  else items = WISDOMS.filter(matches);
+
+  list.innerHTML = items.length
+    ? items.map(w => cardHTML(w, WISDOMS.indexOf(w) + 1)).join("")
+    : `<p class="empty">${filter.size ? UI[lang].emptyFilter : view === "favs" ? UI[lang].emptyFavs : UI[lang].empty}</p>`;
+  renderFilter();
+  applySize();
+
+  document.getElementById("dice").hidden = view !== "today";
+  document.body.classList.toggle("has-dice", view === "today");
+  document.body.classList.toggle("focus", view === "today");
+  const nSrc = Object.keys(SOURCES).length;
+  const t = UI[lang];
+  document.getElementById("stats").textContent = t.stats(WISDOMS.length, nSrc, favs.size);
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.getElementById("h1").textContent = t.title;
+  document.getElementById("tab-today").textContent = t.today;
+  document.getElementById("tab-favs").textContent = t.favs;
+  document.getElementById("tab-all").textContent = `${t.all} · ${WISDOMS.length}`;
+  document.getElementById("tab-favs").textContent = `${t.favs} · ${favs.size}`;
+    document.getElementById("dice").setAttribute("aria-label", t.reroll);
+  document.getElementById("date").textContent = new Date().toLocaleDateString(t.locale, { weekday: "long", day: "numeric", month: "long" });
+  document.getElementById("lang-ru").setAttribute("aria-pressed", lang === "ru");
+  document.getElementById("lang-en").setAttribute("aria-pressed", lang === "en");
+  ["today", "favs", "all"].forEach(v => document.getElementById("tab-" + v).setAttribute("aria-pressed", v === view));
+}
+function renderFilter() {
+  const t = UI[lang];
+  document.getElementById("topics-label").textContent = t.topics;
+  document.getElementById("filter-chips").innerHTML =
+    `<button class="chip" data-tag="" aria-pressed="${!filter.size}">${t.anyTopic}</button>` +
+    Object.keys(TAGS).filter(tg => WISDOMS.some(w => w.tags.includes(tg))).map(tg => {
+      const n = WISDOMS.filter(w => w.tags.includes(tg)).length;
+      return `<button class="chip" data-tag="${tg}" aria-pressed="${filter.has(tg)}">${TAGS[tg][lang]} <span>${n}</span></button>`;
+    }).join("");
+  const pill = document.getElementById("filter-pill");
+  pill.hidden = !filter.size;
+  pill.textContent = [...filter].map(tg => TAGS[tg][lang]).join(", ") + "  ×";
+  pill.setAttribute("aria-label", t.clear);
+}
+function setFilter(next) {
+  filter = next;
+  store.set("wisdom-filter", [...filter]);
+  store.set("wisdom-bag", []);
+  if (!pool().some(w => w.id === currentId)) currentId = nextId(currentId);
+  render();
+}
+function toggleTag(tg) {
+  const next = new Set(filter);
+  if (!tg) next.clear(); else next.has(tg) ? next.delete(tg) : next.add(tg);
+  setFilter(next);
+}
+function plural(n, a, b, c) { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; }
+
+document.getElementById("lang-ru").onclick = () => { lang = "ru"; store.set("wisdom-lang", lang); render(); };
+document.getElementById("lang-en").onclick = () => { lang = "en"; store.set("wisdom-lang", lang); render(); };
+const panel = document.getElementById("panel"), menuBtn = document.getElementById("menu-btn");
+function setMenu(open) { panel.hidden = !open; menuBtn.setAttribute("aria-expanded", open); if (open) window.scrollTo({ top: 0 }); }
+menuBtn.onclick = () => setMenu(panel.hidden);
+document.getElementById("tab-today").onclick = () => { view = "today"; setMenu(false); render(); };
+document.getElementById("tab-favs").onclick = () => { view = "favs"; setMenu(false); render(); };
+document.getElementById("tab-all").onclick = () => { view = "all"; setMenu(false); render(); };
+document.getElementById("dice").onclick = () => {
+  const btn = document.getElementById("dice");
+  btn.classList.remove("rolling"); void btn.offsetWidth; btn.classList.add("rolling");
+  setMenu(false);
+  currentId = nextId(currentId);
+  render();
+  window.scrollTo({ top: 0 });
+};
+document.getElementById("filter-chips").addEventListener("click", e => {
+  const c = e.target.closest(".chip"); if (c) toggleTag(c.dataset.tag);
+});
+document.getElementById("size-down").onclick = () => { if (sizeIdx > 0) { sizeIdx--; store.set("wisdom-size", SIZES[sizeIdx]); applySize(); } };
+document.getElementById("size-up").onclick = () => { if (sizeIdx < SIZES.length - 1) { sizeIdx++; store.set("wisdom-size", SIZES[sizeIdx]); applySize(); } };
+document.getElementById("filter-pill").onclick = () => setFilter(new Set());
+document.getElementById("list").addEventListener("click", e => {
+  const rel = e.target.closest(".rel");
+  if (rel) { currentId = rel.dataset.rel; store.set("wisdom-current", currentId); view = "today"; render(); window.scrollTo({ top: 0 }); return; }
+  const tagBtn = e.target.closest(".tag"); if (tagBtn) { toggleTag(tagBtn.dataset.tag); return; }
+  const b = e.target.closest(".fav"); if (!b) return;
+  const id = b.dataset.id;
+  favs.has(id) ? favs.delete(id) : favs.add(id);
+  store.set("wisdom-favs", [...favs]);
+  render();
+});
+render();
+</script>
+</body>
+</html>
