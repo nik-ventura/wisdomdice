@@ -142,10 +142,18 @@ body.focus .card { border: 0; background: transparent; padding: 46px 0 0; gap: 1
 body.focus .card-main { gap: 16px; padding: 30px 26px 28px; border: 3px solid transparent; border-radius: 24px;
   background:
     linear-gradient(var(--card), var(--card)) padding-box,
-    conic-gradient(from var(--edge), var(--accent), var(--star) 14%, var(--line) 32%, var(--line) 50%, var(--accent) 64%, var(--star) 80%, var(--line) 92%, var(--accent)) border-box;
+    conic-gradient(from var(--edge), var(--ea, var(--accent)), var(--eb, var(--star)) 14%, var(--ec, var(--line)) 32%, var(--line) 50%, var(--ea, var(--accent)) 64%, var(--eb, var(--star)) 80%, var(--ec, var(--line)) 92%, var(--ea, var(--accent))) border-box;
   box-shadow: 0 1px 2px rgba(20, 30, 60, .04), 0 12px 32px rgba(20, 30, 60, .08);
   animation: edge-spin 8s linear infinite; }
 @keyframes edge-spin { to { --edge: 360deg; } }
+/* Border palettes, one picked at random for each new card */
+.card-main[data-edge="1"] { --ea: #ff7a59; --eb: #ffc24a; --ec: #ff4f8b; }  /* dawn */
+.card-main[data-edge="2"] { --ea: #2346d8; --eb: #22b8cf; --ec: #7b8cff; }  /* ocean */
+.card-main[data-edge="3"] { --ea: #1f9d6b; --eb: #a3d65c; --ec: #2bb3a3; }  /* forest */
+.card-main[data-edge="4"] { --ea: #6b3fd4; --eb: #d946ef; --ec: #f5b83d; }  /* royal */
+.card-main[data-edge="5"] { --ea: #e4572e; --eb: #f2a541; --ec: #b8336a; }  /* ember */
+.card-main[data-edge="6"] { --ea: #20c997; --eb: #4dabf7; --ec: #b197fc; }  /* aurora */
+.card-main[data-edge="7"] { --ea: #ff8fab; --eb: #ffd6a5; --ec: #9bf6ff; }  /* candy */
 @media (prefers-reduced-motion: reduce) { body.focus .card-main { animation: none; } }
 body.focus .card-refs { gap: 12px; padding: 0 8px; }
 body.focus .related { border-top: 0; padding-top: 0; }
@@ -371,6 +379,10 @@ function stepFav(d) {
   render(); window.scrollTo({ top: 0 });
 }
 
+// Палитра рамки: новая случайная для каждой новой карточки (0 = цвета темы)
+const EDGE_PALETTES = 8;
+const edgeFor = { id: null, n: 0 };
+
 function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 
 function cardHTML(item, label) {
@@ -415,6 +427,15 @@ function renderNow() {
   list.innerHTML = items.length
     ? items.map(w => cardHTML(w, view === "favs" ? `★ ${favIdx + 1} / ${favList().length}` : `${WISDOMS.indexOf(w) + 1} / ${WISDOMS.length}`)).join("")
     : `<p class="empty">${filter.size ? UI[lang].emptyFilter : view === "favs" ? UI[lang].emptyFavs : UI[lang].empty}</p>`;
+  if (view === "today" || view === "favs") {
+    const shown = items[0] && items[0].id;
+    if (shown && shown !== edgeFor.id) {
+      let n; do { n = Math.floor(Math.random() * EDGE_PALETTES); } while (n === edgeFor.n && EDGE_PALETTES > 1);
+      edgeFor.id = shown; edgeFor.n = n;
+    }
+    const main = list.querySelector(".card-main");
+    if (main) main.dataset.edge = String(edgeFor.n);
+  }
   renderFilter();
   applySize();
   if (typeof renderSync === "function") renderSync();
