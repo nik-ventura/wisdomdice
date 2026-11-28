@@ -136,7 +136,11 @@ body:not(.focus) .wrap { padding-top: 60px; }
 .sync-copy { flex: none; font-family: var(--display); font-size: 12px; font-weight: 500; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
 .sync-status { font-size: 12px; color: var(--muted); }
 .stats { font-size: 14px; color: var(--muted); }
-body.focus .card { border: 0; background: transparent; padding: 44px 6px 0; gap: 16px; }
+.card-main, .card-refs { display: flex; flex-direction: column; gap: 10px; }
+body.focus .card { border: 0; background: transparent; padding: 46px 0 0; gap: 18px; }
+body.focus .card-main { gap: 16px; padding: 22px 20px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 1px 2px rgba(20, 30, 60, .04), 0 12px 32px rgba(20, 30, 60, .08); }
+body.focus .card-refs { gap: 12px; padding: 0 8px; }
+body.focus .related { border-top: 0; padding-top: 0; }
 body.focus h2 { font-size: 26px; font-weight: 700; padding-right: 0; }
 body.focus .card-top { flex-direction: row; align-items: flex-start; gap: 12px; }
 body.focus .fav { position: static; margin-top: 0; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 20px; }
@@ -367,6 +371,7 @@ function cardHTML(item, label) {
   const on = favs.has(item.id);
   
   return `<article class="card">
+    <div class="card-main">
     <div class="card-top">
       <span class="num" title="${t.counter}">${label}</span>
       <h2>${esc(w.title)}</h2>
@@ -375,12 +380,15 @@ function cardHTML(item, label) {
     <p class="essence">${esc(w.essence)}</p>
     <p class="why">${esc(w.why)}</p>
     <p class="example"><b>${t.example}</b>${esc(w.example)}</p>
+    </div>
+    <div class="card-refs">
     ${(RELATED[item.id] || []).length ? `<div class="related"><b>${t.related}</b>${RELATED[item.id].slice(0, 3).map(rid => {
       const r = WISDOMS.find(x => x.id === rid);
       return r ? `<button class="rel" data-rel="${rid}">${esc(r[lang].title)} →</button>` : "";
     }).join("")}</div>` : ""}
     <div class="card-tags">${item.tags.map(tg => `<button class="tag" data-tag="${tg}" aria-pressed="${filter.has(tg)}">${TAGS[tg][lang]}</button>`).join("")}</div>
     <div class="src">${t.from} <a href="${s.url}">${esc(s.title)}</a>, ${esc(s.author)}</div>
+    </div>
   </article>`;
 }
 
