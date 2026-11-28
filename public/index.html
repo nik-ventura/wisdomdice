@@ -41,14 +41,33 @@
   --line: #2a3542; --accent: #8aa2ff; --accent-soft: #1f2a4a; --star: #f0b429;
   color-scheme: dark;
 }
+/* Theme chosen with the theme button (data-skin). Without it the page follows the system / host theme. */
+:root:root[data-skin="light"] {
+  --bg: #eef1f4; --card: #ffffff; --ink: #18212b; --muted: #5d6b7a;
+  --line: #d6dde4; --accent: #2346d8; --accent-soft: #e4e9fd; --star: #c98a00;
+  color-scheme: light;
+}
+:root:root[data-skin="dark"] {
+  --bg: #10151b; --card: #18202a; --ink: #e8edf2; --muted: #93a2b2;
+  --line: #2a3542; --accent: #8aa2ff; --accent-soft: #1f2a4a; --star: #f0b429;
+  color-scheme: dark;
+}
+:root:root[data-skin="paper"] {
+  --bg: #efe7d8; --card: #faf5ea; --ink: #2e261b; --muted: #7b6c57;
+  --line: #ddd0b9; --accent: #5b4630; --accent-soft: #ece1cd; --star: #b4791c;
+  color-scheme: light;
+}
+:root[data-skin="paper"] body { background-image: radial-gradient(rgba(91, 70, 48, .045) 1px, transparent 1px); background-size: 4px 4px; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; }
 .wrap { max-width: 640px; margin: 0 auto; padding: 12px 12px 40px; display: flex; flex-direction: column; gap: 14px; }
 .menu-btn { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 10px; z-index: 5; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--muted); display: grid; place-items: center; cursor: pointer; }
-.menu-btn svg { width: 20px; height: 20px; }
+.menu-btn svg, .theme-btn svg { width: 20px; height: 20px; }
+.theme-btn { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 58px; z-index: 5; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+.theme-btn:active { transform: scale(.94); }
 .menu-btn[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
-.panel { display: flex; flex-direction: column; gap: 10px; padding: 14px 58px 14px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.panel { display: flex; flex-direction: column; gap: 10px; padding: 14px 106px 14px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
 .panel[hidden] { display: none; }
 h1 { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.15; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
 .head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -118,7 +137,7 @@ body:not(.focus) .wrap { padding-top: 60px; }
 body.focus .card { border: 0; background: transparent; padding: 44px 6px 0; gap: 16px; }
 body.focus h2 { font-size: 26px; font-weight: 700; padding-right: 0; }
 body.focus .card-top { flex-direction: column; gap: 10px; }
-body.focus .fav { position: absolute; top: max(10px, env(safe-area-inset-top)); right: 58px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 20px; }
+body.focus .fav { position: absolute; top: max(-2px, calc(env(safe-area-inset-top) - 12px)); right: 94px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 20px; }
 body.focus .essence { font-size: 20px; line-height: 1.4; }
 body.focus .why { font-size: 18px; line-height: 1.6; }
 body.focus .example { font-size: 17px; padding: 14px 16px; }
@@ -151,6 +170,7 @@ body.focus .example { font-size: 17px; padding: 14px 16px; }
 </head>
 <body>
 <div class="wrap">
+  <button class="theme-btn" id="theme-btn" aria-label="Тема"></button>
   <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="panel" aria-label="Меню / Menu">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
@@ -214,7 +234,7 @@ body.focus .example { font-size: 17px; padding: 14px 16px; }
 const UI = {
   ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи",
         favOn: "Убрать из избранного", favOff: "В избранное", emptyFavs: "Пока пусто. Нажми ★ на карточке, чтобы сохранить мудрость сюда.", empty: "Коллекция пуста.",
-        title: "Мудрости дня", locale: "ru-RU",
+        title: "Мудрости дня", locale: "ru-RU", themeNames: { light: "светлая", dark: "тёмная", paper: "бумага" }, themeLabel: "Тема",
         syncLabel: "Моё избранное на всех устройствах",
         syncOff: "Синхронизация работает на wisdomdice.com. Здесь избранное хранится только на этом устройстве.",
         syncNoKey: "Отметь ★ первую мудрость, и здесь появится твоя личная ссылка. С ней избранное откроется на любом устройстве.",
@@ -223,7 +243,7 @@ const UI = {
         stats: (w, s, f) => `В коллекции ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
   en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From",
         favOn: "Remove from favorites", favOff: "Add to favorites", emptyFavs: "Nothing here yet. Tap ★ on a card to save it here.", empty: "The collection is empty.",
-        title: "Daily wisdoms", locale: "en-GB",
+        title: "Daily wisdoms", locale: "en-GB", themeNames: { light: "light", dark: "dark", paper: "paper" }, themeLabel: "Theme",
         syncLabel: "My favorites on every device",
         syncOff: "Sync works on wisdomdice.com. Here, favorites are kept on this device only.",
         syncNoKey: "Star your first wisdom and your personal link appears here. With it, your favorites open on any device.",
@@ -377,6 +397,7 @@ function renderNow() {
   renderFilter();
   applySize();
   if (typeof renderSync === "function") renderSync();
+  if (typeof applyTheme === "function") applyTheme();
 
   const dockOn = view === "today" || view === "favs";
   document.getElementById("dock").hidden = !dockOn;
@@ -484,6 +505,32 @@ document.getElementById("list").addEventListener("click", e => {
   saveFavs();
   render();
 });
+// ===== Тема: светлая → тёмная → бумага =====
+const THEMES = ["light", "dark", "paper"];
+const THEME_ICONS = {
+  light: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  dark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  paper: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5M9 12h6M9 15.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+let skin = THEMES.includes(store.get("wisdom-skin", "")) ? store.get("wisdom-skin", "") : "";
+const systemDark = () => window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+const effectiveTheme = () => skin || (document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && systemDark()) ? "dark" : "light");
+function applyTheme() {
+  if (skin) document.documentElement.dataset.skin = skin; else delete document.documentElement.dataset.skin;
+  const cur = effectiveTheme(), t = UI[lang], btn = document.getElementById("theme-btn");
+  btn.innerHTML = THEME_ICONS[cur];
+  btn.setAttribute("aria-label", `${t.themeLabel}: ${t.themeNames[cur]}`);
+  btn.title = `${t.themeLabel}: ${t.themeNames[cur]}`;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#2346d8");
+}
+document.getElementById("theme-btn").onclick = () => {
+  skin = THEMES[(THEMES.indexOf(effectiveTheme()) + 1) % THEMES.length];
+  store.set("wisdom-skin", skin);
+  applyTheme();
+};
+if (window.matchMedia) { try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme); } catch (e) {} }
+
 // ===== Синхронизация избранного по личной ссылке =====
 // Ключ создаётся на устройстве при первой ★. Ссылка wisdomdice.com/#k-<ключ> переносит избранное на другое устройство.
 // Побеждает последнее изменение (по времени), поэтому удаление на одном устройстве не возвращается с другого.
