@@ -939,12 +939,15 @@ function sparkCanvas() {
 }
 function spawnSpark() {
   if (document.hidden || reduceMotion() || Date.now() < sparks.quietUntil) return;
-  const dice = document.getElementById("dice");
+  // искры поднимаются от яркой кнопки: кубик, а в избранном — звезда
+  const dice = document.getElementById(view === "favs" ? "fav-dock" : "dice");
   const r = dice.getBoundingClientRect();
   if (!r.width || document.getElementById("dock").hidden) return;
   sparkCanvas();
-  const css = getComputedStyle(document.documentElement);
-  const colors = [css.getPropertyValue("--accent").trim(), css.getPropertyValue("--star").trim(), css.getPropertyValue("--star").trim()];
+  // те же цвета, что у градиента кнопки (палитра текущей карточки)
+  const css = getComputedStyle(document.documentElement), dock = getComputedStyle(document.getElementById("dock"));
+  const pick = (v, fb) => dock.getPropertyValue(v).trim() || css.getPropertyValue(fb).trim();
+  const colors = [pick("--da", "--accent"), pick("--db", "--star"), pick("--dc", "--accent")];
   sparks.parts.push({
     x: r.left + r.width * (0.2 + Math.random() * 0.6), y: r.top + r.height * 0.25,
     vx: (Math.random() - 0.5) * 0.25, vy: -(0.35 + Math.random() * 0.45),
