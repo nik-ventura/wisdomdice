@@ -60,6 +60,12 @@ const SOURCES = {
     author: "Utsuk Agarwal",
     url: "https://medium.com/write-a-catalyst/7-proven-habits-of-the-happiest-people-that-you-can-start-today-25378d260e35",
     added: "2026-11-28"
+  },
+  surrender: {
+    title: "When I Surrendered These Things to the Universe, Everything Fell Into Place",
+    author: "Katarzyna Portka",
+    url: "https://medium.com/change-your-mind/when-i-surrendered-these-things-to-the-universe-everything-fell-into-place-d774aa8a4f82",
+    added: "2026-11-28"
   }
 };
 
@@ -1746,6 +1752,74 @@ const WISDOMS = [
       example: "Five minutes of morning coffee with no phone or news, a sunset walk, or a Sunday call with your mom.",
       exampleTeen: "Your favorite song at full volume before school, ten minutes of drawing in the evening, or walking the dog without earbuds."
     }
+  },
+  {
+    id: "surrender-1", source: "surrender", tags: ["mindset", "spirit", "growth"],
+    ru: {
+      title: "Не нужно знать весь путь",
+      essence: "Двигайся без гарантий: иди туда, что даёт силы, и отступай от того, что их забирает.",
+      why: "Ожидание полной ясности часто превращается в стояние на месте: гарантий, что всё получится, не бывает. Многие развилки становятся понятны только задним числом. Поэтому вместо идеального плана можно сделать следующий шаг и прислушиваться, что заряжает, а что выматывает, даже если на бумаге оно выглядит «умно».",
+      example: "Не знаешь, куда приведёт новый проект? Не жди готового плана на год: сделай первый маленький шаг и посмотри, хочется ли продолжать.",
+      exampleTeen: "Не уверен, твоё ли это — робототехника или театр? Не надо решать навсегда: сходи на пару занятий и заметь, после чего хочется ещё."
+    },
+    en: {
+      title: "You don't need the whole map",
+      essence: "Move without guarantees: go toward what energizes you and step back from what drains you.",
+      why: "Waiting for full clarity often turns into standing still: there's never a guarantee it will all work out. Many crossroads only make sense in hindsight. So instead of a perfect plan, take the next step and notice what gives you energy and what wears you out, even if it looks 'smart' on paper.",
+      example: "Not sure where a new project will lead? Don't wait for a year-long plan: take one small step and see whether you want to keep going.",
+      exampleTeen: "Not sure if robotics or drama is your thing? You don't have to decide forever: go to a couple of sessions and notice which one makes you want more."
+    }
+  },
+  {
+    id: "surrender-2", source: "surrender", tags: ["self-worth", "relationships", "growth"],
+    ru: {
+      title: "Быть настоящим, а не идеальным",
+      essence: "Погоня за идеальной версией себя может стать формой самоотвержения.",
+      why: "Образ себя «всегда спокойного, продуктивного и собранного» превращает жизнь в бесконечный кастинг: ты не живёшь, а прослушиваешься. Когда перестаёшь играть роль и разрешаешь себе неидеальные дни и честные эмоции, люди обычно становятся ближе, а не дальше. Связь строится на настоящем, а не на витрине.",
+      example: "Вместо «у меня всё под контролем» скажи коллеге или партнёру честно: «эта неделя тяжёлая, я не успеваю». Часто именно после этого приходит помощь.",
+      exampleTeen: "Не обязательно выкладывать только удачные фото и делать вид, что всё классно. Друзья сближаются, когда можно сказать: «Сегодня плохой день»."
+    },
+    en: {
+      title: "Be real, not ideal",
+      essence: "Chasing the ideal version of yourself can become a form of self-rejection.",
+      why: "An image of yourself as 'always calm, productive and in control' turns life into an endless audition: you're performing instead of living. When you stop playing a role and allow yourself imperfect days and honest emotions, people usually come closer, not further away. Connection is built on what's real, not on a shop window.",
+      example: "Instead of 'I've got it all under control', tell a colleague or your partner honestly: 'this week is hard, I'm falling behind.' Help often comes right after that.",
+      exampleTeen: "You don't have to post only your best photos and pretend everything's great. Friends get closer when you can say: 'Today's a bad day.'"
+    }
+  },
+  {
+    id: "surrender-3", source: "surrender", tags: ["self-worth", "mindset", "emotions"],
+    ru: {
+      title: "Не нужно страдать, чтобы заслужить хорошее",
+      essence: "Хорошее не обязано доставаться через боль: перестань романтизировать борьбу.",
+      why: "Многие верят, что право на радость надо выстрадать, и потому не доверяют тому, что даётся легко. Из-за этого мы усложняем простое, отказываемся от помощи и чувствуем вину за отдых. Усилия важны, но страдание само по себе не делает тебя достойнее — иногда хорошее можно просто принять.",
+      example: "Проект пошёл легко, и клиент доволен? Не ищи подвох и не придумывай лишней работы «для честности» — порадуйся и возьми выходной.",
+      exampleTeen: "Контрольная далась легко — это не значит, что ты «недостаточно старался». Порадуйся результату, а не ругай себя за то, что не мучился."
+    },
+    en: {
+      title: "You don't have to suffer to deserve good things",
+      essence: "Good things don't have to come through pain: stop glamorizing struggle.",
+      why: "Many of us believe joy has to be earned through suffering, so we distrust anything that comes easily. That makes us complicate simple things, turn down help and feel guilty about resting. Effort matters, but suffering by itself doesn't make you more deserving — sometimes you can simply accept what's good.",
+      example: "A project went smoothly and the client is happy? Don't hunt for a catch or invent extra work 'to be fair' — enjoy it and take the day off.",
+      exampleTeen: "A test felt easy? That doesn't mean you 'didn't try hard enough'. Enjoy the result instead of scolding yourself for not struggling."
+    }
+  },
+  {
+    id: "surrender-4", source: "surrender", tags: ["relationships", "love", "emotions"],
+    ru: {
+      title: "Не обязательно тащить всё одному",
+      essence: "Те, кто тебя любит, хотят помогать. Позволь им.",
+      why: "Гордость за то, что «мне никто не нужен», часто прикрывает страх, стыд и одиночество. Справляться самому — сила, но только до тех пор, пока это выбор, а не единственный вариант. Поддержка — такое же богатство, как деньги или успех, и принимать её тоже надо учиться.",
+      example: "Завал на работе и дома? Попроси друга забрать ребёнка или коллегу взять часть задачи — и не извиняйся за это три раза.",
+      exampleTeen: "Застрял с темой по математике или чем-то расстроен? Скажи родителям, другу или тренеру — им важно быть рядом, а не узнать обо всём потом."
+    },
+    en: {
+      title: "You don't have to carry it all alone",
+      essence: "The people who love you want to help. Let them.",
+      why: "Pride in 'never needing anyone' often hides fear, shame and loneliness. Handling things yourself is a strength, but only while it's a choice and not your only option. Support is as much a form of abundance as money or success, and accepting it is a skill too.",
+      example: "Swamped at work and at home? Ask a friend to pick up your kid or a colleague to take part of a task — and don't apologize three times.",
+      exampleTeen: "Stuck on a math topic or upset about something? Tell a parent, a friend or a coach — they want to be there, not find out later."
+    }
   }
 ];
 
@@ -1799,7 +1873,11 @@ const RELATED_PAIRS = [
   ["happy7-2", "psy-10"], ["happy7-2", "hill-6"], ["happy7-3", "cheatcodes-10"],
   ["happy7-3", "psy-7"], ["happy7-4", "gita-1"], ["happy7-4", "psy-12"],
   ["happy7-4", "unfair-6"], ["happy7-5", "excitement-4"], ["happy7-5", "excitement-7"],
-  ["happy7-6", "rules20-1"], ["happy7-6", "excitement-8"]
+  ["happy7-6", "rules20-1"], ["happy7-6", "excitement-8"],
+  ["surrender-1", "nietzsche-2"], ["surrender-1", "gita-1"], ["surrender-1", "happy7-2"],
+  ["surrender-2", "psy-20"], ["surrender-2", "unfair-1"], ["surrender-2", "psy-9"],
+  ["surrender-3", "psy-7"], ["surrender-3", "psy-16"], ["surrender-4", "psy-6"],
+  ["surrender-4", "hill-6"], ["surrender-4", "excitement-7"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });
