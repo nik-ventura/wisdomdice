@@ -1,5 +1,7 @@
 # Мудрости дня — working agreement
 
+Live site: https://wisdomdice.com/ (Cloudflare Worker `wisdomdice`, auto-deploys on push to `main`).
+
 Nik sends article links (often Medium, he has a subscription); Claude turns them into wisdoms and ships them.
 
 ## Adding an article

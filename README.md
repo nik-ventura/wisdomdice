@@ -2,6 +2,8 @@
 
 A personal collection of wisdoms from articles Nik reads. One wisdom at a time, with the essence, an explanation and a real-life example, in Russian (default) and English. A big dice button gives a random one without repeats until every wisdom has come up.
 
+Live: **https://wisdomdice.com/** (also https://wisdomdice.nikolay-lebedev.workers.dev/).
+
 Plain HTML and JavaScript, no framework, no build step. Hosted as a static site on a Cloudflare Worker.
 
 ## Features
