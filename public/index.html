@@ -251,9 +251,59 @@ if (!pool().some(w => w.id === currentId)) currentId = nextId(null);
 // Избранное в порядке добавления (с учётом фильтра тем) и позиция в нём.
 let favIdx = 0;
 const favList = () => [...favs].map(id => WISDOMS.find(w => w.id === id)).filter(w => w && matches(w));
+// ===== Анимации =====
+const reduceMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const DOCK_IDS = ["dice", "fav-dock", "fav-prev", "fav-next"];
+let slideDir = 0;
+function dockRects() {
+  const out = {};
+  for (const id of DOCK_IDS) {
+    const el = document.getElementById(id), r = el.getBoundingClientRect();
+    out[id] = r.width ? r : null;
+  }
+  return out;
+}
+// FLIP: кнопки плавно перетекают со старого места и размера на новые.
+function animateDock(before) {
+  for (const id of DOCK_IDS) {
+    const el = document.getElementById(id), r = el.getBoundingClientRect();
+    if (!r.width) continue;
+    const a = before[id];
+    const end = getComputedStyle(el).transform;
+    const base = end === "none" ? "" : end;
+    if (!a) {
+      el.animate([{ opacity: 0, transform: `${base} scale(.4)` }, { opacity: 1, transform: base || "none" }],
+        { duration: 320, easing: "cubic-bezier(.2,.9,.3,1.2)" });
+      continue;
+    }
+    const dx = (a.left + a.width / 2) - (r.left + r.width / 2);
+    const dy = (a.top + a.height / 2) - (r.top + r.height / 2);
+    const sc = a.width / r.width;
+    if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5 && Math.abs(sc - 1) < 0.01) continue;
+    el.animate([{ transform: `translate(${dx}px, ${dy}px) ${base} scale(${sc})` }, { transform: base || "none" }],
+      { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" });
+  }
+}
+function slideCard(d) {
+  const card = document.querySelector(".card");
+  if (!card) return;
+  card.animate([{ opacity: 0, transform: `translateX(${d * 48}px)` }, { opacity: 1, transform: "none" }],
+    { duration: 280, easing: "cubic-bezier(.2,.8,.2,1)" });
+}
+function render() {
+  const motion = !reduceMotion() && typeof Element.prototype.animate === "function";
+  const before = motion ? dockRects() : null;
+  const dir = slideDir; slideDir = 0;
+  renderNow();
+  if (!motion) return;
+  animateDock(before);
+  if (dir) slideCard(dir);
+}
+
 function stepFav(d) {
   const n = favList().length; if (n < 2) return;
   favIdx = (favIdx + d + n) % n;
+  slideDir = d;
   render(); window.scrollTo({ top: 0 });
 }
 
@@ -282,13 +332,13 @@ function cardHTML(item, label) {
   </article>`;
 }
 
-function render() {
+function renderNow() {
   const list = document.getElementById("list");
   let items;
   if (view === "today") items = currentId ? [WISDOMS.find(w => w.id === currentId)] : [];
   else if (view === "favs") {
     const list = favList();
-    if (!list.length) { view = "today"; return render(); }
+    if (!list.length) { view = "today"; return renderNow(); }
     favIdx = Math.min(Math.max(favIdx, 0), list.length - 1);
     items = [list[favIdx]];
   }
