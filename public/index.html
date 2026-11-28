@@ -229,6 +229,8 @@ body.focus .banner { display: block; position: relative; height: 128px; border-r
 .banner-tab::before { left: -22px; bottom: 0; }
 .banner-tab::after { right: 0; top: -22px; }
 .banner-tab small { font-family: var(--body); font-size: 14px; }
+.tab-words { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
+.tab-words em { font-style: normal; font-family: var(--display); font-size: 11px; font-weight: 500; letter-spacing: .02em; color: var(--muted); opacity: .8; font-variant-numeric: tabular-nums; }
 .banner-tab b { font-family: var(--display); font-size: 30px; font-weight: 700; line-height: 1; color: var(--muted); font-variant-numeric: tabular-nums; }
 body.focus .card-top .num { display: none; }
 @media (prefers-reduced-motion: reduce) { body.focus .banner { animation: none; } }
@@ -381,7 +383,7 @@ body.focus .ad-banner { background-image: repeating-linear-gradient(-45deg, rgba
 const UI = {
   ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи",
         favOn: "Убрать из избранного", favOff: "В избранное", emptyFavs: "Пока пусто. Нажми ★ на карточке, чтобы сохранить мудрость сюда.", empty: "Коллекция пуста.",
-        title: "Мудрости дня", locale: "ru-RU",
+        title: "Мудрости дня", locale: "ru-RU", ofTotal: "всего",
         adChip: "Реклама", adWord: "реклама", adSlot: "Здесь будет рекламное объявление", adDemo: "Демо: настоящей рекламы пока нет",
         adRemove: "Убрать рекламу навсегда — $3", adRemoveShort: "Убрать за $3", adSkip: "Нажми на карточку, чтобы продолжить",
         coTitle: "Мудрости без рекламы", coPoints: ["Больше никакой рекламы между карточками", "Один платёж, без подписки", "Поддерживает проект и новые статьи"],
@@ -395,7 +397,7 @@ const UI = {
         stats: (w, s, f) => `В коллекции ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
   en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From",
         favOn: "Remove from favorites", favOff: "Add to favorites", emptyFavs: "Nothing here yet. Tap ★ on a card to save it here.", empty: "The collection is empty.",
-        title: "Daily wisdoms", locale: "en-GB",
+        title: "Daily wisdoms", locale: "en-GB", ofTotal: "of",
         adChip: "Ad", adWord: "ad", adSlot: "An ad will appear here", adDemo: "Demo: no real ads yet",
         adRemove: "Remove ads forever — $3", adRemoveShort: "Remove for $3", adSkip: "Tap the card to continue",
         coTitle: "Wisdoms without ads", coPoints: ["No more ads between cards", "One payment, no subscription", "Supports the project and new articles"],
@@ -591,6 +593,8 @@ const edgeFor = { id: null, n: 0 };
 
 // Номер для «язычка» на картинке: "29 / 61" → 29, "★ 2 / 5" → 2
 const tabNum = label => String(parseInt(label.replace(/^\D+/, ""), 10)).padStart(2, "0");
+// Всего: "29 / 61" → 61, "★ 2 / 5" → 5
+const tabTotal = label => label.split("/")[1].trim();
 const tabLabel = label => label.startsWith("★") ? UI[lang].favs.toLowerCase() : UI[lang].wisdomWord;
 
 function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
@@ -653,7 +657,7 @@ function cardHTML(item, label) {
     <div class="card-main">
     <div class="banner" aria-hidden="true">
       <span class="banner-chip">${esc(TAGS[item.tags[0]][lang])}</span>
-      <span class="banner-tab"><small>${tabLabel(label)}</small><b>${tabNum(label)}</b></span>
+      <span class="banner-tab"><span class="tab-words"><em>${UI[lang].ofTotal} ${tabTotal(label)}</em><small>${tabLabel(label)}</small></span><b>${tabNum(label)}</b></span>
     </div>
     <div class="card-body">
     <div class="card-top">
