@@ -284,7 +284,11 @@ body.focus .ad-banner .bfx { display: none; }
 @media (prefers-reduced-motion: no-preference) { .checkout:not([hidden]) .co-sheet { animation: sheet-up .3s cubic-bezier(.2,.8,.2,1); } @keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } } }
 .ads-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 .ads-status { font-size: 13px; color: var(--muted); }
-.new-chip { background: #fff; color: var(--ea, var(--accent)); text-shadow: none; font-weight: 700; }
+.new-chip { border: 0; cursor: pointer; background: #fff; color: var(--ea, var(--accent)); text-shadow: none; font-weight: 700; transition: transform .15s; }
+.new-chip.quiet { background: rgba(255, 255, 255, .24); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .15); }
+.new-chip:active { transform: scale(.94); }
+@media (prefers-reduced-motion: no-preference) { .new-chip:not(.quiet)[aria-pressed="false"] { animation: new-pulse 2.6s ease-in-out infinite; }
+  @keyframes new-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .55); } 50% { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0); } } }
 .new-badge { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: #fff; font-family: var(--display); font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 body.focus .new-badge { display: none; }
 .chip-new { border-color: var(--accent); color: var(--accent); font-weight: 600; }
@@ -709,6 +713,16 @@ function aiPrompt(w) {
     "Help me apply this to my own life. First ask me 2–3 short questions about my situation, then suggest one practical step for this week and how I'll know it's working.";
 }
 
+// Промо «Новое» прямо на карточке: тап включает фильтр «только новое», повторный тап — снимает.
+// На новой мудрости — яркий чип «✦ Новое · N», на старой — тихий «✦ N новых», пока новинки есть.
+function newChipHTML(item) {
+  const n = WISDOMS.filter(isNew).length;
+  if (!n) return "";
+  const t = UI[lang], on = filter.has("new"), fresh = isNew(item);
+  const text = on ? `✦ ${t.newBadge} ×` : fresh ? `✦ ${t.newBadge} · ${n}` : lang === "ru" ? `✦ ${n} ${plural(n, "новая", "новые", "новых")}` : `✦ ${n} new`;
+  return `<button class="banner-chip new-chip${fresh || on ? "" : " quiet"}" data-new aria-pressed="${on}" aria-label="${on ? t.clear : t.newTag + ": " + n}">${text}</button>`;
+}
+
 function cardHTML(item, label) {
   const s = SOURCES[item.source];
   const w = item[lang], t = UI[lang];
@@ -717,9 +731,9 @@ function cardHTML(item, label) {
   return `<article class="card">
     <div class="stack">
     <div class="card-main">
-    <div class="banner" aria-hidden="true">
-      <span class="bfx"><i></i></span>
-      <span class="banner-chips"><span class="banner-chip">${esc(TAGS[item.tags[0]][lang])}</span>${isNew(item) ? `<span class="banner-chip new-chip">${t.newBadge}</span>` : ""}</span>
+    <div class="banner">
+      <span class="bfx" aria-hidden="true"><i></i></span>
+      <span class="banner-chips"><span class="banner-chip" aria-hidden="true">${esc(TAGS[item.tags[0]][lang])}</span>${newChipHTML(item)}</span>
       <span class="banner-tab"><span class="tab-words"><em>${UI[lang].ofTotal} ${tabTotal(label)}</em><small>${tabLabel(label)}</small></span><b>${tabNum(label)}</b></span>
     </div>
     <div class="card-body">
@@ -964,6 +978,7 @@ document.getElementById("list").addEventListener("click", e => {
   const rel = e.target.closest(".rel");
   if (rel) { currentId = rel.dataset.rel; store.set("wisdom-current", currentId); view = "today"; render(); window.scrollTo({ top: 0 }); return; }
   const tagBtn = e.target.closest(".tag"); if (tagBtn) { toggleTag(tagBtn.dataset.tag); return; }
+  if (e.target.closest("[data-new]")) { toggleTag("new"); hideHint(); return; }
   const b = e.target.closest(".fav");
   if (!b) {
     // тап по самой карточке — следующая мудрость (но не по ссылкам/кнопкам и не при выделении текста)
