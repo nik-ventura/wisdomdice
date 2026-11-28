@@ -222,16 +222,29 @@ body.focus .card-top { flex-direction: row; align-items: flex-start; gap: 12px; 
 body.focus .card-body { gap: 16px; padding: 22px 16px 0; }
 /* Banner image with a cut-out tab. Later: set --banner-image per theme, e.g.
    :root[data-skin="paper"] .banner { --banner-image: url(banner-paper.jpg); } */
+/* Mesh gradient: four soft color blobs in the card's palette drifting around */
+@property --m1x { syntax: "<percentage>"; inherits: false; initial-value: 15%; }
+@property --m1y { syntax: "<percentage>"; inherits: false; initial-value: 20%; }
+@property --m2x { syntax: "<percentage>"; inherits: false; initial-value: 85%; }
+@property --m2y { syntax: "<percentage>"; inherits: false; initial-value: 25%; }
+@property --m3x { syntax: "<percentage>"; inherits: false; initial-value: 30%; }
+@property --m3y { syntax: "<percentage>"; inherits: false; initial-value: 90%; }
+@property --m4x { syntax: "<percentage>"; inherits: false; initial-value: 75%; }
+@property --m4y { syntax: "<percentage>"; inherits: false; initial-value: 80%; }
 body.focus .banner { display: block; position: relative; height: 128px; border-radius: 16px 16px 0 16px;
   background-color: var(--ea, var(--accent));
   background-image: var(--banner-image,
-    radial-gradient(120% 90% at 85% 10%, var(--eb, var(--star)) 0%, transparent 55%),
-    radial-gradient(90% 120% at 10% 100%, var(--ec, var(--accent)) 0%, transparent 60%),
-    repeating-linear-gradient(-28deg, rgba(255, 255, 255, .14) 0 10px, rgba(255, 255, 255, 0) 10px 26px, rgba(0, 0, 0, .06) 26px 34px, rgba(255, 255, 255, 0) 34px 52px),
-    linear-gradient(135deg, var(--ea, var(--accent)), var(--eb, var(--star))));
-  background-size: cover, 160% 160%, 160% 160%, 220% 220%, cover;
-  animation: banner-drift 14s ease-in-out infinite alternate; }
-@keyframes banner-drift { from { background-position: center, 0% 0%, 100% 100%, 0% 50%, center; } to { background-position: center, 100% 40%, 0% 60%, 100% 50%, center; } }
+    radial-gradient(at var(--m1x) var(--m1y), var(--eb, var(--star)) 0, transparent 55%),
+    radial-gradient(at var(--m2x) var(--m2y), var(--ec, var(--accent)) 0, transparent 55%),
+    radial-gradient(at var(--m3x) var(--m3y), var(--eb, var(--star)) 0, transparent 50%),
+    radial-gradient(at var(--m4x) var(--m4y), rgba(255, 255, 255, .45) 0, transparent 40%));
+  animation: mesh-move 16s ease-in-out infinite; }
+@keyframes mesh-move {
+  0%, 100% { --m1x: 15%; --m1y: 20%; --m2x: 85%; --m2y: 25%; --m3x: 30%; --m3y: 90%; --m4x: 75%; --m4y: 80%; }
+  25% { --m1x: 45%; --m1y: 70%; --m2x: 70%; --m2y: 10%; --m3x: 10%; --m3y: 40%; --m4x: 90%; --m4y: 55%; }
+  50% { --m1x: 80%; --m1y: 40%; --m2x: 25%; --m2y: 15%; --m3x: 55%; --m3y: 85%; --m4x: 35%; --m4y: 30%; }
+  75% { --m1x: 35%; --m1y: 10%; --m2x: 90%; --m2y: 75%; --m3x: 15%; --m3y: 60%; --m4x: 60%; --m4y: 95%; }
+}
 .banner-chips { position: absolute; left: 14px; top: 14px; display: flex; gap: 6px; flex-wrap: wrap; }
 .banner-chip { position: relative; padding: 6px 12px; border-radius: 10px; background: rgba(255, 255, 255, .24); color: #fff;
   font-family: var(--display); font-size: 12px; font-weight: 500; letter-spacing: .01em; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); text-shadow: 0 1px 2px rgba(0, 0, 0, .15); }
