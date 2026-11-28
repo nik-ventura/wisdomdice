@@ -22,6 +22,7 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
 - Run `node tests/check.mjs`, then follow the Loop above. Tell Nik how many wisdoms were added and the new total.
 
 ## Notes
+- Monetization and launch steps live in `GO-LIVE.md` (learning project: ads + $3 ad-free). Tick items there as they get done.
 - Favorites sync across devices through the personal link (`worker/index.js`, see README). Language, text size, filter and the dice "bag" stay per device. No accounts.
 - The Claude preview has no API, so sync is off there (the menu says so); test sync with `npx wrangler dev`.
 - If `worker/` or `wrangler.jsonc` changed, run the Worker locally and check `/api/health` and `/api/favs/:key` before shipping.
