@@ -63,11 +63,13 @@ html, body { margin: 0; }
 body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; }
 .wrap { max-width: 640px; margin: 0 auto; padding: 12px 12px 40px; display: flex; flex-direction: column; gap: 14px; }
 .menu-btn { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 10px; z-index: 5; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--muted); display: grid; place-items: center; cursor: pointer; }
-.menu-btn svg, .theme-btn svg { width: 20px; height: 20px; }
-.theme-btn { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 58px; z-index: 5; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--muted); display: grid; place-items: center; cursor: pointer; }
-.theme-btn:active { transform: scale(.94); }
+.menu-btn svg { width: 20px; height: 20px; }
+.theme-btn { position: absolute; right: calc(100% + 18px); top: 50%; transform: translateY(-50%); width: 52px; height: 52px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 18px rgba(20, 30, 60, .18); }
+.theme-btn svg { width: 24px; height: 24px; }
+.theme-btn:active { transform: translateY(-50%) scale(.94); }
+body.favmode .theme-btn { right: calc(100% + 14px); }
 .menu-btn[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
-.panel { display: flex; flex-direction: column; gap: 10px; padding: 14px 106px 14px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.panel { display: flex; flex-direction: column; gap: 10px; padding: 14px 58px 14px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
 .panel[hidden] { display: none; }
 h1 { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.15; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
 .head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -139,7 +141,7 @@ body.focus h2 { font-size: 26px; font-weight: 700; padding-right: 0; }
 body.focus .card-top { flex-direction: row; align-items: flex-start; gap: 12px; }
 body.focus .fav { position: static; margin-top: 0; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 20px; }
 body.focus .num { position: absolute; top: max(-2px, calc(env(safe-area-inset-top) - 12px)); left: 0; height: 40px; margin: 0; padding: 0 14px; display: flex; align-items: center; border-radius: 999px; font-size: 13px; }
-body.focus .filter-pill { left: 104px; max-width: calc(100% - 210px); }
+body.focus .filter-pill { left: 104px; max-width: calc(100% - 160px); }
 body.focus .essence { font-size: 20px; line-height: 1.4; }
 body.focus .why { font-size: 18px; line-height: 1.6; }
 body.focus .example { font-size: 17px; padding: 14px 16px; }
@@ -157,7 +159,7 @@ body.focus .example { font-size: 17px; padding: 14px 16px; }
 .chip span { color: var(--muted); font-variant-numeric: tabular-nums; }
 .chip[aria-pressed="true"], .tag[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .tag { font-size: 13px; padding: 3px 10px; color: var(--muted); }
-.filter-pill { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 12px; z-index: 5; max-width: calc(100% - 170px); height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-family: var(--body); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.filter-pill { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 12px; z-index: 5; max-width: calc(100% - 120px); height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-family: var(--body); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 .filter-pill[hidden] { display: none; }
 .related { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 10px; border-top: 1px solid var(--line); }
 .related b { font-family: var(--display); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -172,7 +174,6 @@ body.focus .example { font-size: 17px; padding: 14px 16px; }
 </head>
 <body>
 <div class="wrap">
-  <button class="theme-btn" id="theme-btn" aria-label="Тема"></button>
   <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="panel" aria-label="Меню / Menu">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
@@ -219,6 +220,7 @@ body.focus .example { font-size: 17px; padding: 14px 16px; }
   <section class="list" id="list" aria-live="polite"></section>
 
   <div class="dock" id="dock">
+  <button class="theme-btn" id="theme-btn" aria-label="Тема"></button>
   <button class="nav-btn" id="fav-prev" aria-label="Предыдущая в избранном"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <button class="dice" id="dice" aria-label="Случайная мудрость">
     <svg class="die" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12.5" cy="12.5" r="3" fill="currentColor"/><circle cx="27.5" cy="12.5" r="3" fill="currentColor"/><circle cx="20" cy="20" r="3" fill="currentColor"/><circle cx="12.5" cy="27.5" r="3" fill="currentColor"/><circle cx="27.5" cy="27.5" r="3" fill="currentColor"/></svg>
@@ -302,7 +304,7 @@ let favIdx = 0;
 const favList = () => [...favs].map(id => WISDOMS.find(w => w.id === id)).filter(w => w && matches(w));
 // ===== Анимации =====
 const reduceMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-const DOCK_IDS = ["dice", "fav-dock", "fav-prev", "fav-next"];
+const DOCK_IDS = ["theme-btn", "dice", "fav-dock", "fav-prev", "fav-next"];
 let slideDir = 0;
 function dockRects() {
   const out = {};
@@ -401,7 +403,7 @@ function renderNow() {
   if (typeof renderSync === "function") renderSync();
   if (typeof applyTheme === "function") applyTheme();
 
-  const dockOn = view === "today" || view === "favs";
+  const dockOn = true;
   document.getElementById("dock").hidden = !dockOn;
   document.body.classList.toggle("has-dice", dockOn);
   const favDock = document.getElementById("fav-dock");
