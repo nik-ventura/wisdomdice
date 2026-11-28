@@ -453,19 +453,29 @@ function shuffleDeck(oldMain, newMain, dir) {
   oldMain.classList.add("leaving");
   oldMain.setAttribute("aria-hidden", "true");
   stack.appendChild(oldMain);
-  const tilt = dir < 0 ? 3 : -3;
-  const t = 620;
-  oldMain.animate([
-    { transform: "none", opacity: 1, zIndex: 3 },
-    { transform: `translateY(-16%) rotate(${tilt}deg) scale(.98)`, opacity: 1, zIndex: 3, offset: .38 },
-    { transform: `translateY(-6%) rotate(${tilt / 2}deg) scale(.94)`, opacity: .9, zIndex: 0, offset: .55 },
-    { transform: "translateY(24px) scale(.9)", opacity: 0, zIndex: 0 }
-  ], { duration: t, easing: "cubic-bezier(.3,.7,.2,1)" }).finished.then(() => oldMain.remove(), () => oldMain.remove());
-  newMain.animate([
-    { transform: "translateY(22px) scale(.91)", opacity: .55, zIndex: 1 },
-    { transform: "translateY(11px) scale(.955)", opacity: .8, zIndex: 1, offset: .45 },
-    { transform: "none", opacity: 1, zIndex: 2 }
-  ], { duration: t, easing: "cubic-bezier(.25,.8,.25,1)" });
+  const done = () => oldMain.remove();
+  if (dir >= 0) {
+    // вперёд: верхняя карта улетает влево и тает, новая выезжает из колоды и приближается
+    oldMain.animate([
+      { transform: "none", opacity: 1, zIndex: 3 },
+      { transform: "translateX(-115%) rotate(-9deg)", opacity: 0, zIndex: 3 }
+    ], { duration: 420, easing: "cubic-bezier(.4,0,.6,1)" }).finished.then(done, done);
+    newMain.animate([
+      { transform: "translateY(22px) scale(.91)", opacity: .5, zIndex: 1 },
+      { transform: "translateY(10px) scale(.96)", opacity: .85, zIndex: 1, offset: .4 },
+      { transform: "none", opacity: 1, zIndex: 2 }
+    ], { duration: 520, delay: 60, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+  } else {
+    // назад: прошлая карта возвращается слева, текущая уходит обратно в колоду
+    oldMain.animate([
+      { transform: "none", opacity: 1, zIndex: 1 },
+      { transform: "translateY(22px) scale(.91)", opacity: 0, zIndex: 1 }
+    ], { duration: 420, easing: "cubic-bezier(.4,0,.6,1)" }).finished.then(done, done);
+    newMain.animate([
+      { transform: "translateX(-115%) rotate(-9deg)", opacity: 0, zIndex: 3 },
+      { transform: "none", opacity: 1, zIndex: 3 }
+    ], { duration: 480, easing: "cubic-bezier(.2,.8,.2,1)" });
+  }
 }
 function render() {
   const motion = !reduceMotion() && typeof Element.prototype.animate === "function";
