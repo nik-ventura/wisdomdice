@@ -16,6 +16,11 @@ const SOURCES = {
     author: "Thomas Oppong",
     url: "https://medium.com/personal-growth/the-bhagavad-gitas-most-powerful-secrets-for-life-aa2370ccad37"
   },
+  nietzsche: {
+    title: "This is Nietzsche’s Best Life Advice I Ever Read",
+    author: "Thomas Oppong",
+    url: "https://medium.com/personal-growth/this-is-nietzsches-best-life-advice-i-ever-read-0ca8aeeefde2"
+  },
   psy20: {
     title: "All the Best-Selling Psychology Books, Boiled Down to 20 Simple Rules",
     author: "Thomas Oppong",
@@ -943,6 +948,81 @@ const WISDOMS = [
       why: "Healing and growth aren't a straight line. You're not failing, you're learning, and you're doing better than you think. This comes from Brianna Wiest's 'The Mountain Is You' and 'Maybe You Should Talk to Someone'.",
       example: "Slipped back into an old habit after a good week? That's not a reset to zero, it's a normal part of the path. Note how many days you held on and start again tomorrow."
     }
+  },
+  {
+    id: "nietzsche-1", source: "nietzsche", tags: ["mindset", "growth"],
+    ru: {
+      title: "Нет единственного правильного пути",
+      essence: "Привычное — не значит правильное, популярное — не значит верное.",
+      why: "Работа, партнёр, дом, режим дня — мы относимся к этим путям как к законам физики, а это просто протоптанные до нас тропинки. Ницше говорил: у тебя свой путь, у меня свой, а «правильного» и «единственного» не существует. Гуру и книги продают «единственно верный способ», потому что мы жаждем уверенности. Но это лишь чьи-то эксперименты.",
+      example: "Все вокруг говорят, что после школы надо сразу в университет. Это один из путей, а не закон. Можно сначала год поработать или поучиться ремеслу, если это ближе тебе."
+    },
+    en: {
+      title: "There is no one right way",
+      essence: "Common doesn't mean right, and popular doesn't mean true.",
+      why: "Job, partner, house, daily routine: we treat these paths like laws of physics, but they're just trails worn by people before us. Nietzsche put it simply: you have your way, I have mine, and the right, only way does not exist. Gurus and books sell 'the only way' because we crave certainty. But they're all someone's experiments.",
+      example: "Everyone says you must go to university right after school. That's one path, not a law. You could work for a year first, or learn a craft, if that fits you better."
+    }
+  },
+  {
+    id: "nietzsche-2", source: "nietzsche", tags: ["growth", "habits", "work"],
+    ru: {
+      title: "Жизнь — это эксперимент",
+      essence: "Предназначение не находят — его строят, решение за решением.",
+      why: "Ошибки, развороты и объезды, которых ты не хотел, но которые были нужны, — нормальная часть пути. Схема простая: выбрал, попробовал, сработало — продолжай, не сработало — подправь. Так путь и складывается: не из одного большого озарения, а из множества маленьких проверок.",
+      example: "Не знаешь, нравится ли тебе программирование? Сделай за месяц одну маленькую игру. Затянуло — иди дальше. Нет — попробуй рисование или музыку. Каждая проба что-то говорит о тебе."
+    },
+    en: {
+      title: "Life is an experiment",
+      essence: "You don't find your purpose. You build it, decision by decision.",
+      why: "Mistakes, U-turns and detours you didn't want but needed are a normal part of the path. The loop is simple: choose, try, keep going if it works, adjust if it doesn't. A path isn't one big revelation but many small tests.",
+      example: "Not sure you like coding? Build one small game in a month. If it pulls you in, keep going. If not, try drawing or music. Every try tells you something about yourself."
+    }
+  },
+  {
+    id: "nietzsche-3", source: "nietzsche", tags: ["mindset", "self-worth"],
+    ru: {
+      title: "Не «правильно ли», а «подходит ли мне»",
+      essence: "Большинство решений — это вопрос подходящего, а не правильного.",
+      why: "Один гуру клянётся, что жизнь изменил подъём в 5 утра, другой лучше всего работает в 3 ночи. Оба правы — для себя. Кому-то нужен чёткий распорядок, кто-то расцветает в хаосе проектов. Последствия у выбора есть, но в том, как жить, любить и работать, важнее всего, насколько это твоё.",
+      example: "Друг учит уроки сразу после школы, а тебе лучше сначала погулять и сесть вечером. Если оценки в порядке, это не «неправильно», это твой ритм."
+    },
+    en: {
+      title: "Not 'is it right?' but 'does it fit me?'",
+      essence: "Most choices are about fit, not about right and wrong.",
+      why: "One guru swears waking at 5 a.m. changed his life, another does his best work at 3 a.m. Both are right, for themselves. Some people need firm routine, others thrive juggling projects. Choices do have consequences, but in how you live, love and work, what matters most is whether it's yours.",
+      example: "Your friend does homework right after school; you do better after a walk, in the evening. If your grades are fine, that's not 'wrong', it's your rhythm."
+    }
+  },
+  {
+    id: "nietzsche-4", source: "nietzsche", tags: ["growth", "mindset", "self-worth"],
+    ru: {
+      title: "Свой мост строишь только ты",
+      essence: "Свобода выбирать свой путь — это и полная ответственность за него.",
+      why: "Ницше писал: никто не построит мост, по которому через реку жизни должен пройти именно ты. Многие охотно перенесут тебя на другой берег — но ценой того, что ты откажешься от себя. Если нет заранее заданного «правильного пути», то и спрятаться за «так принято» уже не выйдет: твои решения, ценности и ошибки — твои.",
+      example: "Решил бросить секцию, куда пошёл «потому что все пошли». Объясни родителям своими словами, почему, и что выберешь взамен. Это и есть взять ответственность за свой путь."
+    },
+    en: {
+      title: "Only you can build your bridge",
+      essence: "Freedom to choose your path means full responsibility for it.",
+      why: "Nietzsche wrote that no one can build the bridge you alone must cross over the river of life. Plenty of people will gladly carry you across, but at the price of giving up yourself. If there's no preset 'right way', you can't hide behind 'that's how it's done' anymore: your choices, values and mistakes are yours.",
+      example: "You want to quit a club you joined only because everyone did. Explain to your parents in your own words why, and what you'll do instead. That's owning your path."
+    }
+  },
+  {
+    id: "nietzsche-5", source: "nietzsche", tags: ["mindset", "emotions", "growth"],
+    ru: {
+      title: "Слушай внутреннее «это не моё»",
+      essence: "Хуже всего — дойти до конца дороги и понять, что шёл по чужой.",
+      why: "Свой путь пугает: кто-то не поймёт, кто-то обидится, родным он покажется странным. Чужой — удобен: следуй шагам, как в инструкции к шкафу из IKEA. Но жизнь больше похожа на гаражную распродажу: перебираешь, пока не найдёшь то, что стоит оставить. Тихое «стоп, это не моё», когда соглашаешься на то, что внутри кажется мёртвым, — это твой собственный голос.",
+      example: "Соглашаешься на проект или кружок, и внутри что-то сжимается. Не отмахивайся: спроси себя, чего ты на самом деле хочешь, и скажи об этом вслух."
+    },
+    en: {
+      title: "Listen to the inner 'this isn't mine'",
+      essence: "Worst of all is reaching the end of a road and realizing it was someone else's.",
+      why: "Your own path is scary: some won't understand, some will be upset, your family may find it strange. Someone else's path is comfy: just follow the steps, like assembling IKEA furniture. But life is more like a garage sale: you sort through things until you find what's worth keeping. That quiet 'wait, this isn't mine' when you say yes to something that feels dead inside is your own voice.",
+      example: "You agree to a project or a club and something tightens inside. Don't brush it off: ask yourself what you actually want, and say it out loud."
+    }
   }
 ];
 
@@ -968,7 +1048,11 @@ const RELATED_PAIRS = [
   ["psy-12", "rules20-9"], ["psy-12", "cheatcodes-3"], ["psy-13", "psy-19"], ["psy-13", "placethem-1"],
   ["psy-14", "cheatcodes-7"], ["psy-15", "psy-17"], ["psy-16", "rules20-17"], ["psy-16", "cheatcodes-1"],
   ["psy-17", "cheatcodes-7"], ["psy-17", "rules20-8"], ["psy-18", "placethem-2"], ["psy-18", "placethem-4"],
-  ["psy-19", "cheatcodes-9"], ["psy-20", "gita-5"]
+  ["psy-19", "cheatcodes-9"], ["psy-20", "gita-5"],
+  ["nietzsche-1", "gita-3"], ["nietzsche-1", "cheatcodes-5"], ["nietzsche-2", "cheatcodes-7"],
+  ["nietzsche-2", "cheatcodes-12"], ["nietzsche-3", "gita-3"], ["nietzsche-3", "psy-14"],
+  ["nietzsche-4", "placethem-4"], ["nietzsche-4", "cheatcodes-11"], ["nietzsche-5", "psy-11"],
+  ["nietzsche-5", "nietzsche-1"], ["nietzsche-2", "nietzsche-3"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });
