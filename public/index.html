@@ -139,7 +139,7 @@ body:not(.focus) .wrap { padding-top: 60px; }
 .card-main, .card-refs { display: flex; flex-direction: column; gap: 10px; }
 body.focus .card { border: 0; background: transparent; padding: 46px 0 0; gap: 18px; }
 @property --edge { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-body.focus .card-main { gap: 16px; padding: 22px 20px 20px; border: 2px solid transparent; border-radius: 22px;
+body.focus .card-main { gap: 16px; padding: 30px 26px 28px; border: 3px solid transparent; border-radius: 24px;
   background:
     linear-gradient(var(--card), var(--card)) padding-box,
     conic-gradient(from var(--edge), var(--accent), var(--star) 14%, var(--line) 32%, var(--line) 50%, var(--accent) 64%, var(--star) 80%, var(--line) 92%, var(--accent)) border-box;
@@ -149,14 +149,14 @@ body.focus .card-main { gap: 16px; padding: 22px 20px 20px; border: 2px solid tr
 @media (prefers-reduced-motion: reduce) { body.focus .card-main { animation: none; } }
 body.focus .card-refs { gap: 12px; padding: 0 8px; }
 body.focus .related { border-top: 0; padding-top: 0; }
-body.focus h2 { font-size: 26px; font-weight: 700; padding-right: 0; }
+body.focus h2 { font-size: 23px; font-weight: 700; padding-right: 0; }
 body.focus .card-top { flex-direction: row; align-items: flex-start; gap: 12px; }
 body.focus .fav { position: static; margin-top: 0; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 20px; }
 body.focus .num { position: absolute; top: max(-2px, calc(env(safe-area-inset-top) - 12px)); left: 0; height: 40px; margin: 0; padding: 0 14px; display: flex; align-items: center; border-radius: 999px; font-size: 13px; }
 body.focus .filter-pill { left: 104px; max-width: calc(100% - 160px); }
-body.focus .essence { font-size: 20px; line-height: 1.4; }
-body.focus .why { font-size: 18px; line-height: 1.6; }
-body.focus .example { font-size: 17px; padding: 14px 16px; }
+body.focus .essence { font-size: 18px; line-height: 1.42; }
+body.focus .why { font-size: 16.5px; line-height: 1.62; }
+body.focus .example { font-size: 15.5px; line-height: 1.55; padding: 14px 16px; }
 .size-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; border-top: 1px solid var(--line); }
 .size-row .topics-label { padding-top: 4px; }
 .size-ctl { display: flex; align-items: center; gap: 4px; padding-top: 4px; }
