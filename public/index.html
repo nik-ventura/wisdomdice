@@ -153,7 +153,12 @@ body.favmode .dice:active { transform: translateY(-50%) scale(.95); }
 .fav-dock svg { width: 24px; height: 24px; }
 .fav-dock[aria-pressed="true"] { background: var(--star); border-color: var(--star); color: #fff; }
 .fav-count { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--ink); color: var(--bg); font-family: var(--display); font-size: 11px; font-weight: 700; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
-.dice { position: relative; width: 76px; height: 76px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--accent); color: #fff; cursor: pointer; box-shadow: 0 8px 24px rgba(20, 30, 60, .3); }
+.dice { position: relative; width: 76px; height: 76px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; color: #fff; cursor: pointer; box-shadow: 0 8px 24px rgba(20, 30, 60, .3);
+  /* same colors as the current card's moving border */
+  background: conic-gradient(from var(--edge), var(--da, var(--accent)), var(--db, var(--star)), var(--dc, var(--accent)), var(--da, var(--accent)));
+  animation: edge-spin 8s linear infinite; }
+.dice .die { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); }
+@media (prefers-reduced-motion: reduce) { .dice { animation: none; } }
 .dice[hidden] { display: none; }
 .dice:active { transform: scale(.97); }
 .fav-dock:active { transform: translateY(-50%) scale(.95); }
@@ -705,7 +710,15 @@ function renderNow() {
       edgeFor.id = shown; edgeFor.n = n;
     }
     const main = list.querySelector(".card-main");
-    if (main) main.dataset.edge = String(edgeFor.n);
+    if (main) {
+      main.dataset.edge = String(edgeFor.n);
+      // кубик берёт цвета рамки текущей карточки
+      const cs = getComputedStyle(main), dice = document.getElementById("dice");
+      for (const [from, to] of [["--ea", "--da"], ["--eb", "--db"], ["--ec", "--dc"]]) {
+        const v = cs.getPropertyValue(from).trim();
+        if (v) dice.style.setProperty(to, v); else dice.style.removeProperty(to);
+      }
+    }
   }
   renderFilter();
   applySize();
