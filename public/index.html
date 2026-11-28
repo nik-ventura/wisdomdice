@@ -109,9 +109,6 @@ h1 { font-family: var(--display); font-weight: 700; font-size: 20px; line-height
 .lang-btn { font-family: var(--display); font-size: 12px; font-weight: 500; padding: 7px 11px; border: 0; background: var(--card); color: var(--muted); cursor: pointer; }
 .lang-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .date { color: var(--muted); font-size: 15px; }
-.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-.tab { font-family: var(--display); font-size: 13px; font-weight: 500; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
-.tab[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .list { display: flex; flex-direction: column; gap: 14px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; }
 .card-top { display: flex; align-items: flex-start; gap: 12px; }
@@ -359,11 +356,6 @@ body.focus .new-badge { display: none; }
       <button class="sheet-x" aria-label="Закрыть / Close">✕</button>
     </div>
     <div class="date" id="date"></div>
-    <nav class="tabs" aria-label="Разделы">
-      <button class="tab" id="tab-today" aria-pressed="true">Мудрость</button>
-      <button class="tab" id="tab-favs" aria-pressed="false">Избранное</button>
-      <button class="tab" id="tab-all" aria-pressed="false">Вся коллекция</button>
-    </nav>
     <div class="size-row">
       <span class="topics-label" id="aud-label">Примеры</span>
       <div class="lang" role="group" id="aud-group">
@@ -858,15 +850,10 @@ function renderNow() {
   document.documentElement.lang = lang;
   document.title = t.title;
   document.getElementById("h1").textContent = t.title;
-  document.getElementById("tab-today").textContent = t.today;
-  document.getElementById("tab-favs").textContent = t.favs;
-  document.getElementById("tab-all").textContent = `${t.all} · ${WISDOMS.length}`;
-  document.getElementById("tab-favs").textContent = `${t.favs} · ${favList().length}`;
     document.getElementById("dice").setAttribute("aria-label", t.reroll);
   document.getElementById("date").textContent = new Date().toLocaleDateString(t.locale, { weekday: "long", day: "numeric", month: "long" });
   document.getElementById("lang-ru").setAttribute("aria-pressed", lang === "ru");
   document.getElementById("lang-en").setAttribute("aria-pressed", lang === "en");
-  ["today", "favs", "all"].forEach(v => document.getElementById("tab-" + v).setAttribute("aria-pressed", v === view));
 }
 function renderFilter() {
   const t = UI[lang];
@@ -915,15 +902,12 @@ function syncScrim() {
 }
 function closeSheets() { closePops(); setMenu(false); }
 menuBtn.onclick = e => { if (e) e.stopPropagation(); closePops(); setMenu(panel.hidden); };
-document.getElementById("tab-today").onclick = () => { view = "today"; setMenu(false); render(); };
-document.getElementById("tab-favs").onclick = () => { view = "favs"; favIdx = 0; setMenu(false); render(); };
 
 document.addEventListener("keydown", e => {
   if (!(view === "favs" || view === "today") || e.target.closest("input, textarea")) return;
   if (e.key === "ArrowLeft") goBack();
   if (e.key === "ArrowRight") goNext();
 });
-document.getElementById("tab-all").onclick = () => { view = "all"; setMenu(false); render(); };
 document.getElementById("dice").onclick = () => {
   const btn = document.getElementById("dice");
   btn.classList.remove("rolling"); void btn.offsetWidth; btn.classList.add("rolling");
