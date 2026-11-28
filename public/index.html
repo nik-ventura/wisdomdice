@@ -139,7 +139,7 @@ body:not(.focus) .wrap { padding-top: 60px; }
 .card-main, .card-refs { display: flex; flex-direction: column; gap: 10px; }
 body.focus .card { border: 0; background: transparent; padding: 46px 0 0; gap: 18px; }
 @property --edge { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-body.focus .card-main { gap: 16px; padding: 30px 26px 28px; border: 3px solid transparent; border-radius: 24px;
+body.focus .card-main { gap: 0; padding: 10px 10px 28px; border: 3px solid transparent; border-radius: 24px;
   background:
     linear-gradient(var(--card), var(--card)) padding-box,
     conic-gradient(from var(--edge), var(--ea, var(--accent)), var(--eb, var(--star)) 14%, var(--ec, var(--line)) 32%, var(--line) 50%, var(--ea, var(--accent)) 64%, var(--eb, var(--star)) 80%, var(--ec, var(--line)) 92%, var(--ea, var(--accent))) border-box;
@@ -159,9 +159,34 @@ body.focus .card-refs { gap: 12px; padding: 0 8px; }
 body.focus .related { border-top: 0; padding-top: 0; }
 body.focus h2 { font-size: 23px; font-weight: 700; padding-right: 0; }
 body.focus .card-top { flex-direction: row; align-items: flex-start; gap: 12px; }
+.card-body { display: flex; flex-direction: column; gap: 10px; }
+.banner { display: none; }
+body.focus .card-body { gap: 16px; padding: 22px 16px 0; }
+/* Banner image with a cut-out tab. Later: set --banner-image per theme, e.g.
+   :root[data-skin="paper"] .banner { --banner-image: url(banner-paper.jpg); } */
+body.focus .banner { display: block; position: relative; height: 128px; border-radius: 16px 16px 0 16px;
+  background-color: var(--ea, var(--accent));
+  background-image: var(--banner-image,
+    radial-gradient(120% 90% at 85% 10%, var(--eb, var(--star)) 0%, transparent 55%),
+    radial-gradient(90% 120% at 10% 100%, var(--ec, var(--accent)) 0%, transparent 60%),
+    repeating-linear-gradient(-28deg, rgba(255, 255, 255, .14) 0 10px, rgba(255, 255, 255, 0) 10px 26px, rgba(0, 0, 0, .06) 26px 34px, rgba(255, 255, 255, 0) 34px 52px),
+    linear-gradient(135deg, var(--ea, var(--accent)), var(--eb, var(--star))));
+  background-size: cover, 160% 160%, 160% 160%, 220% 220%, cover;
+  animation: banner-drift 14s ease-in-out infinite alternate; }
+@keyframes banner-drift { from { background-position: center, 0% 0%, 100% 100%, 0% 50%, center; } to { background-position: center, 100% 40%, 0% 60%, 100% 50%, center; } }
+.banner-chip { position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 10px; background: rgba(255, 255, 255, .24); color: #fff;
+  font-family: var(--display); font-size: 12px; font-weight: 500; letter-spacing: .01em; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); text-shadow: 0 1px 2px rgba(0, 0, 0, .15); }
+.banner-tab { position: absolute; right: 0; bottom: 0; display: flex; align-items: baseline; gap: 10px; padding: 12px 6px 0 22px; background: var(--card); border-top-left-radius: 22px; color: var(--muted); }
+.banner-tab::before, .banner-tab::after { content: ""; position: absolute; width: 22px; height: 22px; background: radial-gradient(circle at 0 0, transparent 21.5px, var(--card) 22px); }
+.banner-tab::before { left: -22px; bottom: 0; }
+.banner-tab::after { right: 0; top: -22px; }
+.banner-tab small { font-family: var(--body); font-size: 14px; }
+.banner-tab b { font-family: var(--display); font-size: 30px; font-weight: 700; line-height: 1; color: var(--muted); font-variant-numeric: tabular-nums; }
+body.focus .card-top .num { display: none; }
+@media (prefers-reduced-motion: reduce) { body.focus .banner { animation: none; } }
 body.focus .fav { position: static; margin-top: 0; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 20px; }
 body.focus .num { position: absolute; top: max(-2px, calc(env(safe-area-inset-top) - 12px)); left: 0; height: 40px; margin: 0; padding: 0 14px; display: flex; align-items: center; border-radius: 999px; font-size: 13px; }
-body.focus .filter-pill { left: 104px; max-width: calc(100% - 160px); }
+body.focus .filter-pill { left: 12px; max-width: calc(100% - 120px); }
 body.focus .essence { font-size: 18px; line-height: 1.42; }
 body.focus .why { font-size: 16.5px; line-height: 1.62; }
 body.focus .example { font-size: 15.5px; line-height: 1.55; padding: 14px 16px; }
@@ -259,7 +284,7 @@ body.focus .example { font-size: 15.5px; line-height: 1.55; padding: 14px 16px; 
 const UI = {
   ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи",
         favOn: "Убрать из избранного", favOff: "В избранное", emptyFavs: "Пока пусто. Нажми ★ на карточке, чтобы сохранить мудрость сюда.", empty: "Коллекция пуста.",
-        title: "Мудрости дня", locale: "ru-RU", themeNames: { light: "светлая", dark: "тёмная", paper: "бумага" }, themeLabel: "Тема",
+        title: "Мудрости дня", locale: "ru-RU", wisdomWord: "мудрость", themeNames: { light: "светлая", dark: "тёмная", paper: "бумага" }, themeLabel: "Тема",
         syncLabel: "Моё избранное на всех устройствах",
         syncOff: "Синхронизация работает на wisdomdice.com. Здесь избранное хранится только на этом устройстве.",
         syncNoKey: "Отметь ★ первую мудрость, и здесь появится твоя личная ссылка. С ней избранное откроется на любом устройстве.",
@@ -268,7 +293,7 @@ const UI = {
         stats: (w, s, f) => `В коллекции ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
   en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From",
         favOn: "Remove from favorites", favOff: "Add to favorites", emptyFavs: "Nothing here yet. Tap ★ on a card to save it here.", empty: "The collection is empty.",
-        title: "Daily wisdoms", locale: "en-GB", themeNames: { light: "light", dark: "dark", paper: "paper" }, themeLabel: "Theme",
+        title: "Daily wisdoms", locale: "en-GB", wisdomWord: "wisdom", themeNames: { light: "light", dark: "dark", paper: "paper" }, themeLabel: "Theme",
         syncLabel: "My favorites on every device",
         syncOff: "Sync works on wisdomdice.com. Here, favorites are kept on this device only.",
         syncNoKey: "Star your first wisdom and your personal link appears here. With it, your favorites open on any device.",
@@ -383,6 +408,10 @@ function stepFav(d) {
 const EDGE_PALETTES = 8;
 const edgeFor = { id: null, n: 0 };
 
+// Номер для «язычка» на картинке: "29 / 61" → 29, "★ 2 / 5" → 2
+const tabNum = label => String(parseInt(label.replace(/^\D+/, ""), 10)).padStart(2, "0");
+const tabLabel = label => label.startsWith("★") ? UI[lang].favs.toLowerCase() : UI[lang].wisdomWord;
+
 function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 
 function cardHTML(item, label) {
@@ -392,6 +421,11 @@ function cardHTML(item, label) {
   
   return `<article class="card">
     <div class="card-main">
+    <div class="banner" aria-hidden="true">
+      <span class="banner-chip">${esc(TAGS[item.tags[0]][lang])}</span>
+      <span class="banner-tab"><small>${tabLabel(label)}</small><b>${tabNum(label)}</b></span>
+    </div>
+    <div class="card-body">
     <div class="card-top">
       <span class="num" title="${t.counter}">${label}</span>
       <h2>${esc(w.title)}</h2>
@@ -400,6 +434,7 @@ function cardHTML(item, label) {
     <p class="essence">${esc(w.essence)}</p>
     <p class="why">${esc(w.why)}</p>
     <p class="example"><b>${t.example}</b>${esc(w.example)}</p>
+    </div>
     </div>
     <div class="card-refs">
     ${(RELATED[item.id] || []).length ? `<div class="related"><b>${t.related}</b>${RELATED[item.id].slice(0, 3).map(rid => {
