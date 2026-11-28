@@ -303,6 +303,10 @@ body.focus .new-badge { display: none; }
 .ai-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .ai-label { font-family: var(--display); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
 .ai-link { display: inline-flex; align-items: center; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-family: var(--display); font-size: 12px; font-weight: 500; text-decoration: none; }
+.ai-mode { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--line); }
+.ai-mode button { border: 0; background: none; padding: 5px 11px; border-radius: 999px; font-family: var(--display); font-size: 12px; color: var(--muted); cursor: pointer; }
+.ai-mode button[aria-pressed="true"] { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.ai-links { display: flex; gap: 8px; flex-basis: 100%; }
 .ai-link:hover { background: var(--accent); color: #fff; }
 .empty { color: var(--muted); font-style: italic; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -414,7 +418,7 @@ body.focus .new-badge { display: none; }
 const UI = {
   ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи",
         favOn: "Убрать из избранного", favOff: "В избранное", emptyFavs: "Пока пусто. Нажми ★ на карточке, чтобы сохранить мудрость сюда.", empty: "Коллекция пуста.",
-        title: "Мудрости дня", locale: "ru-RU", aiLabel: "Обсудить с ИИ", audLabel: "Примеры", audAdult: "Взрослые", audTeen: "Подростки", newTag: "Новое", newBadge: "Новое", added: "добавлено", ofTotal: "всего",
+        title: "Мудрости дня", locale: "ru-RU", aiLabel: "Обсудить с ИИ", aiApply: "Применить", aiDeep: "Копнуть глубже", audLabel: "Примеры", audAdult: "Взрослые", audTeen: "Подростки", newTag: "Новое", newBadge: "Новое", added: "добавлено", ofTotal: "всего",
         adChip: "Реклама", adWord: "реклама", adSlot: "Здесь будет рекламное объявление", adDemo: "Демо: настоящей рекламы пока нет",
         adRemove: "Убрать рекламу навсегда — $3", adRemoveShort: "Убрать за $3", adSkip: "Нажми на карточку, чтобы продолжить",
         coTitle: "Мудрости без рекламы", coPoints: ["Больше никакой рекламы между карточками", "Один платёж, без подписки", "Поддерживает проект и новые статьи"],
@@ -428,7 +432,7 @@ const UI = {
         stats: (w, s, f) => `В коллекции ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
   en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From",
         favOn: "Remove from favorites", favOff: "Add to favorites", emptyFavs: "Nothing here yet. Tap ★ on a card to save it here.", empty: "The collection is empty.",
-        title: "Daily wisdoms", locale: "en-GB", aiLabel: "Explore with AI", audLabel: "Examples", audAdult: "Adults", audTeen: "Teens", newTag: "New", newBadge: "New", added: "added", ofTotal: "of",
+        title: "Daily wisdoms", locale: "en-GB", aiLabel: "Explore with AI", aiApply: "Apply it", aiDeep: "Go deeper", audLabel: "Examples", audAdult: "Adults", audTeen: "Teens", newTag: "New", newBadge: "New", added: "added", ofTotal: "of",
         adChip: "Ad", adWord: "ad", adSlot: "An ad will appear here", adDemo: "Demo: no real ads yet",
         adRemove: "Remove ads forever — $3", adRemoveShort: "Remove for $3", adSkip: "Tap the card to continue",
         coTitle: "Wisdoms without ads", coPoints: ["No more ads between cards", "One payment, no subscription", "Supports the project and new articles"],
@@ -455,6 +459,8 @@ const SIZES = [0.7, 0.8, 0.9, 1, 1.1, 1.2];
 let sizeIdx = SIZES.indexOf(store.get("wisdom-size", 1)); if (sizeIdx < 0) sizeIdx = 3;
 // Примеры на карточках: для взрослых (по умолчанию) или для подростков. Сами мудрости одинаковые.
 let audience = store.get("wisdom-audience", "adult") === "teen" ? "teen" : "adult";
+// Режим ИИ-подсказки: "apply" — применить к своей жизни, "deep" — откуда идея, на чём держится и где её пределы.
+let aiMode = store.get("wisdom-ai-mode", "apply") === "deep" ? "deep" : "apply";
 function applyAudience() {
   const t = UI[lang];
   document.getElementById("aud-label").textContent = t.audLabel;
@@ -705,6 +711,16 @@ function renderAdsRow() {
 // Ничего не отправляется само — человек читает, правит и нажимает «отправить» в своём аккаунте.
 function aiPrompt(w) {
   const teen = audience === "teen";
+  if (aiMode === "deep") {
+    if (lang === "ru") return `Мне попалась мысль: «${w.title}». ${w.essence}\n\n${w.why}\n\n` +
+      "Помоги мне разобраться в ней глубже:\n1. Откуда она? Какие мыслители, традиции, книги или исследования за ней стоят?\n2. В чём её главный довод и чем он подтверждается?\n3. Где она не работает? Главная критика, границы, когда это плохой совет.\n4. Какие родственные или противоположные идеи стоит знать?\n5. Два-три источника, чтобы почитать дальше: лучше первоисточники, а не пересказы.\n\n" +
+      "Честно отделяй то, что хорошо доказано, от мнений и поп-психологии. " +
+      (teen ? "Я подросток: объясняй просто, без академического языка. " : "") + "Отвечай по-русски.";
+    return `I came across this idea: "${w.title}". ${w.essence}\n\n${w.why}\n\n` +
+      "Help me understand it in depth:\n1. Where does it come from? Which thinkers, traditions, books or research stand behind it?\n2. What is the core argument, and what evidence supports it?\n3. Where does it break down? Main criticisms, limits, when it's bad advice.\n4. What related or opposing ideas are worth knowing?\n5. Two or three sources to read next: originals rather than retellings.\n\n" +
+      "Be honest about what's well established and what's opinion or pop psychology." +
+      (teen ? " I'm a teenager: explain it simply, without academic language." : "");
+  }
   if (lang === "ru") return `Мне попалась мысль: «${w.title}». ${w.essence}\n\n${w.why}\n\n` +
     (teen ? "Я подросток (школа, друзья, спорт, хобби). Объясняй просто и с примерами из жизни подростка.\n\n" : "") +
     "Помоги мне применить это в моей жизни. Сначала задай 2–3 коротких вопроса о моей ситуации, потом предложи один практичный шаг на эту неделю и как понять, что он работает. Отвечай по-русски.";
@@ -751,8 +767,11 @@ function cardHTML(item, label) {
     <div class="card-refs">
     <div class="ai-row">
       <span class="ai-label">${t.aiLabel}</span>
-      <a class="ai-link" href="https://claude.ai/new?q=${encodeURIComponent(aiPrompt(w))}" target="_blank" rel="noopener">Claude ↗</a>
-      <a class="ai-link" href="https://chatgpt.com/?q=${encodeURIComponent(aiPrompt(w))}" target="_blank" rel="noopener">ChatGPT ↗</a>
+      <span class="ai-mode" role="group"><button data-aimode="apply" aria-pressed="${aiMode === "apply"}">${t.aiApply}</button><button data-aimode="deep" aria-pressed="${aiMode === "deep"}">${t.aiDeep}</button></span>
+      <span class="ai-links">
+      <a class="ai-link" data-ai="claude" href="https://claude.ai/new?q=${encodeURIComponent(aiPrompt(w))}" target="_blank" rel="noopener">Claude ↗</a>
+      <a class="ai-link" data-ai="chatgpt" href="https://chatgpt.com/?q=${encodeURIComponent(aiPrompt(w))}" target="_blank" rel="noopener">ChatGPT ↗</a>
+      </span>
     </div>
     ${(RELATED[item.id] || []).length ? `<div class="related"><b>${t.related}</b>${RELATED[item.id].slice(0, 3).map(rid => {
       const r = WISDOMS.find(x => x.id === rid);
@@ -978,6 +997,17 @@ document.getElementById("list").addEventListener("click", e => {
   const rel = e.target.closest(".rel");
   if (rel) { currentId = rel.dataset.rel; store.set("wisdom-current", currentId); view = "today"; render(); window.scrollTo({ top: 0 }); return; }
   const tagBtn = e.target.closest(".tag"); if (tagBtn) { toggleTag(tagBtn.dataset.tag); return; }
+  const modeBtn = e.target.closest("[data-aimode]");
+  if (modeBtn) {
+    // меняем только подсказку в ссылках, без перерисовки карточки
+    aiMode = modeBtn.dataset.aimode; store.set("wisdom-ai-mode", aiMode);
+    const card = modeBtn.closest(".card"), item = WISDOMS.find(x => x.id === card.querySelector(".fav")?.dataset.id);
+    card.querySelectorAll("[data-aimode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.aimode === aiMode));
+    if (item) { const q = encodeURIComponent(aiPrompt(item[lang]));
+      card.querySelector('[data-ai="claude"]').href = `https://claude.ai/new?q=${q}`;
+      card.querySelector('[data-ai="chatgpt"]').href = `https://chatgpt.com/?q=${q}`; }
+    return;
+  }
   if (e.target.closest("[data-new]")) { toggleTag("new"); hideHint(); return; }
   const b = e.target.closest(".fav");
   if (!b) {
