@@ -71,26 +71,38 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); font-
 .quick-btn[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
 .q-dot { position: absolute; top: 2px; right: 2px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 2px solid var(--card); }
 .q-dot[hidden] { display: none; }
-.pop { position: fixed; top: calc(max(10px, env(safe-area-inset-top)) + 50px); right: 10px; z-index: 7; width: min(340px, calc(100% - 20px)); max-height: 60vh; overflow: auto;
-  padding: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 16px 40px rgba(20, 30, 60, .2); }
-.pop[hidden] { display: none; }
-.pop-lang { width: 200px; display: flex; flex-direction: column; gap: 4px; padding: 8px; }
-.pop-title { font-family: var(--display); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+/* Нижние шторки: «Темы», «Язык» и меню выезжают снизу; закрыть — ✕, тап по фону, Esc или смахнуть вниз. */
+.scrim { position: fixed; inset: 0; z-index: 7; background: rgba(10, 14, 22, .4); }
+.scrim[hidden] { display: none; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; margin: 0 auto; z-index: 8; width: min(640px, 100%); max-height: 86vh; overflow: auto; overscroll-behavior: contain;
+  padding: 0 16px max(18px, env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: var(--card); border: 1px solid var(--line); border-bottom: 0;
+  box-shadow: 0 -12px 40px rgba(10, 14, 22, .25); }
+.sheet[hidden] { display: none; }
+.sheet.dragging { transition: none !important; }
+.sheet.settle { transition: transform .22s cubic-bezier(.2,.8,.2,1); }
+.sheet-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0 10px; background: var(--card); touch-action: none; cursor: grab; }
+.sheet-head::before { content: ""; position: absolute; top: 8px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: var(--line); }
+.sheet-title { font-family: var(--display); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.sheet-x { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--line); color: var(--ink); font-size: 16px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+body.sheet-open { overflow: hidden; }
+.pop-lang { display: flex; flex-direction: column; gap: 4px; }
+.pop-title { display: none; font-family: var(--display); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
 .pop-opt { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 0; background: transparent; color: var(--ink); font-family: var(--body); font-size: 15px; text-align: left; cursor: pointer; }
 .pop-opt b { font-family: var(--display); font-size: 11px; width: 24px; color: var(--muted); }
 .pop-opt[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
 .pop-opt[aria-pressed="true"] b { color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
-  .pop:not([hidden]) { animation: pop-in .22s cubic-bezier(.2,.8,.2,1); transform-origin: 85% 0; }
-  @keyframes pop-in { from { opacity: 0; transform: translateY(-6px) scale(.96); } to { opacity: 1; transform: none; } }
+  .sheet:not([hidden]) { animation: sheet-in .28s cubic-bezier(.2,.8,.2,1); }
+  .scrim:not([hidden]) { animation: scrim-in .2s ease-out; }
+  @keyframes sheet-in { from { transform: translateY(100%); } to { transform: none; } }
+  @keyframes scrim-in { from { opacity: 0; } to { opacity: 1; } }
 }
 .theme-btn { position: absolute; right: calc(100% + 18px); top: 50%; transform: translateY(-50%); width: 52px; height: 52px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 18px rgba(20, 30, 60, .18); }
 .theme-btn svg { width: 24px; height: 24px; }
 .theme-btn:active { transform: translateY(-50%) scale(.94); }
 body.favmode .theme-btn { right: calc(100% + 14px); }
 .menu-btn[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
-.panel { display: flex; flex-direction: column; gap: 10px; padding: 52px 14px 14px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
-.panel[hidden] { display: none; }
+.panel:not([hidden]) { display: flex; flex-direction: column; gap: 10px; }
 h1 { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.15; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
 .head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .lang { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; flex: none; }
@@ -257,7 +269,7 @@ body.focus .example { font-size: 15.5px; line-height: 1.55; padding: 14px 16px; 
 .chip span { color: var(--muted); font-variant-numeric: tabular-nums; }
 .chip[aria-pressed="true"], .tag[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .tag { font-size: 13px; padding: 3px 10px; color: var(--muted); }
-.filter-pill { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 12px; z-index: 5; max-width: calc(100% - 170px); height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-family: var(--body); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.filter-pill { position: fixed; top: calc(max(10px, env(safe-area-inset-top)) + 5px); left: 12px; z-index: 5; max-width: calc(100% - 170px); height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 .filter-pill[hidden] { display: none; }
 .related { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 10px; border-top: 1px solid var(--line); }
 .related b { font-family: var(--display); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -323,11 +335,13 @@ body.focus .new-badge { display: none; }
     <span class="q-dot" id="q-dot" hidden></span>
   </button>
   <button class="quick-btn q-lang" id="q-lang" aria-expanded="false" aria-controls="pop-lang" aria-label="Язык / Language">RU</button>
-  <div class="pop" id="pop-topics" role="dialog" aria-label="Темы" hidden>
-    <div class="pop-title" id="pop-topics-title">Темы</div>
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="pop sheet" id="pop-topics" role="dialog" aria-label="Темы" hidden>
+    <div class="sheet-head"><span class="sheet-title" id="pop-topics-title">Темы</span><button class="sheet-x" aria-label="Закрыть / Close">✕</button></div>
     <div class="chips" id="pop-chips"></div>
   </div>
-  <div class="pop pop-lang" id="pop-lang" role="dialog" aria-label="Язык / Language" hidden>
+  <div class="pop pop-lang sheet" id="pop-lang" role="dialog" aria-label="Язык / Language" hidden>
+    <div class="sheet-head"><span class="sheet-title">Язык · Language</span><button class="sheet-x" aria-label="Закрыть / Close">✕</button></div>
     <button class="pop-opt" data-lang="ru"><b>RU</b> Русский</button>
     <button class="pop-opt" data-lang="en"><b>EN</b> English</button>
   </div>
@@ -335,13 +349,14 @@ body.focus .new-badge { display: none; }
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
 
-  <div class="panel" id="panel" hidden>
-    <div class="head-row">
+  <div class="panel sheet" id="panel" role="dialog" aria-labelledby="h1" hidden>
+    <div class="head-row sheet-head">
       <h1 id="h1">Мудрости дня</h1>
-      <div class="lang" role="group" aria-label="Язык / Language">
+      <div class="lang" role="group" aria-label="Язык / Language" style="margin-left:auto">
         <button class="lang-btn" id="lang-ru" aria-pressed="true">RU</button>
         <button class="lang-btn" id="lang-en" aria-pressed="false">EN</button>
       </div>
+      <button class="sheet-x" aria-label="Закрыть / Close">✕</button>
     </div>
     <div class="date" id="date"></div>
     <nav class="tabs" aria-label="Разделы">
@@ -891,7 +906,14 @@ function plural(n, a, b, c) { const m = n % 10, h = n % 100; return m === 1 && h
 document.getElementById("lang-ru").onclick = () => { lang = "ru"; store.set("wisdom-lang", lang); render(); };
 document.getElementById("lang-en").onclick = () => { lang = "en"; store.set("wisdom-lang", lang); render(); };
 const panel = document.getElementById("panel"), menuBtn = document.getElementById("menu-btn");
-function setMenu(open) { panel.hidden = !open; menuBtn.setAttribute("aria-expanded", open); if (open) window.scrollTo({ top: 0 }); }
+function setMenu(open) { panel.hidden = !open; menuBtn.setAttribute("aria-expanded", open); syncScrim(); }
+// Фон под шторкой и блокировка прокрутки страницы, пока шторка открыта
+function syncScrim() {
+  const any = [...document.querySelectorAll(".sheet")].some(el => !el.hidden);
+  document.getElementById("scrim").hidden = !any;
+  document.body.classList.toggle("sheet-open", any);
+}
+function closeSheets() { closePops(); setMenu(false); }
 menuBtn.onclick = e => { if (e) e.stopPropagation(); closePops(); setMenu(panel.hidden); };
 document.getElementById("tab-today").onclick = () => { view = "today"; setMenu(false); render(); };
 document.getElementById("tab-favs").onclick = () => { view = "favs"; favIdx = 0; setMenu(false); render(); };
@@ -963,6 +985,7 @@ function closePops(except) {
     document.getElementById(pop).hidden = true;
     document.getElementById(btn).setAttribute("aria-expanded", "false");
   }
+  syncScrim();
 }
 for (const [btn, pop] of Object.entries(POPS)) {
   document.getElementById(btn).addEventListener("click", e => {
@@ -971,16 +994,48 @@ for (const [btn, pop] of Object.entries(POPS)) {
     closePops(btn); setMenu(false);
     el.hidden = !open;
     document.getElementById(btn).setAttribute("aria-expanded", String(open));
+    syncScrim();
   });
   document.getElementById(pop).addEventListener("click", e => e.stopPropagation());
 }
-// клик мимо выноски только закрывает её (и не листает карточку)
-document.addEventListener("click", e => {
-  const open = Object.values(POPS).some(id => !document.getElementById(id).hidden);
-  if (!open || e.target.closest(".pop, .quick-btn")) return;
-  e.stopPropagation(); e.preventDefault(); closePops();
-}, true);
-document.addEventListener("keydown", e => { if (e.key === "Escape") closePops(); });
+// Закрыть шторку: тап по фону, ✕ или Esc
+document.getElementById("scrim").addEventListener("click", e => { e.stopPropagation(); closeSheets(); });
+document.querySelectorAll(".sheet-x").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); closeSheets(); }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheets(); });
+// Смахнуть вниз: тянем за шапку в любой момент или за любое место, когда содержимое прокручено к началу
+document.querySelectorAll(".sheet").forEach(sheet => {
+  let y0 = null, dy = 0, fromHead = false, t0 = 0;
+  const start = (y, target) => {
+    fromHead = !!target.closest(".sheet-head");
+    if (!fromHead && sheet.scrollTop > 0) { y0 = null; return; }
+    y0 = y; dy = 0; t0 = Date.now(); sheet.classList.remove("settle");
+  };
+  const move = (y, e) => {
+    if (y0 === null) return;
+    dy = Math.max(0, y - y0);
+    if (dy > 0) { if (e.cancelable) e.preventDefault(); sheet.classList.add("dragging"); sheet.style.transform = `translateY(${dy}px)`; }
+  };
+  const end = () => {
+    if (y0 === null) return;
+    const fast = dy > 40 && dy / Math.max(1, Date.now() - t0) > 0.5;
+    y0 = null; sheet.classList.remove("dragging"); sheet.classList.add("settle");
+    if (dy > 90 || fast) {
+      sheet.style.transform = "translateY(100%)";
+      setTimeout(() => { closeSheets(); sheet.style.transform = ""; sheet.classList.remove("settle"); }, 200);
+    } else sheet.style.transform = "";
+  };
+  sheet.addEventListener("touchstart", e => start(e.touches[0].clientY, e.target), { passive: true });
+  sheet.addEventListener("touchmove", e => move(e.touches[0].clientY, e), { passive: false });
+  sheet.addEventListener("touchend", end); sheet.addEventListener("touchcancel", end);
+  // мышь — только за шапку
+  const head = sheet.querySelector(".sheet-head");
+  head.addEventListener("mousedown", e => {
+    if (e.target.closest("button")) return;
+    start(e.clientY, e.target);
+    const mm = ev => move(ev.clientY, ev), mu = () => { end(); removeEventListener("mousemove", mm); removeEventListener("mouseup", mu); };
+    addEventListener("mousemove", mm); addEventListener("mouseup", mu);
+  });
+});
 document.getElementById("pop-chips").addEventListener("click", e => {
   const c = e.target.closest(".chip"); if (c) toggleTag(c.dataset.tag);
 });
