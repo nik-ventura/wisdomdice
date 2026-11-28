@@ -75,11 +75,20 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 18px; line-height
 .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .btn { font-family: var(--display); font-size: 13px; font-weight: 500; padding: 11px 16px; border-radius: 10px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
 .btn:hover { background: var(--accent-soft); }
-.dice { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(18px, env(safe-area-inset-bottom)); width: 76px; height: 76px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--accent); color: #fff; cursor: pointer; box-shadow: 0 8px 24px rgba(20, 30, 60, .3); }
+.dock { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 4; }
+.dock[hidden] { display: none; }
+.fav-dock { position: absolute; left: calc(100% + 18px); top: 50%; transform: translateY(-50%); width: 52px; height: 52px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--star); cursor: pointer; box-shadow: 0 6px 18px rgba(20, 30, 60, .18); }
+.fav-dock[hidden] { display: none; }
+.fav-dock svg { width: 24px; height: 24px; }
+.fav-dock[aria-pressed="true"] { background: var(--star); border-color: var(--star); color: #fff; }
+.fav-count { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--ink); color: var(--bg); font-family: var(--display); font-size: 11px; font-weight: 700; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+.dice { position: relative; width: 76px; height: 76px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--accent); color: #fff; cursor: pointer; box-shadow: 0 8px 24px rgba(20, 30, 60, .3); }
 .dice[hidden] { display: none; }
-.dice:active { transform: translateX(-50%) scale(.98); }
+.dice:active { transform: scale(.97); }
+.fav-dock:active { transform: translateY(-50%) scale(.95); }
 .die { width: 38px; height: 38px; }
 body.has-dice .wrap { padding-bottom: 120px; }
+body:not(.focus) .wrap { padding-top: 60px; }
 @media (prefers-reduced-motion: no-preference) {
   .dice.rolling .die { animation: roll .5s ease-out; }
   @keyframes roll { from { transform: rotate(0); } to { transform: rotate(360deg); } }
@@ -157,9 +166,15 @@ body.focus .example { font-size: 17px; padding: 14px 16px; }
 
   <section class="list" id="list" aria-live="polite"></section>
 
+  <div class="dock" id="dock">
   <button class="dice" id="dice" aria-label="Случайная мудрость">
     <svg class="die" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12.5" cy="12.5" r="3" fill="currentColor"/><circle cx="27.5" cy="12.5" r="3" fill="currentColor"/><circle cx="20" cy="20" r="3" fill="currentColor"/><circle cx="12.5" cy="27.5" r="3" fill="currentColor"/><circle cx="27.5" cy="27.5" r="3" fill="currentColor"/></svg>
   </button>
+  <button class="fav-dock" id="fav-dock" aria-pressed="false" aria-label="Избранное" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.6l-5.3 2.9 1.1-5.9L3.4 9.5l6-.8z" fill="currentColor"/></svg>
+    <span class="fav-count" id="fav-count">0</span>
+  </button>
+  </div>
 </div>
 
 <script src="wisdoms.js"></script>
@@ -256,8 +271,14 @@ function render() {
   renderFilter();
   applySize();
 
-  document.getElementById("dice").hidden = view !== "today";
-  document.body.classList.toggle("has-dice", view === "today");
+  const dockOn = view === "today" || view === "favs";
+  document.getElementById("dock").hidden = !dockOn;
+  document.body.classList.toggle("has-dice", dockOn);
+  const favDock = document.getElementById("fav-dock");
+  favDock.hidden = !favs.size;
+  favDock.setAttribute("aria-pressed", view === "favs");
+  favDock.setAttribute("aria-label", `${UI[lang].favs}: ${favs.size}`);
+  document.getElementById("fav-count").textContent = favs.size;
   document.body.classList.toggle("focus", view === "today");
   const nSrc = Object.keys(SOURCES).length;
   const t = UI[lang];
@@ -315,7 +336,14 @@ document.getElementById("dice").onclick = () => {
   const btn = document.getElementById("dice");
   btn.classList.remove("rolling"); void btn.offsetWidth; btn.classList.add("rolling");
   setMenu(false);
+  view = "today";
   currentId = nextId(currentId);
+  render();
+  window.scrollTo({ top: 0 });
+};
+document.getElementById("fav-dock").onclick = () => {
+  view = view === "favs" ? "today" : "favs";
+  setMenu(false);
   render();
   window.scrollTo({ top: 0 });
 };
