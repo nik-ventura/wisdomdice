@@ -76,7 +76,20 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 18px; line-height
 .btn { font-family: var(--display); font-size: 13px; font-weight: 500; padding: 11px 16px; border-radius: 10px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
 .btn:hover { background: var(--accent-soft); }
 .dock { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 4; }
+.dock { display: flex; align-items: center; gap: 14px; }
 .dock[hidden] { display: none; }
+.nav-btn { display: none; width: 48px; height: 48px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; box-shadow: 0 6px 18px rgba(20, 30, 60, .14); }
+.nav-btn svg { width: 22px; height: 22px; }
+.nav-btn:disabled { opacity: .35; cursor: default; }
+body.favmode .nav-btn { display: grid; place-items: center; }
+body.favmode #fav-prev { order: 1; }
+body.favmode .fav-dock { order: 2; position: relative; left: auto; top: auto; transform: none; width: 76px; height: 76px; }
+body.favmode .fav-dock svg { width: 34px; height: 34px; }
+body.favmode .fav-dock:active { transform: scale(.97); }
+body.favmode #fav-next { order: 3; }
+body.favmode .dice { position: absolute; left: calc(100% + 14px); top: 50%; transform: translateY(-50%); width: 52px; height: 52px; background: var(--card); color: var(--accent); border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(20, 30, 60, .18); }
+body.favmode .dice .die { width: 26px; height: 26px; }
+body.favmode .dice:active { transform: translateY(-50%) scale(.95); }
 .fav-dock { position: absolute; left: calc(100% + 18px); top: 50%; transform: translateY(-50%); width: 52px; height: 52px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--star); cursor: pointer; box-shadow: 0 6px 18px rgba(20, 30, 60, .18); }
 .fav-dock[hidden] { display: none; }
 .fav-dock svg { width: 24px; height: 24px; }
@@ -167,6 +180,7 @@ body.focus .example { font-size: 17px; padding: 14px 16px; }
   <section class="list" id="list" aria-live="polite"></section>
 
   <div class="dock" id="dock">
+  <button class="nav-btn" id="fav-prev" aria-label="Предыдущая в избранном"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <button class="dice" id="dice" aria-label="Случайная мудрость">
     <svg class="die" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12.5" cy="12.5" r="3" fill="currentColor"/><circle cx="27.5" cy="12.5" r="3" fill="currentColor"/><circle cx="20" cy="20" r="3" fill="currentColor"/><circle cx="12.5" cy="27.5" r="3" fill="currentColor"/><circle cx="27.5" cy="27.5" r="3" fill="currentColor"/></svg>
   </button>
@@ -174,6 +188,7 @@ body.focus .example { font-size: 17px; padding: 14px 16px; }
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.6l-5.3 2.9 1.1-5.9L3.4 9.5l6-.8z" fill="currentColor"/></svg>
     <span class="fav-count" id="fav-count">0</span>
   </button>
+  <button class="nav-btn" id="fav-next" aria-label="Следующая в избранном"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
 </div>
 
@@ -182,11 +197,11 @@ body.focus .example { font-size: 17px; padding: 14px 16px; }
 const UI = {
   ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи",
         favOn: "Убрать из избранного", favOff: "В избранное", emptyFavs: "Пока пусто. Нажми ★ на карточке, чтобы сохранить мудрость сюда.", empty: "Коллекция пуста.",
-        title: "Мудрости дня", locale: "ru-RU", counter: "Номер мудрости из всех в коллекции", related: "Похожие", size: "Размер текста", smaller: "Меньше", bigger: "Больше", topics: "Темы", anyTopic: "Все темы", clear: "Сбросить фильтр", emptyFilter: "Нет мудростей с этими темами.",
+        title: "Мудрости дня", locale: "ru-RU", prev: "Предыдущая в избранном", next: "Следующая в избранном", counter: "Номер мудрости из всех в коллекции", related: "Похожие", size: "Размер текста", smaller: "Меньше", bigger: "Больше", topics: "Темы", anyTopic: "Все темы", clear: "Сбросить фильтр", emptyFilter: "Нет мудростей с этими темами.",
         stats: (w, s, f) => `В коллекции ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
   en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From",
         favOn: "Remove from favorites", favOff: "Add to favorites", emptyFavs: "Nothing here yet. Tap ★ on a card to save it here.", empty: "The collection is empty.",
-        title: "Daily wisdoms", locale: "en-GB", counter: "Wisdom number out of the whole collection", related: "Related", size: "Text size", smaller: "Smaller", bigger: "Bigger", topics: "Topics", anyTopic: "All topics", clear: "Clear filter", emptyFilter: "No wisdoms with these topics.",
+        title: "Daily wisdoms", locale: "en-GB", prev: "Previous favorite", next: "Next favorite", counter: "Wisdom number out of the whole collection", related: "Related", size: "Text size", smaller: "Smaller", bigger: "Bigger", topics: "Topics", anyTopic: "All topics", clear: "Clear filter", emptyFilter: "No wisdoms with these topics.",
         stats: (w, s, f) => `${w} wisdom${w === 1 ? "" : "s"} from ${s} article${s === 1 ? "" : "s"} · ${f} in favorites` }
 };
 
@@ -233,16 +248,25 @@ function nextId(exclude) {
 let currentId = store.get("wisdom-current", null);
 if (!pool().some(w => w.id === currentId)) currentId = nextId(null);
 
+// Избранное в порядке добавления (с учётом фильтра тем) и позиция в нём.
+let favIdx = 0;
+const favList = () => [...favs].map(id => WISDOMS.find(w => w.id === id)).filter(w => w && matches(w));
+function stepFav(d) {
+  const n = favList().length; if (n < 2) return;
+  favIdx = (favIdx + d + n) % n;
+  render(); window.scrollTo({ top: 0 });
+}
+
 function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 
-function cardHTML(item, n) {
+function cardHTML(item, label) {
   const s = SOURCES[item.source];
   const w = item[lang], t = UI[lang];
   const on = favs.has(item.id);
   
   return `<article class="card">
     <div class="card-top">
-      <span class="num" title="${t.counter}">${n} / ${WISDOMS.length}</span>
+      <span class="num" title="${t.counter}">${label}</span>
       <h2>${esc(w.title)}</h2>
       <button class="fav" data-id="${item.id}" aria-pressed="${on}" aria-label="${on ? t.favOn : t.favOff}">★</button>
     </div>
@@ -262,11 +286,16 @@ function render() {
   const list = document.getElementById("list");
   let items;
   if (view === "today") items = currentId ? [WISDOMS.find(w => w.id === currentId)] : [];
-  else if (view === "favs") items = WISDOMS.filter(w => favs.has(w.id) && matches(w));
+  else if (view === "favs") {
+    const list = favList();
+    if (!list.length) { view = "today"; return render(); }
+    favIdx = Math.min(Math.max(favIdx, 0), list.length - 1);
+    items = [list[favIdx]];
+  }
   else items = WISDOMS.filter(matches);
 
   list.innerHTML = items.length
-    ? items.map(w => cardHTML(w, WISDOMS.indexOf(w) + 1)).join("")
+    ? items.map(w => cardHTML(w, view === "favs" ? `★ ${favIdx + 1} / ${favList().length}` : `${WISDOMS.indexOf(w) + 1} / ${WISDOMS.length}`)).join("")
     : `<p class="empty">${filter.size ? UI[lang].emptyFilter : view === "favs" ? UI[lang].emptyFavs : UI[lang].empty}</p>`;
   renderFilter();
   applySize();
@@ -279,7 +308,13 @@ function render() {
   favDock.setAttribute("aria-pressed", view === "favs");
   favDock.setAttribute("aria-label", `${UI[lang].favs}: ${favs.size}`);
   document.getElementById("fav-count").textContent = favs.size;
-  document.body.classList.toggle("focus", view === "today");
+  document.body.classList.toggle("focus", view === "today" || view === "favs");
+  document.body.classList.toggle("favmode", view === "favs");
+  const nFav = view === "favs" ? favList().length : 0;
+  document.getElementById("fav-prev").disabled = nFav < 2;
+  document.getElementById("fav-next").disabled = nFav < 2;
+  document.getElementById("fav-prev").setAttribute("aria-label", UI[lang].prev);
+  document.getElementById("fav-next").setAttribute("aria-label", UI[lang].next);
   const nSrc = Object.keys(SOURCES).length;
   const t = UI[lang];
   document.getElementById("stats").textContent = t.stats(WISDOMS.length, nSrc, favs.size);
@@ -330,7 +365,14 @@ const panel = document.getElementById("panel"), menuBtn = document.getElementByI
 function setMenu(open) { panel.hidden = !open; menuBtn.setAttribute("aria-expanded", open); if (open) window.scrollTo({ top: 0 }); }
 menuBtn.onclick = () => setMenu(panel.hidden);
 document.getElementById("tab-today").onclick = () => { view = "today"; setMenu(false); render(); };
-document.getElementById("tab-favs").onclick = () => { view = "favs"; setMenu(false); render(); };
+document.getElementById("tab-favs").onclick = () => { view = "favs"; favIdx = 0; setMenu(false); render(); };
+document.getElementById("fav-prev").onclick = () => stepFav(-1);
+document.getElementById("fav-next").onclick = () => stepFav(1);
+document.addEventListener("keydown", e => {
+  if (view !== "favs" || e.target.closest("input, textarea")) return;
+  if (e.key === "ArrowLeft") stepFav(-1);
+  if (e.key === "ArrowRight") stepFav(1);
+});
 document.getElementById("tab-all").onclick = () => { view = "all"; setMenu(false); render(); };
 document.getElementById("dice").onclick = () => {
   const btn = document.getElementById("dice");
@@ -342,6 +384,7 @@ document.getElementById("dice").onclick = () => {
   window.scrollTo({ top: 0 });
 };
 document.getElementById("fav-dock").onclick = () => {
+  if (view !== "favs") favIdx = 0;
   view = view === "favs" ? "today" : "favs";
   setMenu(false);
   render();
