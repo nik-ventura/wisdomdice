@@ -138,7 +138,15 @@ body:not(.focus) .wrap { padding-top: 60px; }
 .stats { font-size: 14px; color: var(--muted); }
 .card-main, .card-refs { display: flex; flex-direction: column; gap: 10px; }
 body.focus .card { border: 0; background: transparent; padding: 46px 0 0; gap: 18px; }
-body.focus .card-main { gap: 16px; padding: 22px 20px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 1px 2px rgba(20, 30, 60, .04), 0 12px 32px rgba(20, 30, 60, .08); }
+@property --edge { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+body.focus .card-main { gap: 16px; padding: 22px 20px 20px; border: 2px solid transparent; border-radius: 22px;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(from var(--edge), var(--accent), var(--star) 14%, var(--line) 32%, var(--line) 50%, var(--accent) 64%, var(--star) 80%, var(--line) 92%, var(--accent)) border-box;
+  box-shadow: 0 1px 2px rgba(20, 30, 60, .04), 0 12px 32px rgba(20, 30, 60, .08);
+  animation: edge-spin 8s linear infinite; }
+@keyframes edge-spin { to { --edge: 360deg; } }
+@media (prefers-reduced-motion: reduce) { body.focus .card-main { animation: none; } }
 body.focus .card-refs { gap: 12px; padding: 0 8px; }
 body.focus .related { border-top: 0; padding-top: 0; }
 body.focus h2 { font-size: 26px; font-weight: 700; padding-right: 0; }
