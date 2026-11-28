@@ -54,6 +54,12 @@ const SOURCES = {
     author: "cher",
     url: "https://medium.com/@cherylkoo/accept-people-as-they-are-but-place-them-where-they-belong-d36087f4c28f",
     added: "2026-11-18"
+  },
+  happy7: {
+    title: "7 Proven Habits of The Happiest People (That You Can Start Today)",
+    author: "Utsuk Agarwal",
+    url: "https://medium.com/write-a-catalyst/7-proven-habits-of-the-happiest-people-that-you-can-start-today-25378d260e35",
+    added: "2026-11-28"
   }
 };
 
@@ -1638,6 +1644,108 @@ const WISDOMS = [
       example: "Afraid to leave a draining job for freelancing? Ask: what's the realistic worst case, and what would I do if it happened? The answer is usually far calmer than the fear.",
       exampleTeen: "Skipping team tryouts because 'they'll never pick me'? That's catastrophizing. The worst case: you don't make it, but you learn what to train."
     }
+  },
+  {
+    id: "happy7-1", source: "happy7", tags: ["emotions", "mindset", "habits"],
+    ru: {
+      title: "Благодарность — в деталях",
+      essence: "Каждый вечер запиши три конкретные вещи, за которые благодарен.",
+      why: "Мозг по умолчанию ищет, чего не хватает. Регулярная благодарность переучивает его замечать хорошее, а чем больше хорошего замечаешь, тем лучше себя чувствуешь. Работает именно конкретика: не «моя семья», а точный момент, который тебя тронул.",
+      example: "Вместо «спасибо за работу» запиши: «коллега сам предложил помочь с отчётом, и я ушёл домой вовремя».",
+      exampleTeen: "Не «у меня есть друзья», а «Миша поделился зарядкой, когда телефон садился перед тренировкой»."
+    },
+    en: {
+      title: "Gratitude lives in the details",
+      essence: "Every evening, write down three specific things you're grateful for.",
+      why: "By default the brain scans for what's missing. Regular gratitude retrains it to notice the good, and the more good you notice, the better you feel. Specifics are what make it work: not 'my family', but the exact moment that moved you.",
+      example: "Instead of 'grateful for my job', write: 'a colleague offered to help with the report, and I got home on time.'",
+      exampleTeen: "Not 'I have friends', but 'Max lent me his charger when my phone was dying before practice.'"
+    }
+  },
+  {
+    id: "happy7-2", source: "happy7", tags: ["relationships", "energy", "boundaries"],
+    ru: {
+      title: "Легче или тяжелее?",
+      essence: "После встречи с человеком спроси себя: мне стало легче или тяжелее?",
+      why: "Настроение заразно: и радость, и вечное нытьё передаются от человека к человеку. Если постоянно быть рядом с теми, кто жалуется и сплетничает, сам начинаешь видеть мир так же. Это не значит бросать тех, кому трудно, — просто осознанно выбирай, с кем проводишь больше времени.",
+      example: "Заметил, что после обедов с одной компанией весь день раздражён? Иногда обедай с теми, после кого хочется работать.",
+      exampleTeen: "Если после переписки в одном чате всегда портится настроение, проводи больше времени с теми, с кем смеёшься."
+    },
+    en: {
+      title: "Lighter or heavier?",
+      essence: "After time with someone, ask yourself: do I feel lighter or heavier?",
+      why: "Moods are contagious: both joy and constant complaining pass from person to person. Spend most of your time with people who gripe and gossip, and you start seeing the world their way. That doesn't mean dropping people who are struggling — just be deliberate about who you spend the most time with.",
+      example: "Notice you're irritated all afternoon after lunch with one group? Sometimes eat with the people who leave you wanting to work.",
+      exampleTeen: "If one group chat always sours your mood, spend more time with the friends you laugh with."
+    }
+  },
+  {
+    id: "happy7-3", source: "happy7", tags: ["health", "energy", "self-worth"],
+    ru: {
+      title: "Дружи с телом, а не воюй",
+      essence: "Спрашивай не «как себя исправить?», а «как сегодня позаботиться о теле?».",
+      why: "Когда движение — наказание, а еда — повод для вины, забота о себе превращается в войну. Если двигаться, спать и есть с заботой, а не с одержимостью, тело само становится легче и энергичнее. Идеальный режим не нужен: хватает одного маленького доброго решения в день.",
+      example: "Вместо часа в зале «в наказание» за выходные просто выйди на прогулку в обед и выпей стакан воды перед кофе.",
+      exampleTeen: "Не надо «идеального плана тренировок»: сегодня хватит растяжки перед сном или пройтись до школы пешком."
+    },
+    en: {
+      title: "Partner with your body",
+      essence: "Ask not 'how do I fix myself?' but 'how can I be kind to my body today?'",
+      why: "When exercise is punishment and food is a source of guilt, self-care turns into a war. Move, sleep and eat with care rather than obsession, and your body naturally feels lighter and more energetic. You don't need a perfect routine: one small kind choice a day is enough.",
+      example: "Instead of an hour at the gym as 'punishment' for the weekend, take a walk at lunch and drink a glass of water before coffee.",
+      exampleTeen: "Skip the 'perfect workout plan': today a stretch before bed or walking to school is enough."
+    }
+  },
+  {
+    id: "happy7-4", source: "happy7", tags: ["mindset", "emotions", "focus"],
+    ru: {
+      title: "Хватит жить в «когда-нибудь»",
+      essence: "«Буду счастлив, когда…» никогда не кончается: после каждого «когда» появляется новое.",
+      why: "Мы откладываем радость до повышения, переезда или покупки, а получив желаемое, тут же ставим новое условие. Это бесконечная гонка. Счастливые моменты не ждут в будущем: они спрятаны в настоящем, если его замечать — по-настоящему пробовать вкус кофе, а не глотать его над почтой.",
+      example: "Моешь посуду или гуляешь с собакой? Остановись на минуту: запахи, звуки, ощущения. Это и есть твоя жизнь, а не пауза перед ней.",
+      exampleTeen: "«Вот закончу школу — тогда заживу» — ловушка. Обед с друзьями или игра на поле — это уже жизнь, а не разминка перед ней."
+    },
+    en: {
+      title: "Stop living in 'someday'",
+      essence: "'I'll be happy when…' never ends: every 'when' is followed by another.",
+      why: "We postpone joy until the promotion, the move or the purchase, and once we get it we set a new condition. It's a never-ending chase. The happy moments aren't waiting in the future: they're tucked into the present if you notice it — actually tasting your coffee instead of gulping it over email.",
+      example: "Washing dishes or walking the dog? Pause for a minute: smells, sounds, textures. This is your life, not a pause before it.",
+      exampleTeen: "'Once I finish school, then life starts' is a trap. Lunch with friends or a game on the field already is life, not a warm-up."
+    }
+  },
+  {
+    id: "happy7-5", source: "happy7", tags: ["spirit", "relationships", "growth"],
+    ru: {
+      title: "Ищи смысл, а не только удовольствие",
+      essence: "Самые счастливые люди гонятся не за счастьем, а за смыслом.",
+      why: "Удовольствие проходит вместе с моментом. Счастье, связанное со смыслом, держится дольше: помочь другу с переездом не весело, но после чувствуешь прилив сил, а не усталость. Для смысла не нужны большие жесты — достаточно спросить себя, чей день я могу сделать хоть на 1% лучше.",
+      example: "Напиши коротко «спасибо» человеку, который тебе когда-то помог, или позвони другу, которому давно собирался.",
+      exampleTeen: "Помоги младшему разобраться с задачей или поддержи друга после проигрыша — это заряжает сильнее, чем ещё час в телефоне."
+    },
+    en: {
+      title: "Chase meaning, not just pleasure",
+      essence: "The happiest people aren't chasing happiness. They're chasing meaning.",
+      why: "Pleasure fades when the moment ends. Happiness tied to meaning lasts: helping a friend move isn't fun, but afterwards you feel energized, not drained. Meaning doesn't need grand gestures — just ask whose day you can make 1% better.",
+      example: "Send a short thank-you to someone who once helped you, or call the friend you've been meaning to check on.",
+      exampleTeen: "Help a younger kid with homework or back up a friend after a loss — it recharges you more than another hour on your phone."
+    }
+  },
+  {
+    id: "happy7-6", source: "happy7", tags: ["habits", "emotions", "energy"],
+    ru: {
+      title: "Маленькие ритуалы радости",
+      essence: "Заведи один ежедневный ритуал радости и защищай его, даже если это 10 минут.",
+      why: "Счастье чаще живёт не в отпусках и праздниках, а в маленьких повторяющихся моментах. Важно не само действие, а намерение: замедлиться и прожить его целиком, без спешки и многозадачности. Такие ритуалы напоминают, что жизнь — не гонка, а то, чем можно наслаждаться.",
+      example: "Пять минут утреннего кофе без телефона и новостей, вечерняя прогулка на закате или воскресный звонок маме.",
+      exampleTeen: "Любимая песня на полную громкость перед школой, десять минут рисования вечером или прогулка с собакой без наушников."
+    },
+    en: {
+      title: "Small joy rituals",
+      essence: "Start one daily joy ritual and defend it, even if it's just 10 minutes.",
+      why: "Happiness lives less in holidays and big celebrations than in small, repeated moments. What matters isn't the act itself but the intention: slowing down and living it fully, without rushing or multitasking. These rituals remind you that life isn't a race but something to savor.",
+      example: "Five minutes of morning coffee with no phone or news, a sunset walk, or a Sunday call with your mom.",
+      exampleTeen: "Your favorite song at full volume before school, ten minutes of drawing in the evening, or walking the dog without earbuds."
+    }
   }
 ];
 
@@ -1686,7 +1794,12 @@ const RELATED_PAIRS = [
   ["hill-5", "unfair-8"], ["hill-6", "rules20-10"], ["hill-6", "cheatcodes-6"],
   ["hill-7", "cheatcodes-11"], ["hill-7", "rules20-18"], ["hill-8", "psy-16"],
   ["hill-8", "rules20-16"], ["hill-9", "gita-7"], ["hill-9", "psy-2"],
-  ["hill-10", "psy-8"], ["hill-10", "psy-4"]
+  ["hill-10", "psy-8"], ["hill-10", "psy-4"],
+  ["happy7-1", "rules20-8"], ["happy7-1", "unfair-3"], ["happy7-2", "cheatcodes-6"],
+  ["happy7-2", "psy-10"], ["happy7-2", "hill-6"], ["happy7-3", "cheatcodes-10"],
+  ["happy7-3", "psy-7"], ["happy7-4", "gita-1"], ["happy7-4", "psy-12"],
+  ["happy7-4", "unfair-6"], ["happy7-5", "excitement-4"], ["happy7-5", "excitement-7"],
+  ["happy7-6", "rules20-1"], ["happy7-6", "excitement-8"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });
