@@ -106,6 +106,14 @@ body:not(.focus) .wrap { padding-top: 60px; }
   .dice.rolling .die { animation: roll .5s ease-out; }
   @keyframes roll { from { transform: rotate(0); } to { transform: rotate(360deg); } }
 }
+.sync { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); }
+.sync .topics-label { padding-top: 10px; }
+.sync-text { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink); }
+.sync-row { display: flex; align-items: center; gap: 8px; }
+.sync-row[hidden] { display: none; }
+.sync-link { flex: 1; min-width: 0; font-size: 12px; padding: 8px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: all; -webkit-user-select: all; }
+.sync-copy { flex: none; font-family: var(--display); font-size: 12px; font-weight: 500; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+.sync-status { font-size: 12px; color: var(--muted); }
 .stats { font-size: 14px; color: var(--muted); }
 body.focus .card { border: 0; background: transparent; padding: 44px 6px 0; gap: 16px; }
 body.focus h2 { font-size: 26px; font-weight: 700; padding-right: 0; }
@@ -173,6 +181,15 @@ body.focus .example { font-size: 17px; padding: 14px 16px; }
       <div class="topics-label" id="topics-label">Темы</div>
       <div class="chips" id="filter-chips"></div>
     </div>
+    <div class="sync" id="sync">
+      <div class="topics-label" id="sync-label">Моё избранное на всех устройствах</div>
+      <p class="sync-text" id="sync-text"></p>
+      <div class="sync-row" id="sync-row" hidden>
+        <code class="sync-link" id="sync-link"></code>
+        <button class="sync-copy" id="sync-copy">Копировать</button>
+      </div>
+      <div class="sync-status" id="sync-status"></div>
+    </div>
     <div class="stats" id="stats"></div>
   </div>
   <button class="filter-pill" id="filter-pill" hidden></button>
@@ -197,11 +214,21 @@ body.focus .example { font-size: 17px; padding: 14px 16px; }
 const UI = {
   ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи",
         favOn: "Убрать из избранного", favOff: "В избранное", emptyFavs: "Пока пусто. Нажми ★ на карточке, чтобы сохранить мудрость сюда.", empty: "Коллекция пуста.",
-        title: "Мудрости дня", locale: "ru-RU", prev: "Предыдущая в избранном", next: "Следующая в избранном", counter: "Номер мудрости из всех в коллекции", related: "Похожие", size: "Размер текста", smaller: "Меньше", bigger: "Больше", topics: "Темы", anyTopic: "Все темы", clear: "Сбросить фильтр", emptyFilter: "Нет мудростей с этими темами.",
+        title: "Мудрости дня", locale: "ru-RU",
+        syncLabel: "Моё избранное на всех устройствах",
+        syncOff: "Синхронизация работает на wisdomdice.com. Здесь избранное хранится только на этом устройстве.",
+        syncNoKey: "Отметь ★ первую мудрость, и здесь появится твоя личная ссылка. С ней избранное откроется на любом устройстве.",
+        syncHas: "Открой эту ссылку на другом устройстве, и там появится твоё избранное. Это твой личный ключ: не показывай его чужим.",
+        copy: "Копировать", copied: "Скопировано", synced: "Сохранено в облаке", syncing: "Сохраняю…", offline: "Нет связи: сохранено на устройстве, отправлю позже", prev: "Предыдущая в избранном", next: "Следующая в избранном", counter: "Номер мудрости из всех в коллекции", related: "Похожие", size: "Размер текста", smaller: "Меньше", bigger: "Больше", topics: "Темы", anyTopic: "Все темы", clear: "Сбросить фильтр", emptyFilter: "Нет мудростей с этими темами.",
         stats: (w, s, f) => `В коллекции ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
   en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From",
         favOn: "Remove from favorites", favOff: "Add to favorites", emptyFavs: "Nothing here yet. Tap ★ on a card to save it here.", empty: "The collection is empty.",
-        title: "Daily wisdoms", locale: "en-GB", prev: "Previous favorite", next: "Next favorite", counter: "Wisdom number out of the whole collection", related: "Related", size: "Text size", smaller: "Smaller", bigger: "Bigger", topics: "Topics", anyTopic: "All topics", clear: "Clear filter", emptyFilter: "No wisdoms with these topics.",
+        title: "Daily wisdoms", locale: "en-GB",
+        syncLabel: "My favorites on every device",
+        syncOff: "Sync works on wisdomdice.com. Here, favorites are kept on this device only.",
+        syncNoKey: "Star your first wisdom and your personal link appears here. With it, your favorites open on any device.",
+        syncHas: "Open this link on another device and your favorites appear there. It is your personal key: don't share it with strangers.",
+        copy: "Copy", copied: "Copied", synced: "Saved to the cloud", syncing: "Saving…", offline: "Offline: saved on this device, will send later", prev: "Previous favorite", next: "Next favorite", counter: "Wisdom number out of the whole collection", related: "Related", size: "Text size", smaller: "Smaller", bigger: "Bigger", topics: "Topics", anyTopic: "All topics", clear: "Clear filter", emptyFilter: "No wisdoms with these topics.",
         stats: (w, s, f) => `${w} wisdom${w === 1 ? "" : "s"} from ${s} article${s === 1 ? "" : "s"} · ${f} in favorites` }
 };
 
@@ -349,6 +376,7 @@ function renderNow() {
     : `<p class="empty">${filter.size ? UI[lang].emptyFilter : view === "favs" ? UI[lang].emptyFavs : UI[lang].empty}</p>`;
   renderFilter();
   applySize();
+  if (typeof renderSync === "function") renderSync();
 
   const dockOn = view === "today" || view === "favs";
   document.getElementById("dock").hidden = !dockOn;
@@ -453,10 +481,113 @@ document.getElementById("list").addEventListener("click", e => {
   const b = e.target.closest(".fav"); if (!b) return;
   const id = b.dataset.id;
   favs.has(id) ? favs.delete(id) : favs.add(id);
-  store.set("wisdom-favs", [...favs]);
+  saveFavs();
   render();
 });
+// ===== Синхронизация избранного по личной ссылке =====
+// Ключ создаётся на устройстве при первой ★. Ссылка wisdomdice.com/#k-<ключ> переносит избранное на другое устройство.
+// Побеждает последнее изменение (по времени), поэтому удаление на одном устройстве не возвращается с другого.
+const sync = { ok: false, state: "", copied: false };
+let syncKey = store.get("wisdom-key", null);
+let favsUpdated = store.get("wisdom-favs-updated", 0);
+let pushTimer = null;
+function newKey() {
+  const abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  const b = new Uint8Array(24); crypto.getRandomValues(b);
+  return [...b].map(x => abc[x % 62]).join("");
+}
+const syncLink = () => `https://wisdomdice.com/#k-${syncKey}`;
+async function api(method, body) {
+  const r = await fetch(`/api/favs/${syncKey}`, {
+    method, cache: "no-store",
+    headers: body ? { "content-type": "application/json" } : {},
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (!r.ok) throw new Error("sync " + r.status);
+  return r.json();
+}
+function saveFavs() {
+  store.set("wisdom-favs", [...favs]);
+  favsUpdated = Date.now();
+  store.set("wisdom-favs-updated", favsUpdated);
+  schedulePush();
+}
+function schedulePush() {
+  if (!sync.ok) return;
+  if (!syncKey) { syncKey = newKey(); store.set("wisdom-key", syncKey); }
+  setSync("syncing");
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(push, 500);
+}
+function applyServer(d) {
+  if (d.updated > favsUpdated) {
+    favs = new Set(d.favs.filter(id => WISDOMS.some(w => w.id === id)));
+    favsUpdated = d.updated;
+    store.set("wisdom-favs", [...favs]);
+    store.set("wisdom-favs-updated", favsUpdated);
+    render();
+  }
+}
+async function push() {
+  try { applyServer(await api("PUT", { favs: [...favs], updated: favsUpdated })); setSync("synced"); }
+  catch (e) { setSync("offline"); }
+}
+async function pull() {
+  if (!sync.ok || !syncKey) return;
+  try {
+    const d = await api("GET");
+    if (d.updated > favsUpdated) { applyServer(d); setSync("synced"); }
+    else if (favsUpdated > d.updated) await push();
+    else setSync("synced");
+  } catch (e) { setSync("offline"); }
+}
+function setSync(state) { sync.state = state; renderSync(); }
+function renderSync() {
+  const t = UI[lang];
+  document.getElementById("sync-label").textContent = t.syncLabel;
+  document.getElementById("sync-text").textContent = !sync.ok ? t.syncOff : syncKey ? t.syncHas : t.syncNoKey;
+  document.getElementById("sync-row").hidden = !(sync.ok && syncKey);
+  if (syncKey) document.getElementById("sync-link").textContent = syncLink();
+  document.getElementById("sync-copy").textContent = sync.copied ? t.copied : t.copy;
+  document.getElementById("sync-status").textContent = sync.ok && syncKey && sync.state ? t[sync.state] : "";
+}
+document.getElementById("sync-copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(syncLink()); }
+  catch (e) {
+    const sel = window.getSelection(), range = document.createRange();
+    range.selectNodeContents(document.getElementById("sync-link")); sel.removeAllRanges(); sel.addRange(range);
+  }
+  sync.copied = true; renderSync();
+  setTimeout(() => { sync.copied = false; renderSync(); }, 1800);
+};
+async function initSync() {
+  const m = location.hash.match(/^#k-([A-Za-z0-9]{20,40})$/);
+  if (m) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+  try {
+    const r = await fetch("/api/health", { cache: "no-store" });
+    sync.ok = r.ok && (await r.json()).ok === true;
+  } catch (e) { sync.ok = false; }
+  if (!sync.ok) { renderSync(); return; }
+  if (m && m[1] !== syncKey) {
+    // открыли личную ссылку: подключаем этот ключ и объединяем то, что уже было на устройстве
+    syncKey = m[1]; store.set("wisdom-key", syncKey);
+    try {
+      const d = await api("GET");
+      favs = new Set([...d.favs, ...favs].filter(id => WISDOMS.some(w => w.id === id)));
+      favsUpdated = Math.max(Date.now(), d.updated + 1);
+      store.set("wisdom-favs", [...favs]); store.set("wisdom-favs-updated", favsUpdated);
+      render();
+      await push();
+    } catch (e) { setSync("offline"); }
+  } else if (syncKey) await pull();
+  else if (favs.size) schedulePush();
+  renderSync();
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pull(); });
+window.addEventListener("online", () => pull());
+
 render();
+initSync();
 </script>
 </body>
 </html>

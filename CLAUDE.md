@@ -7,7 +7,7 @@
 - **Live site**: https://wisdomdice.com/ (Cloudflare Worker `wisdomdice`, auto-deploys on push to `main`).
 
 ## Loop
-1. Every change (features, design, new articles): edit `public/`, run `node tests/check.mjs`, republish the preview artifact,
+1. Every change (features, design, new articles): edit `public/` (and `worker/` for the API), run `node tests/check.mjs`, republish the preview artifact,
    commit to branch `dev` and push it. Pushing `dev` does not touch the live site.
 2. When Nik says ship / deploy / go live: merge `dev` into `main` (fast-forward) and push. Tell him what went live.
 
@@ -22,5 +22,7 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
 - Run `node tests/check.mjs`, then follow the Loop above. Tell Nik how many wisdoms were added and the new total.
 
 ## Notes
-- The app keeps favorites, language, text size, filter and the dice "bag" in localStorage per device; there is no server or accounts.
+- Favorites sync across devices through the personal link (`worker/index.js`, see README). Language, text size, filter and the dice "bag" stay per device. No accounts.
+- The Claude preview has no API, so sync is off there (the menu says so); test sync with `npx wrangler dev`.
+- If `worker/` or `wrangler.jsonc` changed, run the Worker locally and check `/api/health` and `/api/favs/:key` before shipping.
 - Nik shares the site with his kid, so keep content suitable for a young reader.
