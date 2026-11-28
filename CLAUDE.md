@@ -1,6 +1,15 @@
 # Мудрости дня — working agreement
 
-Live site: https://wisdomdice.com/ (Cloudflare Worker `wisdomdice`, auto-deploys on push to `main`).
+## Two outputs, one codebase
+- **Preview in Claude**: the "Мудрости дня" artifact, https://claude.ai/artifact/1rud4aoCfxsRweVdnhgHLS (slug `06f7dfc0-fd5d-4001-8832-3b839729925f`).
+  It is published from the files in `public/` (index.html, wisdoms.js, manifest, icons; not `_headers`) with the Artifact tool's
+  publish_files, mode `patch`. Same code as the site, nothing to build. localStorage there is separate from the live site.
+- **Live site**: https://wisdomdice.com/ (Cloudflare Worker `wisdomdice`, auto-deploys on push to `main`).
+
+## Loop
+1. Every change (features, design, new articles): edit `public/`, run `node tests/check.mjs`, republish the preview artifact,
+   commit to branch `dev` and push it. Pushing `dev` does not touch the live site.
+2. When Nik says ship / deploy / go live: merge `dev` into `main` (fast-forward) and push. Tell him what went live.
 
 Nik sends article links (often Medium, he has a subscription); Claude turns them into wisdoms and ships them.
 
@@ -10,7 +19,7 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
 - Every wisdom in Russian (default) and English: `title`, `essence` (one line), `why` (2–4 sentences, paraphrased, no long quotes), `example` (a concrete, everyday situation).
 - Tags from `TAGS` in `public/wisdoms.js`; add a new tag only if no existing one fits.
 - Link each new wisdom to 1–3 similar ones in `RELATED_PAIRS`, preferably from other articles.
-- Run `node tests/check.mjs`, commit to `main`, push. Cloudflare redeploys automatically. Tell Nik how many wisdoms were added and the new total.
+- Run `node tests/check.mjs`, then follow the Loop above. Tell Nik how many wisdoms were added and the new total.
 
 ## Notes
 - The app keeps favorites, language, text size, filter and the dice "bag" in localStorage per device; there is no server or accounts.
