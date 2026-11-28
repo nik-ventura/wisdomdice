@@ -37,6 +37,12 @@ const SOURCES = {
     url: "https://medium.com/@iamalexmathers/11-unconventional-ideas-for-injecting-more-excitement-into-your-monotonous-day-df3f01204d10",
     added: "2026-11-28"
   },
+  hill: {
+    title: "Why “How to Think and Grow Rich” by Napoleon Hill, Actually Makes you Rich",
+    author: "Max Matsinger",
+    url: "https://medium.com/illumination/why-how-to-think-and-grow-rich-by-napoleon-hill-actually-makes-you-rich-403fb1012001",
+    added: "2026-11-28"
+  },
   psy20: {
     title: "All the Best-Selling Psychology Books, Boiled Down to 20 Simple Rules",
     author: "Thomas Oppong",
@@ -1462,6 +1468,176 @@ const WISDOMS = [
       example: "For example: an hour of deep work in the morning, a workout, 20 minutes of reading, bed by 11 p.m. Pin the list by your desk and tick it daily.",
       exampleTeen: "For example: 20 minutes of reading, a walk, 10 minutes of English, bed by 10 p.m. Stick the list on the fridge and tick it off."
     }
+  },
+  {
+    id: "hill-1", source: "hill", tags: ["growth", "work", "focus"],
+    ru: {
+      title: "Желание начинается с конкретной цели",
+      essence: "«Хочу больше денег» ничего не запускает. «10 000 € за три месяца фриланса» — запускает.",
+      why: "Наполеон Хилл писал, что всё богатство начинается с желания, но не мимолётного, а ясного и горячего. Психология целей это подтверждает: чёткая и трудная цель направляет внимание, даёт энергию и помогает не сдаться на препятствиях. Когда цель конкретна, мозг сам начинает строить план, отслеживать прогресс и расставлять приоритеты.",
+      example: "Вместо «хочу зарабатывать больше» запиши: «К 1 марта три новых клиента по 1 000 € в месяц». Теперь понятно, что делать завтра утром.",
+      exampleTeen: "Вместо «хочу лучше учиться» запиши: «К концу четверти исправить математику на 4». Сразу понятно, какие темы подтянуть на этой неделе."
+    },
+    en: {
+      title: "Desire starts with a specific goal",
+      essence: "'I want more money' sets nothing in motion. '€10,000 from freelancing in three months' does.",
+      why: "Napoleon Hill wrote that all riches begin with desire: not a passing wish, but a clear, burning one. Goal-setting research agrees: a clear, challenging goal directs attention, energizes effort and helps you persist through obstacles. When the goal is concrete, your brain starts mapping a plan, tracking progress and setting priorities.",
+      example: "Instead of 'I want to earn more', write: 'Three new clients at €1,000 a month by March 1.' Now you know what to do tomorrow morning.",
+      exampleTeen: "Instead of 'I want better grades', write: 'Raise my math grade to a B by the end of the term.' You instantly know which topics to work on this week."
+    }
+  },
+  {
+    id: "hill-2", source: "hill", tags: ["self-worth", "mindset", "growth"],
+    ru: {
+      title: "Вера в свои силы",
+      essence: "Кто верит, что справится, чаще начинает, легче переживает неудачи и пробует снова.",
+      why: "Хилл называл это верой, психологи — самоэффективностью: убеждённостью, что ты способен этого добиться. От неё зависит, какие цели человек ставит, сколько сил вкладывает и как реагирует на провалы. Сомневающийся откладывает и бросает, а уверенный встречает те же препятствия и проходит через них.",
+      example: "Хочешь открыть своё дело, но сомневаешься? Начни с маленькой версии, которая точно получится, например одного платного заказа. Каждая маленькая победа укрепляет веру для следующего шага.",
+      exampleTeen: "Боишься, что не потянешь сложный кружок по программированию? Реши сначала одну задачку попроще. Получилось — значит, можешь, и следующая уже не так пугает."
+    },
+    en: {
+      title: "Believe you can",
+      essence: "People who believe they'll manage start more often, take failure better and try again.",
+      why: "Hill called it faith; psychologists call it self-efficacy: the belief that you're able to achieve something. It shapes which goals people set, how much effort they invest and how they respond to setbacks. Someone who doubts procrastinates and quits; someone who believes meets the same obstacles and pushes through.",
+      example: "Want to start your own business but doubt yourself? Start with a small version that will surely work, like one paid job. Every small win builds belief for the next step.",
+      exampleTeen: "Afraid you can't handle the advanced coding club? Solve one easier problem first. If it works, you can, and the next one is less scary."
+    }
+  },
+  {
+    id: "hill-3", source: "hill", tags: ["productivity", "habits", "mindset"],
+    ru: {
+      title: "Представь и запланируй «если — то»",
+      essence: "Яркая картинка успеха плюс точный план «когда и что сделаю» превращают мечту в действие.",
+      why: "Хилл советовал представлять себя уже добившимся цели. Психология добавляет к этому важную деталь: мысленная репетиция снижает тревогу и даёт уверенность, но работает по-настоящему вместе с намерением «если — то»: когда, где и как именно ты будешь действовать. Чем ярче картинка и чем точнее связь с действием, тем вероятнее результат.",
+      example: "Перед питчем представь, как спокойно отвечаешь на вопросы инвесторов. И добавь план: «Если проснулся в 7:00, то 30 минут шлифую выступление».",
+      exampleTeen: "Перед выступлением на конкурсе представь, как уверенно выходишь на сцену. И план: «Если пришёл из школы, то 20 минут репетирую, а потом всё остальное»."
+    },
+    en: {
+      title: "Picture it, then plan 'if-then'",
+      essence: "A vivid picture of success plus a precise 'when and what I'll do' turns a dream into action.",
+      why: "Hill told readers to picture themselves already successful. Psychology adds a key detail: mental rehearsal reduces anxiety and builds confidence, but it really works when paired with an 'if-then' intention: when, where and how exactly you'll act. The more vivid the picture and the tighter its link to action, the likelier the result.",
+      example: "Before a pitch, picture yourself calmly handling investors' questions. Then add a plan: 'If I wake up at 7, then I spend 30 minutes polishing the pitch.'",
+      exampleTeen: "Before a competition, picture yourself walking on stage with confidence. Then the plan: 'If I'm home from school, then I rehearse for 20 minutes before anything else.'"
+    }
+  },
+  {
+    id: "hill-4", source: "hill", tags: ["work", "growth", "focus"],
+    ru: {
+      title: "Глубокое знание сильнее общего",
+      essence: "Платят не за то, что ты знаешь понемногу обо всём, а за суждение в своей области.",
+      why: "Хилл ставил специальные знания выше общей эрудиции, и сегодня это ещё вернее. Исследования осознанной практики показывают: мастерство строится сосредоточенным трудом в одной области, а не случайным чтением обо всём. Со временем тебе платят уже не только за работу, а за твои решения и ценность твоей экспертизы.",
+      example: "Вместо курсов «обо всём понемногу» выбери одно: например, продажи в B2B. Разбей навык на части, практикуйся и проси обратную связь.",
+      exampleTeen: "Вместо того чтобы каждую неделю бросаться на новое увлечение, выбери одно, например монтаж видео, и за полгода стань в нём лучшим в классе."
+    },
+    en: {
+      title: "Deep knowledge beats general knowledge",
+      essence: "You get paid not for knowing a little about everything, but for judgment in your field.",
+      why: "Hill put specialized knowledge above general learning, and it's even truer today. Research on deliberate practice shows mastery comes from focused effort in one domain, not casual reading about everything. Over time you're paid not just for your work but for your decisions and the value of your expertise.",
+      example: "Instead of 'a bit of everything' courses, pick one area, like B2B sales. Break the skill into parts, practice, and ask for feedback.",
+      exampleTeen: "Instead of jumping to a new hobby every week, pick one, like video editing, and in six months become the best in your class at it."
+    }
+  },
+  {
+    id: "hill-5", source: "hill", tags: ["growth", "mindset", "habits"],
+    ru: {
+      title: "Упорство — это не повторение, а настройка",
+      essence: "Упорство — значит продолжать, но каждый раз меняя что-то по итогам неудачи.",
+      why: "Хилл называл упорство секретным ингредиентом любого успеха, а психолог Анджела Дакворт позже описала то же как «твёрдость характера»: страсть и настойчивость на длинной дистанции. При равных способностях именно она часто решает исход. Но упорство — это не делать одно и то же снова и снова, а учиться, подстраиваться и продолжать, даже когда прогресс медленный.",
+      example: "Отправил 30 писем клиентам — тишина. Не шли ещё 30 таких же: перепиши первую строку, смени сегмент и отправь новую партию.",
+      exampleTeen: "Трюк на скейте не получается неделю. Вместо тех же попыток посмотри видео, попроси друга снять тебя и найди, что именно ломает приземление."
+    },
+    en: {
+      title: "Persistence means adjusting, not repeating",
+      essence: "Persistence is carrying on, but changing something after each setback.",
+      why: "Hill called persistence the secret ingredient of every success; psychologist Angela Duckworth later described it as grit: passion and perseverance over the long haul. With equal talent, grit often makes the difference. But persistence isn't doing the same thing over and over: it's learning, adapting and continuing even when progress is slow.",
+      example: "You sent 30 emails to prospects and heard nothing. Don't send 30 more of the same: rewrite the opening line, change the audience, try a new batch.",
+      exampleTeen: "A skateboard trick hasn't worked for a week. Instead of the same tries, watch a video, have a friend film you, and find what's breaking the landing."
+    }
+  },
+  {
+    id: "hill-6", source: "hill", tags: ["relationships", "growth", "work"],
+    ru: {
+      title: "Найди свой «мастермайнд»",
+      essence: "Успех — дело коллективное: окружи себя целеустремлёнными людьми, которые помогают друг другу.",
+      why: "Хилл называл такой круг «мастермайндом»: группа умных и мотивированных людей усиливает каждого. Сегодня это объясняют обучением у сверстников и общей ответственностью. Знаменитый пример — «мафия PayPal»: бывшие сотрудники PayPal потом создали или поддержали Tesla, LinkedIn, YouTube и другие компании, продолжая делиться идеями и помогать друг другу.",
+      example: "Собери 3–4 знакомых предпринимателей на ежемесячный созвон: каждый рассказывает о главной задаче, остальные дают советы и контакты.",
+      exampleTeen: "Договорись с двумя друзьями, которые тоже что-то делают (музыку, игры, спорт), раз в неделю показывать друг другу прогресс и подсказывать."
+    },
+    en: {
+      title: "Find your mastermind",
+      essence: "Success is social: surround yourself with driven people who help each other.",
+      why: "Hill called such a circle a 'mastermind': a group of smart, motivated people amplifies everyone in it. Today we explain it with peer learning and shared accountability. The famous example is the 'PayPal Mafia': former PayPal people went on to build or back Tesla, LinkedIn, YouTube and more, sharing ideas and helping each other for years.",
+      example: "Gather 3–4 founders you know for a monthly call: each shares their main challenge, the others give advice and contacts.",
+      exampleTeen: "Agree with two friends who also make something (music, games, sport) to show each other your progress once a week and give tips."
+    }
+  },
+  {
+    id: "hill-7", source: "hill", tags: ["mindset", "productivity", "work"],
+    ru: {
+      title: "Решай быстро и твёрдо",
+      essence: "Нерешительность — это тоже решение, только обычно худшее.",
+      why: "Хилл предостерегал от нерешительности. Современные исследования показывают: люди, которые верят, что влияют на свою жизнь, проявляют больше инициативы и дольше не сдаются, а те, кто считает всё делом случая, откладывают выбор. Нерешительность часто растёт из страха, перфекционизма или лишних раздумий. Помогают простые системы: личный дедлайн, сужение вариантов и доверие к чутью в мелочах.",
+      example: "Выбираешь между двумя поставщиками неделю? Поставь себе дедлайн до пятницы, сравни по трём критериям и реши. Ошибку потом можно исправить, упущенное время — нет.",
+      exampleTeen: "Не можешь выбрать тему проекта? Дай себе до вечера, оставь две темы и подбрось монетку. Если результат расстроил, значит, ты уже знаешь, чего хотел."
+    },
+    en: {
+      title: "Decide quickly and firmly",
+      essence: "Indecision is also a decision, usually the worst one.",
+      why: "Hill warned against indecision. Modern research shows that people who believe they shape their own lives take more initiative and persist longer, while those who see outcomes as luck tend to delay choices. Indecision often grows from fear, perfectionism or overthinking. Simple systems help: a personal deadline, fewer options, and trusting your gut on small things.",
+      example: "Spent a week choosing between two suppliers? Set a Friday deadline, compare them on three criteria, and decide. A mistake can be fixed later; lost time can't.",
+      exampleTeen: "Can't pick a project topic? Give yourself until tonight, narrow it to two and flip a coin. If the result disappoints you, you already know what you wanted."
+    }
+  },
+  {
+    id: "hill-8", source: "hill", tags: ["mindset", "focus", "energy"],
+    ru: {
+      title: "Дай задаче отлежаться",
+      essence: "Хорошо поработав над проблемой, отойди: мозг продолжит решать её сам.",
+      why: "Хилл считал подсознание тайным помощником. Психологи называют это инкубацией: после сосредоточенной работы мозг не выключается и продолжает связывать идеи в фоне. Поэтому лучшие мысли приходят в душе или на прогулке. Работает это, только если сначала ты честно погрузился в задачу и собрал информацию.",
+      example: "Застрял на стратегии запуска? Выпиши всё, что знаешь, а потом иди гулять без телефона. Часто решение приходит по дороге.",
+      exampleTeen: "Не решается сложная задача по физике? Разбери её как следует, а потом отвлекись на тренировку. Вечером взгляни свежим взглядом."
+    },
+    en: {
+      title: "Let the problem simmer",
+      essence: "After working hard on a problem, step away: your brain keeps solving it on its own.",
+      why: "Hill saw the subconscious as a hidden partner. Psychologists call it incubation: after focused work, the brain doesn't switch off but keeps connecting ideas in the background. That's why your best ideas come in the shower or on a walk. It only works if you first truly dug into the problem and gathered the facts.",
+      example: "Stuck on a launch strategy? Write down everything you know, then go for a walk without your phone. The answer often arrives on the way.",
+      exampleTeen: "Stuck on a hard physics problem? Work through it properly, then switch to sports practice. Look again in the evening with fresh eyes."
+    }
+  },
+  {
+    id: "hill-9", source: "hill", tags: ["emotions", "energy", "habits"],
+    ru: {
+      title: "Направляй сильные эмоции в дело",
+      essence: "Злость, досаду и азарт можно не подавлять, а превращать в топливо.",
+      why: "Психологи называют это сублимацией: сырую эмоциональную энергию направляешь во что-то полезное. Речь не о подавлении чувств, а о том, чтобы их сила строила тебя, а не разрушала. Успешные люди часто выстраивают привычки, которые помогают так перенаправлять импульсы в постоянные действия.",
+      example: "Разозлился после тяжёлого разговора с клиентом? Вместо гневного письма иди в спортзал или выложи эту энергию в доработку предложения.",
+      exampleTeen: "Обидно, что проиграли матч? Вместо того чтобы срываться на близких, выйди потренировать удар — злость уйдёт в дело."
+    },
+    en: {
+      title: "Channel strong emotions into action",
+      essence: "Anger, frustration and excitement don't have to be suppressed: they can become fuel.",
+      why: "Psychologists call it sublimation: taking raw emotional energy and channeling it into something useful. It isn't about suppressing feelings, but about letting their force build you up rather than tear you down. High performers often build routines that help redirect such impulses into steady action.",
+      example: "Furious after a tough call with a client? Instead of an angry email, go to the gym, or pour that energy into improving the proposal.",
+      exampleTeen: "Upset your team lost? Instead of snapping at your family, go practice your shots: the anger goes into something useful."
+    }
+  },
+  {
+    id: "hill-10", source: "hill", tags: ["mindset", "emotions", "growth"],
+    ru: {
+      title: "Страх — главный саботажник",
+      essence: "Чаще всего нас останавливает не трудность цели, а страх провала, бедности или критики.",
+      why: "Хилл считал страх главной причиной, по которой люди не идут к целям, и психология это подтверждает. Мы избегаем дискомфорта, даже когда награда велика, а искажённые мысли раздувают страх: рисуем худший исход или считаем, что одна неудача — это полный провал. В итоге убеждаем себя в поражении ещё до попытки.",
+      example: "Боишься уйти с изматывающей работы во фриланс? Спроси себя: какой реальный худший исход и что я сделаю, если он случится? Обычно ответ куда спокойнее страха.",
+      exampleTeen: "Не идёшь на пробы в команду, потому что «точно не возьмут»? Это мысль-катастрофа. Худший исход — не взяли, но ты узнал, что тренировать."
+    },
+    en: {
+      title: "Fear is the great saboteur",
+      essence: "What stops us most often isn't the goal's difficulty but fear of failure, poverty or criticism.",
+      why: "Hill saw fear as the main reason people don't pursue their goals, and psychology agrees. We avoid discomfort even when the reward is big, and distorted thinking inflates the fear: we picture the worst outcome or treat one failure as total failure. In the end we talk ourselves out of it before we even try.",
+      example: "Afraid to leave a draining job for freelancing? Ask: what's the realistic worst case, and what would I do if it happened? The answer is usually far calmer than the fear.",
+      exampleTeen: "Skipping team tryouts because 'they'll never pick me'? That's catastrophizing. The worst case: you don't make it, but you learn what to train."
+    }
   }
 ];
 
@@ -1503,7 +1679,14 @@ const RELATED_PAIRS = [
   ["excitement-4", "psy-10"], ["excitement-4", "psy-6"], ["excitement-5", "cheatcodes-5"],
   ["excitement-5", "unfair-6"], ["excitement-6", "cheatcodes-3"], ["excitement-6", "psy-17"],
   ["excitement-7", "psy-6"], ["excitement-7", "excitement-4"], ["excitement-8", "rules20-3"],
-  ["excitement-8", "cheatcodes-12"]
+  ["excitement-8", "cheatcodes-12"],
+  ["hill-1", "rules20-3"], ["hill-1", "excitement-8"], ["hill-2", "psy-14"],
+  ["hill-2", "excitement-2"], ["hill-3", "psy-8"], ["hill-3", "rules20-14"],
+  ["hill-4", "excitement-5"], ["hill-4", "cheatcodes-5"], ["hill-5", "cheatcodes-7"],
+  ["hill-5", "unfair-8"], ["hill-6", "rules20-10"], ["hill-6", "cheatcodes-6"],
+  ["hill-7", "cheatcodes-11"], ["hill-7", "rules20-18"], ["hill-8", "psy-16"],
+  ["hill-8", "rules20-16"], ["hill-9", "gita-7"], ["hill-9", "psy-2"],
+  ["hill-10", "psy-8"], ["hill-10", "psy-4"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });
