@@ -20,7 +20,9 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
   ("one hard thing a day", "say no boldly"). Skip narrow tactics and to-dos tied to a specific tool, platform or
   career move ("start a YouTube channel", "start a Substack", "record a video daily"), and skip ideas that duplicate an
   existing wisdom. Tell Nik what was skipped and why.
-- Every wisdom in Russian (default) and English: `title`, `essence` (one line), `why` (2–4 sentences, paraphrased, no long quotes), `example` (a concrete, everyday situation).
+- Every wisdom in Russian (default) and English: `title`, `essence` (one line), `why` (2–4 sentences, paraphrased, no long quotes), and two examples:
+  `example` for adults (work, family, money, projects) and `exampleTeen` for teens (school, friends, sport, hobbies, phone).
+  Title, essence and why must read well for both. The menu setting «Примеры: Взрослые / Подростки» picks which example shows (adults by default).
 - Give the article's `SOURCES` entry `added: "YYYY-MM-DD"` (today). Its wisdoms show as «Новое» for `NEW_DAYS` (7) days, get the ✦ Новое filter chip, and come first in each new dice round.
 - Tags from `TAGS` in `public/wisdoms.js`; add a new tag only if no existing one fits.
 - Link each new wisdom to 1–3 similar ones in `RELATED_PAIRS`, preferably from other articles.
@@ -32,4 +34,4 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
 - The Claude preview has no API, so sync is off there (the menu says so); test sync with `npx wrangler dev`.
 - If `worker/` or `wrangler.jsonc` changed, run the Worker locally and check `/api/health` and `/api/favs/:key` before shipping.
 - Ads are a SIMULATION (`ADS_EVERY`, `adCardHTML`, checkout sheet in `public/index.html`): every 5th card in random mode is a placeholder ad card, "Remove ads — $3" opens a fake checkout that only sets `wisdom-ad-free` on the device. No real ad network or payment is wired in yet; favorites mode never shows ads.
-- Nik shares the site with his kid, so keep content suitable for a young reader.
+- Nik shares the site with his kid: all text stays clean (no swearing or adult themes) even in adult examples.

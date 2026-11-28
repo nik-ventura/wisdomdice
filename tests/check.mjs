@@ -19,7 +19,7 @@ for (const w of WISDOMS) {
   if (!SOURCES[w.source]) errors.push(`${w.id}: unknown source ${w.source}`);
   if (!w.tags?.length) errors.push(`${w.id}: no tags`);
   for (const t of w.tags || []) if (!TAGS[t]) errors.push(`${w.id}: unknown tag ${t}`);
-  for (const lang of ["ru", "en"]) for (const f of ["title", "essence", "why", "example"])
+  for (const lang of ["ru", "en"]) for (const f of ["title", "essence", "why", "example", "exampleTeen"])
     if (!w[lang]?.[f]?.trim()) errors.push(`${w.id}: missing ${lang}.${f}`);
 }
 for (const [a, b] of RELATED_PAIRS) for (const id of [a, b])

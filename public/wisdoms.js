@@ -58,13 +58,15 @@ const WISDOMS = [
       title: "Спи как лев",
       essence: "Сон не лень, а топливо для больших усилий.",
       why: "Львы спят до 21 часа в сутки, и это не слабость: охота требует столько сил, что без такого отдыха её просто не потянуть. Люди же гордятся тем, что спят по 6 часов, а потом удивляются, откуда туман в голове и срывы. Чем серьёзнее твоя «охота», тем важнее восстановление.",
-      example: "Перед важной встречей или запуском лучше лечь вовремя, чем доделывать слайды до 2 ночи. Свежая голова за час сделает больше, чем уставшая за вечер."
+      example: "Перед важной встречей или запуском лучше лечь вовремя, чем доделывать слайды до 2 ночи. Свежая голова за час сделает больше, чем уставшая за вечер.",
+      exampleTeen: "Перед контрольной лучше выспаться, чем зубрить до двух ночи. Свежая голова вспомнит больше, чем уставшая."
     },
     en: {
       title: "Sleep like a lion",
       essence: "Sleep isn't laziness. It's fuel for big efforts.",
       why: "Lions sleep up to 21 hours a day, and that's no weakness: the hunt takes so much energy that they couldn't manage it without that rest. People brag about getting by on 6 hours, then wonder where the brain fog and breakdowns come from. The more serious your 'hunt', the more recovery matters.",
-      example: "Before an important meeting or a launch, go to bed on time instead of polishing slides until 2 a.m. A fresh mind gets more done in an hour than a tired one does in an evening."
+      example: "Before an important meeting or a launch, go to bed on time instead of polishing slides until 2 a.m. A fresh mind gets more done in an hour than a tired one does in an evening.",
+      exampleTeen: "Before a test, sleep instead of cramming until 2 a.m. A rested head remembers more than a tired one."
     }
   },
   {
@@ -73,13 +75,15 @@ const WISDOMS = [
       title: "Пусть показывают, кто они",
       essence: "Верь поступкам людей, а не своему представлению о них.",
       why: "Мы часто спорим с реальностью: человек раз за разом показывает, что ему всё равно, а мы придумываем ему оправдания. Принцип «пусть» (Let Them) предлагает перестать бороться: если тебя неправильно поняли, принимают как должное или возвращаются с извинениями после того, как бросили, просто дай этому случиться и прими поведение за чистую монету.",
-      example: "Знакомый в третий раз отменяет встречу в последний момент. Не нужно гадать, что у него «тяжёлый период». Он уже показал, сколько для него значат ваши планы."
+      example: "Знакомый в третий раз отменяет встречу в последний момент. Не нужно гадать, что у него «тяжёлый период». Он уже показал, сколько для него значат ваши планы.",
+      exampleTeen: "Друг в третий раз не приходит на договорённую встречу и не предупреждает. Не придумывай ему оправданий: он уже показал, сколько для него значат ваши планы."
     },
     en: {
       title: "Let them show you who they are",
       essence: "Trust what people do, not your picture of them.",
       why: "We often argue with reality: someone shows again and again that they don't care, and we invent excuses for them. The 'Let Them' idea says stop fighting it. If people misread you, take you for granted, or come back begging after leaving, let them, and take their behavior at face value.",
-      example: "A friend cancels at the last minute for the third time. No need to guess they're 'going through a lot'. They've already shown how much your plans matter to them."
+      example: "A friend cancels at the last minute for the third time. No need to guess they're 'going through a lot'. They've already shown how much your plans matter to them.",
+      exampleTeen: "A friend skips your plans for the third time without a word. Don't invent excuses for him: he's already shown how much your plans matter."
     }
   },
   {
@@ -88,13 +92,15 @@ const WISDOMS = [
       title: "Прими, но размести по местам",
       essence: "Принять человека не значит пустить его близко.",
       why: "Одного «пусть» мало. Когда человек показал себя, следующий шаг — решить, где ему место в твоей жизни. Принимать можно всех, но близкий круг не обязан быть открыт каждому. Если с тобой обращаются плохо, понизь приоритет этого человека, а иногда и вовсе убери его из жизни.",
-      example: "Коллега, который присваивает твои идеи, может оставаться приятным собеседником на кухне. Но черновики и планы ты ему больше не показываешь."
+      example: "Коллега, который присваивает твои идеи, может оставаться приятным собеседником на кухне. Но черновики и планы ты ему больше не показываешь.",
+      exampleTeen: "Одноклассник, который пересказывает твои секреты, может оставаться нормальным соседом по парте. Но личное ты ему больше не рассказываешь."
     },
     en: {
       title: "Accept them, then place them",
       essence: "Accepting someone doesn't mean letting them close.",
       why: "'Let them' isn't enough on its own. Once someone has shown who they are, the next step is deciding where they belong in your life. You can accept everyone, but your inner circle doesn't have to be open to all. If someone treats you badly, lower their priority, and sometimes remove them altogether.",
-      example: "A coworker who takes credit for your ideas can still be pleasant company in the kitchen. You just stop showing them your drafts and plans."
+      example: "A coworker who takes credit for your ideas can still be pleasant company in the kitchen. You just stop showing them your drafts and plans.",
+      exampleTeen: "A classmate who spreads your secrets can still be a fine desk neighbor. You just stop telling them personal things."
     }
   },
   {
@@ -103,13 +109,15 @@ const WISDOMS = [
       title: "Перестань оправдываться",
       essence: "Силы на защиту себя лучше вложить в свою жизнь.",
       why: "Доказывать человеку, который тебя ранил, что ты не такой, почти всегда бесполезно: он уже сделал выводы. Автор однажды написала длинное письмо-оправдание мужчине, который её обидел. Она его так и не отправила и теперь вспоминает о нём со стыдом. Время, которое уходило на объяснения, теперь уходит на важные для неё дела.",
-      example: "Вместо длинного сообщения бывшему партнёру с разбором «кто был прав» потрать этот вечер на свой проект или встречу с друзьями."
+      example: "Вместо длинного сообщения бывшему партнёру с разбором «кто был прав» потрать этот вечер на свой проект или встречу с друзьями.",
+      exampleTeen: "Поругался с другом в чате. Вместо пятого длинного сообщения «кто был прав» закрой переписку и займись своими делами."
     },
     en: {
       title: "Stop explaining yourself",
       essence: "Put the energy you spend defending yourself into your own life.",
       why: "Proving to someone who hurt you that you're not who they think is almost always pointless: they've already decided. The author once wrote a long essay defending herself to a man who hurt her. She never sent it and now looks back on it with embarrassment. The time she used to spend explaining herself now goes to things that matter to her.",
-      example: "Instead of a long message to an ex about who was right, spend that evening on your own project or with friends."
+      example: "Instead of a long message to an ex about who was right, spend that evening on your own project or with friends.",
+      exampleTeen: "You fell out with a friend in a chat. Instead of a fifth long message about who was right, close the chat and get on with your day."
     }
   },
   {
@@ -118,13 +126,15 @@ const WISDOMS = [
       title: "Управляй реакцией, а не людьми",
       essence: "Других не изменить. В твоей власти только твой ответ.",
       why: "Люди не любят, когда их контролируют, а попытки «починить» кого-то только портят отношения. Полезный вопрос к себе: хочу ли я рядом человека, которого нужно специально учить, как со мной обращаться? Если ответ «нет», дело не в том, чтобы переделать его, а в том, чтобы выбрать свою дистанцию.",
-      example: "Партнёр по проекту постоянно срывает сроки. Вместо пятого разговора «ну ты же обещал» поменяй процесс: дай ему задачи без жёстких дедлайнов или найди другого исполнителя."
+      example: "Партнёр по проекту постоянно срывает сроки. Вместо пятого разговора «ну ты же обещал» поменяй процесс: дай ему задачи без жёстких дедлайнов или найди другого исполнителя.",
+      exampleTeen: "В групповом проекте один всё время ничего не делает. Вместо очередного «ну ты же обещал» договоритесь, кто за что отвечает, и скажите учителю, если не сработает."
     },
     en: {
       title: "Manage your response, not people",
       essence: "You can't change others. Your response is the only thing you control.",
       why: "People resent being controlled, and trying to 'fix' someone only damages the relationship. A useful question: do I want someone around whom I have to explicitly teach how to treat me? If the answer is no, the job isn't to remake them but to choose your distance.",
-      example: "A project partner keeps missing deadlines. Instead of a fifth 'but you promised' talk, change the setup: give them tasks without hard deadlines, or find someone else."
+      example: "A project partner keeps missing deadlines. Instead of a fifth 'but you promised' talk, change the setup: give them tasks without hard deadlines, or find someone else.",
+      exampleTeen: "In a group project, one person never does their part. Instead of another 'but you promised', split tasks clearly and tell the teacher if it still fails."
     }
   },
   {
@@ -133,13 +143,15 @@ const WISDOMS = [
       title: "Тишина не значит ненависть",
       essence: "Долгий ответ — это чаще занятость, чем отношение к тебе.",
       why: "Автор признаётся: когда ей несколько дней не отвечали, она накручивала себя, что её ненавидят, хотя сама иногда поступала так же. Желание, чтобы все тебя любили и оставались рядом, превращает любую паузу в катастрофу. Чужое молчание — не приговор твоей ценности.",
-      example: "Отправил предложение партнёру, а он молчит три дня. Вспомни, сколько непрочитанных сообщений висит у тебя самого, и займись следующим делом."
+      example: "Отправил предложение партнёру, а он молчит три дня. Вспомни, сколько непрочитанных сообщений висит у тебя самого, и займись следующим делом.",
+      exampleTeen: "Написал другу, а он не отвечает полдня. Скорее всего, у него тренировка или садится телефон, а не обида на тебя."
     },
     en: {
       title: "Silence isn't hatred",
       essence: "A slow reply is usually about their busyness, not about you.",
       why: "The author admits that when people took days to reply, she spiraled into thinking they hated her, even though she has done the same to others. Needing everyone to like you and stay turns every pause into a disaster. Someone else's silence is no verdict on your worth.",
-      example: "You sent a proposal to a partner and three days later there's no reply. Remember how many unread messages you have yourself, and move on to the next task."
+      example: "You sent a proposal to a partner and three days later there's no reply. Remember how many unread messages you have yourself, and move on to the next task.",
+      exampleTeen: "You texted a friend and got no reply for half a day. Most likely they're at practice or their phone died, not mad at you."
     }
   },
   {
@@ -148,13 +160,15 @@ const WISDOMS = [
       title: "Минимальный зачётный день",
       essence: "Поставь планку победы так низко, чтобы взять её даже в плохой день.",
       why: "Каждый день должен заканчиваться маленькой победой, хоть одним шагом вперёд. Планка нарочно низкая: её можно взять даже после бессонной ночи или в плохом настроении. Так ни один день не пропадает зря, а цепочка шагов не рвётся.",
-      example: "Для автора: «Написал хоть строчку — победил». Для проекта: «Сделал одно действие по продукту — день засчитан», даже если это одно письмо."
+      example: "Для автора: «Написал хоть строчку — победил». Для проекта: «Сделал одно действие по продукту — день засчитан», даже если это одно письмо.",
+      exampleTeen: "Плохой день, ничего не хочется? Реши хоть одну задачу по математике или выучи пять слов. День засчитан."
     },
     en: {
       title: "Minimum viable day",
       essence: "Set the bar for a win so low you can clear it even on a bad day.",
       why: "Every day should end with a small win, at least one step forward. The bar is deliberately low: you can hit it after a sleepless night or in a bad mood. That way no day is wasted and the chain of steps never breaks.",
-      example: "For a writer: 'If I wrote a line, I won.' For a project: 'One action on the product and the day counts', even if it's a single email."
+      example: "For a writer: 'If I wrote a line, I won.' For a project: 'One action on the product and the day counts', even if it's a single email.",
+      exampleTeen: "Bad day, no energy? Solve one math problem or learn five words. The day counts."
     }
   },
   {
@@ -163,13 +177,15 @@ const WISDOMS = [
       title: "Убери дешёвый дофамин",
       essence: "Получай удовольствие от того, что приближает к целям, а не от ленты.",
       why: "Дофамин сам по себе не враг: он награждает за то, что вышло лучше ожиданий. Беда в источниках. Телефон с утра выдаёт столько мгновенных наград, что на настоящие дела не остаётся мотивации. Убери дешёвые источники (сладкое, драмы, бесконечные ролики) и замени их тем, что двигает вперёд. Это трудно, и именно поэтому работает.",
-      example: "Удали TikTok с телефона на месяц, а освободившиеся вечерние полчаса отдай прототипу или спорту. Награда «сделал» постепенно станет приятнее, чем «досмотрел»."
+      example: "Удали TikTok с телефона на месяц, а освободившиеся вечерние полчаса отдай прототипу или спорту. Награда «сделал» постепенно станет приятнее, чем «досмотрел».",
+      exampleTeen: "Поставь лимит в 30 минут в день на короткие видео, а освободившееся время отдай тренировке или своему проекту."
     },
     en: {
       title: "Cut cheap dopamine",
       essence: "Get your rewards from what moves you toward your goals, not from the feed.",
       why: "Dopamine isn't the enemy: it rewards things that turned out better than expected. The problem is the sources. Your phone floods you with instant rewards first thing in the morning, leaving no drive for real work. Remove the cheap sources (sugar, drama, endless clips) and replace them with things that move you forward. It's hard, and that's exactly why it works.",
-      example: "Delete TikTok for a month and give the freed-up half hour each evening to your prototype or a workout. Over time, 'I made it' starts to feel better than 'I finished watching'."
+      example: "Delete TikTok for a month and give the freed-up half hour each evening to your prototype or a workout. Over time, 'I made it' starts to feel better than 'I finished watching'.",
+      exampleTeen: "Set a 30-minute daily limit on short videos and give the freed-up time to practice or your own project."
     }
   },
   {
@@ -178,13 +194,15 @@ const WISDOMS = [
       title: "Создавай больше, чем потребляешь",
       essence: "Потребляй с целью, а не чтобы убить скуку.",
       why: "Сериалы, ролики и ленты дают удовольствие, но ничего не оставляют после себя. Если заменить часть потребления созданием (текстами, проектами, вещами), через пару лет жизнь станет неузнаваемой. Потреблять можно, но только когда это нужно для дела.",
-      example: "Вместо вечера на YouTube напиши пост о том, чему научился за неделю. Смотришь видео — потому что ищешь решение конкретной задачи, а не «просто так»."
+      example: "Вместо вечера на YouTube напиши пост о том, чему научился за неделю. Смотришь видео — потому что ищешь решение конкретной задачи, а не «просто так».",
+      exampleTeen: "Вместо ещё одного стрима сними своё короткое видео, нарисуй комикс или собери что-то своё."
     },
     en: {
       title: "Create more than you consume",
       essence: "Consume with a purpose, not to kill boredom.",
       why: "Shows, clips and feeds feel good but leave nothing behind. Swap part of your consumption for creation (writing, projects, things you build), and in a few years your life will be unrecognizable. Consuming is fine, but only when it serves something.",
-      example: "Instead of an evening on YouTube, write a post about what you learned this week. You watch a video because you need it to solve a specific problem, not 'just because'."
+      example: "Instead of an evening on YouTube, write a post about what you learned this week. You watch a video because you need it to solve a specific problem, not 'just because'.",
+      exampleTeen: "Instead of one more stream, film your own short video, draw a comic or build something of your own."
     }
   },
   {
@@ -193,13 +211,15 @@ const WISDOMS = [
       title: "Следуй любопытству, а не моде на деньги",
       essence: "Искренний интерес — лучший фундамент для карьеры, чем то, что сейчас приносит деньги.",
       why: "Это мысль Навала Равиканта. Тренды на заработок быстро меняются, а интерес держит тебя в деле годами и даёт глубину, которую не догонят те, кто пришёл за быстрыми деньгами.",
-      example: "Выбирая следующий проект из нескольких идей, спроси себя: о какой из них мне интересно думать даже без гарантии дохода? С неё и начни."
+      example: "Выбирая следующий проект из нескольких идей, спроси себя: о какой из них мне интересно думать даже без гарантии дохода? С неё и начни.",
+      exampleTeen: "Выбирая кружок или профиль в школе, спроси себя не «что престижнее», а «о чём мне интересно думать даже без оценок»."
     },
     en: {
       title: "Follow curiosity, not the money trend",
       essence: "Genuine interest is a better career foundation than whatever pays right now.",
       why: "This is Naval Ravikant's idea. Money-making trends change fast, but curiosity keeps you at it for years and builds a depth that people chasing quick money can't match.",
-      example: "When choosing your next project from several ideas, ask: which one would I enjoy thinking about even with no guaranteed income? Start there."
+      example: "When choosing your next project from several ideas, ask: which one would I enjoy thinking about even with no guaranteed income? Start there.",
+      exampleTeen: "When picking a club or school track, ask not 'what's more prestigious' but 'what would I enjoy thinking about even without grades'."
     }
   },
   {
@@ -208,13 +228,15 @@ const WISDOMS = [
       title: "Фильтруй то, что впускаешь",
       essence: "Ты то, что потребляешь: еда, контент и люди.",
       why: "Звучит банально, но опровергнуть сложно. Еда, видео, разговоры и сплетни вокруг тебя влияют на настроение и мысли, хочешь ты того или нет. Если что-то тебя не наполняет, выплюнь это.",
-      example: "Отпишись от пяти аккаунтов, после которых чувствуешь себя хуже, и реже ходи на обеды с коллегой, который только жалуется."
+      example: "Отпишись от пяти аккаунтов, после которых чувствуешь себя хуже, и реже ходи на обеды с коллегой, который только жалуется.",
+      exampleTeen: "Отпишись от аккаунтов, после которых чувствуешь себя хуже, и меньше времени проводи с теми, кто всё время всех обсуждает."
     },
     en: {
       title: "Curate your inputs",
       essence: "You are what you consume: food, content and people.",
       why: "It sounds cliché, but it's hard to disprove. Food, videos, conversations and gossip around you shape your mood and thinking whether you like it or not. If something doesn't nourish you, spit it out.",
-      example: "Unfollow five accounts that leave you feeling worse, and have fewer lunches with the coworker who only complains."
+      example: "Unfollow five accounts that leave you feeling worse, and have fewer lunches with the coworker who only complains.",
+      exampleTeen: "Unfollow accounts that leave you feeling worse, and spend less time with people who gossip about everyone."
     }
   },
   {
@@ -223,13 +245,15 @@ const WISDOMS = [
       title: "Правило ста",
       essence: "Сделай что-то 100 раз, прежде чем судить или бросать.",
       why: "Мы бросаем новое после пары попыток, когда результат ещё и не мог появиться. Сто повторений дают честный ответ, подходит тебе это или нет. Автор сделал около 30 видео для YouTube и решил, что судить рано: осталось ещё 70.",
-      example: "100 холодных писем потенциальным клиентам, 100 постов, 100 звонков. Только после этого делай выводы, работает ли канал."
+      example: "100 холодных писем потенциальным клиентам, 100 постов, 100 звонков. Только после этого делай выводы, работает ли канал.",
+      exampleTeen: "100 бросков в кольцо, 100 рисунков, 100 попыток трюка на скейте. Только после этого решай, твоё это или нет."
     },
     en: {
       title: "The rule of 100",
       essence: "Do something 100 times before judging it or quitting.",
       why: "We drop new things after a few tries, before results could even show up. A hundred reps give you an honest answer about whether it's for you. The author had made about 30 YouTube videos and decided it was too early to judge: 70 to go.",
-      example: "100 cold emails to prospects, 100 posts, 100 calls. Only then decide whether the channel works."
+      example: "100 cold emails to prospects, 100 posts, 100 calls. Only then decide whether the channel works.",
+      exampleTeen: "100 free throws, 100 drawings, 100 tries of a skateboard trick. Only then decide whether it's for you."
     }
   },
   {
@@ -238,13 +262,15 @@ const WISDOMS = [
       title: "Закрывай открытые петли",
       essence: "Если дело занимает пару минут, сделай его сразу.",
       why: "Неотвеченное сообщение, несделанный звонок, гора посуды — каждая мелочь висит в голове фоновым грузом. Мы откладываем на дни то, что заняло бы минуты, и платим за это вниманием. Закрывая петли сразу, ты освобождаешь голову для важного.",
-      example: "Пришло письмо, на которое можно ответить в две строки, — ответь сейчас, а не ставь звёздочку «на потом»."
+      example: "Пришло письмо, на которое можно ответить в две строки, — ответь сейчас, а не ставь звёздочку «на потом».",
+      exampleTeen: "Учитель попросил сдать подписанный листок — отдай его сразу, а не таскай в рюкзаке неделю."
     },
     en: {
       title: "Close open loops",
       essence: "If something takes a couple of minutes, do it now.",
       why: "An unanswered message, a call you haven't made, a pile of dishes: each little thing sits in your head as background load. We put off for days what would take minutes, and pay for it with attention. Closing loops right away frees your mind for what matters.",
-      example: "An email you can answer in two lines arrives. Answer it now instead of starring it 'for later'."
+      example: "An email you can answer in two lines arrives. Answer it now instead of starring it 'for later'.",
+      exampleTeen: "The teacher asked for a signed form: hand it in right away instead of carrying it in your bag for a week."
     }
   },
   {
@@ -253,13 +279,15 @@ const WISDOMS = [
       title: "Задавай лучшие вопросы",
       essence: "Вместо «почему я?» спроси «чему это меня учит?».",
       why: "Вопрос задаёт направление мысли. «Почему я?» делает тебя жертвой и ведёт в тупик. «Чему это меня учит?» превращает неудачу в материал для роста. Перспективу можно сменить всегда, а с ней и картину мира.",
-      example: "Инвестор отказал. Вместо «почему мне не везёт» спроси: «Какой вопрос он задал, на который у меня не было сильного ответа?»"
+      example: "Инвестор отказал. Вместо «почему мне не везёт» спроси: «Какой вопрос он задал, на который у меня не было сильного ответа?»",
+      exampleTeen: "Не взяли в команду. Вместо «почему мне не везёт» спроси: «Что мне подтянуть к следующему отбору?»"
     },
     en: {
       title: "Ask better questions",
       essence: "Instead of 'why me?', ask 'what is this teaching me?'",
       why: "The question sets the direction of your thinking. 'Why me?' makes you a victim and leads nowhere. 'What is this teaching me?' turns a setback into material for growth. You can always change your perspective, and with it your whole view.",
-      example: "An investor said no. Instead of 'why am I so unlucky', ask: 'Which of his questions didn't I have a strong answer to?'"
+      example: "An investor said no. Instead of 'why am I so unlucky', ask: 'Which of his questions didn't I have a strong answer to?'",
+      exampleTeen: "You didn't make the team. Instead of 'why am I so unlucky', ask: 'What should I improve before the next tryout?'"
     }
   },
   {
@@ -268,13 +296,15 @@ const WISDOMS = [
       title: "Ходи пешком",
       essence: "Тело — часть тебя, двигай его каждый день.",
       why: "Автор проходит минимум 15 000 шагов в день. Ходьба — самый простой способ двигаться: не нужен зал, и после неё почти всегда лучше. Особенно если рядом природа, а в ушах подкаст.",
-      example: "Созвон, где не нужен экран, проведи на прогулке. Или выходи из дома на 20 минут раньше и иди часть пути пешком."
+      example: "Созвон, где не нужен экран, проведи на прогулке. Или выходи из дома на 20 минут раньше и иди часть пути пешком.",
+      exampleTeen: "Выйди на одну остановку раньше и пройдись до школы пешком, а вечером погуляй с другом вместо игр в телефоне."
     },
     en: {
       title: "Walk",
       essence: "Your body is part of you. Move it every day.",
       why: "The author walks at least 15,000 steps a day. Walking is the simplest way to move: no gym needed, and you almost always feel better afterwards. Even more so with nature nearby and a podcast on.",
-      example: "Take a call that doesn't need a screen as a walk. Or leave home 20 minutes earlier and walk part of the way."
+      example: "Take a call that doesn't need a screen as a walk. Or leave home 20 minutes earlier and walk part of the way.",
+      exampleTeen: "Get off the bus one stop early and walk to school, and in the evening take a walk with a friend instead of phone games."
     }
   },
   {
@@ -283,13 +313,15 @@ const WISDOMS = [
       title: "Будь человеком действия",
       essence: "Меньше сомнений, больше дела.",
       why: "Колебания съедают больше сил, чем само действие. Тот, кто делает, пусть и неидеально, со временем обгоняет того, кто ждёт идеального момента.",
-      example: "Неделю думаешь, писать ли человеку, с которым хочешь сотрудничать? Отправь сообщение сегодня до обеда. Худшее, что случится, — тебе не ответят."
+      example: "Неделю думаешь, писать ли человеку, с которым хочешь сотрудничать? Отправь сообщение сегодня до обеда. Худшее, что случится, — тебе не ответят.",
+      exampleTeen: "Давно хочешь в секцию, но стесняешься? Сегодня же спроси тренера, когда можно прийти на пробное занятие."
     },
     en: {
       title: "Be a doer",
       essence: "Less hesitation, more action.",
       why: "Hesitating drains more energy than acting. Someone who does things, even imperfectly, eventually overtakes the one waiting for the perfect moment.",
-      example: "Been wondering for a week whether to message someone you'd like to work with? Send it before lunch today. The worst case is no reply."
+      example: "Been wondering for a week whether to message someone you'd like to work with? Send it before lunch today. The worst case is no reply.",
+      exampleTeen: "Been wanting to join a team but feel shy? Ask the coach today when you can come to a trial practice."
     }
   },
   {
@@ -298,13 +330,15 @@ const WISDOMS = [
       title: "Живи уже сейчас так, как хочешь жить потом",
       essence: "Сегодняшние привычки и есть твоё будущее.",
       why: "Если ты живёшь так, как не хотел бы жить через пять лет, — остановись. Будущее не наступит само: оно складывается из того, как ты проводишь обычные дни. Начни вести ту жизнь, которую хочешь видеть впереди.",
-      example: "Хочешь в будущем быть человеком, который запускает продукты? Запусти маленький уже в этом месяце, пусть даже для десяти пользователей."
+      example: "Хочешь в будущем быть человеком, который запускает продукты? Запусти маленький уже в этом месяце, пусть даже для десяти пользователей.",
+      exampleTeen: "Хочешь потом быть человеком, который делает игры? Сделай первую простую игру уже в этом месяце."
     },
     en: {
       title: "Live now the way you want to live later",
       essence: "Today's habits are your future.",
       why: "If you're living in a way you wouldn't want in five years, stop. The future doesn't just arrive: it's built from how you spend ordinary days. Start living the life you want ahead of you.",
-      example: "Want to be someone who launches products? Launch a small one this month, even if it's for ten users."
+      example: "Want to be someone who launches products? Launch a small one this month, even if it's for ten users.",
+      exampleTeen: "Want to be someone who makes games one day? Make your first simple game this month."
     }
   },
   {
@@ -313,13 +347,15 @@ const WISDOMS = [
       title: "Утро без чужих задач",
       essence: "Первые 30–60 минут дня — только твои: без почты, мессенджеров и решений.",
       why: "Если день начинается с почты и Slack, ты сразу живёшь чужими приоритетами и весь день реагируешь вместо того, чтобы вести. Мозгу нужно «прогреться». Утро — время для себя: прогулка, вода, дневник, план на неделю. Даже 20 минут тишины создают буфер между твоим курсом и внешними требованиями.",
-      example: "Автор раньше проверял почту и Instagram сразу после пробуждения и думал, что так проактивен. Теперь он пьёт воду, сидит в тишине, пишет и только потом открывает Slack. В его календаре стали его приоритеты, а не чужие пожары."
+      example: "Автор раньше проверял почту и Instagram сразу после пробуждения и думал, что так проактивен. Теперь он пьёт воду, сидит в тишине, пишет и только потом открывает Slack. В его календаре стали его приоритеты, а не чужие пожары.",
+      exampleTeen: "Не хватай телефон сразу после будильника: сначала вода, душ, завтрак, а уже потом чаты."
     },
     en: {
       title: "A morning free of other people's tasks",
       essence: "The first 30–60 minutes of the day are yours: no email, no messages, no decisions.",
       why: "When the day starts with email and Slack, you're living by other people's priorities from the first minute and spend the day reacting instead of leading. Your brain needs to warm up. The morning is for you: a walk, water, journaling, reviewing the week. Even 20 quiet minutes build a buffer between your own direction and outside demands.",
-      example: "The author used to check email and Instagram as soon as he woke up, thinking it was proactive. Now he drinks water, sits in silence, writes, and only then opens Slack. His calendar now reflects his priorities, not everyone else's fires."
+      example: "The author used to check email and Instagram as soon as he woke up, thinking it was proactive. Now he drinks water, sits in silence, writes, and only then opens Slack. His calendar now reflects his priorities, not everyone else's fires.",
+      exampleTeen: "Don't grab your phone the moment the alarm goes off: water, shower, breakfast first, chats after."
     }
   },
   {
@@ -328,13 +364,15 @@ const WISDOMS = [
       title: "Сначала вода, потом кофе",
       essence: "Выпей литр воды до второй чашки кофе.",
       why: "Кофеин без воды — как газовать без масла в двигателе: работает, но быстро ломается. Обезвоживание — одна из самых частых и легко устранимых причин усталости и тумана в голове. Кофе бросать не нужно, просто пей его после воды.",
-      example: "Поставь бутылку воды около литра у кровати. Ритуал: проснулся — пару больших глотков воды — и только потом кофе. Вторую чашку — когда бутылка пуста."
+      example: "Поставь бутылку воды около литра у кровати. Ритуал: проснулся — пару больших глотков воды — и только потом кофе. Вторую чашку — когда бутылка пуста.",
+      exampleTeen: "Утром перед чаем или какао выпей стакан воды, а бутылку возьми с собой в школу."
     },
     en: {
       title: "Water before coffee",
       essence: "Finish about a litre of water before your second coffee.",
       why: "Caffeine without hydration is like revving an engine with no oil: it works, but it breaks down faster. Dehydration is one of the most common and preventable causes of fatigue and brain fog. No need to quit coffee, just have it after water.",
-      example: "Keep a litre bottle by your bed. The ritual: wake up, a few big gulps of water, then coffee. The second cup comes when the bottle is empty."
+      example: "Keep a litre bottle by your bed. The ritual: wake up, a few big gulps of water, then coffee. The second cup comes when the bottle is empty.",
+      exampleTeen: "Drink a glass of water before your morning tea or cocoa, and take a bottle to school."
     }
   },
   {
@@ -343,13 +381,15 @@ const WISDOMS = [
       title: "План 3×3 на неделю",
       essence: "В воскресенье выбери 3 рабочие цели и 3 личных приоритета.",
       why: "Без плана понедельник начинается с почты и чужих просьб, и ты всю неделю тушишь пожары. Когда целей мало, ты заканчиваешь больше. Бонус: оцени в процентах, насколько выполнил «большую тройку» прошлой недели, — это даёт обратную связь.",
-      example: "Работа: выпустить лендинг, провести 5 интервью с пользователями, отправить инвестору апдейт. Жизнь: две пробежки, ужин с близкими, вечер без экрана."
+      example: "Работа: выпустить лендинг, провести 5 интервью с пользователями, отправить инвестору апдейт. Жизнь: две пробежки, ужин с близкими, вечер без экрана.",
+      exampleTeen: "Учёба: сдать доклад, подтянуть алгебру, дочитать книгу. Жизнь: две тренировки, встреча с друзьями, вечер без экрана."
     },
     en: {
       title: "The 3×3 weekly plan",
       essence: "On Sunday, pick 3 work goals and 3 personal priorities.",
       why: "Without a plan, Monday starts with email and other people's requests, and you spend the week firefighting. Aim at fewer things and you finish more of them. Bonus: score last week's 'Big 3' in percent for a feedback loop.",
-      example: "Work: ship the landing page, run 5 user interviews, send an investor update. Life: two runs, dinner with family, one screen-free evening."
+      example: "Work: ship the landing page, run 5 user interviews, send an investor update. Life: two runs, dinner with family, one screen-free evening.",
+      exampleTeen: "School: hand in the report, catch up on algebra, finish the book. Life: two practices, time with friends, one screen-free evening."
     }
   },
   {
@@ -358,13 +398,15 @@ const WISDOMS = [
       title: "Распоряжайся временем как финдиректор",
       essence: "Каждый блок времени должен давать деньги, восстановление или отношения.",
       why: "Календарь — это бюджет. Финансовый директор не одобряет случайные расходы, а ты не должен соглашаться на случайные встречи и «быстрые созвоны». Раздели время на три категории: доход (главная работа), восстановление (отдых, спорт) и отношения (команда, семья). Встреча должна заслужить место в календаре.",
-      example: "Раскрась календарь: синий — доход, зелёный — восстановление, жёлтый — отношения. Перед каждой новой встречей спроси: это даёт результат или просто движение?"
+      example: "Раскрась календарь: синий — доход, зелёный — восстановление, жёлтый — отношения. Перед каждой новой встречей спроси: это даёт результат или просто движение?",
+      exampleTeen: "Посмотри на свою неделю: сколько времени уходит на учёбу, на отдых и на друзей и семью? Убери то, что не попадает ни в одно."
     },
     en: {
       title: "Budget your time like a CFO",
       essence: "Every time block should serve revenue, renewal or relationships.",
       why: "Your calendar is a budget. A CFO doesn't approve random expenses, and you shouldn't accept random meetings and 'quick chats'. Sort time into three buckets: revenue (your core work), renewal (rest, exercise) and relationships (team, family). A meeting has to earn its place.",
-      example: "Color-code your calendar: blue for revenue, green for renewal, yellow for relationships. Before each new meeting, ask: does this drive outcomes or just motion?"
+      example: "Color-code your calendar: blue for revenue, green for renewal, yellow for relationships. Before each new meeting, ask: does this drive outcomes or just motion?",
+      exampleTeen: "Look at your week: how much time goes to school, rest, and friends and family? Cut what fits none of them."
     }
   },
   {
@@ -373,13 +415,15 @@ const WISDOMS = [
       title: "Три победы на день",
       essence: "Планируй день вокруг трёх результатов, а не пятнадцати задач.",
       why: "Длинный список дел создаёт иллюзию продуктивности и чувство вечного отставания. Начни с вопроса: что сделает этот день успешным? Хорошая тройка: одна задача двигает стратегическую цель, одна предотвращает пожар, одна бережёт твою энергию.",
-      example: "Основатель, с которым работал автор, каждый день писал список из 15 пунктов и всегда чувствовал, что отстаёт. Он перешёл на три победы, и через месяц команда сказала, что он стал спокойнее и увереннее."
+      example: "Основатель, с которым работал автор, каждый день писал список из 15 пунктов и всегда чувствовал, что отстаёт. Он перешёл на три победы, и через месяц команда сказала, что он стал спокойнее и увереннее.",
+      exampleTeen: "Вместо длинного списка дел реши: какие три вещи сделают день удачным? Например, сдать проект, сходить на тренировку и созвониться с другом."
     },
     en: {
       title: "Three wins a day",
       essence: "Plan the day around three outcomes, not fifteen tasks.",
       why: "A long to-do list feels productive but leaves you permanently behind. Start with: what would make today a success? A good trio: one win that moves a strategic goal, one that prevents a fire, one that protects your energy.",
-      example: "A founder the author worked with wrote a 15-item list every day and always felt behind. He switched to three wins, and a month later his team said he seemed calmer and more confident."
+      example: "A founder the author worked with wrote a 15-item list every day and always felt behind. He switched to three wins, and a month later his team said he seemed calmer and more confident.",
+      exampleTeen: "Instead of a long to-do list, decide which three things would make the day a win. For example: hand in a project, go to practice, call a friend."
     }
   },
   {
@@ -388,13 +432,15 @@ const WISDOMS = [
       title: "10 минут на сброс",
       essence: "Заканчивай рабочий день уборкой стола и запиской на завтра.",
       why: "Как ты заканчиваешь день, так начинаешь следующий. Беспорядок на столе и в голове переносит вчерашний хаос в завтра. Десятиминутный ритуал даёт чистую стартовую линию и чёткую границу между работой и отдыхом.",
-      example: "Будильник за 10 минут до конца работы: закрыть вкладки, убрать стол, написать на стикере первую задачу на завтра. Никакого «ещё чуть-чуть доделаю»."
+      example: "Будильник за 10 минут до конца работы: закрыть вкладки, убрать стол, написать на стикере первую задачу на завтра. Никакого «ещё чуть-чуть доделаю».",
+      exampleTeen: "Перед сном собери рюкзак и приготовь одежду на завтра. Утро начнётся без суеты."
     },
     en: {
       title: "The 10-minute reset",
       essence: "End the workday by clearing your desk and leaving a note for tomorrow.",
       why: "How you end the day shapes how you start the next one. Clutter on your desk and in your head carries yesterday's chaos into tomorrow. A ten-minute ritual gives you a clean starting line and a clear boundary between work and rest.",
-      example: "An alarm 10 minutes before you stop: close tabs, clear the desk, write tomorrow's first task on a sticky note. No 'just one more thing'."
+      example: "An alarm 10 minutes before you stop: close tabs, clear the desk, write tomorrow's first task on a sticky note. No 'just one more thing'.",
+      exampleTeen: "Before bed, pack your bag and lay out tomorrow's clothes. The morning starts without a rush."
     }
   },
   {
@@ -403,13 +449,15 @@ const WISDOMS = [
       title: "Вечер без телефона",
       essence: "Последний час перед сном — без соцсетей, а телефон спит вне спальни.",
       why: "Экран перед сном мешает выработке мелатонина и возбуждает мозг: ты теряешь не только сон, но и восстановление. Если телефон — последнее, что ты видишь вечером, и первое утром, нервная система привыкает к хаосу. Замени ленту книгой, разговором, музыкой или дневником.",
-      example: "Руководительница, с которой работал автор, постоянно просыпалась разбитой из-за ночного Slack. Она стала оставлять телефон на кухне в 9 вечера и спала лучше, чем за последние годы. А ещё улучшились отношения в браке: вечерами она стала по-настоящему рядом."
+      example: "Руководительница, с которой работал автор, постоянно просыпалась разбитой из-за ночного Slack. Она стала оставлять телефон на кухне в 9 вечера и спала лучше, чем за последние годы. А ещё улучшились отношения в браке: вечерами она стала по-настоящему рядом.",
+      exampleTeen: "Заряжай телефон не у кровати, а на кухне. Засыпать станет легче, и утро не начнётся с ленты."
     },
     en: {
       title: "A phone-free evening",
       essence: "No social media in the last hour before bed, and the phone sleeps outside the bedroom.",
       why: "Screens before bed suppress melatonin and stimulate your brain: you lose not just sleep but recovery. If your phone is the last thing you see at night and the first in the morning, your nervous system gets used to chaos. Swap the feed for a book, a conversation, music or a journal.",
-      example: "A leader the author coached kept waking up exhausted because of late-night Slack. She started leaving her phone in the kitchen at 9 p.m. and slept better than she had in years. Her marriage improved too, because she was actually present in the evenings."
+      example: "A leader the author coached kept waking up exhausted because of late-night Slack. She started leaving her phone in the kitchen at 9 p.m. and slept better than she had in years. Her marriage improved too, because she was actually present in the evenings.",
+      exampleTeen: "Charge your phone in the kitchen, not by your bed. Falling asleep gets easier and the morning doesn't start with the feed."
     }
   },
   {
@@ -418,13 +466,15 @@ const WISDOMS = [
       title: "Записывай свои победы",
       essence: "Мозг замечает, чего не хватает. Победы приходится отмечать вручную.",
       why: "Без записи ты забываешь о прогрессе и уверен, что отстаёшь, а это подтачивает уверенность и радость. Утром за 5 минут запиши 5 маленьких побед за последние сутки-двое, а в конце недели выпиши 3–5 побед на доску у стола. Так ты опираешься на факты, а не на чужие аплодисменты.",
-      example: "Клиентка автора страдала от синдрома самозванца. Через 6 недель с доской побед она сказала: «Я поняла, что действительно делаю работу, просто не ставила себе это в заслугу». После этого она стала руководить командой увереннее."
+      example: "Клиентка автора страдала от синдрома самозванца. Через 6 недель с доской побед она сказала: «Я поняла, что действительно делаю работу, просто не ставила себе это в заслугу». После этого она стала руководить командой увереннее.",
+      exampleTeen: "В конце недели запиши 3–5 побед: получил хорошую оценку, помирился с другом, научился новому трюку."
     },
     en: {
       title: "Write down your wins",
       essence: "Your brain notices what's missing. Wins have to be logged by hand.",
       why: "Without a record you forget your progress and assume you're behind, which erodes confidence and joy. Spend 5 minutes in the morning writing 5 small wins from the last day or two, and at the end of the week put 3–5 wins on a board by your desk. You lead from evidence, not from other people's applause.",
-      example: "A client of the author struggled with imposter syndrome. After 6 weeks with a board of wins she said: 'I realized I am doing the work. I just wasn't giving myself credit.' She started leading her team with more confidence."
+      example: "A client of the author struggled with imposter syndrome. After 6 weeks with a board of wins she said: 'I realized I am doing the work. I just wasn't giving myself credit.' She started leading her team with more confidence.",
+      exampleTeen: "At the end of the week, write 3–5 wins: a good grade, making up with a friend, landing a new trick."
     }
   },
   {
@@ -433,13 +483,15 @@ const WISDOMS = [
       title: "Режим без уведомлений",
       essence: "Береги фокус, как актив на миллион.",
       why: "Каждый звук и красная точка дробят внимание и держат мозг в ожидании. После переключения на уведомление нужно 11–23 минуты, чтобы вернуться к полной концентрации. Одно «гляну быстро» может стоить часа работы.",
-      example: "Выключи все уведомления, кроме календаря и звонков от важных людей. Почту и мессенджеры проверяй 2–3 раза в день в заранее выбранное время и предупреди об этом команду."
+      example: "Выключи все уведомления, кроме календаря и звонков от важных людей. Почту и мессенджеры проверяй 2–3 раза в день в заранее выбранное время и предупреди об этом команду.",
+      exampleTeen: "Пока делаешь уроки, включи режим «Не беспокоить», а чаты проверь после."
     },
     en: {
       title: "Zero-notification mode",
       essence: "Guard your focus like a million-dollar asset.",
       why: "Every ding and red dot fractures your attention and keeps your brain waiting. After switching to a notification, it takes 11–23 minutes to get back to full focus. One 'quick check' can cost an hour of work.",
-      example: "Turn off every notification except calendar reminders and calls from key people. Check email and chat 2–3 times a day at set times, and tell your team."
+      example: "Turn off every notification except calendar reminders and calls from key people. Check email and chat 2–3 times a day at set times, and tell your team.",
+      exampleTeen: "While doing homework, turn on Do Not Disturb and check chats afterward."
     }
   },
   {
@@ -448,13 +500,15 @@ const WISDOMS = [
       title: "Еженедельный разбор с напарником",
       essence: "30 минут в неделю: что сработало, где застрял, что дальше.",
       why: "Сам по себе мозг переоценивает успехи, не замечает провалов и придумывает оправдания. Регулярный разбор с человеком, которому доверяешь, превращает размытые усилия в конкретные выводы. Это не давление, а ясность и корректировка курса.",
-      example: "Каждое воскресенье созвон с другом или партнёром по три вопроса: «Что получилось?», «Где было трение?», «Какие 3 рабочих и 3 личных приоритета на неделю?». Записывай в Notion и оценивай неделю от 1 до 10."
+      example: "Каждое воскресенье созвон с другом или партнёром по три вопроса: «Что получилось?», «Где было трение?», «Какие 3 рабочих и 3 личных приоритета на неделю?». Записывай в Notion и оценивай неделю от 1 до 10.",
+      exampleTeen: "Раз в неделю обсуди с другом или родителями: что получилось, где было трудно, что важно на следующей неделе."
     },
     en: {
       title: "A weekly review with a partner",
       essence: "30 minutes a week: what worked, where you got stuck, what's next.",
       why: "Left alone, your brain overestimates what went well, ignores what didn't and invents excuses. A regular review with someone you trust turns vague effort into concrete insight. It's not pressure, it's clarity and course correction.",
-      example: "Every Sunday, a call with a friend or partner around three questions: 'What worked?', 'Where was the friction?', 'Which 3 work and 3 life priorities matter this week?' Log it in Notion and rate the week from 1 to 10."
+      example: "Every Sunday, a call with a friend or partner around three questions: 'What worked?', 'Where was the friction?', 'Which 3 work and 3 life priorities matter this week?' Log it in Notion and rate the week from 1 to 10.",
+      exampleTeen: "Once a week, talk with a friend or a parent: what went well, where it was hard, what matters next week."
     }
   },
   {
@@ -463,13 +517,15 @@ const WISDOMS = [
       title: "Одно касание к письму",
       essence: "Открыл письмо — сразу реши, что с ним делать.",
       why: "Каждое повторное открытие одного и того же письма — скрытый налог на внимание. У каждого письма четыре судьбы: ответить сразу (если это меньше 2 минут), разложить по папкам, удалить или передать другому. Читай почту пачками 2–3 раза в день.",
-      example: "Вице-президент стартапа говорила, что почта — «как болото». После правила одного касания она освободила 8 часов в неделю и отдала их стратегии и команде."
+      example: "Вице-президент стартапа говорила, что почта — «как болото». После правила одного касания она освободила 8 часов в неделю и отдала их стратегии и команде.",
+      exampleTeen: "Пришло сообщение от учителя или тренера — ответь сразу или сразу запиши в планер, а не перечитывай его пять раз."
     },
     en: {
       title: "One-touch email",
       essence: "Open an email, decide what to do with it right away.",
       why: "Every time you reopen the same email, you pay a hidden tax on attention. Each email has four fates: reply now (if under 2 minutes), file it, delete it, or delegate it. Batch your inbox 2–3 times a day.",
-      example: "A startup VP said email was 'like wading through a swamp'. After adopting the one-touch rule she freed up 8 hours a week and put them into strategy and her team."
+      example: "A startup VP said email was 'like wading through a swamp'. After adopting the one-touch rule she freed up 8 hours a week and put them into strategy and her team.",
+      exampleTeen: "A message from your teacher or coach: reply right away or put it in your planner, instead of rereading it five times."
     }
   },
   {
@@ -478,13 +534,15 @@ const WISDOMS = [
       title: "Нет цели — нет встречи",
       essence: "Встреча без чёткого результата не должна случиться.",
       why: "Многие встречи ставят по привычке. Без цели люди ходят по кругу и изображают работу, а время и мотивация утекают. Относись к встрече как к проекту: у неё должен быть ожидаемый результат.",
-      example: "В каждом приглашении пиши цель: «Решение: выбираем CRM». Встречи без цели вежливо отклоняй или проси сформулировать, что должно получиться."
+      example: "В каждом приглашении пиши цель: «Решение: выбираем CRM». Встречи без цели вежливо отклоняй или проси сформулировать, что должно получиться.",
+      exampleTeen: "Перед групповым созвоном по проекту договоритесь, что нужно решить, например распределить роли. Без цели созвон превратится в болтовню."
     },
     en: {
       title: "No goal, no meeting",
       essence: "A meeting without a clear outcome shouldn't happen.",
       why: "Many meetings are booked out of habit. Without a goal, people wander and perform, while time and morale leak away. Treat a meeting like a project: it needs a defined outcome.",
-      example: "Put the goal in every invite: 'Decision needed: choose a CRM'. Politely decline goal-less meetings, or ask what the meeting should produce."
+      example: "Put the goal in every invite: 'Decision needed: choose a CRM'. Politely decline goal-less meetings, or ask what the meeting should produce.",
+      exampleTeen: "Before a group call about a project, agree what you need to decide, like who does what. Without a goal it turns into chatting."
     }
   },
   {
@@ -493,13 +551,15 @@ const WISDOMS = [
       title: "Две минуты перед встречей",
       essence: "Твоё состояние входит в комнату раньше тебя.",
       why: "Если прийти на встречу, не отойдя от предыдущей, ты приносишь с собой её стресс. Две минуты перезагрузки превращают тебя из реагирующего участника в спокойного ведущего.",
-      example: "Перед созвоном встань, сделай 3–4 глубоких вдоха и проговори про себя цель встречи. Таймера на телефоне достаточно."
+      example: "Перед созвоном встань, сделай 3–4 глубоких вдоха и проговори про себя цель встречи. Таймера на телефоне достаточно.",
+      exampleTeen: "Перед выступлением у доски встань ровно, сделай три медленных вдоха и вспомни, что хочешь сказать первым."
     },
     en: {
       title: "Two minutes before a meeting",
       essence: "Your state walks into the room before you do.",
       why: "If you arrive still caught up in the last meeting, you bring its stress with you. A two-minute reset turns you from a reactive participant into a calm leader.",
-      example: "Before a call, stand up, take 3–4 deep breaths and restate the meeting's goal to yourself. A phone timer is all you need."
+      example: "Before a call, stand up, take 3–4 deep breaths and restate the meeting's goal to yourself. A phone timer is all you need.",
+      exampleTeen: "Before presenting in class, stand tall, take three slow breaths and remember your opening line."
     }
   },
   {
@@ -508,13 +568,15 @@ const WISDOMS = [
       title: "Заканчивай встречи на 5 минут раньше",
       essence: "Мозг не создан для календаря без зазоров.",
       why: "Выгорание чаще вызывает не объём работы, а ощущение, что всё идёт без остановки. Когда встречи стыкуются впритык, некогда выдохнуть, обдумать и подготовиться. Запас времени — это не роскошь, а преимущество.",
-      example: "Поменяй длительность встреч по умолчанию на 25 и 55 минут. Последнюю минуту трать на то, чтобы зафиксировать следующие шаги."
+      example: "Поменяй длительность встреч по умолчанию на 25 и 55 минут. Последнюю минуту трать на то, чтобы зафиксировать следующие шаги.",
+      exampleTeen: "Между уроками и тренировкой оставь себе 15 минут, чтобы перекусить и выдохнуть, а не бежать впритык."
     },
     en: {
       title: "End meetings 5 minutes early",
       essence: "Your brain isn't built for a zero-margin calendar.",
       why: "Burnout usually comes not from how much you do but from how nonstop it feels. When meetings run back to back, there's no time to breathe, process or prepare. Buffer time isn't a luxury, it's an edge.",
-      example: "Change your default meeting length to 25 and 55 minutes. Use the last minute to confirm next steps."
+      example: "Change your default meeting length to 25 and 55 minutes. Use the last minute to confirm next steps.",
+      exampleTeen: "Leave yourself 15 minutes between school and practice to eat and breathe, instead of rushing straight in."
     }
   },
   {
@@ -523,13 +585,15 @@ const WISDOMS = [
       title: "Встречи на ходу",
       essence: "Двигай телом, чтобы разблокировать голову.",
       why: "Сидячие встречи гасят творчество. На ходу меняется физиология: стресс снижается, идеи текут свободнее, а разговор становится ближе, особенно один на один. Так делал Стив Джобс.",
-      example: "Созвон один на один или без важных слайдов проведи на прогулке в наушниках. Основатель, которого консультировал автор, так проводил встречи с командой, и сотрудники сказали, что он стал «человечнее и внимательнее»."
+      example: "Созвон один на один или без важных слайдов проведи на прогулке в наушниках. Основатель, которого консультировал автор, так проводил встречи с командой, и сотрудники сказали, что он стал «человечнее и внимательнее».",
+      exampleTeen: "Сложный разговор с другом легче вести на прогулке, чем сидя напротив друг друга."
     },
     en: {
       title: "Walking meetings",
       essence: "Move your body to unlock your mind.",
       why: "Sitting meetings drain creativity. Walking changes your physiology: stress drops, ideas flow, and the conversation gets closer, especially in 1:1s. Steve Jobs did this.",
-      example: "Take a 1:1 or slide-free call on a walk with earphones. A founder the author coached did this with his leadership check-ins, and his team said he seemed 'more human and more present'."
+      example: "Take a 1:1 or slide-free call on a walk with earphones. A founder the author coached did this with his leadership check-ins, and his team said he seemed 'more human and more present'.",
+      exampleTeen: "A hard talk with a friend is easier on a walk than sitting face to face."
     }
   },
   {
@@ -538,13 +602,15 @@ const WISDOMS = [
       title: "Активное восстановление",
       essence: "Не просто отдыхай, а восстанавливайся.",
       why: "Обычно мы либо падаем без сил перед сериалом, либо тренируемся как профессиональные спортсмены. Есть средний путь: мягкая активность, которая возвращает энергию и ничего от тебя не требует. Относись к восстановлению как к стратегическому вложению.",
-      example: "Раз в неделю поставь в календарь блок на 30 минут прогулки, йоги, дыхательной практики или растяжки под музыку и относись к нему как к важной встрече."
+      example: "Раз в неделю поставь в календарь блок на 30 минут прогулки, йоги, дыхательной практики или растяжки под музыку и относись к нему как к важной встрече.",
+      exampleTeen: "В выходной вместо целого дня игр — час на велосипеде или прогулка в парке. Вернёшься бодрее."
     },
     en: {
       title: "Active recovery",
       essence: "Don't just rest, regenerate.",
       why: "We tend to either collapse in front of Netflix or train like pro athletes. There's a middle path: gentle activity that restores energy without demanding performance. Treat recovery as a strategic investment.",
-      example: "Once a week, block 30 minutes for a walk, yoga, breathwork or stretching to music, and treat it like an important meeting."
+      example: "Once a week, block 30 minutes for a walk, yoga, breathwork or stretching to music, and treat it like an important meeting.",
+      exampleTeen: "On a day off, instead of gaming all day, take an hour on your bike or a walk in the park. You'll come back fresher."
     }
   },
   {
@@ -553,13 +619,15 @@ const WISDOMS = [
       title: "Один и тот же завтрак",
       essence: "Упрости топливо, освободи голову.",
       why: "Каждое решение отнимает силы, а вопрос «что съесть?» с утра — лишний лежачий полицейский. Выбери один сытный завтрак с белком и медленными углеводами и ешь его каждый день в одно время.",
-      example: "Три яйца со шпинатом и бататом или греческий йогурт с ягодами и чиа. Раз в неделю закупи продукты, и утром думать не о чем."
+      example: "Три яйца со шпинатом и бататом или греческий йогурт с ягодами и чиа. Раз в неделю закупи продукты, и утром думать не о чем.",
+      exampleTeen: "Выбери один любимый быстрый завтрак, например омлет с тостом или йогурт с бананом, и не трать утро на выбор."
     },
     en: {
       title: "The same breakfast every day",
       essence: "Simplify your fuel, free your mind.",
       why: "Every decision costs energy, and 'what should I eat?' first thing in the morning is a needless speed bump. Pick one high-protein, slow-carb breakfast and eat it at the same time every day.",
-      example: "Three eggs with spinach and sweet potato, or Greek yogurt with berries and chia. Shop once a week and there's nothing to decide in the morning."
+      example: "Three eggs with spinach and sweet potato, or Greek yogurt with berries and chia. Shop once a week and there's nothing to decide in the morning.",
+      exampleTeen: "Pick one favorite quick breakfast, like an omelette with toast or yogurt with a banana, and don't waste your morning deciding."
     }
   },
   {
@@ -568,13 +636,15 @@ const WISDOMS = [
       title: "Делай дело, отпусти результат",
       essence: "В твоей власти действие, а не его плоды.",
       why: "Главное учение Гиты (стих 2.47). Когда зацикливаешься на исходе, появляется страх, и ты начинаешь делать хуже: теннисист, думающий только о победе, нервничает и чаще ошибается. Вкладывай все силы в то, что делаешь сейчас, а результат отпусти. Поэтому «а вдруг не получится?» — не повод не начинать: результат и так тебе не принадлежит, тебе принадлежит усилие.",
-      example: "Выпускаешь книгу или продукт: ты не решаешь, станет ли он хитом, но решаешь, сделаешь ли всё, чтобы о нём узнали. Займись этим, а проверять цифры каждый час перестань."
+      example: "Выпускаешь книгу или продукт: ты не решаешь, станет ли он хитом, но решаешь, сделаешь ли всё, чтобы о нём узнали. Займись этим, а проверять цифры каждый час перестань.",
+      exampleTeen: "Готовишься к соревнованию: ты не решаешь, займёшь ли первое место, но решаешь, как тренируешься. Сосредоточься на тренировке."
     },
     en: {
       title: "Do the work, release the result",
       essence: "You control the action, not its fruits.",
       why: "This is the Gita's key teaching (verse 2.47). Obsessing over outcomes invites fear, and fear makes you perform worse: a tennis player fixated on winning is anxious and makes more mistakes. Pour everything into what you're doing now and let the result go. That's why 'what if it fails?' is no reason not to start: the result was never yours to own, the effort is.",
-      example: "You launch a book or a product. You don't decide whether it becomes a hit, but you do decide whether you do everything to get the word out. Do that, and stop checking the numbers every hour."
+      example: "You launch a book or a product. You don't decide whether it becomes a hit, but you do decide whether you do everything to get the word out. Do that, and stop checking the numbers every hour.",
+      exampleTeen: "Preparing for a competition: you don't decide whether you win, but you decide how you train. Focus on the training."
     }
   },
   {
@@ -583,13 +653,15 @@ const WISDOMS = [
       title: "Управляй умом, или он управляет тобой",
       essence: "Ты не пассажир своих мыслей, а тот, кто их замечает.",
       why: "Гита сравнивает ум с колесницей, которую тянут пять диких коней — твои чувства. Видят соблазн и несутся к нему. Если возничий (разум) не держит поводья, колесница разбивается. Бороться с умом бесполезно, его можно только учить, раз за разом возвращая внимание к делу. И важный сдвиг: не «я тревожный», а «я замечаю тревогу». Это даёт немного воздуха.",
-      example: "Во время работы мысль улетает в старую обиду или в «а что если». Не ругай себя, просто мягко верни внимание к задаче. Каждое такое возвращение тренирует мышцу."
+      example: "Во время работы мысль улетает в старую обиду или в «а что если». Не ругай себя, просто мягко верни внимание к задаче. Каждое такое возвращение тренирует мышцу.",
+      exampleTeen: "На уроке мысли улетают в ссору с другом. Не ругай себя, просто мягко верни внимание к заданию."
     },
     en: {
       title: "Master your mind, or it runs your life",
       essence: "You're not your thoughts' passenger. You're the one who notices them.",
       why: "The Gita compares the mind to a chariot pulled by five wild horses, your senses. They see something tempting and bolt toward it. If the driver (your intellect) loses the reins, the chariot crashes. You can't fight the mind, only teach it, by bringing attention back to the task again and again. And a key shift: not 'I am anxious' but 'I notice anxiety'. That gives you room to breathe.",
-      example: "While working, your mind drifts to an old grievance or a 'what if'. Don't scold yourself, just gently bring your attention back. Every return trains the muscle."
+      example: "While working, your mind drifts to an old grievance or a 'what if'. Don't scold yourself, just gently bring your attention back. Every return trains the muscle.",
+      exampleTeen: "In class your mind drifts to a fight with a friend. Don't scold yourself, just gently bring your attention back to the task."
     }
   },
   {
@@ -598,13 +670,15 @@ const WISDOMS = [
       title: "Играй свою позицию",
       essence: "Лучше несовершенно жить своим путём, чем безупречно чужим.",
       why: "Дхарма — это не только долг, но и твоя природа, твой путь (стих 3.35). Сравнение быстрее всего уводит от себя: ты сравниваешь свою жизнь, которую видишь изнутри, с чужими, которые видишь только снаружи. Ты видишь чужой результат, но не цену. Определи свои стандарты и спроси: что значит для меня хорошо сделать свою работу сегодня? Оценивай себя только по этой мерке.",
-      example: "Человек с природой художника, который пошёл в банкиры ради денег, будет чувствовать пустоту, даже став лучшим банкиром. Листаешь чужие успехи в соцсетях — вернись к вопросу, какое дело твоё."
+      example: "Человек с природой художника, который пошёл в банкиры ради денег, будет чувствовать пустоту, даже став лучшим банкиром. Листаешь чужие успехи в соцсетях — вернись к вопросу, какое дело твоё.",
+      exampleTeen: "Друзья идут в футбол, а тебя тянет к рисованию. Не обязательно делать как все: выбирай то, что твоё."
     },
     en: {
       title: "Play your own position",
       essence: "Better your own path done imperfectly than someone else's done well.",
       why: "Dharma means not just duty but your nature, your rightful path (verse 3.35). Comparison is the fastest way to lose yourself: you measure the life you know from the inside against lives you only see from the outside. You see their result, not their cost. Define your own standards and ask: what does it mean for me to do my work well today? Judge yourself by that alone.",
-      example: "Someone wired to be an artist who becomes a banker for the money will feel empty even as the best banker in the world. Scrolling through other people's wins? Come back to the question of what your work is."
+      example: "Someone wired to be an artist who becomes a banker for the money will feel empty even as the best banker in the world. Scrolling through other people's wins? Come back to the question of what your work is.",
+      exampleTeen: "Your friends play football but you're drawn to drawing. You don't have to do what everyone does: pick what's yours."
     }
   },
   {
@@ -613,13 +687,15 @@ const WISDOMS = [
       title: "Найди свою середину",
       essence: "Не взлетай от успеха и не ломайся от неудачи.",
       why: "Жизнь — это волны: сегодня хвалят, завтра критикуют. Если счастье зависит от этой погоды, тебя постоянно укачивает. Мудрец с устойчивым умом (стих 2.56) радуется хорошему, но не раздувает от него эго, а плохое признаёт и называет свои чувства, но не даёт ему себя сломать. Эта устойчивость и позволяет сохранять контроль под давлением.",
-      example: "Большая сделка закрылась — отпразднуй, но не строй планы так, будто так будет всегда. Сорвалась — честно скажи себе «мне обидно» и спокойно разбери, что дальше."
+      example: "Большая сделка закрылась — отпразднуй, но не строй планы так, будто так будет всегда. Сорвалась — честно скажи себе «мне обидно» и спокойно разбери, что дальше.",
+      exampleTeen: "Получил пятёрку — порадуйся, но не расслабляйся навсегда. Получил двойку — признай, что обидно, и спокойно реши, что подтянуть."
     },
     en: {
       title: "Find your steady middle",
       essence: "Don't soar on success or break on failure.",
       why: "Life comes in waves: praised today, criticized tomorrow. If your happiness depends on that weather, you'll always feel seasick. The sage of steady mind (verse 2.56) enjoys the good without letting it inflate the ego, and acknowledges the bad and names the feeling without letting it break them. That stability is what keeps you in control under pressure.",
-      example: "A big deal closes: celebrate, but don't plan as if it'll always be like this. A deal falls through: honestly tell yourself 'I'm upset', then calmly work out what's next."
+      example: "A big deal closes: celebrate, but don't plan as if it'll always be like this. A deal falls through: honestly tell yourself 'I'm upset', then calmly work out what's next.",
+      exampleTeen: "Got a top grade: enjoy it, but don't coast forever. Got a bad grade: admit it stings, then calmly work out what to improve."
     }
   },
   {
@@ -628,13 +704,15 @@ const WISDOMS = [
       title: "В тебе есть то, что нельзя разрушить",
       essence: "Ты больше любой своей роли.",
       why: "Мы живём в страхе потерь: провала, чужого мнения, того, что мы недостаточно хороши. Но ты не только профессионал, родитель или друг. Есть часть тебя, которая наблюдает за всеми ролями и не определяется ни одной (стих 2.20). Её легко почувствовать в тишине или в полном погружении в дело, когда исчезает самокопание. Осознанность, которая замечает страх, сама не боится.",
-      example: "Когда кажется, что провал проекта разрушит тебя целиком, напомни себе: рухнуть может проект или репутация, но не ты. Действуй из этого места, а не из паники."
+      example: "Когда кажется, что провал проекта разрушит тебя целиком, напомни себе: рухнуть может проект или репутация, но не ты. Действуй из этого места, а не из паники.",
+      exampleTeen: "Провалил выступление на концерте, и кажется, что это конец. Это был один концерт, а не вся твоя жизнь."
     },
     en: {
       title: "There's a part of you that can't be destroyed",
       essence: "You are more than any of your roles.",
       why: "We live in fear of loss: of failure, of what others think, of not being enough. But you're not only a professional, a parent or a friend. There's a part of you that watches all those roles without being defined by any of them (verse 2.20). You can feel it in stillness or deep absorption, when self-consciousness disappears. The awareness that notices fear is not itself afraid.",
-      example: "When it feels like a failed project would destroy you entirely, remind yourself: the project or your reputation can fall, but not you. Act from that place, not from panic."
+      example: "When it feels like a failed project would destroy you entirely, remind yourself: the project or your reputation can fall, but not you. Act from that place, not from panic.",
+      exampleTeen: "You messed up at the school concert and it feels like the end. It was one concert, not your whole life."
     }
   },
   {
@@ -643,13 +721,15 @@ const WISDOMS = [
       title: "Знание тоже бывает ловушкой",
       essence: "Мудрость, которая не меняет жизнь и ставит тебя выше других, бесполезна.",
       why: "У знания две ловушки (стих 3.26). Первая — гордыня: навязывать своё понимание тем, кто к нему не готов, и стать жёстким и осуждающим. Вторая — можно прочитать все правильные книги и так и не начать меняться. Не привязывайся к образу мудрого человека. Знание, которое остаётся в голове, не помогает ни тебе, ни близким.",
-      example: "Прочитал книгу о привычках и тут же поучаешь друга — остановись. Лучше сам неделю поживи по одному правилу оттуда. Пусть видят результат, а не лекцию."
+      example: "Прочитал книгу о привычках и тут же поучаешь друга — остановись. Лучше сам неделю поживи по одному правилу оттуда. Пусть видят результат, а не лекцию.",
+      exampleTeen: "Узнал что-то новое и тут же поправляешь всех вокруг? Лучше сам примени это, и пусть другие увидят результат."
     },
     en: {
       title: "Even knowledge can be a trap",
       essence: "Wisdom that doesn't change your life, or sets you above others, is useless.",
       why: "Knowledge has two traps (verse 3.26). The first is pride: forcing your understanding on people who aren't ready for it and becoming rigid and judgmental. The second: you can read all the right books and still never start changing. Don't get attached to being seen as wise. Knowledge that stays in your head helps neither you nor the people you love.",
-      example: "Read a book on habits and immediately lecturing a friend? Stop. Live by one rule from it for a week instead. Let people see results, not a lecture."
+      example: "Read a book on habits and immediately lecturing a friend? Stop. Live by one rule from it for a week instead. Let people see results, not a lecture.",
+      exampleTeen: "Learned something new and now correcting everyone? Better to use it yourself and let others see the result."
     }
   },
   {
@@ -658,13 +738,15 @@ const WISDOMS = [
       title: "Охраняй три врата",
       essence: "Вожделение, гнев и жадность за один день разрушают месяцы работы.",
       why: "Гита называет три входа, через которые мы теряем контроль над собой (стих 16.21): жгучее желание обладать чем-то или кем-то, взрыв злости, когда не получаешь желаемого, и бездонный голод «ещё», даже когда всего хватает. Эти петли крадут время, рушат отношения и мутят разум. Настоящее счастье, по Гите, сначала горькое, как яд, а в конце сладкое, как нектар (стих 18.37). Умение заставить себя сделать трудное сейчас — первая свобода.",
-      example: "Чувствуешь, что закипаешь в споре, — сделай паузу перед ответом. Хочешь купить ещё одну вещь, хотя всё есть, — подожди неделю и посмотри, останется ли желание."
+      example: "Чувствуешь, что закипаешь в споре, — сделай паузу перед ответом. Хочешь купить ещё одну вещь, хотя всё есть, — подожди неделю и посмотри, останется ли желание.",
+      exampleTeen: "Злишься в споре с братом или сестрой — досчитай до десяти, прежде чем ответить. Хочется новый гаджет, хотя старый работает, — подожди месяц."
     },
     en: {
       title: "Guard the three gates",
       essence: "Lust, anger and greed can wreck months of work in a single day.",
       why: "The Gita names three entry points where we lose control of ourselves (verse 16.21): the burning urge to possess something or someone, the explosion of anger when you don't get it, and the bottomless hunger for more even when you have enough. These loops steal time, ruin relationships and cloud judgment. True happiness, the Gita says, is like poison at first and nectar in the end (verse 18.37). Being able to make yourself do the hard thing now is the first freedom.",
-      example: "Feel yourself boiling over in an argument? Pause before you answer. Want to buy one more thing though you have everything? Wait a week and see if the urge is still there."
+      example: "Feel yourself boiling over in an argument? Pause before you answer. Want to buy one more thing though you have everything? Wait a week and see if the urge is still there.",
+      exampleTeen: "Furious in an argument with a sibling? Count to ten before you answer. Want a new gadget though the old one works? Wait a month."
     }
   },
   {
@@ -673,13 +755,15 @@ const WISDOMS = [
       title: "Мозг создан не для счастья",
       essence: "Он создан для выживания. Пойми, как он устроен, и обнови настройки.",
       why: "Мозг перестраховывается: преувеличивает угрозы и бросается защищать. Это не твоя вина, так он устроен. Но теперь управляешь ты. Это одна из главных мыслей книг «Биология добра и зла» Сапольски и «Тело помнит всё».",
-      example: "Резкое сообщение от клиента вызывает волну паники, будто всё рушится. Напомни себе: «Это включилась сигнализация, а не пожар», а потом спокойно ответь по делу."
+      example: "Резкое сообщение от клиента вызывает волну паники, будто всё рушится. Напомни себе: «Это включилась сигнализация, а не пожар», а потом спокойно ответь по делу.",
+      exampleTeen: "Тебя не позвали на вечеринку, и кажется, что все тебя не любят. Напомни себе: мозг просто перестраховывается, это сигнализация, а не правда."
     },
     en: {
       title: "Your brain isn't built for happiness",
       essence: "It's built for survival. Learn the system, then update it.",
       why: "The brain overreacts: it exaggerates threats and rushes to protect you. That's not your fault, it's how it works. But now you're in charge. This is a core idea of books like Sapolsky's 'Behave' and 'The Body Keeps the Score'.",
-      example: "A curt message from a client sets off a wave of panic, as if everything is falling apart. Tell yourself: 'That's the alarm, not a fire', then calmly reply to the substance."
+      example: "A curt message from a client sets off a wave of panic, as if everything is falling apart. Tell yourself: 'That's the alarm, not a fire', then calmly reply to the substance.",
+      exampleTeen: "You weren't invited to a party and it feels like nobody likes you. Remind yourself: your brain is overreacting, it's an alarm, not the truth."
     }
   },
   {
@@ -688,13 +772,15 @@ const WISDOMS = [
       title: "Назови — и приручишь",
       essence: "Говори «я чувствую тревогу», а не «я тревожный».",
       why: "Слова создают дистанцию между тобой и эмоцией, а дистанция даёт выбор. Назови чувство, но не становись им. Так ты возвращаешь себе контроль. Это основа «Эмоциональной гибкости» Сьюзан Дэвид и «Атласа сердца» Брене Браун.",
-      example: "Вместо «я в бешенстве» скажи себе: «Я замечаю злость, потому что меня перебили». Злость остаётся, но решать, что делать, теперь тебе."
+      example: "Вместо «я в бешенстве» скажи себе: «Я замечаю злость, потому что меня перебили». Злость остаётся, но решать, что делать, теперь тебе.",
+      exampleTeen: "Вместо «я в бешенстве» скажи себе: «Я злюсь, потому что брат взял мои вещи без спроса». Так проще решить, что делать дальше."
     },
     en: {
       title: "Name it to tame it",
       essence: "Say 'I feel anxious', not 'I am anxious'.",
       why: "Language creates distance between you and the emotion, and distance gives you a choice. Label the feeling, but don't become it. That's how you take back control. This is the core of Susan David's 'Emotional Agility' and Brené Brown's 'Atlas of the Heart'.",
-      example: "Instead of 'I'm furious', tell yourself: 'I notice anger because I got interrupted.' The anger is still there, but now you decide what to do."
+      example: "Instead of 'I'm furious', tell yourself: 'I notice anger because I got interrupted.' The anger is still there, but now you decide what to do.",
+      exampleTeen: "Instead of 'I'm furious', say: 'I'm angry because my brother took my stuff without asking.' Then it's easier to decide what to do."
     }
   },
   {
@@ -703,13 +789,15 @@ const WISDOMS = [
       title: "Травма живёт в теле",
       essence: "Нельзя просто «додумать» себя до здоровья. Тело тоже помнит.",
       why: "Нервная система хранит пережитое, поэтому исцеление — это ещё и физический процесс. Работай с телом, чтобы отпускать напряжение. Чувства нужно прожить, чтобы отпустить, а не подавлять. Так пишут авторы «Тело помнит всё» и «Что с тобой случилось?».",
-      example: "После тяжёлого разговора тебя трясёт, а логика не помогает. Пройдись быстрым шагом, подыши медленно, потянись — дай телу закончить реакцию."
+      example: "После тяжёлого разговора тебя трясёт, а логика не помогает. Пройдись быстрым шагом, подыши медленно, потянись — дай телу закончить реакцию.",
+      exampleTeen: "После ссоры дома трясёт, и успокоиться не получается. Выйди пройтись, подыши медленно или сделай пару упражнений."
     },
     en: {
       title: "Trauma lives in the body",
       essence: "You can't just think your way better. The body remembers too.",
       why: "Your nervous system stores what you've been through, so healing is physical too. Work with your body to release tension. Feel things in order to let them go, don't suppress them. This comes from 'The Body Keeps the Score' and 'What Happened to You?'.",
-      example: "After a hard conversation you're shaking and logic isn't helping. Take a brisk walk, breathe slowly, stretch: let your body finish the reaction."
+      example: "After a hard conversation you're shaking and logic isn't helping. Take a brisk walk, breathe slowly, stretch: let your body finish the reaction.",
+      exampleTeen: "After a fight at home you're shaking and can't calm down. Go for a walk, breathe slowly or do a few exercises."
     }
   },
   {
@@ -718,13 +806,15 @@ const WISDOMS = [
       title: "Мысли — не факты",
       essence: "Не верь всему, что думаешь.",
       why: "Ум постоянно сочиняет драмы, и эмоции тоже не факты. Всегда сомневайся в драме ума и не цепляйся за то, что проходит. Это одна из главных идей «Ловушки счастья» и книги Итана Кросса «Внутренний голос».",
-      example: "Мысль «презентация провалилась, все решили, что я дилетант» — это гипотеза, а не факт. Проверь её: спроси у одного участника, что он вынес со встречи."
+      example: "Мысль «презентация провалилась, все решили, что я дилетант» — это гипотеза, а не факт. Проверь её: спроси у одного участника, что он вынес со встречи.",
+      exampleTeen: "Мысль «все надо мной смеялись после ответа у доски» — это догадка, а не факт. Спроси у друга, как это выглядело со стороны."
     },
     en: {
       title: "Thoughts are not facts",
       essence: "Don't believe everything you think.",
       why: "The mind keeps writing dramas, and emotions aren't facts either. Always question the mind's drama and don't hold on to what's passing. This is a key idea of 'The Happiness Trap' and Ethan Kross's 'Chatter'.",
-      example: "'The pitch flopped, everyone thinks I'm an amateur' is a hypothesis, not a fact. Test it: ask one attendee what they took away from the meeting."
+      example: "'The pitch flopped, everyone thinks I'm an amateur' is a hypothesis, not a fact. Test it: ask one attendee what they took away from the meeting.",
+      exampleTeen: "'Everyone laughed at me after my answer in class' is a guess, not a fact. Ask a friend how it looked from outside."
     }
   },
   {
@@ -733,13 +823,15 @@ const WISDOMS = [
       title: "Что не исцелишь, то повторишь",
       essence: "Непрожитые сценарии повторяются, пока ты их не заметишь.",
       why: "Старые шаблоны в отношениях крутятся по кругу, пока ты их не осознаешь. Дальше начинается трудная работа. Не застревай в поиске виноватых: используй осознанность, чтобы исцелиться. У тебя есть право выбрать лучше.",
-      example: "Замечаешь, что третьи отношения подряд заканчиваются одинаково? Выпиши, что повторялось в начале каждых. Повторяющийся пункт и есть твой сценарий."
+      example: "Замечаешь, что третьи отношения подряд заканчиваются одинаково? Выпиши, что повторялось в начале каждых. Повторяющийся пункт и есть твой сценарий.",
+      exampleTeen: "Замечаешь, что с разными друзьями ссоришься по одной и той же причине? Подумай, что повторяется именно с твоей стороны."
     },
     en: {
       title: "What you don't repair, you repeat",
       essence: "Unhealed patterns repeat until you notice them.",
       why: "Old relationship patterns loop until you become aware of them. Then the hard work begins. Don't get stuck on blame: use awareness to heal. You get to choose better.",
-      example: "Notice your third relationship in a row ending the same way? Write down what repeated at the start of each one. The recurring item is your pattern."
+      example: "Notice your third relationship in a row ending the same way? Write down what repeated at the start of each one. The recurring item is your pattern.",
+      exampleTeen: "Notice you fall out with different friends for the same reason? Think about what keeps repeating on your side."
     }
   },
   {
@@ -748,13 +840,15 @@ const WISDOMS = [
       title: "Надёжные отношения перестраивают мозг",
       essence: "Безопасность лечит, а близость меняет всё.",
       why: "Любовь в буквальном смысле меняет нейроны. Выбирай людей, рядом с которыми нервная система успокаивается, а не разгоняется. В отношениях важнее присутствие, чем попытки произвести впечатление. Об этом пишут в «Привязанности» и книгах о поливагальной теории.",
-      example: "После встречи с одним другом ты спокоен и полон сил, после другого — вымотан и на взводе. Чаще выбирай первого."
+      example: "После встречи с одним другом ты спокоен и полон сил, после другого — вымотан и на взводе. Чаще выбирай первого.",
+      exampleTeen: "После встречи с одним другом тебе спокойно и весело, а после другого ты весь на нервах. Проводи больше времени с первым."
     },
     en: {
       title: "Secure relationships rewire your brain",
       essence: "Safety heals, and connection changes everything.",
       why: "Love literally changes your neurons. Choose people who calm your nervous system, not ones who rev it up. In relationships, presence matters more than performance. This comes from 'Attached' and books on polyvagal theory.",
-      example: "After seeing one friend you feel calm and energized, after another you're drained and on edge. Choose the first one more often."
+      example: "After seeing one friend you feel calm and energized, after another you're drained and on edge. Choose the first one more often.",
+      exampleTeen: "After hanging out with one friend you feel calm and happy, after another you're on edge. Spend more time with the first."
     }
   },
   {
@@ -763,13 +857,15 @@ const WISDOMS = [
       title: "Самосострадание сильнее самокритики",
       essence: "Обращайся с собой так, как с человеком, которым дорожишь.",
       why: "Ругая себя, лучше не станешь: работает поддержка. Росту нужна доброта. Принцип простой: сначала успокой себя, потом ставь планку выше. Это основная идея книг Кристин Нефф о самосострадании.",
-      example: "Сорвал дедлайн. Вместо «я ни на что не способен» скажи себе то, что сказал бы другу: «Неделя была тяжёлая. Что поможет в следующий раз?»"
+      example: "Сорвал дедлайн. Вместо «я ни на что не способен» скажи себе то, что сказал бы другу: «Неделя была тяжёлая. Что поможет в следующий раз?»",
+      exampleTeen: "Завалил контрольную. Вместо «я тупой» скажи себе то, что сказал бы другу: «Неудачный день. Что подтянуть к следующей?»"
     },
     en: {
       title: "Self-compassion beats self-criticism",
       essence: "Treat yourself like someone you care about.",
       why: "Beating yourself up doesn't make you better: encouragement does. Growth needs kindness. The principle is simple: soothe first, then stretch. This is the core idea of Kristin Neff's books on self-compassion.",
-      example: "You missed a deadline. Instead of 'I'm useless', say what you'd tell a friend: 'Rough week. What would help next time?'"
+      example: "You missed a deadline. Instead of 'I'm useless', say what you'd tell a friend: 'Rough week. What would help next time?'",
+      exampleTeen: "Failed a test. Instead of 'I'm stupid', say what you'd tell a friend: 'Bad day. What should I work on for the next one?'"
     }
   },
   {
@@ -778,13 +874,15 @@ const WISDOMS = [
       title: "Тревога — не опасность, а подготовка",
       essence: "Это тело готовится к действию. Не бойся сигнала, используй его.",
       why: "Тревога — не знак беды, а мобилизация. Дыши медленнее, чем кажется нужным. И главное: беспокойство растворяется в действии. Так считают авторы «Как перестать тревожиться» Джадсона Брюера и «Набора инструментов против тревоги».",
-      example: "Перед важным звонком колотится сердце. Скажи себе: «Тело готовится», сделай несколько медленных выдохов и набросай три пункта, с которых начнёшь."
+      example: "Перед важным звонком колотится сердце. Скажи себе: «Тело готовится», сделай несколько медленных выдохов и набросай три пункта, с которых начнёшь.",
+      exampleTeen: "Перед экзаменом колотится сердце. Это тело готовится. Сделай несколько медленных выдохов и начни с самого лёгкого задания."
     },
     en: {
       title: "Anxiety isn't danger, it's preparation",
       essence: "It's your body getting ready. Don't fear the signal, channel it.",
       why: "Anxiety isn't a sign of disaster, it's mobilization. Breathe slower than you think you need to. And above all: action dissolves worry. This comes from Judson Brewer's 'Unwinding Anxiety' and 'The Anxiety Toolkit'.",
-      example: "Your heart pounds before an important call. Tell yourself 'my body is getting ready', take a few slow exhales and jot down the three points you'll open with."
+      example: "Your heart pounds before an important call. Tell yourself 'my body is getting ready', take a few slow exhales and jot down the three points you'll open with.",
+      exampleTeen: "Your heart is pounding before an exam. That's your body getting ready. Take a few slow breaths and start with the easiest question."
     }
   },
   {
@@ -793,13 +891,15 @@ const WISDOMS = [
       title: "Ненавистью к себе не вырастешь",
       essence: "Перемены из стыда не держатся. Перемены из любви остаются.",
       why: "Принятие — это дверь, а не конечная точка. Можно любить себя и при этом хотеть большего: одно не мешает другому. Об этом «Радикальное принятие» Тары Брах и «Дары несовершенства» Брене Браун.",
-      example: "Начинаешь бегать не потому, что «я жирный и ленивый», а потому, что хочешь больше энергии для своих проектов. Вторая причина продержится дольше."
+      example: "Начинаешь бегать не потому, что «я жирный и ленивый», а потому, что хочешь больше энергии для своих проектов. Вторая причина продержится дольше.",
+      exampleTeen: "Начни тренироваться не потому, что «я ленивый», а потому, что хочешь лучше играть в футбол. Вторая причина продержится дольше."
     },
     en: {
       title: "You can't hate yourself into growth",
       essence: "Change from shame doesn't last. Change from love sticks.",
       why: "Acceptance is the door, not the end. You can love yourself and still want more: you're allowed both. This comes from Tara Brach's 'Radical Acceptance' and Brené Brown's 'The Gifts of Imperfection'.",
-      example: "Start running not because 'I'm fat and lazy' but because you want more energy for your projects. The second reason lasts longer."
+      example: "Start running not because 'I'm fat and lazy' but because you want more energy for your projects. The second reason lasts longer.",
+      exampleTeen: "Start training not because 'I'm lazy' but because you want to play football better. The second reason lasts longer."
     }
   },
   {
@@ -808,13 +908,15 @@ const WISDOMS = [
       title: "Люди отражают твоё состояние",
       essence: "Твоё спокойствие успокаивает других, а твой хаос заражает их.",
       why: "Нервные системы людей подстраиваются друг под друга. Энергия заразительна, так что транслируй хорошую. Начинай разговор с ощущения безопасности. Об этом пишут в «Эмоциональном интеллекте 2.0» и «Ненасильственном общении».",
-      example: "Команда паникует из-за сорванного релиза. Если ты говоришь медленно и спокойно разбираешь шаги, через десять минут успокаиваются все."
+      example: "Команда паникует из-за сорванного релиза. Если ты говоришь медленно и спокойно разбираешь шаги, через десять минут успокаиваются все.",
+      exampleTeen: "Команда нервничает перед игрой. Если ты сохраняешь спокойствие и подбадриваешь, остальные тоже успокаиваются."
     },
     en: {
       title: "People mirror your emotional state",
       essence: "Your calm regulates others, and so does your chaos.",
       why: "Nervous systems sync up. Energy is contagious, so send the good kind. Lead with safety. This comes from 'Emotional Intelligence 2.0' and 'Nonviolent Communication'.",
-      example: "The team is panicking over a failed release. If you speak slowly and calmly walk through the steps, in ten minutes everyone settles down."
+      example: "The team is panicking over a failed release. If you speak slowly and calmly walk through the steps, in ten minutes everyone settles down.",
+      exampleTeen: "Your team is nervous before a game. If you stay calm and encourage them, the others calm down too."
     }
   },
   {
@@ -823,13 +925,15 @@ const WISDOMS = [
       title: "Детство пишет взрослые привычки",
       essence: "Мы повторяем то, что казалось нормой, даже если было больно.",
       why: "Привычное из детства кажется естественным, поэтому мы воспроизводим его во взрослой жизни. Осознанность разрывает этот круг. Ты не равен своему прошлому: ты — свой следующий выбор.",
-      example: "Если в семье конфликты замалчивали, тебе и сейчас хочется промолчать, когда что-то не так. Заметь этот порыв и один раз попробуй спокойно сказать, что тебя задело."
+      example: "Если в семье конфликты замалчивали, тебе и сейчас хочется промолчать, когда что-то не так. Заметь этот порыв и один раз попробуй спокойно сказать, что тебя задело.",
+      exampleTeen: "Если дома о проблемах не говорят, тебе тоже хочется молчать, когда что-то не так. Попробуй один раз спокойно сказать, что тебя задело."
     },
     en: {
       title: "Childhood writes adult habits",
       essence: "We repeat what felt normal, even if it hurt.",
       why: "What was familiar in childhood feels natural, so we recreate it as adults. Awareness breaks the loop. You're not your past: you're your next choice.",
-      example: "If conflicts were swept under the rug in your family, you probably still want to stay quiet when something's wrong. Notice the urge and try, just once, to calmly say what bothered you."
+      example: "If conflicts were swept under the rug in your family, you probably still want to stay quiet when something's wrong. Notice the urge and try, just once, to calmly say what bothered you.",
+      exampleTeen: "If your family never talks about problems, you probably stay quiet too when something's wrong. Try, just once, to calmly say what bothered you."
     }
   },
   {
@@ -838,13 +942,15 @@ const WISDOMS = [
       title: "Внимание управляет жизнью",
       essence: "Куда идёт фокус, туда идёт и жизнь.",
       why: "То, на чём ты задерживаешь мысли, тем ты и становишься. Борись за своё внимание и убирай шум. Это одна из главных идей «Украденного фокуса» Йохана Хари и «Дофаминовой нации».",
-      example: "Если весь вечер думать о том, что не получилось, это и станет главным. Вечером выпиши одну вещь, которая сработала, и одну, которую двинешь завтра."
+      example: "Если весь вечер думать о том, что не получилось, это и станет главным. Вечером выпиши одну вещь, которая сработала, и одну, которую двинешь завтра.",
+      exampleTeen: "Если весь вечер прокручивать неудачный день, он и запомнится. Перед сном вспомни одну хорошую вещь, которая сегодня случилась."
     },
     en: {
       title: "Attention is in control",
       essence: "Where focus goes, life follows.",
       why: "What you dwell on, you become. Fight for your attention and cut the noise. This is a central idea of Johann Hari's 'Stolen Focus' and 'Dopamine Nation'.",
-      example: "Spend the evening dwelling on what went wrong and that becomes the main thing. Instead, write down one thing that worked and one thing you'll move forward tomorrow."
+      example: "Spend the evening dwelling on what went wrong and that becomes the main thing. Instead, write down one thing that worked and one thing you'll move forward tomorrow.",
+      exampleTeen: "Replay a bad day all evening and that's what you'll remember. Before bed, recall one good thing that happened today."
     }
   },
   {
@@ -853,13 +959,15 @@ const WISDOMS = [
       title: "Любое поведение логично в своём контексте",
       essence: "Прежде чем осуждать, спроси: какая боль за этим стоит?",
       why: "Люди не сломаны, они защищаются. Сострадание — суперсила, любопытство — тоже. Так считают авторы «Биологии добра и зла» и «Нет плохих частей».",
-      example: "Коллега огрызается на любое замечание. Вместо «он хам» подумай: возможно, его раньше жёстко критиковали. Начни разговор с того, что получилось хорошо."
+      example: "Коллега огрызается на любое замечание. Вместо «он хам» подумай: возможно, его раньше жёстко критиковали. Начни разговор с того, что получилось хорошо.",
+      exampleTeen: "Одноклассник постоянно грубит. Возможно, у него дома тяжело. Это не значит, что он прав, но поможет не принимать на свой счёт."
     },
     en: {
       title: "All behavior makes sense in context",
       essence: "Before judging, ask: what pain is behind this?",
       why: "People aren't broken, they're protecting themselves. Compassion is a superpower, and so is curiosity. This comes from 'Behave' and 'No Bad Parts'.",
-      example: "A coworker snaps at every remark. Instead of 'he's rude', consider that he may have been harshly criticized before. Start the conversation with what went well."
+      example: "A coworker snaps at every remark. Instead of 'he's rude', consider that he may have been harshly criticized before. Start the conversation with what went well.",
+      exampleTeen: "A classmate is always rude. Maybe things are hard at home. That doesn't make him right, but it helps you not take it personally."
     }
   },
   {
@@ -868,13 +976,15 @@ const WISDOMS = [
       title: "Личность не высечена в камне",
       essence: "Ты не «плох в чём-то» — ты просто ещё этому не учился.",
       why: "Черты характера меняются, ты не заперт в одной версии себя. Перепиши историю, которую рассказываешь себе в голове: рост заложен в твоей природе. Это идеи «Личность не навсегда» и «Гибкого сознания» Кэрол Дуэк.",
-      example: "«Я не умею продавать» замени на «я ещё не тренировал продажи». После двадцати звонков посмотри, кем ты стал."
+      example: "«Я не умею продавать» замени на «я ещё не тренировал продажи». После двадцати звонков посмотри, кем ты стал.",
+      exampleTeen: "«Я не умею выступать» замени на «я ещё не тренировался». После пяти ответов у доски станет заметно легче."
     },
     en: {
       title: "Identity is fluid, not fixed",
       essence: "You're not 'bad at X'. You just haven't trained it yet.",
       why: "Traits can change, you're not locked into one version of yourself. Rewrite the story in your head: growth is your nature. These ideas come from 'Personality Isn't Permanent' and Carol Dweck's 'Mindset'.",
-      example: "Replace 'I can't sell' with 'I haven't trained sales yet'. After twenty calls, see who you've become."
+      example: "Replace 'I can't sell' with 'I haven't trained sales yet'. After twenty calls, see who you've become.",
+      exampleTeen: "Replace 'I can't speak in public' with 'I haven't practiced yet'. After five answers in front of the class it gets much easier."
     }
   },
   {
@@ -883,13 +993,15 @@ const WISDOMS = [
       title: "Мозг учится через эмоции, а не логику",
       essence: "Хочешь, чтобы запомнилось, — сделай это эмоциональным.",
       why: "История всегда побеждает таблицу: чувство закрепляет обучение. Сначала чувствуем, потом понимаем, а мозг любит смысл. Об этом «Сила момента» братьев Хит и «Думай медленно… решай быстро» Канемана.",
-      example: "В питче для инвестора вместо слайда с цифрами начни с истории одного пользователя и его проблемы. Цифры покажи после: их запомнят, потому что уже понятно, зачем они."
+      example: "В питче для инвестора вместо слайда с цифрами начни с истории одного пользователя и его проблемы. Цифры покажи после: их запомнят, потому что уже понятно, зачем они.",
+      exampleTeen: "Готовишь доклад? Начни с интересной истории, а не с сухих фактов. Так класс запомнит больше."
     },
     en: {
       title: "Your brain learns from emotion, not logic",
       essence: "Want something to stick? Make it emotional.",
       why: "Stories beat spreadsheets: feeling wires learning. We feel first and understand second, and the brain loves meaning. This comes from the Heath brothers' 'The Power of Moments' and Kahneman's 'Thinking, Fast and Slow'.",
-      example: "In an investor pitch, open with one user's story and their problem instead of a slide of numbers. Show the numbers after: they'll stick because the why is already clear."
+      example: "In an investor pitch, open with one user's story and their problem instead of a slide of numbers. Show the numbers after: they'll stick because the why is already clear.",
+      exampleTeen: "Preparing a report? Start with an interesting story instead of dry facts. The class will remember more."
     }
   },
   {
@@ -898,13 +1010,15 @@ const WISDOMS = [
       title: "Отдых — не награда",
       essence: "Отдых — часть процесса, а не приз в конце.",
       why: "Перестань чувствовать вину за безделье: это умно. Мозгу нужно время без задач, чтобы переварить пережитое. Работай с восстановлением, а не с чувством вины. Об этом «Отдых» и «Лени не существует».",
-      example: "Поставь в календарь вечер без дел так же, как встречу. Если мучает вина, напомни себе, что именно в паузах часто приходят лучшие идеи."
+      example: "Поставь в календарь вечер без дел так же, как встречу. Если мучает вина, напомни себе, что именно в паузах часто приходят лучшие идеи.",
+      exampleTeen: "Вечер без уроков и без чувства вины — это нормально. Мозгу нужно отдыхать, чтобы потом лучше учиться."
     },
     en: {
       title: "Rest isn't a reward",
       essence: "Rest is part of the process, not the payoff.",
       why: "Stop feeling guilty for doing nothing: it's smart. Your brain needs downtime to process. Hustle with recovery, not guilt. This comes from 'Rest' and 'Laziness Does Not Exist'.",
-      example: "Book a do-nothing evening in your calendar like a meeting. If guilt creeps in, remind yourself that the best ideas often arrive in the pauses."
+      example: "Book a do-nothing evening in your calendar like a meeting. If guilt creeps in, remind yourself that the best ideas often arrive in the pauses.",
+      exampleTeen: "An evening with no homework and no guilt is fine. Your brain needs rest to learn better afterward."
     }
   },
   {
@@ -913,13 +1027,15 @@ const WISDOMS = [
       title: "Повторение перепрошивает реальность",
       essence: "Мозг верит тому, что слышит чаще всего.",
       why: "Говори и думай то, во что хочешь верить, и делай это часто. Тренируй ум, как мышцу: что вводишь, тем и становишься. Это идея «Атомных привычек» Джеймса Клира и «Ловушки уверенности».",
-      example: "Каждый раз, закрывая маленькую задачу, говори себе: «Я человек, который доводит дела до конца». Через месяц это станет описанием, а не лозунгом."
+      example: "Каждый раз, закрывая маленькую задачу, говори себе: «Я человек, который доводит дела до конца». Через месяц это станет описанием, а не лозунгом.",
+      exampleTeen: "Каждый раз, доделав домашку до конца, говори себе: «Я довожу дела до конца». Через месяц ты в это поверишь."
     },
     en: {
       title: "Repetition rewires reality",
       essence: "Your brain believes what it hears most.",
       why: "Say and think what you want to believe, often. Train your mind like a muscle: input becomes identity. This is an idea from James Clear's 'Atomic Habits' and 'The Confidence Gap'.",
-      example: "Every time you finish a small task, tell yourself: 'I'm someone who follows through.' In a month it becomes a description, not a slogan."
+      example: "Every time you finish a small task, tell yourself: 'I'm someone who follows through.' In a month it becomes a description, not a slogan.",
+      exampleTeen: "Every time you finish your homework, tell yourself: 'I'm someone who follows through.' In a month you'll believe it."
     }
   },
   {
@@ -928,13 +1044,15 @@ const WISDOMS = [
       title: "Границы — мосты, а не стены",
       essence: "Границы берегут отношения, а не разрушают их.",
       why: "Ты сам учишь людей, как с тобой обращаться. Личное пространство не означает отдаление. Чувство вины не доказывает, что ты неправ. Держи линию. Об этом книги Недры Таваб и «Книга о границах».",
-      example: "«Я не отвечаю на рабочие сообщения после 21:00, утром первым делом посмотрю». Сказано один раз спокойно — и всем понятно."
+      example: "«Я не отвечаю на рабочие сообщения после 21:00, утром первым делом посмотрю». Сказано один раз спокойно — и всем понятно.",
+      exampleTeen: "«Я не отвечаю в чате после 22:00, напишу утром». Скажи это друзьям один раз спокойно."
     },
     en: {
       title: "Boundaries are bridges, not walls",
       essence: "Boundaries protect relationships, they don't destroy them.",
       why: "You teach people how to treat you. Space doesn't mean distance. Guilt isn't proof you're wrong. Hold the line. This comes from Nedra Tawwab's 'Set Boundaries, Find Peace' and 'The Book of Boundaries'.",
-      example: "'I don't answer work messages after 9 p.m., I'll check first thing in the morning.' Said once, calmly, and everyone knows where they stand."
+      example: "'I don't answer work messages after 9 p.m., I'll check first thing in the morning.' Said once, calmly, and everyone knows where they stand.",
+      exampleTeen: "'I don't answer chats after 10 p.m., I'll reply in the morning.' Tell your friends once, calmly."
     }
   },
   {
@@ -943,13 +1061,15 @@ const WISDOMS = [
       title: "Любопытство лечит лучше осуждения",
       essence: "Спрашивай «почему», а не только «что».",
       why: "Ищи причины, а не только результаты. Любопытство снимает оборону собеседника. Ты растёшь, когда слушаешь, особенно когда слушаешь себя. Это идеи «Подумай ещё раз» Адама Гранта и «Трудных разговоров».",
-      example: "Партнёр по проекту против твоей идеи. Вместо спора спроси: «Что тебя в этом беспокоит?» Часто за возражением стоит один конкретный страх, который легко снять."
+      example: "Партнёр по проекту против твоей идеи. Вместо спора спроси: «Что тебя в этом беспокоит?» Часто за возражением стоит один конкретный страх, который легко снять.",
+      exampleTeen: "Друг против твоей идеи для проекта. Вместо спора спроси: «Что тебе в ней не нравится?» Часто причина простая."
     },
     en: {
       title: "Curiosity heals more than judgment",
       essence: "Ask why, not just what.",
       why: "Seek reasons, not just results. Curiosity disarms defensiveness. You grow when you listen, especially to yourself. These ideas come from Adam Grant's 'Think Again' and 'Difficult Conversations'.",
-      example: "A project partner pushes back on your idea. Instead of arguing, ask: 'What worries you about it?' Often there's one specific fear behind the objection that's easy to address."
+      example: "A project partner pushes back on your idea. Instead of arguing, ask: 'What worries you about it?' Often there's one specific fear behind the objection that's easy to address.",
+      exampleTeen: "A friend doesn't like your project idea. Instead of arguing, ask: 'What bothers you about it?' Often the reason is simple."
     }
   },
   {
@@ -958,13 +1078,15 @@ const WISDOMS = [
       title: "Ты не сломан, ты в процессе",
       essence: "Ты не отстаёшь. Ты учишься быть собой.",
       why: "Исцеление и рост идут не по прямой. Ты не проваливаешься, ты учишься, и у тебя получается лучше, чем ты думаешь. Об этом «Гора — это ты» Брианны Вист и «Может, тебе стоит с кем-нибудь поговорить».",
-      example: "Откатился к старой привычке после хорошей недели? Это не возврат к нулю, а нормальная часть пути. Отметь, сколько дней держался, и начни снова завтра."
+      example: "Откатился к старой привычке после хорошей недели? Это не возврат к нулю, а нормальная часть пути. Отметь, сколько дней держался, и начни снова завтра.",
+      exampleTeen: "Неделю делал зарядку, а потом пропустил три дня? Это не провал, просто начни снова завтра."
     },
     en: {
       title: "You're not broken, you're becoming",
       essence: "You're not behind. You're learning how to be you.",
       why: "Healing and growth aren't a straight line. You're not failing, you're learning, and you're doing better than you think. This comes from Brianna Wiest's 'The Mountain Is You' and 'Maybe You Should Talk to Someone'.",
-      example: "Slipped back into an old habit after a good week? That's not a reset to zero, it's a normal part of the path. Note how many days you held on and start again tomorrow."
+      example: "Slipped back into an old habit after a good week? That's not a reset to zero, it's a normal part of the path. Note how many days you held on and start again tomorrow.",
+      exampleTeen: "Did morning exercises for a week, then skipped three days? That's not failure, just start again tomorrow."
     }
   },
   {
@@ -973,13 +1095,15 @@ const WISDOMS = [
       title: "Нет единственного правильного пути",
       essence: "Привычное — не значит правильное, популярное — не значит верное.",
       why: "Работа, партнёр, дом, режим дня — мы относимся к этим путям как к законам физики, а это просто протоптанные до нас тропинки. Ницше говорил: у тебя свой путь, у меня свой, а «правильного» и «единственного» не существует. Гуру и книги продают «единственно верный способ», потому что мы жаждем уверенности. Но это лишь чьи-то эксперименты.",
-      example: "Все вокруг говорят, что после школы надо сразу в университет. Это один из путей, а не закон. Можно сначала год поработать или поучиться ремеслу, если это ближе тебе."
+      example: "Все вокруг строят карьеру в корпорации, а тебя тянет к своему делу. Корпоративная лестница — один из путей, а не закон природы.",
+      exampleTeen: "Все вокруг говорят, что после школы надо сразу в университет. Это один из путей, а не закон. Можно сначала год поработать или поучиться ремеслу, если это ближе тебе."
     },
     en: {
       title: "There is no one right way",
       essence: "Common doesn't mean right, and popular doesn't mean true.",
       why: "Job, partner, house, daily routine: we treat these paths like laws of physics, but they're just trails worn by people before us. Nietzsche put it simply: you have your way, I have mine, and the right, only way does not exist. Gurus and books sell 'the only way' because we crave certainty. But they're all someone's experiments.",
-      example: "Everyone says you must go to university right after school. That's one path, not a law. You could work for a year first, or learn a craft, if that fits you better."
+      example: "Everyone around you climbs the corporate ladder, but you're drawn to your own business. The ladder is one path, not a law of nature.",
+      exampleTeen: "Everyone says you must go to university right after school. That's one path, not a law. You could work for a year first, or learn a craft, if that fits you better."
     }
   },
   {
@@ -988,13 +1112,15 @@ const WISDOMS = [
       title: "Жизнь — это эксперимент",
       essence: "Предназначение не находят — его строят, решение за решением.",
       why: "Ошибки, развороты и объезды, которых ты не хотел, но которые были нужны, — нормальная часть пути. Схема простая: выбрал, попробовал, сработало — продолжай, не сработало — подправь. Так путь и складывается: не из одного большого озарения, а из множества маленьких проверок.",
-      example: "Не знаешь, нравится ли тебе программирование? Сделай за месяц одну маленькую игру. Затянуло — иди дальше. Нет — попробуй рисование или музыку. Каждая проба что-то говорит о тебе."
+      example: "Не знаешь, твоё ли — собственный бизнес? Запусти маленький проект на выходных и попробуй продать первым десяти клиентам. Ответ даст сама попытка.",
+      exampleTeen: "Не знаешь, нравится ли тебе программирование? Сделай за месяц одну маленькую игру. Затянуло — иди дальше. Нет — попробуй рисование или музыку. Каждая проба что-то говорит о тебе."
     },
     en: {
       title: "Life is an experiment",
       essence: "You don't find your purpose. You build it, decision by decision.",
       why: "Mistakes, U-turns and detours you didn't want but needed are a normal part of the path. The loop is simple: choose, try, keep going if it works, adjust if it doesn't. A path isn't one big revelation but many small tests.",
-      example: "Not sure you like coding? Build one small game in a month. If it pulls you in, keep going. If not, try drawing or music. Every try tells you something about yourself."
+      example: "Not sure if running your own business is for you? Launch a small weekend project and try to sell to the first ten customers. The attempt itself will answer.",
+      exampleTeen: "Not sure you like coding? Build one small game in a month. If it pulls you in, keep going. If not, try drawing or music. Every try tells you something about yourself."
     }
   },
   {
@@ -1003,13 +1129,15 @@ const WISDOMS = [
       title: "Не «правильно ли», а «подходит ли мне»",
       essence: "Большинство решений — это вопрос подходящего, а не правильного.",
       why: "Один гуру клянётся, что жизнь изменил подъём в 5 утра, другой лучше всего работает в 3 ночи. Оба правы — для себя. Кому-то нужен чёткий распорядок, кто-то расцветает в хаосе проектов. Последствия у выбора есть, но в том, как жить, любить и работать, важнее всего, насколько это твоё.",
-      example: "Друг учит уроки сразу после школы, а тебе лучше сначала погулять и сесть вечером. Если оценки в порядке, это не «неправильно», это твой ритм."
+      example: "Коллега выжимает максимум в 5 утра, а ты лучше всего думаешь вечером. Если результат есть, подстраивай график под себя, а не под чужой пример.",
+      exampleTeen: "Друг учит уроки сразу после школы, а тебе лучше сначала погулять и сесть вечером. Если оценки в порядке, это не «неправильно», это твой ритм."
     },
     en: {
       title: "Not 'is it right?' but 'does it fit me?'",
       essence: "Most choices are about fit, not about right and wrong.",
       why: "One guru swears waking at 5 a.m. changed his life, another does his best work at 3 a.m. Both are right, for themselves. Some people need firm routine, others thrive juggling projects. Choices do have consequences, but in how you live, love and work, what matters most is whether it's yours.",
-      example: "Your friend does homework right after school; you do better after a walk, in the evening. If your grades are fine, that's not 'wrong', it's your rhythm."
+      example: "A colleague does their best work at 5 a.m.; you think best in the evening. If the results are there, fit your schedule to yourself, not to someone else's example.",
+      exampleTeen: "Your friend does homework right after school; you do better after a walk, in the evening. If your grades are fine, that's not 'wrong', it's your rhythm."
     }
   },
   {
@@ -1018,13 +1146,15 @@ const WISDOMS = [
       title: "Свой мост строишь только ты",
       essence: "Свобода выбирать свой путь — это и полная ответственность за него.",
       why: "Ницше писал: никто не построит мост, по которому через реку жизни должен пройти именно ты. Многие охотно перенесут тебя на другой берег — но ценой того, что ты откажешься от себя. Если нет заранее заданного «правильного пути», то и спрятаться за «так принято» уже не выйдет: твои решения, ценности и ошибки — твои.",
-      example: "Решил бросить секцию, куда пошёл «потому что все пошли». Объясни родителям своими словами, почему, и что выберешь взамен. Это и есть взять ответственность за свой путь."
+      example: "Решил сменить профессию, а родные не поддерживают. Объясни им своё решение, но помни: отвечать за этот выбор и проживать его будешь ты.",
+      exampleTeen: "Решил бросить секцию, куда пошёл «потому что все пошли». Объясни родителям своими словами, почему, и что выберешь взамен. Это и есть взять ответственность за свой путь."
     },
     en: {
       title: "Only you can build your bridge",
       essence: "Freedom to choose your path means full responsibility for it.",
       why: "Nietzsche wrote that no one can build the bridge you alone must cross over the river of life. Plenty of people will gladly carry you across, but at the price of giving up yourself. If there's no preset 'right way', you can't hide behind 'that's how it's done' anymore: your choices, values and mistakes are yours.",
-      example: "You want to quit a club you joined only because everyone did. Explain to your parents in your own words why, and what you'll do instead. That's owning your path."
+      example: "You've decided to change careers and your family isn't on board. Explain your choice, but remember: you're the one who will own it and live it.",
+      exampleTeen: "You want to quit a club you joined only because everyone did. Explain to your parents in your own words why, and what you'll do instead. That's owning your path."
     }
   },
   {
@@ -1033,13 +1163,15 @@ const WISDOMS = [
       title: "Слушай внутреннее «это не моё»",
       essence: "Хуже всего — дойти до конца дороги и понять, что шёл по чужой.",
       why: "Свой путь пугает: кто-то не поймёт, кто-то обидится, родным он покажется странным. Чужой — удобен: следуй шагам, как в инструкции к шкафу из IKEA. Но жизнь больше похожа на гаражную распродажу: перебираешь, пока не найдёшь то, что стоит оставить. Тихое «стоп, это не моё», когда соглашаешься на то, что внутри кажется мёртвым, — это твой собственный голос.",
-      example: "Соглашаешься на проект или кружок, и внутри что-то сжимается. Не отмахивайся: спроси себя, чего ты на самом деле хочешь, и скажи об этом вслух."
+      example: "Соглашаешься на повышение, и внутри что-то сжимается. Не отмахивайся: спроси себя, хочешь ли ты эту роль или просто «так положено».",
+      exampleTeen: "Соглашаешься на проект или кружок, и внутри что-то сжимается. Не отмахивайся: спроси себя, чего ты на самом деле хочешь, и скажи об этом вслух."
     },
     en: {
       title: "Listen to the inner 'this isn't mine'",
       essence: "Worst of all is reaching the end of a road and realizing it was someone else's.",
       why: "Your own path is scary: some won't understand, some will be upset, your family may find it strange. Someone else's path is comfy: just follow the steps, like assembling IKEA furniture. But life is more like a garage sale: you sort through things until you find what's worth keeping. That quiet 'wait, this isn't mine' when you say yes to something that feels dead inside is your own voice.",
-      example: "You agree to a project or a club and something tightens inside. Don't brush it off: ask yourself what you actually want, and say it out loud."
+      example: "You accept a promotion and something tightens inside. Don't brush it off: ask yourself whether you want the role or it's just 'what you're supposed to do'.",
+      exampleTeen: "You agree to a project or a club and something tightens inside. Don't brush it off: ask yourself what you actually want, and say it out loud."
     }
   },
   {
@@ -1048,13 +1180,15 @@ const WISDOMS = [
       title: "Радикальная честность",
       essence: "Говори правду — это редкость, и она многое меняет.",
       why: "Сказать настоящую правду — одно из самых трудных дел: кажется, что рискуешь чьими-то чувствами и своим спокойствием. Поэтому так мало людей на это решаются, и тот, кто решается, выделяется. Главное — честность без лишней резкости и без поиска неприятностей. И делай это шаг за шагом: с каждым честным разговором уверенности становится больше.",
-      example: "Друг спрашивает, понравился ли тебе его рисунок, а тебе понравилась только часть. Скажи честно: «Цвета классные, а лицо пока не получилось». Это полезнее вежливого «отлично»."
+      example: "Коллега спрашивает мнение о его презентации, а она слабая. Скажи честно и по делу: «Структура хорошая, а выводы не убеждают». Это полезнее вежливого «нормально».",
+      exampleTeen: "Друг спрашивает, понравился ли тебе его рисунок, а тебе понравилась только часть. Скажи честно: «Цвета классные, а лицо пока не получилось». Это полезнее вежливого «отлично»."
     },
     en: {
       title: "Radical honesty",
       essence: "Tell the truth: it's rare, and it changes a lot.",
       why: "Saying the real truth is one of the hardest things: it feels like risking someone's feelings and your own peace. That's exactly why so few people do it, and why those who do stand out. The key is honesty without needless harshness and without looking for trouble. Take it one step at a time: every honest conversation builds confidence.",
-      example: "A friend asks if you liked their drawing, and you only liked part of it. Say it honestly: 'The colors are great, the face isn't there yet.' That helps more than a polite 'awesome'."
+      example: "A colleague asks what you think of their deck, and it's weak. Say it honestly and constructively: 'Good structure, but the conclusions don't land.' That helps more than a polite 'fine'.",
+      exampleTeen: "A friend asks if you liked their drawing, and you only liked part of it. Say it honestly: 'The colors are great, the face isn't there yet.' That helps more than a polite 'awesome'."
     }
   },
   {
@@ -1063,13 +1197,15 @@ const WISDOMS = [
       title: "Думай наоборот",
       essence: "Вместо «как добиться цели» спроси «что точно всё испортит?».",
       why: "Это способ решать задачи, который прославил инвестор Чарли Мангер. Смотришь на проблему с противоположной стороны: не ищешь путь к успеху, а находишь ошибки и ловушки, которые к нему не пускают, и обходишь их. Большинство людей бросают как раз из-за таких ловушек, а ты увидишь их заранее.",
-      example: "Хочешь подготовиться к контрольной? Спроси: «Как гарантированно её завалить?» Учить в последний вечер, не спать, не решать задачи. Теперь просто сделай наоборот."
+      example: "Запускаешь продукт? Спроси: «Как гарантированно провалить запуск?» Без тестов, без обратной связи, в последний момент. Теперь сделай наоборот.",
+      exampleTeen: "Хочешь подготовиться к контрольной? Спроси: «Как гарантированно её завалить?» Учить в последний вечер, не спать, не решать задачи. Теперь просто сделай наоборот."
     },
     en: {
       title: "Think in reverse",
       essence: "Instead of 'how do I reach the goal?', ask 'what would surely ruin it?'",
       why: "This problem-solving approach was made famous by investor Charlie Munger. You look at the problem from the opposite side: instead of searching for the path to success, you find the mistakes and traps that block it, and avoid them. Most people quit because of exactly those traps; you'll see them coming.",
-      example: "Want to prepare for a test? Ask: 'How would I be sure to fail it?' Cram the night before, skip sleep, skip practice problems. Now just do the opposite."
+      example: "Launching a product? Ask: 'How would I be sure to fail this launch?' No testing, no feedback, last-minute rush. Now do the opposite.",
+      exampleTeen: "Want to prepare for a test? Ask: 'How would I be sure to fail it?' Cram the night before, skip sleep, skip practice problems. Now just do the opposite."
     }
   },
   {
@@ -1078,13 +1214,15 @@ const WISDOMS = [
       title: "Дневник удачи",
       essence: "Удачу начинаешь видеть, когда записываешь её.",
       why: "Звучит несерьёзно, но работает: если никогда не замечать удачу, её как будто и нет. Записывая удачные случаи, ты тренируешь мозг замечать возможности, и их становится больше. Туда же можно записывать идеи, как устроить себе новую удачу.",
-      example: "Вечером запиши одну удачу дня: учитель похвалил, нашёл интересную книгу, друг позвал в новую игру. Через месяц удивишься, сколько их было."
+      example: "Вечером запиши одну удачу дня: неожиданный звонок клиента, полезное знакомство, хорошая новость. Через месяц увидишь, сколько возможностей проходило мимо.",
+      exampleTeen: "Вечером запиши одну удачу дня: учитель похвалил, нашёл интересную книгу, друг позвал в новую игру. Через месяц удивишься, сколько их было."
     },
     en: {
       title: "A luck journal",
       essence: "You start seeing luck once you write it down.",
       why: "It sounds silly, but it works: if you never notice luck, it's as if there isn't any. Writing down lucky moments trains your brain to spot opportunities, and you start finding more of them. You can also jot down ideas for creating new luck.",
-      example: "In the evening, write one lucky thing from the day: a teacher's praise, finding a great book, a friend inviting you to a new game. In a month you'll be surprised how many there were."
+      example: "In the evening, write one lucky thing from the day: an unexpected client call, a useful contact, good news. In a month you'll see how many chances you used to miss.",
+      exampleTeen: "In the evening, write one lucky thing from the day: a teacher's praise, finding a great book, a friend inviting you to a new game. In a month you'll be surprised how many there were."
     }
   },
   {
@@ -1093,13 +1231,15 @@ const WISDOMS = [
       title: "Превосходи ожидания",
       essence: "Спроси: что от меня ждут и как сделать неожиданно лучше?",
       why: "Многие живут с убеждением, что жизнь должна быть трудной, и делают ровно то, чего от них ждут. Самое интересное начинается, когда ожидания превышены или выполнены так, как никто не ждал. Такой шаблон ломается, его замечают, и это открывает двери.",
-      example: "Попросили сделать доклад про вулканы. Все принесут слайды, а ты сделай модель вулкана, который «извергается» содой с уксусом. Это запомнят."
+      example: "Клиент ждёт отчёт к пятнице. Пришли его в четверг и добавь одну идею, которую он не просил, но точно оценит.",
+      exampleTeen: "Попросили сделать доклад про вулканы. Все принесут слайды, а ты сделай модель вулкана, который «извергается» содой с уксусом. Это запомнят."
     },
     en: {
       title: "Smash expectations",
       essence: "Ask: what's expected of me, and how can I be unexpectedly better?",
       why: "Many people go through life assuming it's supposed to be hard, and do exactly what's expected. Things get interesting when expectations are exceeded, or met in a way no one saw coming. That breaks the pattern, people notice, and doors open.",
-      example: "You're asked to give a talk about volcanoes. Everyone will bring slides; you bring a model volcano that 'erupts' with baking soda and vinegar. People will remember it."
+      example: "The client expects the report on Friday. Send it Thursday with one idea they didn't ask for but will clearly value.",
+      exampleTeen: "You're asked to give a talk about volcanoes. Everyone will bring slides; you bring a model volcano that 'erupts' with baking soda and vinegar. People will remember it."
     }
   },
   {
@@ -1108,13 +1248,15 @@ const WISDOMS = [
       title: "Смело говори «нет»",
       essence: "Каждое «нет» — это громкое «да» тому, что важно.",
       why: "Вокруг столько привлекательных вариантов, и многие из них нас затягивают. Но соглашаясь на двенадцать дел, ты отказываешь немногим важным в своём внимании и времени. А когда отдаёшь больше внимания меньшему числу дел, ты их «подкармливаешь» и делаешь что-то по-настоящему выдающееся.",
-      example: "Тебя зовут в три кружка сразу, а больше всего хочешь играть на гитаре. Скажи «нет» двум, и у гитары появится время, чтобы стать настоящим умением."
+      example: "Тебя зовут в три новых проекта сразу. Скажи «нет» двум, и у главного появится время стать по-настоящему сильным.",
+      exampleTeen: "Тебя зовут в три кружка сразу, а больше всего хочешь играть на гитаре. Скажи «нет» двум, и у гитары появится время, чтобы стать настоящим умением."
     },
     en: {
       title: "Say no boldly",
       essence: "Every 'no' is a loud 'yes' to what matters.",
       why: "There are so many attractive options competing for attention, and many succeed in pulling us in. But when you say yes to twelve things, you say no to giving real time and attention to the few that matter. Give more attention to fewer things and you nourish them, and create something remarkable.",
-      example: "You're invited to three clubs at once, but what you most want is to play guitar. Say no to two, and the guitar gets the time to become a real skill."
+      example: "You're invited onto three new projects at once. Say no to two, and the main one gets the time to become truly strong.",
+      exampleTeen: "You're invited to three clubs at once, but what you most want is to play guitar. Say no to two, and the guitar gets the time to become a real skill."
     }
   },
   {
@@ -1123,13 +1265,15 @@ const WISDOMS = [
       title: "Предельный фокус",
       essence: "Настоящий фокус — делать одно дело за раз и получать от этого удовольствие.",
       why: "Кажется, что для глубокой сосредоточенности нужны годы практики и сложные системы. Но «предельным» фокус кажется лишь потому, что сейчас он редкость. Мы сами всё усложняем. Выключи телефон и интернет и целиком погрузись в самое важное дело. Смелость быть простым и получать удовольствие — вот и весь секрет.",
-      example: "Садишься за проект: телефон в другую комнату, одна вкладка, таймер на 40 минут. Только одна задача, а потом заслуженный перерыв."
+      example: "Утром 90 минут на главную задачу: телефон в другой комнате, почта закрыта, одна вкладка. Потом заслуженный перерыв.",
+      exampleTeen: "Садишься за проект: телефон в другую комнату, одна вкладка, таймер на 40 минут. Только одна задача, а потом заслуженный перерыв."
     },
     en: {
       title: "Extreme focus",
       essence: "True focus is doing one thing at a time, and enjoying it.",
       why: "It seems deep focus needs years of practice and clever systems. But focus only looks 'extreme' because it's rare these days. We complicate things ourselves. Turn off your phone and the internet and throw yourself fully into the most important task. Dare to be simple and to have fun: that's the whole secret.",
-      example: "Sitting down to a project: phone in another room, one browser tab, a 40-minute timer. Just one task, then a well-earned break."
+      example: "In the morning, 90 minutes on the main task: phone in another room, email closed, one tab. Then a well-earned break.",
+      exampleTeen: "Sitting down to a project: phone in another room, one browser tab, a 40-minute timer. Just one task, then a well-earned break."
     }
   },
   {
@@ -1138,13 +1282,15 @@ const WISDOMS = [
       title: "Научись убеждать",
       essence: "Мало сделать что-то ценное — нужно, чтобы об этом узнали.",
       why: "Ещё тяжелее, чем сделать что-то нужное людям, — не уметь донести это до них. Убеждение — это умение сделать так, чтобы тебя слушали, читали и выбирали. Многие его избегают, потому что путают с манипуляцией. Но честное убеждение — это просто ясно показать, чем твоя вещь полезна людям.",
-      example: "Сделал классную игру, а друзья не хотят пробовать. Вместо «ну поиграйте» покажи 20 секунд самого интересного момента и скажи, чем она отличается от других."
+      example: "Сделал полезный продукт, а продажи стоят. Вместо «посмотрите, что у нас есть» покажи клиенту, какую его проблему это решает, в одном предложении.",
+      exampleTeen: "Сделал классную игру, а друзья не хотят пробовать. Вместо «ну поиграйте» покажи 20 секунд самого интересного момента и скажи, чем она отличается от других."
     },
     en: {
       title: "Learn to persuade",
       essence: "Making something valuable isn't enough: people need to hear about it.",
       why: "Harder than making something people need is not knowing how to get it to them. Persuasion is getting people to listen, read and choose you. Many avoid it because they confuse it with manipulation. But honest persuasion simply means clearly showing how your thing helps people.",
-      example: "You made a cool game, but friends won't try it. Instead of 'just play it', show them the best 20 seconds and say what makes it different."
+      example: "You built a useful product but sales are flat. Instead of 'look what we have', tell the customer in one sentence which of their problems it solves.",
+      exampleTeen: "You made a cool game, but friends won't try it. Instead of 'just play it', show them the best 20 seconds and say what makes it different."
     }
   },
   {
@@ -1153,13 +1299,15 @@ const WISDOMS = [
       title: "Ищи решение в каждой проблеме",
       essence: "Умение быстро подниматься после неудачи — один из самых недооценённых навыков.",
       why: "Автор называет это быть «алхимиком решений»: каждая трещина на дороге — дверь куда-то ещё. Дело в настрое: замечать свои трудности и с любопытством искать в них выход. Так ты становишься устойчивее большинства, а проблемы перестают выглядеть просто проблемами.",
-      example: "На футболе тебя не взяли в основной состав. Вместо «я неудачник» подумай: что тренер хочет увидеть и как мне это натренировать к следующей игре?"
+      example: "Крупный клиент ушёл. Вместо «всё пропало» спроси: «Что это говорит о продукте и кого из похожих клиентов я могу привлечь?»",
+      exampleTeen: "На футболе тебя не взяли в основной состав. Вместо «я неудачник» подумай: что тренер хочет увидеть и как мне это натренировать к следующей игре?"
     },
     en: {
       title: "Find the solution in every problem",
       essence: "Bouncing back quickly after a setback is one of the most underrated skills.",
       why: "The author calls it being a 'solutions alchemist': every crack in the road is a doorway somewhere. It's a mindset: notice your challenges and look for a way through them with curiosity. That makes you more resilient than most, and problems stop looking like just problems.",
-      example: "You didn't make the starting team in football. Instead of 'I'm a loser', think: what does the coach want to see, and how can I train it before the next game?"
+      example: "A big client left. Instead of 'it's all over', ask: 'What does this tell me about the product, and which similar clients can I win?'",
+      exampleTeen: "You didn't make the starting team in football. Instead of 'I'm a loser', think: what does the coach want to see, and how can I train it before the next game?"
     }
   },
   {
@@ -1168,13 +1316,15 @@ const WISDOMS = [
       title: "Скрещивай идеи",
       essence: "Новое часто рождается на стыке двух идей, которые раньше не встречались.",
       why: "Одна идея сама по себе мало что меняет. Но если столкнуть две, может получиться гибрид, которого раньше ни у кого не было. Настоящие изобретатели постоянно соединяют то, что на первый взгляд не связано. Писатель Джеймс Алтучер каждый день записывает десять идей и даёт им «сталкиваться» друг с другом.",
-      example: "Любишь динозавров и программирование? Соедини: сделай викторину про динозавров для друзей. Записывай каждый день по несколько идей и ищи пары."
+      example: "Работаешь в логистике и увлекаешься играми? Соедини: геймификация для водителей. Лучшие идеи часто рождаются на стыке двух твоих миров.",
+      exampleTeen: "Любишь динозавров и программирование? Соедини: сделай викторину про динозавров для друзей. Записывай каждый день по несколько идей и ищи пары."
     },
     en: {
       title: "Cross-breed your ideas",
       essence: "Something new is often born where two unrelated ideas meet.",
       why: "One idea on its own changes little. But collide two and you may get a hybrid nobody had before. Real innovators keep combining things that seem unrelated. Writer James Altucher writes down ten ideas every day and lets them bump into each other.",
-      example: "Love dinosaurs and coding? Combine them: make a dinosaur quiz for your friends. Write down a few ideas every day and look for pairs."
+      example: "Work in logistics and love games? Combine them: gamification for drivers. The best ideas often come where your two worlds meet.",
+      exampleTeen: "Love dinosaurs and coding? Combine them: make a dinosaur quiz for your friends. Write down a few ideas every day and look for pairs."
     }
   },
   {
@@ -1183,13 +1333,15 @@ const WISDOMS = [
       title: "Бюджет на приключения",
       essence: "Откладывай немного каждый месяц именно на то, чего ещё никогда не делал.",
       why: "Однообразие появляется, когда дни похожи друг на друга. Небольшая сумма, которую нельзя копить «на потом», а нужно потратить на новое, ломает этот шаблон: гончарный мастер-класс, скалодром, импровизация, странное кафе, мимо которого ходишь каждый день. Главное — обещание потратить её именно на новизну.",
-      example: "Договорись с семьёй: раз в месяц 20 евро на то, чего никто из вас ещё не пробовал. В этом месяце — скалодром, в следующем — мастер-класс по суши."
+      example: "Откладывай 50 евро в месяц на новое: курс гончарного дела, скалодром, поездка в город, где ещё не был. Главное — потратить, а не копить «на потом».",
+      exampleTeen: "Договорись с семьёй: раз в месяц 20 евро на то, чего никто из вас ещё не пробовал. В этом месяце — скалодром, в следующем — мастер-класс по суши."
     },
     en: {
       title: "An adventure fund",
       essence: "Set aside a little each month for something you've never done before.",
       why: "Monotony creeps in when days look alike. A small sum that you can't save 'for someday' but must spend on novelty breaks the pattern: a pottery class, rock climbing, improv, that odd restaurant you walk past every day. The key is the promise to spend it on something new.",
-      example: "Agree with your family: once a month, 20 euros for something none of you has tried. This month climbing, next month a sushi class."
+      example: "Put aside 50 euros a month for something new: a pottery class, climbing, a trip to a town you've never visited. The point is to spend it, not save it 'for someday'.",
+      exampleTeen: "Agree with your family: once a month, 20 euros for something none of you has tried. This month climbing, next month a sushi class."
     }
   },
   {
@@ -1198,13 +1350,15 @@ const WISDOMS = [
       title: "Одно трудное дело в день",
       essence: "Небольшой ежедневный выход из зоны комфорта даёт непропорционально большую награду.",
       why: "Что считать трудным, решаешь сам: это то, что немного тянет тебя за пределы привычного и двигает жизнь вперёд. Такие шаги часто приносят и пользу больше ожидаемой, и глубокое чувство удовлетворения. Автор держит это как ежедневную галочку в своём списке дел.",
-      example: "Сегодня трудное — поднять руку на уроке и ответить, хотя страшно. Завтра — первым подойти поздороваться с новеньким в классе."
+      example: "Сегодня трудное — наконец позвонить клиенту, которому давно обещал. Завтра — выступить на встрече с идеей, которую откладывал.",
+      exampleTeen: "Сегодня трудное — поднять руку на уроке и ответить, хотя страшно. Завтра — первым подойти поздороваться с новеньким в классе."
     },
     en: {
       title: "One hard thing a day",
       essence: "A small daily stretch out of your comfort zone brings an outsized reward.",
       why: "What counts as hard is up to you: whatever stretches you a bit beyond the familiar and moves your life forward. Such steps often pay off more than expected and leave a deep sense of satisfaction. The author keeps it as a daily checkbox on his to-do list.",
-      example: "Today's hard thing: raise your hand in class and answer, even though it's scary. Tomorrow: be the first to say hi to the new kid."
+      example: "Today's hard thing: finally call the client you've been promising to call. Tomorrow: pitch the idea you've been putting off at the meeting.",
+      exampleTeen: "Today's hard thing: raise your hand in class and answer, even though it's scary. Tomorrow: be the first to say hi to the new kid."
     }
   },
   {
@@ -1213,13 +1367,15 @@ const WISDOMS = [
       title: "Вызов на 30 дней",
       essence: "Выбери одно дело, которое точно сделает жизнь лучше, и делай его 30 дней подряд.",
       why: "Срок в 30 дней превращает полезное дело в игру с понятным финишем: проще начать и интереснее не сорваться. За месяц маленькое ежедневное действие успевает стать привычкой и показать результат.",
-      example: "30 дней по 10 минут на гитаре, или по странице книги на английском, или по одному письму другу. Отмечай крестиком каждый день на календаре."
+      example: "30 дней по 200 слов своей книги, или по пять сообщений полезным людям, или по 15 минут на инструменте. Отмечай каждый день в календаре.",
+      exampleTeen: "30 дней по 10 минут на гитаре, или по странице книги на английском, или по одному письму другу. Отмечай крестиком каждый день на календаре."
     },
     en: {
       title: "A 30-day challenge",
       essence: "Pick one thing that will surely make life better and do it 30 days in a row.",
       why: "A 30-day window turns a good habit into a game with a clear finish line: easier to start, more fun not to break. In a month, a small daily action has time to become a habit and show results.",
-      example: "30 days of 10 minutes on the guitar, or a page of an English book, or one message to a friend. Cross off each day on a calendar."
+      example: "30 days of 200 words of your book, or five messages to useful contacts, or 15 minutes on an instrument. Mark each day on a calendar.",
+      exampleTeen: "30 days of 10 minutes on the guitar, or a page of an English book, or one message to a friend. Cross off each day on a calendar."
     }
   },
   {
@@ -1228,13 +1384,15 @@ const WISDOMS = [
       title: "Неожиданная доброта раз в неделю",
       essence: "Скуке часто способствует то, что мы делаем жизнь только про себя.",
       why: "Выбери одного человека в неделю и удиви его доброй мелочью: записка от руки, оплаченный кофе для того, кто стоит за тобой, ободряющее сообщение соседу. Так ты ломаешь свои привычные шаблоны и запускаешь круги добра, которые возвращаются хорошим настроением.",
-      example: "Положи маме в сумку записку «Ты лучшая, хорошего дня!» или нарисуй открытку учительнице без повода."
+      example: "Напиши коллеге записку от руки со спасибо за помощь или оплати кофе тому, кто стоит за тобой в очереди.",
+      exampleTeen: "Положи маме в сумку записку «Ты лучшая, хорошего дня!» или нарисуй открытку учительнице без повода."
     },
     en: {
       title: "Unexpected kindness once a week",
       essence: "We often get bored because we make life all about ourselves.",
       why: "Pick one person a week and surprise them with a small kindness: a handwritten note, paying for the coffee of the person behind you, an encouraging message to a neighbor. You break your own patterns and start ripples of goodness that come back as a better mood.",
-      example: "Slip a note into your mom's bag saying 'You're the best, have a great day!', or draw a card for your teacher for no reason."
+      example: "Write a colleague a handwritten thank-you note, or pay for the coffee of the person behind you in line.",
+      exampleTeen: "Slip a note into your mom's bag saying 'You're the best, have a great day!', or draw a card for your teacher for no reason."
     }
   },
   {
@@ -1243,13 +1401,15 @@ const WISDOMS = [
       title: "Стань мастером в маленьком",
       essence: "Выбери то, о чём давно мечтал, и стань в этом по-настоящему хорош — хоть по 10 минут в день.",
       why: "Фотография, рисование, сочинение историй — что угодно, к чему тайно тянет. Если времени совсем мало, сузь цель до крошечной: например, научиться идеально готовить яичницу. Даже 10 минут в день дают творческую отдушину, которой могло давно не хватать.",
-      example: "Хочешь рисовать, но времени мало? Научись идеально рисовать одного котика в разных позах. Через месяц у тебя будет настоящий навык."
+      example: "Мало времени, но хочешь фотографировать? Научись идеально снимать портреты при окне. 10 минут в день, и через месяц будет заметный навык.",
+      exampleTeen: "Хочешь рисовать, но времени мало? Научись идеально рисовать одного котика в разных позах. Через месяц у тебя будет настоящий навык."
     },
     en: {
       title: "Master a small thing",
       essence: "Pick something you've always secretly wanted and get truly good at it, even 10 minutes a day.",
       why: "Photography, painting, writing stories: whatever quietly pulls at you. If you're very busy, narrow it right down, like learning to cook eggs perfectly. Even 10 minutes a day gives you a creative outlet you may have been missing.",
-      example: "Want to draw but have little time? Learn to draw one cat perfectly in different poses. In a month you'll have a real skill."
+      example: "Little time but want to do photography? Learn to shoot great window-light portraits. 10 minutes a day, and in a month you'll see a real skill.",
+      exampleTeen: "Want to draw but have little time? Learn to draw one cat perfectly in different poses. In a month you'll have a real skill."
     }
   },
   {
@@ -1258,13 +1418,15 @@ const WISDOMS = [
       title: "Замени, а не просто брось",
       essence: "Вместо того чтобы просто бороться с привычкой, которая крадёт силы, поставь на её место яркую противоположность.",
       why: "Пустое место от брошенной привычки быстро заполняется ею же снова. Гораздо надёжнее заменить её на новую, захватывающую привычку, которая уравновешивает старую. Автор приводит пример: бросающий курить может начать тренироваться дольше задерживать дыхание под водой.",
-      example: "Вместо «не сидеть в телефоне перед сном» — «каждый вечер 15 минут собирать Лего-модель». Старой привычке просто не остаётся времени."
+      example: "Вместо «перестать листать ленту вечером» — «каждый вечер 20 минут гитары или прогулка». Старой привычке просто не остаётся времени.",
+      exampleTeen: "Вместо «не сидеть в телефоне перед сном» — «каждый вечер 15 минут собирать Лего-модель». Старой привычке просто не остаётся времени."
     },
     en: {
       title: "Replace, don't just quit",
       essence: "Instead of just fighting a habit that drains you, put a vivid opposite in its place.",
       why: "The empty spot a dropped habit leaves quickly fills up with the same habit again. It's far more reliable to replace it with a new, exciting habit that counterbalances the old one. The author's example: someone quitting smoking could train to hold their breath longer underwater.",
-      example: "Instead of 'no phone before bed', try 'build a Lego model for 15 minutes every evening'. The old habit simply runs out of time."
+      example: "Instead of 'stop scrolling in the evening', try '20 minutes of guitar or a walk every evening'. The old habit simply runs out of time.",
+      exampleTeen: "Instead of 'no phone before bed', try 'build a Lego model for 15 minutes every evening'. The old habit simply runs out of time."
     }
   },
   {
@@ -1273,13 +1435,15 @@ const WISDOMS = [
       title: "Заведи того, о ком заботиться",
       essence: "Иногда не хватает именно ответственности за кого-то живого.",
       why: "Питомец, растение, рыбки в аквариуме, сад или хотя бы тамагочи — что-то, что требует ежедневного внимания и заботы. Это даёт чувство нужности, ответственности и маленького лидерства, а дни наполняются смыслом.",
-      example: "Посади фасоль в стаканчике на подоконнике: каждый день поливай и отмечай, на сколько сантиметров она выросла."
+      example: "Заведи растения на балконе или возьми собаку из приюта, если готов. Ежедневная забота наполняет дни смыслом и ритмом.",
+      exampleTeen: "Посади фасоль в стаканчике на подоконнике: каждый день поливай и отмечай, на сколько сантиметров она выросла."
     },
     en: {
       title: "Get something to care for",
       essence: "Sometimes what's missing is responsibility for something alive.",
       why: "A pet, a plant, fish in a tank, a garden, or even a Tamagotchi: something that needs daily attention and care. It brings a sense of being needed, of responsibility and a little leadership, and it fills days with meaning.",
-      example: "Plant a bean in a cup on the windowsill: water it every day and note how many centimeters it has grown."
+      example: "Start a balcony garden, or adopt a shelter dog if you're ready. Daily care fills your days with meaning and rhythm.",
+      exampleTeen: "Plant a bean in a cup on the windowsill: water it every day and note how many centimeters it has grown."
     }
   },
   {
@@ -1288,13 +1452,15 @@ const WISDOMS = [
       title: "Твои 3–5 главных привычек",
       essence: "Найди несколько ежедневных привычек, которые двигают тебя вперёд сильнее всего, и следи за ними.",
       why: "Привычки — сердце успешной жизни. Спроси себя: какие 3–5 дел, если делать их каждый день, дадут самый большой рост? Запиши их на видном месте и отмечай каждый день. Так ты видишь, на чём держится твой прогресс.",
-      example: "Например: 20 минут чтения, прогулка, 10 минут английского, лечь до 22:00. Повесь список на холодильник и ставь галочки."
+      example: "Например: час глубокой работы утром, тренировка, 20 минут чтения, сон до 23:00. Повесь список у рабочего места и отмечай каждый день.",
+      exampleTeen: "Например: 20 минут чтения, прогулка, 10 минут английского, лечь до 22:00. Повесь список на холодильник и ставь галочки."
     },
     en: {
       title: "Your 3–5 key habits",
       essence: "Find the few daily habits that move you forward most, and track them.",
       why: "Habits sit at the heart of a successful life. Ask yourself: which 3–5 things, done daily, would bring the biggest growth? Write them where you can see them and tick them off every day. That shows you what your progress actually rests on.",
-      example: "For example: 20 minutes of reading, a walk, 10 minutes of English, bed by 10 p.m. Stick the list on the fridge and tick it off."
+      example: "For example: an hour of deep work in the morning, a workout, 20 minutes of reading, bed by 11 p.m. Pin the list by your desk and tick it daily.",
+      exampleTeen: "For example: 20 minutes of reading, a walk, 10 minutes of English, bed by 10 p.m. Stick the list on the fridge and tick it off."
     }
   }
 ];

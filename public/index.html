@@ -89,7 +89,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); font-
 .theme-btn:active { transform: translateY(-50%) scale(.94); }
 body.favmode .theme-btn { right: calc(100% + 14px); }
 .menu-btn[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
-.panel { display: flex; flex-direction: column; gap: 10px; padding: 14px 58px 14px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.panel { display: flex; flex-direction: column; gap: 10px; padding: 52px 14px 14px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
 .panel[hidden] { display: none; }
 h1 { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.15; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
 .head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -392,6 +392,13 @@ body[data-banner="swirl"] .bfx i:nth-child(n+2) { display: none; }
       <button class="tab" id="tab-all" aria-pressed="false">Вся коллекция</button>
     </nav>
     <div class="size-row">
+      <span class="topics-label" id="aud-label">Примеры</span>
+      <div class="lang" role="group" id="aud-group">
+        <button class="lang-btn aud-btn" data-aud="adult" id="aud-adult">Взрослые</button>
+        <button class="lang-btn aud-btn" data-aud="teen" id="aud-teen">Подростки</button>
+      </div>
+    </div>
+    <div class="size-row">
       <span class="topics-label" id="size-label">Размер текста</span>
       <div class="size-ctl">
         <button class="size-btn" id="size-down" aria-label="Меньше">A−</button>
@@ -466,7 +473,7 @@ body[data-banner="swirl"] .bfx i:nth-child(n+2) { display: none; }
 const UI = {
   ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи",
         favOn: "Убрать из избранного", favOff: "В избранное", emptyFavs: "Пока пусто. Нажми ★ на карточке, чтобы сохранить мудрость сюда.", empty: "Коллекция пуста.",
-        title: "Мудрости дня", locale: "ru-RU", newTag: "Новое", newBadge: "Новое", added: "добавлено", ofTotal: "всего",
+        title: "Мудрости дня", locale: "ru-RU", audLabel: "Примеры", audAdult: "Взрослые", audTeen: "Подростки", newTag: "Новое", newBadge: "Новое", added: "добавлено", ofTotal: "всего",
         adChip: "Реклама", adWord: "реклама", adSlot: "Здесь будет рекламное объявление", adDemo: "Демо: настоящей рекламы пока нет",
         adRemove: "Убрать рекламу навсегда — $3", adRemoveShort: "Убрать за $3", adSkip: "Нажми на карточку, чтобы продолжить",
         coTitle: "Мудрости без рекламы", coPoints: ["Больше никакой рекламы между карточками", "Один платёж, без подписки", "Поддерживает проект и новые статьи"],
@@ -480,7 +487,7 @@ const UI = {
         stats: (w, s, f) => `В коллекции ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
   en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From",
         favOn: "Remove from favorites", favOff: "Add to favorites", emptyFavs: "Nothing here yet. Tap ★ on a card to save it here.", empty: "The collection is empty.",
-        title: "Daily wisdoms", locale: "en-GB", newTag: "New", newBadge: "New", added: "added", ofTotal: "of",
+        title: "Daily wisdoms", locale: "en-GB", audLabel: "Examples", audAdult: "Adults", audTeen: "Teens", newTag: "New", newBadge: "New", added: "added", ofTotal: "of",
         adChip: "Ad", adWord: "ad", adSlot: "An ad will appear here", adDemo: "Demo: no real ads yet",
         adRemove: "Remove ads forever — $3", adRemoveShort: "Remove for $3", adSkip: "Tap the card to continue",
         coTitle: "Wisdoms without ads", coPoints: ["No more ads between cards", "One payment, no subscription", "Supports the project and new articles"],
@@ -505,6 +512,20 @@ let view = "today";
 let lang = store.get("wisdom-lang", "ru") === "en" ? "en" : "ru";
 const SIZES = [0.7, 0.8, 0.9, 1, 1.1, 1.2];
 let sizeIdx = SIZES.indexOf(store.get("wisdom-size", 1)); if (sizeIdx < 0) sizeIdx = 3;
+// Примеры на карточках: для взрослых (по умолчанию) или для подростков. Сами мудрости одинаковые.
+let audience = store.get("wisdom-audience", "adult") === "teen" ? "teen" : "adult";
+function applyAudience() {
+  const t = UI[lang];
+  document.getElementById("aud-label").textContent = t.audLabel;
+  document.getElementById("aud-adult").textContent = t.audAdult;
+  document.getElementById("aud-teen").textContent = t.audTeen;
+  document.querySelectorAll(".aud-btn").forEach(b => b.setAttribute("aria-pressed", b.dataset.aud === audience));
+}
+document.getElementById("aud-group").addEventListener("click", e => {
+  const b = e.target.closest(".aud-btn"); if (!b) return;
+  audience = b.dataset.aud; store.set("wisdom-audience", audience); render();
+});
+
 function applySize() {
   const v = SIZES[sizeIdx], t = UI[lang];
   document.documentElement.style.setProperty("--text-scale", v);
@@ -773,7 +794,7 @@ function cardHTML(item, label) {
     </div>
     <p class="essence">${esc(w.essence)}</p>
     <p class="why">${esc(w.why)}</p>
-    <p class="example"><b>${t.example}</b>${esc(w.example)}</p>
+    <p class="example"><b>${t.example}</b>${esc(audience === "teen" && w.exampleTeen ? w.exampleTeen : w.example)}</p>
     </div>
     </div>
     </div>
@@ -823,6 +844,7 @@ function renderNow() {
   }
   renderFilter();
   applySize();
+  applyAudience();
   if (typeof renderSync === "function") renderSync();
   if (typeof applyTheme === "function") applyTheme();
   if (typeof renderAdsRow === "function") renderAdsRow();
