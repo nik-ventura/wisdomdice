@@ -1,0 +1,459 @@
+// Вопросы к мудростям: 2–4 на каждую, разного типа.
+// recall — «Вспомни», check — «Проверь себя», argue — «Поспорь», together — «Вдвоём».
+// teen — отдельная формулировка для подростков, только там, где взрослая не подходит.
+const QUESTIONS = {
+  "cheatcodes-1": [
+    {"t": "check", "ru": "Когда ты в последний раз жертвовал сном ради дела? Оно того стоило?", "en": "When did you last trade sleep for work? Was it worth it?", "ruTeen": "Когда ты в последний раз засиживался в телефоне до ночи? Что на следующий день пошло хуже?", "enTeen": "When did you last stay up late on your phone? What went worse the next day?"},
+    {"t": "argue", "ru": "Бывает ли, что недосып — правильный выбор? Когда именно?", "en": "Is losing sleep ever the right call? When exactly?"},
+    {"t": "together", "ru": "Сравните, во сколько каждый из вас на самом деле засыпает и почему.", "en": "Compare what time each of you actually falls asleep, and why."}
+  ],
+  "placethem-1": [
+    {"t": "recall", "ru": "Вспомни человека, о котором ты долго думал лучше, чем он себя вёл.", "en": "Think of someone you saw in a better light than their actions deserved."},
+    {"t": "check", "ru": "Кого ты сейчас оправдываешь, хотя его поступки говорят другое?", "en": "Who are you making excuses for right now, despite what they do?"},
+    {"t": "argue", "ru": "Когда стоит дать человеку второй шанс, несмотря на поступки?", "en": "When is it worth giving someone a second chance despite their actions?"}
+  ],
+  "placethem-2": [
+    {"t": "check", "ru": "Кто в твоей жизни стоит ближе, чем заслуживает?", "en": "Who in your life is closer than they've earned?"},
+    {"t": "argue", "ru": "Можно ли по-настоящему принять человека и при этом держать его на расстоянии?", "en": "Can you truly accept someone and still keep them at a distance?"},
+    {"t": "together", "ru": "Нарисуйте круги близости: кто в центре, кто дальше? Сравните.", "en": "Draw your circles of closeness: who's in the middle, who's further out? Compare."}
+  ],
+  "placethem-3": [
+    {"t": "recall", "ru": "Вспомни, когда ты долго доказывал свою правоту. Что это тебе дало?", "en": "Remember a time you spent ages proving you were right. What did it get you?"},
+    {"t": "check", "ru": "Перед кем ты до сих пор чувствуешь, что должен оправдываться?", "en": "Who do you still feel you owe an explanation to?"},
+    {"t": "argue", "ru": "Когда объясниться всё-таки нужно, а когда это пустая трата сил?", "en": "When is explaining yourself necessary, and when is it wasted energy?"}
+  ],
+  "placethem-4": [
+    {"t": "check", "ru": "Кого ты сейчас пытаешься изменить? Что из этого зависит от тебя?", "en": "Who are you trying to change right now? What part of it is actually up to you?"},
+    {"t": "recall", "ru": "Вспомни момент, когда ты ответил спокойно, и ситуация сама сдулась.", "en": "Remember a moment when you responded calmly and the situation deflated."},
+    {"t": "together", "ru": "Какая фраза другого человека выводит тебя сильнее всего? Как бы ты хотел на неё отвечать?", "en": "Which thing someone says gets to you most? How would you like to respond?"}
+  ],
+  "placethem-5": [
+    {"t": "check", "ru": "Чьё молчание ты сейчас принимаешь на свой счёт?", "en": "Whose silence are you taking personally right now?"},
+    {"t": "recall", "ru": "Вспомни, когда ты сам долго не отвечал. Что на самом деле происходило?", "en": "Remember when you took ages to reply. What was really going on?"},
+    {"t": "together", "ru": "Договоритесь, как вам удобно отвечать, когда некогда: смайлик, «позже», что-то ещё?", "en": "Agree how to reply when you're busy: an emoji, 'later', something else?"}
+  ],
+  "cheatcodes-2": [
+    {"t": "check", "ru": "Какой минимум сделал бы твой день засчитанным даже в самый плохой день?", "en": "What minimum would make even your worst day count?"},
+    {"t": "argue", "ru": "Не превратится ли низкая планка в привычку делать мало?", "en": "Couldn't a low bar turn into a habit of doing little?"},
+    {"t": "together", "ru": "Назовите каждый свой «минимальный зачётный день» и проверьте друг друга через неделю.", "en": "Each name your 'minimum winning day' and check on each other in a week."}
+  ],
+  "cheatcodes-3": [
+    {"t": "check", "ru": "Что ты открываешь «на минутку», а потом теряешь полчаса?", "en": "What do you open 'for a minute' and then lose half an hour to?"},
+    {"t": "recall", "ru": "Вспомни день, когда удовольствие пришло от сделанного, а не от ленты. Что это было?", "en": "Remember a day when the good feeling came from something you did, not a feed. What was it?"},
+    {"t": "argue", "ru": "Разве отдых в ленте — это всегда плохо?", "en": "Is scrolling to relax always bad?"}
+  ],
+  "cheatcodes-4": [
+    {"t": "check", "ru": "Что ты создал за последнюю неделю — пусть даже маленькое?", "en": "What did you create this past week, even something small?"},
+    {"t": "argue", "ru": "Можно ли творить, совсем не потребляя чужое?", "en": "Can you create without consuming other people's work at all?"},
+    {"t": "together", "ru": "Придумайте одну вещь, которую сделаете вместе вместо фильма или игры.", "en": "Come up with one thing to make together instead of a movie or a game."}
+  ],
+  "cheatcodes-5": [
+    {"t": "recall", "ru": "О чём ты мог говорить часами ещё в детстве?", "en": "What could you talk about for hours even as a kid?", "ruTeen": "О чём ты можешь говорить часами, и никто тебя не заставляет?", "enTeen": "What could you talk about for hours without anyone making you?"},
+    {"t": "argue", "ru": "Что важнее на старте: интерес или деньги? Когда ответ меняется?", "en": "Which matters more at the start: interest or money? When does that change?"},
+    {"t": "together", "ru": "Расскажите друг другу, чем бы занимались, если бы деньги не имели значения.", "en": "Tell each other what you'd do if money didn't matter."}
+  ],
+  "cheatcodes-6": [
+    {"t": "check", "ru": "После какого контента или человека тебе обычно хуже, но ты всё равно возвращаешься?", "en": "Which content or person usually leaves you worse off, yet you keep going back?"},
+    {"t": "argue", "ru": "Не превратится ли фильтр в пузырь, где ты слышишь только приятное?", "en": "Couldn't filtering turn into a bubble where you only hear what's pleasant?"}
+  ],
+  "cheatcodes-7": [
+    {"t": "recall", "ru": "Что ты бросил слишком рано, не дав себе шанса?", "en": "What did you quit too early, without giving it a real chance?"},
+    {"t": "check", "ru": "Что ты сейчас пробуешь и сколько раз уже сделал на самом деле?", "en": "What are you trying right now, and how many times have you really done it?"},
+    {"t": "argue", "ru": "Когда пора бросить раньше, чем через сто раз?", "en": "When is it right to quit before a hundred tries?"}
+  ],
+  "cheatcodes-8": [
+    {"t": "check", "ru": "Какие мелкие незакрытые дела висят у тебя в голове прямо сейчас?", "en": "Which small unfinished things are hanging in your head right now?"},
+    {"t": "together", "ru": "Назовите по одной двухминутной задаче и сделайте их прямо сейчас.", "en": "Each name one two-minute task and do it right now."}
+  ],
+  "cheatcodes-9": [
+    {"t": "recall", "ru": "Какая трудность в прошлом научила тебя тому, без чего ты бы сейчас не справился?", "en": "Which past difficulty taught you something you couldn't do without now?"},
+    {"t": "check", "ru": "Какой вопрос ты задаёшь себе, когда что-то идёт не так?", "en": "What question do you ask yourself when things go wrong?"},
+    {"t": "argue", "ru": "Всегда ли у проблемы есть урок? Или иногда это просто неудача?", "en": "Does every problem hold a lesson, or is it sometimes just bad luck?"}
+  ],
+  "cheatcodes-10": [
+    {"t": "check", "ru": "Сколько ты на самом деле прошёл пешком вчера?", "en": "How much did you actually walk yesterday?"},
+    {"t": "together", "ru": "Какой маршрут вы могли бы пройти вместе на этой неделе вместо поездки?", "en": "What route could you walk together this week instead of driving?"}
+  ],
+  "cheatcodes-11": [
+    {"t": "check", "ru": "Что ты обдумываешь уже месяц, хотя первый шаг занял бы пять минут?", "en": "What have you been thinking about for a month that would take five minutes to start?"},
+    {"t": "argue", "ru": "Когда лучше подумать подольше, а не бросаться в дело?", "en": "When is it better to think longer instead of jumping in?"},
+    {"t": "recall", "ru": "Вспомни решение, которое ты принял быстро и не пожалел.", "en": "Remember a decision you made fast and never regretted."}
+  ],
+  "cheatcodes-12": [
+    {"t": "check", "ru": "Если твои сегодняшние привычки продолжатся пять лет, где ты окажешься?", "en": "If today's habits continued for five years, where would you end up?"},
+    {"t": "together", "ru": "Опишите свой идеальный обычный день через пять лет. Что из него можно начать уже сейчас?", "en": "Describe your ideal ordinary day five years from now. What of it can you start now?"}
+  ],
+  "rules20-1": [
+    {"t": "check", "ru": "Что первым попадает тебе в голову утром: твои мысли или чужие сообщения?", "en": "What gets into your head first each morning: your own thoughts or other people's messages?"},
+    {"t": "argue", "ru": "Что, если утром правда может прийти что-то срочное?", "en": "What if something truly urgent arrives in the morning?"},
+    {"t": "together", "ru": "Как бы выглядел ваш первый час дня без телефона? Попробуйте завтра оба.", "en": "What would your first hour look like without a phone? Both try it tomorrow."}
+  ],
+  "rules20-2": [
+    {"t": "check", "ru": "Сколько воды ты выпил сегодня до первого кофе?", "en": "How much water did you drink today before your first coffee?", "ruTeen": "Сколько воды ты выпил сегодня до первого сладкого напитка?", "enTeen": "How much water did you drink today before your first sugary drink?"},
+    {"t": "together", "ru": "Поспорьте, кто дольше продержится с водой первым делом утром.", "en": "Bet on who keeps up 'water first thing in the morning' the longest."}
+  ],
+  "rules20-3": [
+    {"t": "check", "ru": "Назови три главные цели этой недели. Получилось сразу?", "en": "Name your three main goals for this week. Could you do it right away?"},
+    {"t": "together", "ru": "Составьте в воскресенье свои 3×3 и сравните через неделю, что сбылось.", "en": "Make your 3×3 on Sunday and compare next week what came true."}
+  ],
+  "rules20-4": [
+    {"t": "check", "ru": "На что ушёл вчерашний вечер: деньги, восстановление, отношения или ни на что?", "en": "Where did last night go: money, recovery, relationships, or nothing?", "ruTeen": "На что ушёл вчерашний вечер: учёба, отдых, друзья или ни на что?", "enTeen": "Where did last night go: learning, rest, friends, or nothing?"},
+    {"t": "argue", "ru": "Нужно ли каждому часу приносить пользу? Где место для просто так?", "en": "Does every hour need to be useful? Where's the room for 'just because'?"}
+  ],
+  "rules20-5": [
+    {"t": "check", "ru": "Какие три вещи сделают сегодняшний день удачным?", "en": "Which three things would make today a good day?"},
+    {"t": "recall", "ru": "Вспомни день, когда ты сделал много мелочей, но главного так и не коснулся.", "en": "Remember a day you did lots of small things but never touched the main one."}
+  ],
+  "rules20-6": [
+    {"t": "check", "ru": "Что ты оставляешь себе на завтра, кроме беспорядка?", "en": "What do you leave for tomorrow besides a mess?"},
+    {"t": "together", "ru": "Придумайте вечерний десятиминутный ритуал сброса на двоих.", "en": "Come up with a ten-minute evening reset you do together."}
+  ],
+  "rules20-7": [
+    {"t": "check", "ru": "Где ночует твой телефон и что ты делаешь с ним последним перед сном?", "en": "Where does your phone sleep, and what's the last thing you do on it?"},
+    {"t": "together", "ru": "Неделя: телефоны на ночь в одном месте вне спален. Кто первый сорвётся?", "en": "For a week, both phones sleep in one spot outside the bedrooms. Who breaks first?"},
+    {"t": "argue", "ru": "А если телефон — это будильник, книга и музыка для сна?", "en": "What if your phone is your alarm, your book and your sleep music?"}
+  ],
+  "rules20-8": [
+    {"t": "check", "ru": "Какие три маленькие победы были у тебя на этой неделе?", "en": "What three small wins did you have this week?"},
+    {"t": "together", "ru": "Каждый вечер на этой неделе называйте друг другу одну победу дня.", "en": "Every evening this week, tell each other one win of the day."}
+  ],
+  "rules20-9": [
+    {"t": "check", "ru": "Какое уведомление чаще всего вырывает тебя из важного?", "en": "Which notification pulls you out of important stuff most often?"},
+    {"t": "argue", "ru": "Не пропустишь ли ты что-то важное, если всё отключить?", "en": "Won't you miss something important if you turn everything off?"}
+  ],
+  "rules20-10": [
+    {"t": "check", "ru": "Кто мог бы стать твоим напарником для еженедельного разбора?", "en": "Who could be your partner for a weekly check-in?"},
+    {"t": "together", "ru": "Сделайте разбор недели прямо сейчас: что сработало, где застряли, что дальше?", "en": "Do a weekly review right now: what worked, where you got stuck, what's next?"}
+  ],
+  "rules20-12": [
+    {"t": "check", "ru": "Сколько сообщений ты уже открыл и оставил «на потом»?", "en": "How many messages have you opened and left 'for later'?"},
+    {"t": "argue", "ru": "Разве на некоторые сообщения не лучше ответить, остыв?", "en": "Aren't some messages better answered after you've cooled down?"}
+  ],
+  "rules20-13": [
+    {"t": "recall", "ru": "Вспомни встречу, после которой было непонятно, зачем она была.", "en": "Remember a meeting where afterwards no one knew what it was for.", "ruTeen": "Вспомни разговор или созвон, после которого было непонятно, зачем он был.", "enTeen": "Remember a call or chat that left you wondering what the point was."},
+    {"t": "argue", "ru": "Нужна ли цель встрече с другом? Где правило перестаёт работать?", "en": "Does meeting a friend need a goal? Where does this rule stop working?"}
+  ],
+  "rules20-14": [
+    {"t": "check", "ru": "В каком состоянии ты обычно входишь в важный разговор?", "en": "What state are you usually in when you walk into an important conversation?"},
+    {"t": "recall", "ru": "Вспомни, когда твоё настроение изменило всю встречу — к лучшему или к худшему.", "en": "Remember when your mood changed a whole meeting, for better or worse.", "ruTeen": "Вспомни, когда твоё настроение изменило весь урок, игру или встречу с друзьями.", "enTeen": "Remember when your mood changed a whole class, game or hangout."}
+  ],
+  "rules20-15": [
+    {"t": "check", "ru": "Где в твоём дне нет ни минуты зазора?", "en": "Where in your day is there not a single minute of slack?"},
+    {"t": "argue", "ru": "Пять минут — это мелочь или правда меняет день?", "en": "Is five minutes trivial, or does it really change the day?"}
+  ],
+  "rules20-16": [
+    {"t": "recall", "ru": "Вспомни мысль, которая пришла к тебе на ходу, а не за столом.", "en": "Remember an idea that came to you while walking, not sitting."},
+    {"t": "together", "ru": "Обсудите сложный вопрос не дома, а на прогулке. Стало проще?", "en": "Discuss something hard on a walk instead of at home. Was it easier?"}
+  ],
+  "rules20-17": [
+    {"t": "check", "ru": "Что тебя по-настоящему восстанавливает, а что только отвлекает?", "en": "What truly restores you, and what only distracts you?"},
+    {"t": "together", "ru": "Сравните списки: что заряжает каждого из вас лучше всего?", "en": "Compare lists: what recharges each of you best?"}
+  ],
+  "rules20-18": [
+    {"t": "check", "ru": "Какие ежедневные решения ты мог бы принять один раз и навсегда?", "en": "Which daily decisions could you make once and for all?"},
+    {"t": "argue", "ru": "Не станет ли жизнь скучной, если всё упростить?", "en": "Won't life get boring if you simplify everything?"}
+  ],
+  "gita-1": [
+    {"t": "recall", "ru": "Вспомни, когда ты сделал всё, что мог, а результат всё равно не пришёл. Как ты к этому относишься сейчас?", "en": "Remember doing everything you could and still not getting the result. How do you see it now?"},
+    {"t": "check", "ru": "За какой результат ты сейчас переживаешь, хотя он уже не в твоей власти?", "en": "Which outcome are you worrying about that's no longer in your control?"},
+    {"t": "argue", "ru": "Если не думать о результате, откуда брать мотивацию?", "en": "If you don't think about results, where does motivation come from?"}
+  ],
+  "gita-2": [
+    {"t": "check", "ru": "Какая мысль крутится у тебя в голове сегодня чаще всего?", "en": "Which thought has been looping in your head most today?"},
+    {"t": "recall", "ru": "Вспомни, когда ты заметил свою мысль со стороны и она потеряла силу.", "en": "Remember noticing a thought from the outside and watching it lose its grip."},
+    {"t": "argue", "ru": "Можно ли правда не быть своими мыслями? Тогда кто ты?", "en": "Can you really not be your thoughts? Then who are you?"}
+  ],
+  "gita-3": [
+    {"t": "check", "ru": "Где ты сейчас живёшь по чужому сценарию?", "en": "Where are you living by someone else's script right now?"},
+    {"t": "recall", "ru": "Когда ты выбрал своё, хотя чужое выглядело надёжнее?", "en": "When did you choose your own way even though another looked safer?"},
+    {"t": "together", "ru": "Что каждый из вас делает только потому, что «так принято»?", "en": "What does each of you do only because 'that's how it's done'?"}
+  ],
+  "gita-4": [
+    {"t": "recall", "ru": "Вспомни успех, который вскружил голову. Что было дальше?", "en": "Remember a success that went to your head. What happened next?"},
+    {"t": "check", "ru": "Что сейчас сильнее качает твоё настроение: похвала или критика?", "en": "What swings your mood more right now: praise or criticism?"}
+  ],
+  "gita-5": [
+    {"t": "check", "ru": "Кто ты, если убрать работу, оценки и чужое мнение?", "en": "Who are you without your job, grades and other people's opinions?", "ruTeen": "Кто ты, если убрать оценки, лайки и мнение других?", "enTeen": "Who are you without grades, likes and other people's opinions?"},
+    {"t": "together", "ru": "Назовите друг в друге одно качество, которое не зависит ни от одной роли.", "en": "Name one quality in each other that doesn't depend on any role."}
+  ],
+  "gita-6": [
+    {"t": "check", "ru": "Какую мудрость ты знаешь давно, но так и не применил?", "en": "What wisdom have you known for ages but never applied?"},
+    {"t": "argue", "ru": "Чем знание, которое ничего не меняет, хуже незнания?", "en": "How is knowledge that changes nothing worse than not knowing?"}
+  ],
+  "gita-7": [
+    {"t": "recall", "ru": "Вспомни, как одна вспышка гнева испортила то, что строилось долго.", "en": "Remember when one burst of anger spoiled something that took long to build."},
+    {"t": "check", "ru": "Какие из трёх врат у тебя самые слабые: желание, гнев или жадность?", "en": "Which of the three gates is weakest for you: craving, anger or greed?"}
+  ],
+  "psy-1": [
+    {"t": "check", "ru": "Какую «настройку выживания» ты замечаешь в себе чаще всего: тревогу, сравнение, ожидание худшего?", "en": "Which 'survival setting' do you notice most in yourself: worry, comparing, expecting the worst?"},
+    {"t": "argue", "ru": "Если мозг создан для выживания, может, тревога — не баг, а польза?", "en": "If the brain is built for survival, maybe worry is a feature, not a bug?"}
+  ],
+  "psy-2": [
+    {"t": "check", "ru": "Какое чувство ты сегодня испытал, но так и не назвал?", "en": "Which feeling did you have today but never named?"},
+    {"t": "together", "ru": "Назовите по три чувства, которые были у вас сегодня. Можно точнее, чем «нормально»?", "en": "Each name three feelings you had today. Can you be more precise than 'fine'?"}
+  ],
+  "psy-3": [
+    {"t": "check", "ru": "Где в теле ты чувствуешь стресс первым: плечи, живот, челюсть?", "en": "Where in your body do you feel stress first: shoulders, stomach, jaw?"},
+    {"t": "recall", "ru": "Что помогло тебе успокоиться через тело, а не через мысли?", "en": "What helped you calm down through your body rather than your thoughts?"}
+  ],
+  "psy-4": [
+    {"t": "recall", "ru": "Вспомни мысль, в которую ты твёрдо верил, а она оказалась неправдой.", "en": "Remember a thought you firmly believed that turned out false."},
+    {"t": "check", "ru": "Какая мысль о себе звучит в голове как факт, хотя это не доказано?", "en": "Which thought about yourself sounds like a fact but has never been proven?"},
+    {"t": "argue", "ru": "Если мыслям не верить, как понять, каким из них всё-таки можно?", "en": "If you shouldn't trust thoughts, how do you know which ones you can?"}
+  ],
+  "psy-5": [
+    {"t": "check", "ru": "Какая ситуация повторяется у тебя снова и снова с разными людьми?", "en": "Which situation keeps repeating with different people in your life?"},
+    {"t": "argue", "ru": "Всегда ли повторение — знак чего-то неисцелённого? Может, просто совпадение?", "en": "Is a repeating pattern always a sign of something unhealed, or just coincidence?"}
+  ],
+  "psy-6": [
+    {"t": "recall", "ru": "С кем рядом тебе спокойнее всего? Что именно этот человек делает?", "en": "Who do you feel calmest around? What exactly do they do?"},
+    {"t": "together", "ru": "Что каждый из вас делает, чтобы другому было рядом безопасно?", "en": "What does each of you do that makes the other feel safe?"}
+  ],
+  "psy-7": [
+    {"t": "check", "ru": "Что ты сказал себе после последней ошибки? Ты бы сказал так другу?", "en": "What did you tell yourself after your last mistake? Would you say that to a friend?"},
+    {"t": "argue", "ru": "Не станет ли доброта к себе оправданием, чтобы не стараться?", "en": "Couldn't self-kindness become an excuse not to try?"}
+  ],
+  "psy-8": [
+    {"t": "recall", "ru": "Вспомни, когда волнение помогло тебе собраться и сделать лучше.", "en": "Remember when nerves helped you focus and do better."},
+    {"t": "check", "ru": "Перед чем ты сейчас волнуешься? К чему тело тебя готовит?", "en": "What are you nervous about now? What is your body preparing you for?"},
+    {"t": "argue", "ru": "Когда тревога всё-таки сигнал опасности, а не подготовки?", "en": "When is anxiety actually a danger signal, not preparation?"}
+  ],
+  "psy-9": [
+    {"t": "recall", "ru": "Какое изменение в себе ты делал из стыда? Сколько оно продержалось?", "en": "Which change did you make out of shame? How long did it last?"},
+    {"t": "argue", "ru": "Разве недовольство собой иногда не толкает вперёд?", "en": "Doesn't being unhappy with yourself sometimes push you forward?"}
+  ],
+  "psy-10": [
+    {"t": "recall", "ru": "Вспомни, как чьё-то спокойствие успокоило и тебя.", "en": "Remember when someone's calm calmed you too."},
+    {"t": "together", "ru": "Заметьте, как настроение одного из вас меняет вечер другого. Кто на кого влияет сильнее?", "en": "Notice how one person's mood changes the other's evening. Who affects whom more?"}
+  ],
+  "psy-11": [
+    {"t": "check", "ru": "Какую привычку из своей семьи ты хочешь сохранить, а какую — нет?", "en": "Which habit from your family do you want to keep, and which not?"},
+    {"t": "together", "ru": "Расскажите друг другу, что в вашей семье считалось «нормой». Что из этого вы бы поменяли?", "en": "Tell each other what counted as 'normal' in your family. What would you change?"}
+  ],
+  "psy-12": [
+    {"t": "check", "ru": "Куда ушло твоё внимание за последний час?", "en": "Where did your attention go in the last hour?"},
+    {"t": "argue", "ru": "Можно ли выбрать, на что обращать внимание, или оно само решает?", "en": "Can you choose where your attention goes, or does it decide for you?"}
+  ],
+  "psy-13": [
+    {"t": "recall", "ru": "Вспомни чьё-то поведение, которое злило, пока ты не узнал причину.", "en": "Remember someone's behavior that annoyed you until you learned why."},
+    {"t": "argue", "ru": "Значит ли «логично в контексте», что это можно оправдать?", "en": "Does 'logical in context' mean it can be excused?"}
+  ],
+  "psy-14": [
+    {"t": "check", "ru": "Про что ты говоришь «я в этом плох»? Сколько ты на самом деле этому учился?", "en": "What do you say you're 'bad at'? How much have you actually practiced it?"},
+    {"t": "recall", "ru": "Что у тебя раньше не получалось совсем, а теперь получается?", "en": "What couldn't you do at all before that you can do now?"}
+  ],
+  "psy-15": [
+    {"t": "recall", "ru": "Какой урок или случай ты помнишь годами? Какая эмоция была с ним связана?", "en": "Which lesson or moment have you remembered for years? What emotion came with it?"},
+    {"t": "together", "ru": "Объясните друг другу что-то скучное так, чтобы стало интересно.", "en": "Explain something boring to each other in a way that makes it interesting."}
+  ],
+  "psy-16": [
+    {"t": "check", "ru": "Когда ты отдыхаешь, ты чувствуешь вину?", "en": "Do you feel guilty when you rest?"},
+    {"t": "argue", "ru": "Где граница между отдыхом и прокрастинацией?", "en": "Where's the line between rest and procrastination?"}
+  ],
+  "psy-17": [
+    {"t": "check", "ru": "Какую фразу о себе ты слышишь в голове чаще всего?", "en": "Which sentence about yourself do you hear in your head most often?"},
+    {"t": "together", "ru": "Придумайте каждый одну фразу о себе, которую стоит повторять. Скажите её вслух.", "en": "Each come up with one sentence about yourself worth repeating. Say it out loud."}
+  ],
+  "psy-18": [
+    {"t": "recall", "ru": "Вспомни границу, которую ты поставил, и отношения от этого стали лучше.", "en": "Remember a boundary you set that made a relationship better."},
+    {"t": "check", "ru": "Где тебе сейчас не хватает границы, но страшно её поставить?", "en": "Where do you need a boundary now but feel scared to set it?"},
+    {"t": "together", "ru": "Назовите по одной своей границе, которую другому важно знать.", "en": "Each name one of your boundaries the other should know about."}
+  ],
+  "psy-19": [
+    {"t": "check", "ru": "Кого ты недавно осудил, даже не спросив, почему он так поступил?", "en": "Who did you judge recently without asking why they did it?"},
+    {"t": "together", "ru": "Спросите друг друга «почему» о чём-то, что давно казалось странным.", "en": "Ask each other 'why' about something that has long seemed odd."}
+  ],
+  "psy-20": [
+    {"t": "check", "ru": "В чём ты считаешь себя «сломанным»? Как это выглядит, если сказать «я учусь»?", "en": "Where do you feel 'broken'? How does it look if you say 'I'm learning' instead?"},
+    {"t": "recall", "ru": "Каким ты был год назад? Что изменилось, даже если незаметно?", "en": "Who were you a year ago? What has changed, even quietly?"}
+  ],
+  "nietzsche-1": [
+    {"t": "check", "ru": "Что ты делаешь только потому, что «все так делают»?", "en": "What do you do only because 'everyone does it'?"},
+    {"t": "argue", "ru": "Если нет единственного правильного пути, как не потеряться вообще?", "en": "If there's no single right path, how do you avoid getting lost entirely?"}
+  ],
+  "nietzsche-2": [
+    {"t": "check", "ru": "Какой эксперимент со своей жизнью ты мог бы начать на этой неделе?", "en": "What experiment with your life could you start this week?"},
+    {"t": "recall", "ru": "Вспомни эксперимент, который «провалился», но многому научил.", "en": "Remember an experiment that 'failed' but taught you a lot."}
+  ],
+  "nietzsche-3": [
+    {"t": "check", "ru": "Какое решение ты откладываешь, пытаясь найти «правильный» ответ?", "en": "Which decision are you putting off while hunting for the 'right' answer?"},
+    {"t": "argue", "ru": "А бывают ли решения, где «правильно» всё-таки важнее «подходит»?", "en": "Aren't there decisions where 'right' matters more than 'fits me'?"}
+  ],
+  "nietzsche-4": [
+    {"t": "check", "ru": "За какой выбор в своей жизни ты пока не готов взять ответственность?", "en": "Which choice in your life aren't you ready to own yet?"},
+    {"t": "together", "ru": "Какой свой мост каждый из вас строит сейчас?", "en": "What bridge is each of you building right now?"}
+  ],
+  "nietzsche-5": [
+    {"t": "check", "ru": "Есть ли что-то, что ты делаешь, но внутри звучит «это не моё»?", "en": "Is there something you do while a voice inside says 'this isn't me'?"},
+    {"t": "argue", "ru": "Как отличить «это не моё» от простого страха трудностей?", "en": "How do you tell 'this isn't me' from plain fear of difficulty?"}
+  ],
+  "unfair-1": [
+    {"t": "recall", "ru": "Вспомни, когда чья-то честность помогла тебе больше, чем вежливость.", "en": "Remember when someone's honesty helped you more than politeness would have."},
+    {"t": "check", "ru": "Какую правду ты сейчас обходишь стороной?", "en": "Which truth are you tiptoeing around right now?"},
+    {"t": "argue", "ru": "Где честность превращается в грубость?", "en": "Where does honesty turn into rudeness?"}
+  ],
+  "unfair-2": [
+    {"t": "check", "ru": "Что точно испортит твою главную цель этого месяца?", "en": "What would definitely ruin your main goal this month?"},
+    {"t": "together", "ru": "Составьте вместе список «как гарантированно провалить» общее дело — и сделайте наоборот.", "en": "Together, list 'how to guarantee failure' at something you share, then do the opposite."}
+  ],
+  "unfair-3": [
+    {"t": "recall", "ru": "Какая случайность за последний месяц оказалась удачей?", "en": "Which chance event last month turned out to be lucky?"},
+    {"t": "argue", "ru": "Удача — это то, что случается, или то, что замечаешь?", "en": "Is luck something that happens, or something you notice?"}
+  ],
+  "unfair-4": [
+    {"t": "check", "ru": "Что от тебя ждут на этой неделе? Как сделать чуть лучше ожидаемого?", "en": "What's expected of you this week? How could you do slightly better?"},
+    {"t": "recall", "ru": "Когда кто-то превзошёл твои ожидания? Как ты это запомнил?", "en": "When did someone exceed your expectations? How do you remember it?"}
+  ],
+  "unfair-5": [
+    {"t": "check", "ru": "Кому или чему ты сейчас говоришь «да», хотя хочешь сказать «нет»?", "en": "Who or what are you saying 'yes' to while wanting to say 'no'?"},
+    {"t": "recall", "ru": "Вспомни «нет», после которого стало легче.", "en": "Remember a 'no' that made things easier."},
+    {"t": "argue", "ru": "Когда лучше сказать «да», даже если не очень хочется?", "en": "When is it better to say 'yes' even if you'd rather not?"}
+  ],
+  "unfair-6": [
+    {"t": "recall", "ru": "Когда ты последний раз так увлёкся делом, что забыл о времени?", "en": "When were you last so absorbed in something you lost track of time?"},
+    {"t": "check", "ru": "Сколько дел ты делаешь одновременно прямо сейчас?", "en": "How many things are you doing at once right now?"}
+  ],
+  "unfair-7": [
+    {"t": "check", "ru": "Что хорошее ты сделал, о чём никто не знает?", "en": "What good thing have you done that nobody knows about?"},
+    {"t": "argue", "ru": "Не превращается ли умение убеждать в хвастовство?", "en": "Doesn't persuading people risk turning into bragging?"},
+    {"t": "together", "ru": "Убедите друг друга за минуту попробовать что-то новое.", "en": "Convince each other in one minute to try something new."}
+  ],
+  "unfair-8": [
+    {"t": "recall", "ru": "Какая неудача быстрее всего превратилась у тебя в новую возможность?", "en": "Which setback turned into a new opportunity fastest for you?"},
+    {"t": "check", "ru": "Какая проблема сейчас у тебя? Где в ней может быть решение?", "en": "What problem do you have right now? Where might the solution be hiding?"}
+  ],
+  "unfair-9": [
+    {"t": "together", "ru": "Возьмите по одному своему увлечению и придумайте, что получится, если их скрестить.", "en": "Take one interest each and imagine what you'd get by combining them."},
+    {"t": "check", "ru": "Какие две твои области знаний ещё ни разу не встречались?", "en": "Which two areas you know about have never met?"}
+  ],
+  "excitement-1": [
+    {"t": "check", "ru": "Чего ты никогда не делал, но давно хочешь попробовать?", "en": "What have you never done but wanted to try for ages?"},
+    {"t": "together", "ru": "Придумайте общий «бюджет на приключения» и первое приключение из него.", "en": "Set up a shared 'adventure budget' and pick the first adventure."}
+  ],
+  "excitement-2": [
+    {"t": "check", "ru": "Какое одно трудное дело ты можешь сделать сегодня?", "en": "What one hard thing can you do today?"},
+    {"t": "recall", "ru": "Вспомни, когда маленький шаг из зоны комфорта дал больше, чем ты ждал.", "en": "Remember when a small step out of your comfort zone paid off more than expected."},
+    {"t": "argue", "ru": "Обязательно ли каждый день выходить из зоны комфорта?", "en": "Do you really need to leave your comfort zone every day?"}
+  ],
+  "excitement-3": [
+    {"t": "check", "ru": "Какое одно дело точно сделает твою жизнь лучше за 30 дней?", "en": "Which one thing would definitely make your life better in 30 days?"},
+    {"t": "together", "ru": "Начните каждый свой 30-дневный вызов и отмечайте прогресс друг друга.", "en": "Each start your own 30-day challenge and track each other's progress."}
+  ],
+  "excitement-4": [
+    {"t": "recall", "ru": "Вспомни неожиданную доброту, которую кто-то проявил к тебе.", "en": "Remember an unexpected kindness someone showed you."},
+    {"t": "together", "ru": "Придумайте вместе, кого и чем удивить на этой неделе.", "en": "Plan together who to surprise this week, and how."}
+  ],
+  "excitement-5": [
+    {"t": "check", "ru": "В чём ты давно хотел стать по-настоящему хорош?", "en": "What have you long wanted to get really good at?"},
+    {"t": "argue", "ru": "Хватит ли 10 минут в день, чтобы правда стать мастером?", "en": "Are 10 minutes a day really enough to master something?"}
+  ],
+  "excitement-6": [
+    {"t": "check", "ru": "Какую привычку ты пытался бросить? Чем можно было бы её заменить?", "en": "Which habit have you tried to quit? What could replace it?"},
+    {"t": "together", "ru": "Найдите каждый одну «крадущую» привычку и придумайте друг другу замену.", "en": "Each name one draining habit and invent a replacement for the other."}
+  ],
+  "excitement-7": [
+    {"t": "recall", "ru": "Когда забота о ком-то давала тебе силы, а не забирала?", "en": "When did caring for someone give you energy instead of taking it?"},
+    {"t": "argue", "ru": "Можно ли заботиться о ком-то, не теряя себя?", "en": "Can you care for someone without losing yourself?"}
+  ],
+  "excitement-8": [
+    {"t": "check", "ru": "Какие 3 привычки двигают тебя вперёд сильнее всего?", "en": "Which three habits move you forward the most?"},
+    {"t": "together", "ru": "Назовите свои главные привычки и проверьте через неделю, сколько дней каждый удержал.", "en": "Name your key habits and check in a week how many days each kept them."}
+  ],
+  "hill-1": [
+    {"t": "check", "ru": "Чего ты хочешь? Сформулируй это так конкретно, чтобы можно было проверить.", "en": "What do you want? Put it so precisely that it can be checked."},
+    {"t": "argue", "ru": "Не задавит ли слишком конкретная цель всё удовольствие от пути?", "en": "Couldn't a very specific goal crush the joy of the journey?"}
+  ],
+  "hill-2": [
+    {"t": "recall", "ru": "Вспомни, когда вера в себя помогла довести дело до конца.", "en": "Remember when believing in yourself helped you see something through."},
+    {"t": "argue", "ru": "Где вера в свои силы превращается в самоуверенность?", "en": "Where does self-belief turn into overconfidence?"},
+    {"t": "together", "ru": "Скажите друг другу, в чём вы друг в друга верите.", "en": "Tell each other what you believe the other can do."}
+  ],
+  "hill-3": [
+    {"t": "check", "ru": "Закончи: «Если ___, то я сделаю ___». Что это для твоей цели?", "en": "Finish it: 'If ___, then I'll do ___.' What is it for your goal?"},
+    {"t": "together", "ru": "Составьте друг другу по одному плану «если — то» на завтра.", "en": "Write each other one 'if–then' plan for tomorrow."}
+  ],
+  "hill-4": [
+    {"t": "check", "ru": "В какой области ты мог бы стать тем, к кому идут за советом?", "en": "In which area could you become the person people ask for advice?"},
+    {"t": "argue", "ru": "Что лучше: знать много о разном или очень глубоко одно?", "en": "Which is better: knowing a bit about lots, or one thing very deeply?"}
+  ],
+  "hill-5": [
+    {"t": "recall", "ru": "Что ты пробовал снова и снова одинаково, пока не поменял подход?", "en": "What did you keep trying the same way until you changed your approach?"},
+    {"t": "check", "ru": "В чём ты сейчас упорствуешь? Что поменяешь в следующей попытке?", "en": "Where are you persisting now? What will you change next attempt?"}
+  ],
+  "hill-6": [
+    {"t": "check", "ru": "Кто из твоего окружения тянет тебя вверх?", "en": "Who around you pulls you upward?"},
+    {"t": "together", "ru": "Кого бы вы позвали в свой «мастермайнд»? Почему именно их?", "en": "Who would you invite into your 'mastermind'? Why them?"}
+  ],
+  "hill-7": [
+    {"t": "check", "ru": "Какое решение ты откладываешь дольше всего?", "en": "Which decision have you been putting off the longest?"},
+    {"t": "argue", "ru": "Когда быстрое решение хуже медленного?", "en": "When is a quick decision worse than a slow one?"}
+  ],
+  "hill-8": [
+    {"t": "recall", "ru": "Вспомни, когда решение пришло само — в душе, на прогулке, утром.", "en": "Remember when an answer came on its own: in the shower, on a walk, in the morning."},
+    {"t": "argue", "ru": "Где «дать отлежаться» становится просто откладыванием?", "en": "When does 'letting it rest' become plain procrastination?"}
+  ],
+  "hill-9": [
+    {"t": "recall", "ru": "Когда злость или досада заставили тебя сделать что-то хорошее?", "en": "When did anger or frustration push you to do something good?"},
+    {"t": "argue", "ru": "Не опасно ли использовать злость как топливо?", "en": "Isn't it risky to use anger as fuel?"}
+  ],
+  "hill-10": [
+    {"t": "check", "ru": "Какой страх сильнее всего тормозит тебя сейчас?", "en": "Which fear is holding you back most right now?"},
+    {"t": "together", "ru": "Назовите по одному своему страху и что худшего реально может случиться.", "en": "Each name one fear and what the worst realistic outcome would be."}
+  ],
+  "happy7-1": [
+    {"t": "check", "ru": "Назови три конкретные хорошие вещи сегодняшнего дня. Не общие, а точные.", "en": "Name three specific good things about today. Not general, exact."},
+    {"t": "together", "ru": "Перед сном расскажите друг другу по одному моменту дня, за который благодарны.", "en": "Before bed, tell each other one moment of the day you're grateful for."}
+  ],
+  "happy7-2": [
+    {"t": "check", "ru": "После кого из людей этой недели тебе стало легче? А после кого тяжелее?", "en": "After whom this week did you feel lighter? And heavier?", "ruTeen": "С кем из друзей после встречи хочется что-то делать, а после кого просто устаёшь?", "enTeen": "Which friends leave you wanting to do things, and which just tire you out?"},
+    {"t": "argue", "ru": "Не значит ли это бросать людей, которым сейчас трудно?", "en": "Doesn't this mean abandoning people who are struggling?"}
+  ],
+  "happy7-3": [
+    {"t": "check", "ru": "Как ты обычно говоришь со своим телом: как друг или как надсмотрщик?", "en": "How do you usually treat your body: like a friend or a drill sergeant?"},
+    {"t": "together", "ru": "Какую одну добрую вещь для тела каждый из вас сделает завтра?", "en": "What one kind thing will each of you do for your body tomorrow?"}
+  ],
+  "happy7-4": [
+    {"t": "check", "ru": "Закончи фразу: «Я буду счастлив, когда…». Что из этого можно получить уже сегодня?", "en": "Finish it: 'I'll be happy when…'. What of that can you have today?", "ruTeen": "Чего ты ждёшь, чтобы «наконец начать жить»? Что из этого есть уже сейчас?", "enTeen": "What are you waiting for to 'finally start living'? What of it is here already?"},
+    {"t": "argue", "ru": "Разве мечтать о будущем плохо? Где граница с «когда-нибудь»?", "en": "Is dreaming about the future bad? Where's the line with 'someday'?"}
+  ],
+  "happy7-5": [
+    {"t": "recall", "ru": "Что ты делал, что было не весело, но потом наполнило смыслом?", "en": "What did you do that wasn't fun but felt meaningful afterwards?"},
+    {"t": "check", "ru": "Чей день ты можешь сегодня сделать хоть на 1% лучше?", "en": "Whose day can you make even 1% better today?"}
+  ],
+  "happy7-6": [
+    {"t": "check", "ru": "Какой у тебя есть маленький ритуал радости? А если нет — какой бы ты завёл?", "en": "What small joy ritual do you have? If none, which would you start?"},
+    {"t": "together", "ru": "Придумайте общий 10-минутный ритуал, который будет только ваш.", "en": "Invent a 10-minute ritual that belongs only to the two of you."}
+  ],
+  "surrender-1": [
+    {"t": "recall", "ru": "Вспомни путь, который стал понятен только задним числом.", "en": "Remember a path that only made sense in hindsight."},
+    {"t": "check", "ru": "Где ты ждёшь полной ясности, прежде чем сделать первый шаг?", "en": "Where are you waiting for full clarity before taking the first step?"},
+    {"t": "argue", "ru": "Не опасно ли идти без плана, только за ощущением?", "en": "Isn't it risky to go without a plan, just following a feeling?"}
+  ],
+  "surrender-2": [
+    {"t": "check", "ru": "Какую роль ты играешь, чтобы казаться лучше, чем есть?", "en": "Which role do you play to seem better than you are?"},
+    {"t": "recall", "ru": "Когда честное «мне тяжело» сблизило тебя с человеком?", "en": "When did an honest 'this is hard for me' bring you closer to someone?"},
+    {"t": "argue", "ru": "Разве стремиться к лучшей версии себя плохо?", "en": "Is striving to be a better version of yourself bad?"}
+  ],
+  "surrender-3": [
+    {"t": "check", "ru": "Что хорошее ты отказываешься принять, потому что оно далось слишком легко?", "en": "What good thing do you refuse to accept because it came too easily?"},
+    {"t": "argue", "ru": "Когда страдание всё-таки чего-то стоит, а когда это просто привычка мучиться?", "en": "When is struggle worth something, and when is it just a habit of suffering?"}
+  ],
+  "surrender-4": [
+    {"t": "check", "ru": "С чем ты сейчас справляешься один, хотя мог бы попросить помощи?", "en": "What are you handling alone right now that you could ask help with?"},
+    {"t": "recall", "ru": "Вспомни, когда ты всё-таки попросил помощи. Что было на самом деле?", "en": "Remember when you did ask for help. What actually happened?"},
+    {"t": "together", "ru": "Скажите друг другу, в чём вам было бы приятно помочь.", "en": "Tell each other what you'd be glad to help with."}
+  ],
+  "surrender-5": [
+    {"t": "check", "ru": "В чём ты чувствуешь, что «отстаёшь»? Отстаёшь от кого?", "en": "Where do you feel 'behind'? Behind whom?"},
+    {"t": "argue", "ru": "Если гонки нет, как понять, что ты движешься слишком медленно?", "en": "If there's no race, how do you know you're moving too slowly?"}
+  ],
+  "surrender-6": [
+    {"t": "recall", "ru": "Вспомни человека, чью холодность ты принимал за глубину.", "en": "Remember someone whose coldness you mistook for depth.", "ruTeen": "Вспомни друга, который пропадал и появлялся, а ты придумывал ему оправдания.", "enTeen": "Remember a friend who kept disappearing while you made excuses for them."},
+    {"t": "argue", "ru": "Бывает ли, что человек непостоянен, но всё-таки дорожит тобой?", "en": "Can someone be inconsistent and still truly value you?"},
+    {"t": "together", "ru": "Как понять, что человек правда тебя выбирает? Назовите по три признака каждый и сравните.", "en": "How can you tell someone is really choosing you? Each name three signs and compare."}
+  ],
+  "surrender-7": [
+    {"t": "recall", "ru": "Вспомни «нет», которое потом оказалось к лучшему.", "en": "Remember a 'no' that later turned out for the best.", "ruTeen": "Было что-то, куда тебя не взяли, а потом ты рад, что так вышло?", "enTeen": "Was there something you didn't get into and were glad later?"},
+    {"t": "argue", "ru": "Не утешение ли это задним числом? Бывает ли «нет» просто потерей?", "en": "Isn't this just hindsight comfort? Can a 'no' be simply a loss?"}
+  ]
+};

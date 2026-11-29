@@ -7,7 +7,9 @@ const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(readFileSync(new URL("../public/wisdoms.js", import.meta.url), "utf8") +
   "\n;globalThis.out = { SOURCES, WISDOMS, RELATED_PAIRS, TAGS };", ctx);
-const { SOURCES, WISDOMS, RELATED_PAIRS, TAGS } = ctx.out;
+vm.runInContext(readFileSync(new URL("../public/questions.js", import.meta.url), "utf8") + "\n;globalThis.out.QUESTIONS = QUESTIONS;", ctx);
+const { SOURCES, WISDOMS, RELATED_PAIRS, TAGS, QUESTIONS } = ctx.out;
+const Q_TYPES = ["recall", "check", "argue", "together"];
 
 const errors = [];
 for (const [key, src] of Object.entries(SOURCES))
@@ -22,8 +24,25 @@ for (const w of WISDOMS) {
   for (const lang of ["ru", "en"]) for (const f of ["title", "essence", "why", "example", "exampleTeen"])
     if (!w[lang]?.[f]?.trim()) errors.push(`${w.id}: missing ${lang}.${f}`);
 }
+// Вопросы: у каждой мудрости 2–4, известного типа, без повторов типа, RU и EN; teen-версия — обе или ни одной
+let nQ = 0;
+for (const w of WISDOMS) {
+  const qs = QUESTIONS[w.id];
+  if (!qs || qs.length < 2 || qs.length > 4) { errors.push(`${w.id}: needs 2–4 questions`); continue; }
+  const seen = new Set();
+  for (const q of qs) {
+    nQ++;
+    if (!Q_TYPES.includes(q.t)) errors.push(`${w.id}: unknown question type ${q.t}`);
+    if (seen.has(q.t)) errors.push(`${w.id}: two questions of type ${q.t}`);
+    seen.add(q.t);
+    if (!q.ru?.trim() || !q.en?.trim()) errors.push(`${w.id}: question missing ru/en`);
+    if (!!q.ruTeen !== !!q.enTeen) errors.push(`${w.id}: teen question needs both ru and en`);
+  }
+}
+for (const id of Object.keys(QUESTIONS)) if (!ids.has(id)) errors.push(`questions for missing wisdom ${id}`);
+
 for (const [a, b] of RELATED_PAIRS) for (const id of [a, b])
   if (!ids.has(id)) errors.push(`related pair points at missing id ${id}`);
 
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
-console.log(`OK: ${WISDOMS.length} wisdoms, ${Object.keys(SOURCES).length} articles, ${Object.keys(TAGS).length} topics, ${RELATED_PAIRS.length} links`);
+console.log(`OK: ${WISDOMS.length} wisdoms, ${Object.keys(SOURCES).length} articles, ${Object.keys(TAGS).length} topics, ${RELATED_PAIRS.length} links, ${nQ} questions`);

@@ -9,3 +9,5 @@
   Cache-Control: no-cache
 /sw.js
   Cache-Control: no-cache
+/questions.js
+  Cache-Control: no-cache

@@ -267,6 +267,17 @@ body.focus .filter-pill { left: 12px; max-width: calc(100% - 170px); }
 body.focus .essence { font-size: 18px; line-height: 1.42; }
 body.focus .why { font-size: 16.5px; line-height: 1.62; }
 body.focus .example { font-size: 15.5px; line-height: 1.55; padding: 14px 16px; }
+.question { margin-top: 14px; padding: 14px 16px 16px; border-radius: 14px; border: 1px dashed color-mix(in srgb, var(--ea, var(--accent)) 55%, transparent);
+  background: color-mix(in srgb, var(--ea, var(--accent)) 6%, var(--card)); }
+.q-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.q-kicker { font-family: var(--display); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.q-kicker b { color: var(--ea, var(--accent)); font-weight: 700; }
+.q-more { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); font-family: var(--display); font-size: 13px; cursor: pointer; }
+.q-more span { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.q-more:active { transform: scale(.95); }
+.q-text { margin: 0; font-family: var(--display); font-size: 17px; line-height: 1.4; font-weight: 500; }
+@media (prefers-reduced-motion: no-preference) { .q-text.swap { animation: q-swap .25s ease-out; } @keyframes q-swap { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } } }
 .size-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; border-top: 1px solid var(--line); }
 .size-row .topics-label { padding-top: 4px; }
 .list { zoom: var(--text-scale, 1); }
@@ -438,9 +449,11 @@ body.focus .new-badge { display: none; }
 </div>
 
 <script src="wisdoms.js"></script>
+<script src="questions.js"></script>
 <script>
 const UI = {
   ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи",
+        question: "Вопрос", qMore: "Другой вопрос", qTypes: { recall: "Вспомни", check: "Проверь себя", argue: "Поспорь", together: "Вдвоём" },
         favOn: "Убрать из избранного", favOff: "В избранное", emptyFavs: "Пока пусто. Нажми ★ на карточке, чтобы сохранить мудрость сюда.", empty: "Коллекция пуста.",
         title: "Мудрости дня", locale: "ru-RU", aiLabel: "Обсудить с ИИ", aiApply: "Применить", aiDeep: "Копнуть глубже", audLabel: "Примеры", audAdult: "Взрослые", audTeen: "Подростки", newTag: "Новое", newBadge: "Новое", added: "добавлено", ofTotal: "всего",
         adChip: "Реклама", adWord: "реклама", adSlot: "Здесь будет рекламное объявление", adDemo: "Демо: настоящей рекламы пока нет",
@@ -458,6 +471,7 @@ const UI = {
         installIos: "В Safari нажми <b>Поделиться</b> <span class=\"ios-share\" aria-hidden=\"true\"></span>, затем <b>«На экран „Домой“»</b>.",
         stats: (w, s, f) => `В коллекции ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
   en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From",
+        question: "Question", qMore: "Another question", qTypes: { recall: "Remember", check: "Check yourself", argue: "Push back", together: "Together" },
         favOn: "Remove from favorites", favOff: "Add to favorites", emptyFavs: "Nothing here yet. Tap ★ on a card to save it here.", empty: "The collection is empty.",
         title: "Daily wisdoms", locale: "en-GB", aiLabel: "Explore with AI", aiApply: "Apply it", aiDeep: "Go deeper", audLabel: "Examples", audAdult: "Adults", audTeen: "Teens", newTag: "New", newBadge: "New", added: "added", ofTotal: "of",
         adChip: "Ad", adWord: "ad", adSlot: "An ad will appear here", adDemo: "Demo: no real ads yet",
@@ -758,6 +772,25 @@ function newChipHTML(item) {
   return `<button class="banner-chip new-chip${fresh || on ? "" : " quiet"}" data-new aria-pressed="${on}" aria-label="${on ? t.clear : t.newTag + ": " + n}">${text}</button>`;
 }
 
+// ── Вопросы к мудрости ─────────────────────────────────────────────────────
+// У каждой мудрости 2–4 вопроса разных типов (QUESTIONS в questions.js). На карточке виден один,
+// кнопка ↻ показывает следующий. Какой вопрос открыт, запоминается до перезагрузки страницы.
+const qPick = {};
+function questionText(q) { const teen = audience === "teen"; return (teen && q[lang + "Teen"]) || q[lang]; }
+function questionInner(id) {
+  const qs = (typeof QUESTIONS !== "undefined" && QUESTIONS[id]) || [], t = UI[lang];
+  if (!qs.length) return "";
+  if (qPick[id] === undefined) qPick[id] = Math.floor(Math.random() * qs.length);
+  const i = qPick[id] % qs.length, q = qs[i];
+  return `<div class="q-head"><span class="q-kicker">${t.question} · <b>${t.qTypes[q.t] || ""}</b></span>` +
+    (qs.length > 1 ? `<button class="q-more" data-qmore="${id}" aria-label="${t.qMore}">↻ <span>${i + 1}/${qs.length}</span></button>` : "") +
+    `</div><p class="q-text">${esc(questionText(q))}</p>`;
+}
+function questionHTML(item) {
+  const inner = questionInner(item.id);
+  return inner ? `<div class="question" data-qid="${item.id}">${inner}</div>` : "";
+}
+
 function cardHTML(item, label) {
   const s = SOURCES[item.source];
   const w = item[lang], t = UI[lang];
@@ -780,6 +813,7 @@ function cardHTML(item, label) {
     <p class="essence">${esc(w.essence)}</p>
     <p class="why">${esc(w.why)}</p>
     <p class="example"><b>${t.example}</b>${esc(audience === "teen" && w.exampleTeen ? w.exampleTeen : w.example)}</p>
+    ${questionHTML(item)}
     </div>
     </div>
     </div>
@@ -1101,6 +1135,13 @@ document.getElementById("list").addEventListener("click", e => {
   // Gemini не всегда подхватывает ?q= из ссылки, поэтому подсказку заодно кладём в буфер обмена: если поле пустое — просто вставить.
   const gem = e.target.closest('[data-ai="gemini"]');
   if (gem) { try { navigator.clipboard.writeText(decodeURIComponent(gem.href.split("?q=")[1])); } catch (err) {} return; }
+  const qBtn = e.target.closest("[data-qmore]");
+  if (qBtn) {
+    const id = qBtn.dataset.qmore, box = qBtn.closest(".question");
+    qPick[id] = (qPick[id] || 0) + 1; box.innerHTML = questionInner(id);
+    box.querySelector(".q-text").classList.add("swap");
+    return;
+  }
   const modeBtn = e.target.closest("[data-aimode]");
   if (modeBtn) {
     // меняем только подсказку в ссылках, без перерисовки карточки

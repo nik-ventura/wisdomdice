@@ -2,7 +2,7 @@
 
 ## Two outputs, one codebase
 - **Preview in Claude**: the "Мудрости дня" artifact, https://claude.ai/artifact/1rud4aoCfxsRweVdnhgHLS (slug `06f7dfc0-fd5d-4001-8832-3b839729925f`).
-  It is published from the files in `public/` (index.html, wisdoms.js, manifest, icons; not `_headers`) with the Artifact tool's
+  It is published from the files in `public/` (index.html, wisdoms.js, questions.js, manifest, icons; not `_headers` or `sw.js`) with the Artifact tool's
   publish_files, mode `patch`. Same code as the site, nothing to build. localStorage there is separate from the live site.
 - **Live site**: https://wisdomdice.com/ (Cloudflare Worker `wisdomdice`, auto-deploys on push to `main`).
 
@@ -26,6 +26,11 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
 - Every wisdom in Russian (default) and English: `title`, `essence` (one line), `why` (2–4 sentences, paraphrased, no long quotes), and two examples:
   `example` for adults (work, family, money, projects) and `exampleTeen` for teens (school, friends, sport, hobbies, phone).
   Title, essence and why must read well for both. The menu setting «Примеры: Взрослые / Подростки» picks which example shows (adults by default).
+- Questions: give every new wisdom 2–4 questions in `public/questions.js` (`QUESTIONS[id]`), each of a different type:
+  `recall` «Вспомни» (when this already happened to you), `check` «Проверь себя» (where you are in this trap now),
+  `argue` «Поспорь» (when the wisdom doesn't hold — include it whenever it fits), `together` «Вдвоём» (to discuss with someone).
+  Only the types that fit naturally. Short (~15 words), personal, no "right" answer, clean for a kid. Add `ruTeen`/`enTeen`
+  only where the adult wording doesn't fit a teen (work, money, partner); otherwise one question serves both.
 - Give the article's `SOURCES` entry `added: "YYYY-MM-DD"` (today). Its wisdoms show as «Новое» for `NEW_DAYS` (7) days, get the ✦ Новое filter chip, and come first in each new dice round.
 - Tags from `TAGS` in `public/wisdoms.js`; add a new tag only if no existing one fits.
 - Link each new wisdom to 1–3 similar ones in `RELATED_PAIRS`, preferably from other articles.
