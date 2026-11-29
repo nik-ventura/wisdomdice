@@ -8,12 +8,12 @@
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/", "/w/*"]
+    "run_worker_first": ["/api/*", "/", "/w/*", "/a/*"]
   },
   "durable_objects": {
-    "bindings": [{ "name": "VAULT", "class_name": "Vault" }]
+    "bindings": [{ "name": "VAULT", "class_name": "Vault" }, { "name": "THREAD", "class_name": "Thread" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Vault"] }],
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Vault"] }, { "tag": "v2", "new_sqlite_classes": ["Thread"] }],
   // the real address; pages on any other host (workers.dev) redirect here
   "vars": { "CANONICAL_HOST": "wisdomdice.com" },
   "observability": { "enabled": true }

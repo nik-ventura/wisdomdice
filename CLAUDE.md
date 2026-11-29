@@ -40,6 +40,11 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
 ## Notes
 - Every wisdom has its own address `wisdomdice.com/w/<id>` (`?lang=en` for English). The Worker fills in title and Open Graph tags
   from `public/og/meta.json`, so shared links show a preview picture. The address bar follows the open card; the ⤴ button on the card shares it.
+- «Спросить кого-то»: the button under a question sends it to one person as `wisdomdice.com/a/<id>` (Worker `/api/ask`, one `Thread`
+  Durable Object per question). The asker may answer first; the first person to answer becomes the replier; both answers show only to
+  those two, once both answered. Devices keep their own threads (`wisdom-asks`, `wisdom-replies`, `wisdom-name`); the menu row «Ответы»
+  lists them and a dot on the menu button marks a new answer. Answers are people's own text, shown only to the two of them.
+  Sending needs the API, so in the Claude preview the sheet opens but the send button is off.
 - Monetization and launch steps live in `GO-LIVE.md` (learning project: ads + $3 ad-free). Tick items there as they get done.
 - Favorites sync across devices through the personal link (`worker/index.js`, see README). Language, text size, filter and the dice "bag" stay per device. No accounts.
 - The Claude preview has no API, so sync is off there (the menu says so); test sync with `npx wrangler dev`.

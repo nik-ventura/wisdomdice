@@ -2,8 +2,8 @@
 """Link-preview pictures for every wisdom (Telegram, WhatsApp, iMessage, Facebook…).
 
 Writes public/og/<id>-ru.jpg and public/og/<id>-en.jpg (1200×630), the home pictures
-public/og/default-ru.jpg / default-en.jpg, and public/og/meta.json with the title and
-essence of each wisdom, which the Worker uses to fill in the <meta> tags of /w/<id>.
+public/og/default-ru.jpg / default-en.jpg, and public/og/meta.json with the title,
+essence and questions of each wisdom, which the Worker uses to fill in the <meta> tags of /w/<id>.
 
 Run after adding or editing wisdoms:   python3 tools/make_og.py
 Needs Node (to read public/wisdoms.js) and Python Playwright with Chromium
@@ -31,8 +31,9 @@ BRAND = {"ru": "Мудрости дня", "en": "Wisdom of the day"}
 
 def load():
     js = ("const fs=require('fs');const src=fs.readFileSync(process.argv[1],'utf8');"
-          "const m=new Function(src+';return {WISDOMS,TAGS}')();process.stdout.write(JSON.stringify(m));")
-    return json.loads(subprocess.check_output(["node", "-e", js, str(ROOT / "public" / "wisdoms.js")]))
+          "const qs=fs.readFileSync(process.argv[2],'utf8');"
+          "const m=new Function(src+qs+';return {WISDOMS,TAGS,QUESTIONS}')();process.stdout.write(JSON.stringify(m));")
+    return json.loads(subprocess.check_output(["node", "-e", js, str(ROOT / "public" / "wisdoms.js"), str(ROOT / "public" / "questions.js")]))
 
 
 _fonts = {}
@@ -104,6 +105,10 @@ def main():
                 pg.wait_for_timeout(50)
                 pg.screenshot(path=str(img), type="jpeg", quality=86)
             b.close()
+    # the questions (adult wording) too: the Worker puts them into the preview of a sent question (/a/<id>)
+    for w in data["WISDOMS"]:
+        qs = data["QUESTIONS"].get(w["id"], [])
+        meta[w["id"]]["q"] = {l: [q[l] for q in qs] for l in ("ru", "en")}
     known = {f"{wid}-{l}.jpg" for wid in meta for l in ("ru", "en")}
     for f in OUT.glob("*.jpg"):
         if f.name not in known: f.unlink()

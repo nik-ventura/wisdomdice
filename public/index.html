@@ -99,6 +99,30 @@ body.sheet-open { overflow: hidden; }
 .install-later { height: 40px; border: 0; background: none; color: var(--muted); font-family: var(--display); font-size: 14px; cursor: pointer; }
 .install-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--accent-soft); color: var(--accent); font-family: var(--display); font-size: 14px; font-weight: 600; cursor: pointer; text-align: left; }
 .install-row[hidden] { display: none; }
+.answers-row { background: var(--card); color: var(--ink); justify-content: space-between; }
+.answers-row .dot, .menu-btn[data-dot="1"]::after { width: 9px; height: 9px; border-radius: 50%; background: var(--star); }
+.menu-btn[data-dot="1"]::after { content: ""; position: absolute; top: 2px; right: 2px; border: 2px solid var(--bg); }
+.q-ask { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; height: 34px; padding: 0 14px; border-radius: 999px; border: 0;
+  background: var(--ea, var(--accent)); color: #fff; font-family: var(--display); font-size: 13px; font-weight: 600; cursor: pointer; }
+.ask-body { display: flex; flex-direction: column; gap: 10px; padding-bottom: 6px; }
+.ask-body .k { font-family: var(--display); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ask-body .qq { margin: 0; font-family: var(--display); font-size: 19px; line-height: 1.35; font-weight: 500; }
+.ask-body .from { margin: -4px 0 0; font-size: 13px; color: var(--muted); }
+.ask-body label { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+.ask-body input, .ask-body textarea { font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.ask-body textarea { min-height: 92px; resize: vertical; line-height: 1.45; }
+.ask-body .note { font-size: 13px; color: var(--muted); line-height: 1.45; margin: 0; }
+.ask-body .lock { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; }
+.ask-body .go { height: 48px; border: 0; border-radius: 14px; background: var(--accent); color: #fff; font-family: var(--display); font-size: 15px; font-weight: 600; cursor: pointer; }
+.ask-body .go:disabled { opacity: .5; cursor: default; }
+.ask-body .ghost { height: 44px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); font-family: var(--display); font-size: 14px; cursor: pointer; }
+.ask-body .ans { border-radius: 14px; padding: 12px 14px; font-size: 15px; line-height: 1.45; white-space: pre-wrap; background: var(--accent-soft); }
+.ask-body .ans.me { background: color-mix(in srgb, var(--star) 16%, var(--card)); }
+.ask-body .ans b { display: block; font-family: var(--display); font-size: 12px; margin-bottom: 2px; }
+.ask-body .err { color: #c0392b; font-size: 13px; margin: 0; }
+.ans-item { text-align: left; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); cursor: pointer; font: inherit; }
+.ans-item span { font-size: 12px; color: var(--muted); font-family: var(--display); }
+.ans-item span.new { color: var(--star); font-weight: 700; }
 .install-row img { width: 28px; height: 28px; border-radius: 7px; }
 .pop-lang { display: flex; flex-direction: column; gap: 4px; }
 .pop-title { display: none; font-family: var(--display); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
@@ -370,7 +394,7 @@ body.focus .new-badge { display: none; }
     <button class="pop-opt" data-lang="ru"><b>RU</b> Русский</button>
     <button class="pop-opt" data-lang="en"><b>EN</b> English</button>
   </div>
-  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="panel" aria-label="Меню / Menu">
+  <button class="menu-btn" id="menu-btn" data-dot="0" aria-expanded="false" aria-controls="panel" aria-label="Меню / Menu">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
 
@@ -408,8 +432,21 @@ body.focus .new-badge { display: none; }
       </div>
       <div class="sync-status" id="sync-status"></div>
     </div>
+    <button class="install-row answers-row" id="answers-row" hidden></button>
     <button class="install-row" id="install-row" hidden></button>
     <div class="stats" id="stats"></div>
+  </div>
+  <div class="sheet dyn" id="ask-sheet" role="dialog" aria-labelledby="ask-title" hidden>
+    <div class="sheet-head"><span class="sheet-title" id="ask-title"></span><button class="sheet-x" aria-label="Закрыть / Close">✕</button></div>
+    <div class="ask-body" id="ask-body"></div>
+  </div>
+  <div class="sheet dyn" id="thread-sheet" role="dialog" aria-label="Вопрос / Question" hidden>
+    <div class="sheet-head"><span class="sheet-title">wisdomdice.com</span><button class="sheet-x" aria-label="Закрыть / Close">✕</button></div>
+    <div class="ask-body" id="thread-body"></div>
+  </div>
+  <div class="sheet dyn" id="answers-sheet" role="dialog" aria-labelledby="answers-title" hidden>
+    <div class="sheet-head"><span class="sheet-title" id="answers-title"></span><button class="sheet-x" aria-label="Закрыть / Close">✕</button></div>
+    <div class="ask-body" id="answers-body"></div>
   </div>
   <div class="sheet install-sheet" id="install-sheet" role="dialog" aria-labelledby="install-title" hidden>
     <div class="sheet-head"><span class="sheet-title" id="install-kicker">wisdomdice.com</span><button class="sheet-x" aria-label="Закрыть / Close">✕</button></div>
@@ -459,7 +496,18 @@ body.focus .new-badge { display: none; }
 <script>
 const UI = {
   ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи",
-        share: "Поделиться", linkCopied: "Ссылка скопирована", question: "Вопрос", qMore: "Другой вопрос", qTypes: { recall: "Вспомни", check: "Проверь себя", argue: "Поспорь", together: "Вдвоём" },
+        share: "Поделиться", linkCopied: "Ссылка скопирована",
+        askBtn: "Спросить кого-то", askTitle: "Спросить кого-то", askName: "Как тебя подписать?", askNamePh: "Например, Папа",
+        askOwn: "Сначала ответь сам", askOwnPh: "Твой ответ…", askOwnHint: "Твой ответ увидят, только когда ответят сами. Можно пропустить.",
+        askSend: "Отправить вопрос", askSending: "Отправляю…", askOnlySite: "Отправка работает на wisdomdice.com.", askFail: "Не получилось отправить. Проверь интернет и попробуй ещё раз.",
+        askMsg: (n, q, own) => `${n ? n + " спрашивает" : "Вопрос для тебя"}:\n${q}\n${own ? "Ответь — и увидишь мой ответ." : "Ответь по ссылке."}`,
+        askSent: "Вопрос отправлен. Ответ появится в меню, в разделе «Ответы».",
+        thAsks: n => `${n || "Тебя"} спрашивает`, thFrom: "Из мудрости", thYourName: "Как тебя зовут? (можно пропустить)",
+        thLock: n => `${n ? n + ": ответ" : "Ответ"} скрыт, пока ты не ответишь`, thSend: "Ответить и открыть", thYou: "Ты",
+        thTaken: "На этот вопрос уже ответили. Можешь задать его кому-то сам.", thWaitReply: "Ждём ответа. Можно отправить ссылку ещё раз.",
+        thWaitOwner: n => `Ответ отправлен. Оба ответа откроются, когда ответит ${n || "второй человек"}.`, thOwnerTurn: n => `Ответ получен${n ? " (" + n + ")" : ""}. Ответь сам, чтобы открыть оба.`,
+        thAskBack: "Задать вопрос в ответ", thOpen: "Открыть «Мудрости дня»", thResend: "Отправить ещё раз", thGone: "Этот вопрос не найден.",
+        answers: "Ответы", answersTitle: "Твои вопросы", ansWaiting: "Ждём ответа", ansNew: "Новый ответ", ansDone: n => `Ответ: ${n || "собеседник"}`, ansYouAnswered: n => `Вопрос от: ${n || "друга"}`, question: "Вопрос", qMore: "Другой вопрос", qTypes: { recall: "Вспомни", check: "Проверь себя", argue: "Поспорь", together: "Вдвоём" },
         favOn: "Убрать из избранного", favOff: "В избранное", emptyFavs: "Пока пусто. Нажми ★ на карточке, чтобы сохранить мудрость сюда.", empty: "Коллекция пуста.",
         title: "Мудрости дня", locale: "ru-RU", aiLabel: "Обсудить с ИИ", aiApply: "Применить", aiDeep: "Копнуть глубже", audLabel: "Примеры", audAdult: "Взрослые", audTeen: "Подростки", newTag: "Новое", newBadge: "Новое", added: "добавлено", ofTotal: "всего",
         adChip: "Реклама", adWord: "реклама", adSlot: "Здесь будет рекламное объявление", adDemo: "Демо: настоящей рекламы пока нет",
@@ -477,7 +525,18 @@ const UI = {
         installIos: "В Safari нажми <b>Поделиться</b> <span class=\"ios-share\" aria-hidden=\"true\"></span>, затем <b>«На экран „Домой“»</b>.",
         stats: (w, s, f) => `В коллекции ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
   en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From",
-        share: "Share", linkCopied: "Link copied", question: "Question", qMore: "Another question", qTypes: { recall: "Remember", check: "Check yourself", argue: "Push back", together: "Together" },
+        share: "Share", linkCopied: "Link copied",
+        askBtn: "Ask someone", askTitle: "Ask someone", askName: "How should we sign it?", askNamePh: "For example, Dad",
+        askOwn: "Answer it yourself first", askOwnPh: "Your answer…", askOwnHint: "They'll see your answer only after they answer. You can skip this.",
+        askSend: "Send the question", askSending: "Sending…", askOnlySite: "Sending works on wisdomdice.com.", askFail: "Couldn't send it. Check your connection and try again.",
+        askMsg: (n, q, own) => `${n ? n + " asks you" : "A question for you"}:\n${q}\n${own ? "Answer it and you'll see my answer." : "Answer it at the link."}`,
+        askSent: "Question sent. The answer will appear in the menu, under Answers.",
+        thAsks: n => `${n || "Someone"} asks you`, thFrom: "From the wisdom", thYourName: "Your name (optional)",
+        thLock: n => `${n || "Their"}${n ? "'s" : ""} answer opens after yours`, thSend: "Answer and reveal", thYou: "You",
+        thTaken: "Someone has already answered this one. You can ask it to someone yourself.", thWaitReply: "Waiting for an answer. You can send the link again.",
+        thWaitOwner: n => `You've answered. ${n || "Their"}${n ? "'s" : ""} answer will appear once they answer.`, thOwnerTurn: n => `${n || "They"} answered. Answer yourself to reveal both.`,
+        thAskBack: "Ask a question back", thOpen: "Open Wisdom of the day", thResend: "Send again", thGone: "This question wasn't found.",
+        answers: "Answers", answersTitle: "Your questions", ansWaiting: "Waiting for an answer", ansNew: "New answer", ansDone: n => `Answer from ${n || "them"}`, ansYouAnswered: n => `Question from ${n || "a friend"}`, question: "Question", qMore: "Another question", qTypes: { recall: "Remember", check: "Check yourself", argue: "Push back", together: "Together" },
         favOn: "Remove from favorites", favOff: "Add to favorites", emptyFavs: "Nothing here yet. Tap ★ on a card to save it here.", empty: "The collection is empty.",
         title: "Daily wisdoms", locale: "en-GB", aiLabel: "Explore with AI", aiApply: "Apply it", aiDeep: "Go deeper", audLabel: "Examples", audAdult: "Adults", audTeen: "Teens", newTag: "New", newBadge: "New", added: "added", ofTotal: "of",
         adChip: "Ad", adWord: "ad", adSlot: "An ad will appear here", adDemo: "Demo: no real ads yet",
@@ -556,6 +615,7 @@ function nextId(exclude) {
 let currentId = store.get("wisdom-current", null);
 // Своя ссылка у каждой мудрости: wisdomdice.com/w/<id> открывает именно её (фильтр, если мешает, снимаем)
 const linkId = (location.pathname.match(/^\/w\/([a-z0-9-]+)/) || [])[1];
+const askLinkId = (location.pathname.match(/^\/a\/([A-Za-z0-9]{16})/) || [])[1];   // присланный вопрос, см. «Спросить кого-то»
 if (linkId && WISDOMS.some(w => w.id === linkId)) {
   currentId = linkId;
   if (!pool().some(w => w.id === linkId)) { filter.clear(); store.set("wisdom-filter", []); }
@@ -813,7 +873,8 @@ function questionInner(id) {
   const i = qPick[id] % qs.length, q = qs[i];
   return `<div class="q-head"><span class="q-kicker">${t.question} · <b>${t.qTypes[q.t] || ""}</b></span>` +
     (qs.length > 1 ? `<button class="q-more" data-qmore="${id}" aria-label="${t.qMore}">↻ <span>${i + 1}/${qs.length}</span></button>` : "") +
-    `</div><p class="q-text">${esc(questionText(q))}</p>`;
+    `</div><p class="q-text">${esc(questionText(q))}</p>` +
+    `<button class="q-ask" data-ask="${id}" data-qi="${i}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>${t.askBtn}</button>`;
 }
 function questionHTML(item) {
   const inner = questionInner(item.id);
@@ -930,6 +991,7 @@ function renderNow() {
   const t = UI[lang];
   document.getElementById("stats").textContent = t.stats(WISDOMS.length, nSrc, favList().length);
   if (typeof fillInstall === "function") fillInstall();
+  try { renderAnswersRow(); } catch (e) {}   // до загрузки синхронизации функция ещё не готова — это нормально
   document.documentElement.lang = lang;
   document.title = t.title;
   document.getElementById("h1").textContent = t.title;
@@ -983,7 +1045,7 @@ function syncScrim() {
   document.getElementById("scrim").hidden = !any;
   document.body.classList.toggle("sheet-open", any);
 }
-function closeSheets() { closePops(); setMenu(false); closeInstall(); }
+function closeSheets() { closePops(); setMenu(false); closeInstall(); document.querySelectorAll(".sheet.dyn").forEach(el => { el.hidden = true; }); syncScrim(); }
 
 // ── Установка на главный экран ─────────────────────────────────────────────
 // Android / Chrome / Edge: браузер присылает beforeinstallprompt — показываем свою шторку с кнопкой «Установить».
@@ -1172,6 +1234,8 @@ document.getElementById("list").addEventListener("click", e => {
   // Gemini не всегда подхватывает ?q= из ссылки, поэтому подсказку заодно кладём в буфер обмена: если поле пустое — просто вставить.
   const gem = e.target.closest('[data-ai="gemini"]');
   if (gem) { try { navigator.clipboard.writeText(decodeURIComponent(gem.href.split("?q=")[1])); } catch (err) {} return; }
+  const askBtn = e.target.closest("[data-ask]");
+  if (askBtn) { openAsk(askBtn.dataset.ask, Number(askBtn.dataset.qi)); return; }
   const shareBtn = e.target.closest("[data-share]");
   if (shareBtn) { shareWisdom(shareBtn.dataset.share); return; }
   const qBtn = e.target.closest("[data-qmore]");
@@ -1396,7 +1460,162 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 window.addEventListener("online", () => pull());
 
 render();
-initSync();
+// ── «Спросить кого-то» ──────────────────────────────────────────────────────
+// Вопрос с карточки уходит одному человеку по ссылке wisdomdice.com/a/<id>. Ответы видны только ответившим:
+// получатель видит ответ спросившего после своего, спросивший — после ответа получателя (если ответил сам).
+// На устройстве храним только свои вопросы и ответы: id и секрет-ключ (wisdom-asks, wisdom-replies), а также подпись (wisdom-name).
+var asks = store.get("wisdom-asks", []), replies = store.get("wisdom-replies", []);
+var askState = {};   // id → последний ответ сервера
+function saveAsks() { store.set("wisdom-asks", asks.slice(-50)); store.set("wisdom-replies", replies.slice(-50)); }
+function qFor(wid, qi, l, teen) {
+  const q = ((typeof QUESTIONS !== "undefined" && QUESTIONS[wid]) || [])[qi];
+  return q ? (teen && q[l + "Teen"]) || q[l] : "";
+}
+async function askApi(path, body) {
+  const r = await fetch("/api/ask" + path, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : { cache: "no-store" });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok && r.status !== 409) throw new Error(d.error || r.status);
+  return d;
+}
+function showSheet(id) { closeSheets(); document.getElementById(id).hidden = false; syncScrim(); }
+function ansBubble(who, text, me) { return `<div class="ans${me ? " me" : ""}"><b>${esc(who)}</b>${esc(text)}</div>`; }
+async function shareAskLink(id, name, q, own) {
+  const t = UI[lang], url = `https://wisdomdice.com/a/${id}`, text = t.askMsg(name, q, own);
+  if (navigator.share) { try { await navigator.share({ text, url }); return true; } catch (err) { if (err && err.name === "AbortError") return false; } }
+  try { await navigator.clipboard.writeText(`${text} ${url}`); toast(t.linkCopied); } catch (err) { prompt(t.share, url); }
+  return true;
+}
+
+// 1) отправитель: шторка «Спросить кого-то»
+function openAsk(wid, qi) {
+  const t = UI[lang], w = WISDOMS.find(x => x.id === wid); if (!w) return;
+  const teen = audience === "teen", q = qFor(wid, qi, lang, teen), name = store.get("wisdom-name", "");
+  document.getElementById("ask-title").textContent = t.askTitle;
+  document.getElementById("ask-body").innerHTML = `
+    <p class="qq">${esc(q)}</p><p class="from">${t.thFrom} «${esc(w[lang].title)}»</p>
+    <label>${t.askName}<input id="ask-name" maxlength="40" value="${esc(name)}" placeholder="${t.askNamePh}" autocomplete="nickname"></label>
+    <label>${t.askOwn}<textarea id="ask-own" maxlength="1000" placeholder="${t.askOwnPh}"></textarea></label>
+    <p class="note">${t.askOwnHint}</p>
+    ${sync.ok ? "" : `<p class="note">${t.askOnlySite}</p>`}
+    <p class="err" id="ask-err" hidden></p>
+    <button class="go" id="ask-go"${sync.ok ? "" : " disabled"}>${t.askSend}</button>`;
+  showSheet("ask-sheet");
+  document.getElementById("ask-go").onclick = async () => {
+    const go = document.getElementById("ask-go"), err = document.getElementById("ask-err");
+    const nm = document.getElementById("ask-name").value.trim(), own = document.getElementById("ask-own").value.trim();
+    store.set("wisdom-name", nm); go.disabled = true; go.textContent = t.askSending; err.hidden = true;
+    try {
+      const d = await askApi("", { wid, qi, lang, teen, name: nm, answer: own });
+      asks.push({ id: d.id, k: d.k, wid, qi, lang, teen, ts: Date.now(), seen: 0 }); saveAsks();
+      await shareAskLink(d.id, nm, q, !!own);
+      closeSheets(); toast(t.askSent); renderAnswersRow();
+    } catch (e) { err.textContent = t.askFail; err.hidden = false; go.disabled = false; go.textContent = t.askSend; }
+  };
+}
+
+// 2) экран вопроса: получатель отвечает, спросивший смотрит статус, оба видят ответы
+function threadView(id, d) {
+  const t = UI[lang], body = document.getElementById("thread-body");
+  if (!d || d.error === "not found" || !d.wid) { body.innerHTML = `<p class="note">${t.thGone}</p><button class="ghost" data-th="open">${t.thOpen}</button>`; return; }
+  const w = WISDOMS.find(x => x.id === d.wid), q = qFor(d.wid, d.qi, d.lang, d.teen);
+  const head = `<span class="k">${esc(t.thAsks(d.name))}</span><p class="qq">${esc(q)}</p>${w ? `<p class="from">${t.thFrom} «${esc(w[d.lang].title)}»</p>` : ""}`;
+  const both = d.owner && d.reply;
+  const ownerName = d.name || (lang === "ru" ? "Собеседник" : "Them");
+  let html = head;
+  if (both) {
+    html += d.role === "owner" ? ansBubble(d.rname || (lang === "ru" ? "Ответ" : "Answer"), d.reply) + ansBubble(t.thYou, d.owner, true)
+                                : ansBubble(ownerName, d.owner) + ansBubble(t.thYou, d.reply, true);
+    html += `<button class="go" data-th="back">${t.thAskBack}</button><button class="ghost" data-th="open">${t.thOpen}</button>`;
+  } else if (d.role === "owner" && !d.taken) {
+    if (d.owner) html += ansBubble(t.thYou, d.owner, true);
+    html += `<p class="note">${t.thWaitReply}</p><button class="go" data-th="resend">${t.thResend}</button>`;
+  } else if (d.role === "owner") {
+    html += `<p class="note">${t.thOwnerTurn(d.rname)}</p><label>${t.askOwn}<textarea id="th-ans" maxlength="1000" placeholder="${t.askOwnPh}"></textarea></label>
+      <p class="err" id="th-err" hidden></p><button class="go" data-th="owner">${t.thSend}</button>`;
+  } else if (d.role === "reply") {
+    html += ansBubble(t.thYou, d.reply, true) + `<p class="note">${t.thWaitOwner(d.name)}</p><button class="ghost" data-th="open">${t.thOpen}</button>`;
+  } else if (d.taken) {
+    html += `<p class="note">${t.thTaken}</p><button class="go" data-th="back">${t.askBtn}</button><button class="ghost" data-th="open">${t.thOpen}</button>`;
+  } else {
+    html += `<label>${t.thYourName}<input id="th-name" maxlength="40" value="${esc(store.get("wisdom-name", ""))}" autocomplete="nickname"></label>
+      <textarea id="th-ans" maxlength="1000" placeholder="${t.askOwnPh}" aria-label="${t.askOwnPh}"></textarea>
+      ${d.ownerAnswered ? `<div class="lock">🔒 ${esc(t.thLock(d.name))}</div>` : ""}
+      <p class="err" id="th-err" hidden></p><button class="go" data-th="answer">${t.thSend}</button>`;
+  }
+  body.innerHTML = html;
+  body.onclick = async e => {
+    const b = e.target.closest("[data-th]"); if (!b) return;
+    const act = b.dataset.th;
+    if (act === "open") { closeSheets(); currentId = d.wid; view = "today"; render(); window.scrollTo({ top: 0 }); return; }
+    if (act === "back") { const n = ((QUESTIONS[d.wid] || []).length) || 1; openAsk(d.wid, (d.qi + 1) % n); return; }
+    if (act === "resend") { shareAskLink(id, d.name, q, d.ownerAnswered); return; }
+    const ta = document.getElementById("th-ans"), err = document.getElementById("th-err"), text = ta && ta.value.trim();
+    if (!text) { err.textContent = lang === "ru" ? "Сначала напиши ответ" : "Write an answer first"; err.hidden = false; ta.focus(); return; }
+    b.disabled = true;
+    try {
+      let r;
+      if (act === "answer") {
+        const nm = (document.getElementById("th-name").value || "").trim(); if (nm) store.set("wisdom-name", nm);
+        r = await askApi(`/${id}/answer`, { name: nm, answer: text });
+        if (r.k) { replies.push({ id, k: r.k, ts: Date.now() }); saveAsks(); }
+      } else {
+        const a = asks.find(x => x.id === id);
+        r = await askApi(`/${id}/owner`, { k: a.k, answer: text });
+      }
+      askState[id] = r; threadView(id, r); renderAnswersRow();
+    } catch (x) { err.textContent = UI[lang].askFail; err.hidden = false; b.disabled = false; }
+  };
+}
+async function openThread(id) {
+  const mine = asks.find(x => x.id === id) || replies.find(x => x.id === id);
+  document.getElementById("thread-body").innerHTML = `<p class="note">…</p>`;
+  showSheet("thread-sheet");
+  let d = null;
+  try { d = await askApi(`/${id}${mine ? "?k=" + mine.k : ""}`); } catch (e) {}
+  askState[id] = d;
+  const a = asks.find(x => x.id === id); if (a && d && d.taken) { a.seen = 1; saveAsks(); renderAnswersRow(); }
+  if (d && d.wid && WISDOMS.some(w => w.id === d.wid)) { currentId = d.wid; view = "today"; render(); }
+  threadView(id, d);
+}
+
+// 3) список своих вопросов в меню + точка на кнопке меню, когда пришёл новый ответ
+function renderAnswersRow() {
+  const row = document.getElementById("answers-row"), t = UI[lang];
+  const fresh = asks.some(a => askState[a.id] && askState[a.id].taken && !a.seen);
+  row.hidden = !sync.ok || !(asks.length || replies.length);
+  row.innerHTML = `<span>${t.answers} · ${asks.length + replies.length}</span>${fresh ? `<span class="dot"></span>` : ""}`;
+  document.getElementById("menu-btn").dataset.dot = fresh ? "1" : "0";
+}
+function openAnswers() {
+  const t = UI[lang], items = [...asks.map(a => ({ ...a, mine: true })), ...replies].sort((a, b) => b.ts - a.ts);
+  document.getElementById("answers-title").textContent = t.answersTitle;
+  document.getElementById("answers-body").innerHTML = items.map(a => {
+    const d = askState[a.id] || {}, wid = a.wid || d.wid;
+    const q = wid !== undefined ? qFor(wid, a.qi ?? d.qi, a.lang || d.lang || lang, a.teen ?? d.teen) : "";
+    const st = a.mine ? (d.taken ? (a.seen ? `<span>${esc(t.ansDone(d.rname))}</span>` : `<span class="new">● ${t.ansNew}</span>`) : `<span>${t.ansWaiting}</span>`)
+                      : `<span>${esc(t.ansYouAnswered(d.name))}</span>`;
+    return `<button class="ans-item" data-open="${a.id}">${st}${esc(q || "…")}</button>`;
+  }).join("");
+  showSheet("answers-sheet");
+}
+document.getElementById("answers-row").onclick = () => openAnswers();
+document.getElementById("answers-body").onclick = e => { const b = e.target.closest("[data-open]"); if (b) openThread(b.dataset.open); };
+async function refreshAsks() {
+  if (!sync.ok) return;
+  await Promise.all(asks.slice(-20).filter(a => !(askState[a.id] && askState[a.id].taken && a.seen)).map(async a => {
+    try { askState[a.id] = await askApi(`/${a.id}?k=${a.k}`); } catch (e) {}
+  }));
+  await Promise.all(replies.slice(-20).filter(r => !askState[r.id]).map(async r => { try { askState[r.id] = await askApi(`/${r.id}?k=${r.k}`); } catch (e) {} }));
+  renderAnswersRow();
+}
+async function askBoot() {
+  renderAnswersRow();
+  if (askLinkId && sync.ok) openThread(askLinkId);
+  refreshAsks();
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refreshAsks(); });
+
+initSync().then(askBoot);
 </script>
 </body>
 </html>

@@ -48,6 +48,8 @@ for (const w of WISDOMS) for (const lang of ["ru", "en"]) {
   if (!m || m.title !== w[lang].title || m.essence !== w[lang].essence ||
       !existsSync(new URL(`../public/og/${w.id}-${lang}.jpg`, import.meta.url)))
     errors.push(`${w.id}: link preview (${lang}) missing or outdated — run python3 tools/make_og.py`);
+  else if (JSON.stringify(og[w.id].q?.[lang]) !== JSON.stringify((QUESTIONS[w.id] || []).map(q => q[lang])))
+    errors.push(`${w.id}: questions in public/og/meta.json outdated — run python3 tools/make_og.py`);
 }
 
 for (const [a, b] of RELATED_PAIRS) for (const id of [a, b])
