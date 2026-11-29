@@ -497,14 +497,14 @@ body.focus .new-badge { display: none; }
 const UI = {
   ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи",
         share: "Поделиться", linkCopied: "Ссылка скопирована",
-        askBtn: "Спросить кого-то", askTitle: "Спросить кого-то", askName: "Как тебя подписать?", askNamePh: "Например, Папа",
+        askBtn: "Спросить близкого", askTitle: "Спросить близкого", askName: "Как тебя подписать?", askNamePh: "Например, Папа",
         askOwn: "Сначала ответь сам", askOwnPh: "Твой ответ…", askOwnHint: "Твой ответ увидят, только когда ответят сами. Можно пропустить.",
         askSend: "Отправить вопрос", askSending: "Отправляю…", askOnlySite: "Отправка работает на wisdomdice.com.", askFail: "Не получилось отправить. Проверь интернет и попробуй ещё раз.",
         askMsg: (n, q, own) => `${n ? n + " спрашивает" : "Вопрос для тебя"}:\n${q}\n${own ? "Ответь — и увидишь мой ответ." : "Ответь по ссылке."}`,
         askSent: "Вопрос отправлен. Ответ появится в меню, в разделе «Ответы».",
         thAsks: n => `${n || "Тебя"} спрашивает`, thFrom: "Из мудрости", thYourName: "Как тебя зовут? (можно пропустить)",
         thLock: n => `${n ? n + ": ответ" : "Ответ"} скрыт, пока ты не ответишь`, thSend: "Ответить и открыть", thYou: "Ты",
-        thTaken: "На этот вопрос уже ответили. Можешь задать его кому-то сам.", thWaitReply: "Ждём ответа. Можно отправить ссылку ещё раз.",
+        thTaken: "На этот вопрос уже ответили. Можешь задать его своим близким.", thWaitReply: "Ждём ответа. Можно отправить ссылку ещё раз.",
         thWaitOwner: n => `Ответ отправлен. Оба ответа откроются, когда ответит ${n || "второй человек"}.`, thOwnerTurn: n => `Ответ получен${n ? " (" + n + ")" : ""}. Ответь сам, чтобы открыть оба.`,
         thAskBack: "Задать вопрос в ответ", thOpen: "Открыть «Мудрости дня»", thResend: "Отправить ещё раз", thGone: "Этот вопрос не найден.",
         answers: "Ответы", answersTitle: "Твои вопросы", ansWaiting: "Ждём ответа", ansNew: "Новый ответ", ansDone: n => `Ответ: ${n || "собеседник"}`, ansYouAnswered: n => `Вопрос от: ${n || "друга"}`, question: "Вопрос", qMore: "Другой вопрос", qTypes: { recall: "Вспомни", check: "Проверь себя", argue: "Поспорь", together: "Вдвоём" },
@@ -526,14 +526,14 @@ const UI = {
         stats: (w, s, f) => `В коллекции ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
   en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From",
         share: "Share", linkCopied: "Link copied",
-        askBtn: "Ask someone", askTitle: "Ask someone", askName: "How should we sign it?", askNamePh: "For example, Dad",
+        askBtn: "Ask someone close", askTitle: "Ask someone close", askName: "How should we sign it?", askNamePh: "For example, Dad",
         askOwn: "Answer it yourself first", askOwnPh: "Your answer…", askOwnHint: "They'll see your answer only after they answer. You can skip this.",
         askSend: "Send the question", askSending: "Sending…", askOnlySite: "Sending works on wisdomdice.com.", askFail: "Couldn't send it. Check your connection and try again.",
         askMsg: (n, q, own) => `${n ? n + " asks you" : "A question for you"}:\n${q}\n${own ? "Answer it and you'll see my answer." : "Answer it at the link."}`,
         askSent: "Question sent. The answer will appear in the menu, under Answers.",
         thAsks: n => `${n || "Someone"} asks you`, thFrom: "From the wisdom", thYourName: "Your name (optional)",
         thLock: n => `${n || "Their"}${n ? "'s" : ""} answer opens after yours`, thSend: "Answer and reveal", thYou: "You",
-        thTaken: "Someone has already answered this one. You can ask it to someone yourself.", thWaitReply: "Waiting for an answer. You can send the link again.",
+        thTaken: "Someone has already answered this one. You can ask it to someone close to you.", thWaitReply: "Waiting for an answer. You can send the link again.",
         thWaitOwner: n => `You've answered. ${n || "Their"}${n ? "'s" : ""} answer will appear once they answer.`, thOwnerTurn: n => `${n || "They"} answered. Answer yourself to reveal both.`,
         thAskBack: "Ask a question back", thOpen: "Open Wisdom of the day", thResend: "Send again", thGone: "This question wasn't found.",
         answers: "Answers", answersTitle: "Your questions", ansWaiting: "Waiting for an answer", ansNew: "New answer", ansDone: n => `Answer from ${n || "them"}`, ansYouAnswered: n => `Question from ${n || "a friend"}`, question: "Question", qMore: "Another question", qTypes: { recall: "Remember", check: "Check yourself", argue: "Push back", together: "Together" },
@@ -615,7 +615,7 @@ function nextId(exclude) {
 let currentId = store.get("wisdom-current", null);
 // Своя ссылка у каждой мудрости: wisdomdice.com/w/<id> открывает именно её (фильтр, если мешает, снимаем)
 const linkId = (location.pathname.match(/^\/w\/([a-z0-9-]+)/) || [])[1];
-const askLinkId = (location.pathname.match(/^\/a\/([A-Za-z0-9]{16})/) || [])[1];   // присланный вопрос, см. «Спросить кого-то»
+const askLinkId = (location.pathname.match(/^\/a\/([A-Za-z0-9]{16})/) || [])[1];   // присланный вопрос, см. «Спросить близкого»
 if (linkId && WISDOMS.some(w => w.id === linkId)) {
   currentId = linkId;
   if (!pool().some(w => w.id === linkId)) { filter.clear(); store.set("wisdom-filter", []); }
@@ -1460,7 +1460,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 window.addEventListener("online", () => pull());
 
 render();
-// ── «Спросить кого-то» ──────────────────────────────────────────────────────
+// ── «Спросить близкого» ──────────────────────────────────────────────────────
 // Вопрос с карточки уходит одному человеку по ссылке wisdomdice.com/a/<id>. Ответы видны только ответившим:
 // получатель видит ответ спросившего после своего, спросивший — после ответа получателя (если ответил сам).
 // На устройстве храним только свои вопросы и ответы: id и секрет-ключ (wisdom-asks, wisdom-replies), а также подпись (wisdom-name).
@@ -1486,7 +1486,7 @@ async function shareAskLink(id, name, q, own) {
   return true;
 }
 
-// 1) отправитель: шторка «Спросить кого-то»
+// 1) отправитель: шторка «Спросить близкого»
 function openAsk(wid, qi) {
   const t = UI[lang], w = WISDOMS.find(x => x.id === wid); if (!w) return;
   const teen = audience === "teen", q = qFor(wid, qi, lang, teen), name = store.get("wisdom-name", "");
