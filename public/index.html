@@ -85,6 +85,21 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); font-
 .sheet-title { font-family: var(--display); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .sheet-x { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--line); color: var(--ink); font-size: 16px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
 body.sheet-open { overflow: hidden; }
+.install-body { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 0 8px 6px; }
+.install-icon { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 6px 18px rgba(20, 30, 60, .18); }
+.install-body h2 { margin: 4px 0 0; font-family: var(--display); font-size: 20px; line-height: 1.25; }
+.install-body p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; max-width: 380px; }
+.install-ios { color: var(--ink) !important; background: var(--accent-soft); border-radius: 14px; padding: 12px 14px; }
+.ios-share { display: inline-block; width: 14px; height: 17px; vertical-align: -2px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 17'%3E%3Cpath d='M7 0l3.5 3.5-1 1L7.7 2.7V11H6.3V2.7L4.5 4.5l-1-1z'/%3E%3Cpath d='M1 6h3.5v1.4H2.4v8.2h9.2V7.4H9.5V6H13v11H1z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 17'%3E%3Cpath d='M7 0l3.5 3.5-1 1L7.7 2.7V11H6.3V2.7L4.5 4.5l-1-1z'/%3E%3Cpath d='M1 6h3.5v1.4H2.4v8.2h9.2V7.4H9.5V6H13v11H1z'/%3E%3C/svg%3E") center/contain no-repeat; }
+.install-actions { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 360px; margin-top: 6px; }
+.install-go { height: 48px; border: 0; border-radius: 14px; background: var(--accent); color: #fff; font-family: var(--display); font-size: 16px; font-weight: 600; cursor: pointer; }
+.install-go[hidden] { display: none; }
+.install-later { height: 40px; border: 0; background: none; color: var(--muted); font-family: var(--display); font-size: 14px; cursor: pointer; }
+.install-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--accent-soft); color: var(--accent); font-family: var(--display); font-size: 14px; font-weight: 600; cursor: pointer; text-align: left; }
+.install-row[hidden] { display: none; }
+.install-row img { width: 28px; height: 28px; border-radius: 7px; }
 .pop-lang { display: flex; flex-direction: column; gap: 4px; }
 .pop-title { display: none; font-family: var(--display); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
 .pop-opt { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 0; background: transparent; color: var(--ink); font-family: var(--body); font-size: 15px; text-align: left; cursor: pointer; }
@@ -376,7 +391,21 @@ body.focus .new-badge { display: none; }
       </div>
       <div class="sync-status" id="sync-status"></div>
     </div>
+    <button class="install-row" id="install-row" hidden></button>
     <div class="stats" id="stats"></div>
+  </div>
+  <div class="sheet install-sheet" id="install-sheet" role="dialog" aria-labelledby="install-title" hidden>
+    <div class="sheet-head"><span class="sheet-title" id="install-kicker">wisdomdice.com</span><button class="sheet-x" aria-label="Закрыть / Close">✕</button></div>
+    <div class="install-body">
+      <img class="install-icon" src="icon-180.png" alt="" width="64" height="64">
+      <h2 id="install-title"></h2>
+      <p id="install-text"></p>
+      <p class="install-ios" id="install-ios" hidden></p>
+      <div class="install-actions">
+        <button class="install-go" id="install-go"></button>
+        <button class="install-later" id="install-later"></button>
+      </div>
+    </div>
   </div>
   <button class="filter-pill" id="filter-pill" hidden></button>
 
@@ -424,6 +453,9 @@ const UI = {
         syncNoKey: "Отметь ★ первую мудрость, и здесь появится твоя личная ссылка. С ней избранное откроется на любом устройстве.",
         syncHas: "Открой эту ссылку на другом устройстве, и там появится твоё избранное. Это твой личный ключ: не показывай его чужим.",
         copy: "Копировать", copied: "Скопировано", synced: "Сохранено в облаке", syncing: "Сохраняю…", offline: "Нет связи: сохранено на устройстве, отправлю позже", prev: "Предыдущая в избранном", next: "Следующая в избранном", counter: "Номер мудрости из всех в коллекции", related: "Похожие", size: "Размер текста", smaller: "Меньше", bigger: "Больше", topics: "Темы", anyTopic: "Все темы", clear: "Сбросить фильтр", emptyFilter: "Нет мудростей с этими темами.",
+        installTitle: "Установи «Мудрости» на телефон", installText: "Одна мудрость в день прямо с главного экрана: открывается как приложение, во весь экран и без вкладок браузера.",
+        installBtn: "Установить", installLater: "Не сейчас", installMenu: "Установить приложение",
+        installIos: "В Safari нажми <b>Поделиться</b> <span class=\"ios-share\" aria-hidden=\"true\"></span>, затем <b>«На экран „Домой“»</b>.",
         stats: (w, s, f) => `В коллекции ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
   en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From",
         favOn: "Remove from favorites", favOff: "Add to favorites", emptyFavs: "Nothing here yet. Tap ★ on a card to save it here.", empty: "The collection is empty.",
@@ -438,6 +470,9 @@ const UI = {
         syncNoKey: "Star your first wisdom and your personal link appears here. With it, your favorites open on any device.",
         syncHas: "Open this link on another device and your favorites appear there. It is your personal key: don't share it with strangers.",
         copy: "Copy", copied: "Copied", synced: "Saved to the cloud", syncing: "Saving…", offline: "Offline: saved on this device, will send later", prev: "Previous favorite", next: "Next favorite", counter: "Wisdom number out of the whole collection", related: "Related", size: "Text size", smaller: "Smaller", bigger: "Bigger", topics: "Topics", anyTopic: "All topics", clear: "Clear filter", emptyFilter: "No wisdoms with these topics.",
+        installTitle: "Install Wisdoms on your phone", installText: "One wisdom a day right from your home screen: it opens like an app, full screen, with no browser tabs.",
+        installBtn: "Install", installLater: "Not now", installMenu: "Install the app",
+        installIos: "In Safari, tap <b>Share</b> <span class=\"ios-share\" aria-hidden=\"true\"></span>, then <b>Add to Home Screen</b>.",
         stats: (w, s, f) => `${w} wisdom${w === 1 ? "" : "s"} from ${s} article${s === 1 ? "" : "s"} · ${f} in favorites` }
 };
 
@@ -823,6 +858,7 @@ function renderNow() {
   const nSrc = Object.keys(SOURCES).length;
   const t = UI[lang];
   document.getElementById("stats").textContent = t.stats(WISDOMS.length, nSrc, favList().length);
+  if (typeof fillInstall === "function") fillInstall();
   document.documentElement.lang = lang;
   document.title = t.title;
   document.getElementById("h1").textContent = t.title;
@@ -876,7 +912,57 @@ function syncScrim() {
   document.getElementById("scrim").hidden = !any;
   document.body.classList.toggle("sheet-open", any);
 }
-function closeSheets() { closePops(); setMenu(false); }
+function closeSheets() { closePops(); setMenu(false); closeInstall(); }
+
+// ── Установка на главный экран ─────────────────────────────────────────────
+// Android / Chrome / Edge: браузер присылает beforeinstallprompt — показываем свою шторку с кнопкой «Установить».
+// iPhone / iPad (Safari): такого события нет, поэтому показываем подсказку «Поделиться → На экран „Домой“».
+// Шторка появляется сама после третьей карточки за визит; после «Не сейчас» — снова не раньше, чем через 14 дней.
+// В меню всегда есть строка «Установить приложение», пока приложение не установлено.
+const install = { evt: null, views: 0 };
+const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isPreview = () => /claude/i.test(location.hostname) || window.top !== window;
+const canInstall = () => !isStandalone() && !isPreview() && (install.evt || isIOS());
+function fillInstall() {
+  const t = UI[lang], ios = !install.evt && isIOS();
+  document.getElementById("install-title").textContent = t.installTitle;
+  document.getElementById("install-text").textContent = t.installText;
+  const iosP = document.getElementById("install-ios"); iosP.hidden = !ios; iosP.innerHTML = t.installIos;
+  const go = document.getElementById("install-go"); go.hidden = ios; go.textContent = t.installBtn;
+  document.getElementById("install-later").textContent = ios ? "OK" : t.installLater;
+  const row = document.getElementById("install-row");
+  row.hidden = !canInstall(); row.innerHTML = `<img src="icon-180.png" alt="">${t.installMenu}`;
+}
+function openInstall() {
+  if (!canInstall()) return;
+  closePops(); setMenu(false); fillInstall();
+  document.getElementById("install-sheet").hidden = false; syncScrim();
+}
+function closeInstall(remember = true) {
+  const el = document.getElementById("install-sheet");
+  if (el.hidden) return;
+  el.hidden = true; syncScrim();
+  if (remember) store.set("wisdom-install-later", Date.now());
+}
+function maybeOfferInstall() {
+  if (++install.views !== 3 || !canInstall()) return;
+  if (Date.now() - store.get("wisdom-install-later", 0) < 14 * 864e5) return;
+  if ([...document.querySelectorAll(".sheet")].some(el => !el.hidden)) return;
+  openInstall();
+}
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); install.evt = e; fillInstall(); });
+addEventListener("appinstalled", () => { install.evt = null; closeInstall(false); fillInstall(); });
+document.getElementById("install-go").onclick = async () => {
+  if (!install.evt) return;
+  install.evt.prompt();
+  const choice = await install.evt.userChoice.catch(() => null);
+  install.evt = null; closeInstall(!choice || choice.outcome !== "accepted"); fillInstall();
+};
+document.getElementById("install-later").onclick = () => closeInstall();
+document.getElementById("install-row").onclick = () => openInstall();
+if ("serviceWorker" in navigator && !isPreview()) navigator.serviceWorker.register("/sw.js").catch(() => {});
+fillInstall();
 menuBtn.onclick = e => { if (e) e.stopPropagation(); closePops(); setMenu(panel.hidden); };
 
 document.addEventListener("keydown", e => {
@@ -889,6 +975,7 @@ document.getElementById("dice").onclick = () => {
   btn.classList.remove("rolling"); void btn.offsetWidth; btn.classList.add("rolling");
   sparks.quietUntil = Date.now() + 700;
   setMenu(false);
+  maybeOfferInstall();
   const fromFavs = view !== "today";
   view = "today";
   if (ads.showing) { ads.showing = null; }               // карточка с рекламой пропущена — дальше обычная
