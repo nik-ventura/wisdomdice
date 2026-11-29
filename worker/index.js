@@ -20,6 +20,53 @@ const ID_RE = /^[a-z0-9-]{1,40}$/;
 const MAX_FAVS = 2000;
 const MAX_BODY = 64 * 1024;
 
+// ── Pages with link previews ──────────────────────────────────────────────────
+// "/" and "/w/<id>" get the same index.html, with <title>, description and Open Graph tags filled in
+// (from public/og/meta.json, made by tools/make_og.py), so a shared link shows the wisdom and its picture
+// in Telegram, WhatsApp, iMessage… ?lang=en picks the English text and picture.
+let META = null;
+async function meta(env, origin) {
+  if (!META) {
+    const r = await env.ASSETS.fetch(new Request(origin + "/og/meta.json"));
+    META = r.ok ? await r.json() : {};
+  }
+  return META;
+}
+const attr = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+async function page(request, env, url) {
+  const id = url.pathname === "/" ? "default" : url.pathname.slice(3).replace(/\/+$/, "");
+  const m = await meta(env, url.origin);
+  if (id !== "default" && !m[id]) return Response.redirect(url.origin + "/", 302);
+  const lang = url.searchParams.get("lang") === "en" ? "en" : "ru";
+  const info = (m[id] || {})[lang];
+  const res = await env.ASSETS.fetch(new Request(url.origin + "/"));
+  if (!info || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+
+  const brand = lang === "en" ? "Wisdom of the day" : "Мудрости дня";
+  const title = id === "default" ? brand : `${info.title} · ${brand}`;
+  const pageUrl = id === "default" ? `${url.origin}/` : `${url.origin}/w/${id}${lang === "en" ? "?lang=en" : ""}`;
+  const image = `${url.origin}/og/${id}-${lang}.jpg?v=${info.h}`;
+  const tags = [
+    ["og:type", "website"], ["og:site_name", brand], ["og:title", info.title], ["og:description", info.essence],
+    ["og:url", pageUrl], ["og:image", image], ["og:image:width", "1200"], ["og:image:height", "630"],
+    ["og:locale", lang === "en" ? "en_US" : "ru_RU"],
+  ].map(([p, c]) => `<meta property="${p}" content="${attr(c)}">`).join("") +
+    `<meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${attr(pageUrl)}">`;
+
+  const out = new HTMLRewriter()
+    .on("head", { element(el) {
+      if (id !== "default") el.prepend('<base href="/">', { html: true }); // relative paths keep working under /w/
+      el.append(tags, { html: true });
+    } })
+    .on("title", { element(el) { el.setInnerContent(title); } })
+    .on('meta[name="description"]', { element(el) { el.setAttribute("content", info.essence); } })
+    .transform(res);
+  const headers = new Headers(out.headers);
+  headers.set("cache-control", "no-cache");
+  return new Response(out.body, { status: 200, headers });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -33,6 +80,7 @@ export default {
       return Response.redirect("https://" + home + path + url.search, 301);
     }
 
+    if (path === "/" || path.startsWith("/w/")) return page(request, env, url);
     if (!path.startsWith("/api/")) return env.ASSETS.fetch(request);
     if (path === "/api/health") return json({ ok: true });
 

@@ -2,7 +2,7 @@
 
 ## Two outputs, one codebase
 - **Preview in Claude**: the "Мудрости дня" artifact, https://claude.ai/artifact/1rud4aoCfxsRweVdnhgHLS (slug `06f7dfc0-fd5d-4001-8832-3b839729925f`).
-  It is published from the files in `public/` (index.html, wisdoms.js, questions.js, manifest, icons; not `_headers` or `sw.js`) with the Artifact tool's
+  It is published from the files in `public/` (index.html, wisdoms.js, questions.js, manifest, icons; not `_headers`, `sw.js` or `og/`) with the Artifact tool's
   publish_files, mode `patch`. Same code as the site, nothing to build. localStorage there is separate from the live site.
 - **Live site**: https://wisdomdice.com/ (Cloudflare Worker `wisdomdice`, auto-deploys on push to `main`).
 
@@ -34,9 +34,12 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
 - Give the article's `SOURCES` entry `added: "YYYY-MM-DD"` (today). Its wisdoms show as «Новое» for `NEW_DAYS` (7) days, get the ✦ Новое filter chip, and come first in each new dice round.
 - Tags from `TAGS` in `public/wisdoms.js`; add a new tag only if no existing one fits.
 - Link each new wisdom to 1–3 similar ones in `RELATED_PAIRS`, preferably from other articles.
-- Run `node tests/check.mjs`, then follow the Loop above. Tell Nik how many wisdoms were added and the new total.
+- Run `python3 tools/make_og.py` (link-preview pictures + `public/og/meta.json` for `/w/<id>`; only changed ones are redrawn),
+  then `node tests/check.mjs`, then follow the Loop above. Tell Nik how many wisdoms were added and the new total.
 
 ## Notes
+- Every wisdom has its own address `wisdomdice.com/w/<id>` (`?lang=en` for English). The Worker fills in title and Open Graph tags
+  from `public/og/meta.json`, so shared links show a preview picture. The address bar follows the open card; the ⤴ button on the card shares it.
 - Monetization and launch steps live in `GO-LIVE.md` (learning project: ads + $3 ad-free). Tick items there as they get done.
 - Favorites sync across devices through the personal link (`worker/index.js`, see README). Language, text size, filter and the dice "bag" stay per device. No accounts.
 - The Claude preview has no API, so sync is off there (the menu says so); test sync with `npx wrangler dev`.

@@ -1,6 +1,6 @@
 // Checks the collection in public/wisdoms.js: unique ids, known sources and tags,
 // both languages filled in, and every related pair pointing at real wisdoms.
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import vm from "node:vm";
 
 const ctx = {};
@@ -40,6 +40,15 @@ for (const w of WISDOMS) {
   }
 }
 for (const id of Object.keys(QUESTIONS)) if (!ids.has(id)) errors.push(`questions for missing wisdom ${id}`);
+
+// Картинки-превью для ссылок /w/<id>: есть для каждой мудрости и сделаны по текущему тексту (python3 tools/make_og.py)
+const og = JSON.parse(readFileSync(new URL("../public/og/meta.json", import.meta.url), "utf8"));
+for (const w of WISDOMS) for (const lang of ["ru", "en"]) {
+  const m = og[w.id]?.[lang];
+  if (!m || m.title !== w[lang].title || m.essence !== w[lang].essence ||
+      !existsSync(new URL(`../public/og/${w.id}-${lang}.jpg`, import.meta.url)))
+    errors.push(`${w.id}: link preview (${lang}) missing or outdated — run python3 tools/make_og.py`);
+}
 
 for (const [a, b] of RELATED_PAIRS) for (const id of [a, b])
   if (!ids.has(id)) errors.push(`related pair points at missing id ${id}`);
