@@ -31,6 +31,9 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
   `argue` «Поспорь» (when the wisdom doesn't hold — include it whenever it fits), `together` «Вдвоём» (to discuss with someone).
   Only the types that fit naturally. Short (~15 words), personal, no "right" answer, clean for a kid. Add `ruTeen`/`enTeen`
   only where the adult wording doesn't fit a teen (work, money, partner); otherwise one question serves both.
+- References: give the article's `SOURCES` entry `refs: [{ kind, ru, en }]` — the books, authors, ideas and studies the article
+  itself names and builds on (`kind`: book / person / idea / study). Only what the article actually mentions, never guessed; skip
+  passing name-drops that carry no idea. The card shows them under «Опирается на» as chips linking to Wikipedia.
 - Give the article's `SOURCES` entry `added: "YYYY-MM-DD"` (today). Its wisdoms show as «Новое» for `NEW_DAYS` (7) days, get the ✦ Новое filter chip, and come first in each new dice round.
 - Tags from `TAGS` in `public/wisdoms.js`; add a new tag only if no existing one fits.
 - Link each new wisdom to 1–3 similar ones in `RELATED_PAIRS`, preferably from other articles.

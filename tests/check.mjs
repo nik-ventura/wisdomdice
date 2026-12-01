@@ -24,6 +24,12 @@ for (const w of WISDOMS) {
   for (const lang of ["ru", "en"]) for (const f of ["title", "essence", "why", "example", "exampleTeen"])
     if (!w[lang]?.[f]?.trim()) errors.push(`${w.id}: missing ${lang}.${f}`);
 }
+// Источники статьи: refs — книги, авторы, идеи, исследования; у каждой ссылки есть ru и en
+for (const [key, src] of Object.entries(SOURCES)) for (const r of src.refs || []) {
+  if (!["book", "person", "idea", "study"].includes(r.kind)) errors.push(`${key}: unknown ref kind ${r.kind}`);
+  if (!r.ru?.trim() || !r.en?.trim()) errors.push(`${key}: ref needs ru and en`);
+}
+
 // Вопросы: у каждой мудрости 2–4, известного типа, без повторов типа, RU и EN; teen-версия — обе или ни одной
 let nQ = 0;
 for (const w of WISDOMS) {

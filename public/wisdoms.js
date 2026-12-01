@@ -17,12 +17,18 @@ const SOURCES = {
     title: "The Bhagavad Gita’s Most Powerful Secrets For Life",
     author: "Thomas Oppong",
     url: "https://medium.com/personal-growth/the-bhagavad-gitas-most-powerful-secrets-for-life-aa2370ccad37",
+    refs: [
+      { kind: "book", ru: "Бхагавадгита", en: "Bhagavad Gita" }
+    ],
     added: "2026-11-18"
   },
   nietzsche: {
     title: "This is Nietzsche’s Best Life Advice I Ever Read",
     author: "Thomas Oppong",
     url: "https://medium.com/personal-growth/this-is-nietzsches-best-life-advice-i-ever-read-0ca8aeeefde2",
+    refs: [
+      { kind: "person", ru: "Фридрих Ницше", en: "Friedrich Nietzsche" }
+    ],
     added: "2026-11-28"
   },
   unfair: {
@@ -41,6 +47,10 @@ const SOURCES = {
     title: "Why “How to Think and Grow Rich” by Napoleon Hill, Actually Makes you Rich",
     author: "Max Matsinger",
     url: "https://medium.com/illumination/why-how-to-think-and-grow-rich-by-napoleon-hill-actually-makes-you-rich-403fb1012001",
+    refs: [
+      { kind: "book", ru: "«Думай и богатей»", en: "Think and Grow Rich" },
+      { kind: "person", ru: "Наполеон Хилл", en: "Napoleon Hill" }
+    ],
     added: "2026-11-28"
   },
   psy20: {
@@ -70,7 +80,13 @@ const SOURCES = {
   buddha: {
     title: "5 Most Powerful Buddha Quotes That Sum Up His Teachings",
     author: "Thomas Oppong",
-    url: "https://medium.com/search?q=5%20Most%20Powerful%20Buddha%20Quotes%20That%20Sum%20Up%20His%20Teachings",
+    url: "https://thomas-oppong.medium.com/5-most-powerful-buddha-quotes-that-sum-up-his-teachings-781e97021349",
+    refs: [
+      { kind: "book", ru: "Дхаммапада", en: "Dhammapada" },
+      { kind: "person", ru: "Марк Аврелий", en: "Marcus Aurelius" },
+      { kind: "person", ru: "Эпиктет", en: "Epictetus" },
+      { kind: "person", ru: "Джеймс Доти", en: "James R. Doty" }
+    ],
     added: "2026-12-01"
   }
 };

@@ -164,6 +164,11 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 18px; line-height
 .example { margin: 0; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 16px; }
 .example b { font-family: var(--display); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 2px; }
 .src { font-size: 13px; color: var(--muted); }
+.refs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+.refs > span { font-family: var(--display); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+.ref { display: inline-flex; align-items: baseline; gap: 5px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--card);
+  color: var(--ink); font-size: 13px; text-decoration: none; }
+.ref small { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .src a { color: var(--muted); }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .btn { font-family: var(--display); font-size: 13px; font-weight: 500; padding: 11px 16px; border-radius: 10px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
@@ -499,7 +504,7 @@ body.focus .new-badge { display: none; }
 <script src="questions.js"></script>
 <script>
 const UI = {
-  ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи",
+  ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи", refsLabel: "Опирается на", refKinds: { book: "книга", person: "автор", idea: "идея", study: "исследование" },
         share: "Поделиться", linkCopied: "Ссылка скопирована",
         askBtn: "Спросить близкого", askTitle: "Спросить близкого", askName: "Как тебя подписать?", askNamePh: "Например, Папа",
         askOwn: "Сначала ответь сам", askOwnPh: "Твой ответ…", askOwnHint: "Твой ответ увидят, только когда ответят сами. Можно пропустить.",
@@ -528,7 +533,7 @@ const UI = {
         installBtn: "Установить", installLater: "Не сейчас", installMenu: "Установить приложение",
         installIos: "В Safari нажми <b>Поделиться</b> <span class=\"ios-share\" aria-hidden=\"true\"></span>, затем <b>«На экран „Домой“»</b>.",
         stats: (w, s, f) => `В коллекции ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
-  en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From",
+  en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From", refsLabel: "Draws on", refKinds: { book: "book", person: "author", idea: "idea", study: "study" },
         share: "Share", linkCopied: "Link copied",
         askBtn: "Ask someone close", askTitle: "Ask someone close", askName: "How should we sign it?", askNamePh: "For example, Dad",
         askOwn: "Answer it yourself first", askOwnPh: "Your answer…", askOwnHint: "They'll see your answer only after they answer. You can skip this.",
@@ -885,6 +890,17 @@ function questionHTML(item) {
   return inner ? `<div class="question" data-qid="${item.id}">${inner}</div>` : "";
 }
 
+// Книги, авторы и идеи, на которые опирается статья (SOURCES[x].refs). Каждая ссылка ведёт в Википедию на языке приложения.
+function refsHTML(s) {
+  if (!s.refs || !s.refs.length) return "";
+  const t = UI[lang];
+  const chips = s.refs.map(r => {
+    const name = r[lang] || r.en, q = encodeURIComponent(r[lang] ? r[lang].replace(/[«»]/g, "") : r.en);
+    return `<a class="ref" href="https://${lang}.wikipedia.org/w/index.php?search=${q}" target="_blank" rel="noopener"><small>${t.refKinds[r.kind] || ""}</small>${esc(name)}</a>`;
+  }).join("");
+  return `<div class="refs"><span>${t.refsLabel}</span>${chips}</div>`;
+}
+
 function cardHTML(item, label) {
   const s = SOURCES[item.source];
   const w = item[lang], t = UI[lang];
@@ -929,6 +945,7 @@ function cardHTML(item, label) {
       return r ? `<button class="rel" data-rel="${rid}">${esc(r[lang].title)} →</button>` : "";
     }).join("")}</div>` : ""}
     <div class="card-tags">${item.tags.map(tg => `<button class="tag" data-tag="${tg}" aria-pressed="${filter.has(tg)}">${TAGS[tg][lang]}</button>`).join("")}</div>
+    ${refsHTML(s)}
     <div class="src">${t.from} <a href="${s.url}">${esc(s.title)}</a>, ${esc(s.author)}${s.added ? ` · ${t.added} ${addedAt(item).toLocaleDateString(t.locale, { day: "numeric", month: "long" })}` : ""}</div>
     </div>
   </article>`;
