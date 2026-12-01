@@ -455,5 +455,30 @@ const QUESTIONS = {
   "surrender-7": [
     {"t": "recall", "ru": "Вспомни «нет», которое потом оказалось к лучшему.", "en": "Remember a 'no' that later turned out for the best.", "ruTeen": "Было что-то, куда тебя не взяли, а потом ты рад, что так вышло?", "enTeen": "Was there something you didn't get into and were glad later?"},
     {"t": "argue", "ru": "Не утешение ли это задним числом? Бывает ли «нет» просто потерей?", "en": "Isn't this just hindsight comfort? Can a 'no' be simply a loss?"}
+  ],
+  "buddha-1": [
+    {"t": "check", "ru": "С каким настроем ты проснулся сегодня? Как он раскрасил день?", "en": "What mood did you wake up in today? How did it color the day?"},
+    {"t": "recall", "ru": "Вспомни день, когда смена настроя изменила, как ты видел тех же людей.", "en": "Remember a day when a change of mood changed how you saw the same people."},
+    {"t": "argue", "ru": "А если вокруг правда тяжело? Можно ли всё объяснить настроем?", "en": "What if things around you really are hard? Can mood explain everything?"}
+  ],
+  "buddha-2": [
+    {"t": "check", "ru": "Какой совет ты знаешь наизусть, но ни разу не применил?", "en": "Which advice do you know by heart but have never actually used?"},
+    {"t": "recall", "ru": "Чему ты научился только делая, а не читая?", "en": "What did you learn only by doing, not by reading?"},
+    {"t": "argue", "ru": "Разве хороший учитель не может сделать за тебя хотя бы часть пути?", "en": "Can't a good teacher walk at least part of the way for you?"}
+  ],
+  "buddha-3": [
+    {"t": "check", "ru": "Какая обида или злость держит тебя прямо сейчас?", "en": "Which grudge or anger is holding you right now?"},
+    {"t": "recall", "ru": "Вспомни желание, которое казалось главным, а потом прошло. Что ты понял?", "en": "Remember a want that felt huge and then faded. What did you learn?"},
+    {"t": "together", "ru": "Какая «река» несёт каждого из вас сейчас? Назовите честно.", "en": "Which 'river' is sweeping each of you along right now? Name it honestly."}
+  ],
+  "buddha-4": [
+    {"t": "recall", "ru": "Вспомни самое тяжёлое время. Что помогло понять, что оно закончится?", "en": "Remember your hardest stretch. What helped you see it would end?"},
+    {"t": "check", "ru": "За что хорошее сейчас стоит радоваться, пока оно не изменилось?", "en": "What good thing right now is worth enjoying before it changes?"},
+    {"t": "argue", "ru": "Если всё проходит, есть ли смысл за что-то держаться и стараться?", "en": "If everything passes, is there any point holding on or trying?"}
+  ],
+  "buddha-5": [
+    {"t": "check", "ru": "Какой хороший момент ты недавно пытался удержать вместо того, чтобы прожить?", "en": "Which good moment did you recently try to hold on to instead of living it?"},
+    {"t": "recall", "ru": "Когда ты в последний раз так увлёкся, что ничего не казалось недостающим?", "en": "When were you last so absorbed that nothing felt missing?"},
+    {"t": "argue", "ru": "Разве плохо хотеть, чтобы счастливый момент длился дольше?", "en": "Is it bad to want a happy moment to last longer?"}
   ]
 };

@@ -66,6 +66,12 @@ const SOURCES = {
     author: "Katarzyna Portka",
     url: "https://medium.com/change-your-mind/when-i-surrendered-these-things-to-the-universe-everything-fell-into-place-d774aa8a4f82",
     added: "2026-11-28"
+  },
+  buddha: {
+    title: "5 Most Powerful Buddha Quotes That Sum Up His Teachings",
+    author: "Thomas Oppong",
+    url: "https://medium.com/search?q=5%20Most%20Powerful%20Buddha%20Quotes%20That%20Sum%20Up%20His%20Teachings",
+    added: "2026-12-01"
   }
 };
 
@@ -1871,6 +1877,91 @@ const WISDOMS = [
       example: "Didn't get the dream job? Tell yourself 'this or something better' and look at which options opened up that you hadn't noticed before.",
       exampleTeen: "Didn't make the starting team or the club you wanted? 'This or something better': maybe it's the moment to try something you never had time for."
     }
+  },
+  {
+    id: "buddha-1", source: "buddha", tags: ["mindset", "emotions", "focus"],
+    ru: {
+      title: "Ум ведёт, жизнь едет следом",
+      essence: "Ты живёшь не саму жизнь, а то, как твой ум её прочитал.",
+      why: "Как тележка катится за быком, куда бы он ни шагнул, так и день едет за твоим настроем. Проснулся раздражённым — к обеду «все вокруг невыносимы»; проснулся любопытным — те же люди вдруг интересны. Первую мысль не выбираешь, как погоду, но её можно заметить. Если дорогу не изменить, переучи шаг.",
+      example: "Коллеги весь день «тормозят»? Спроси себя, с каким настроем ты сам пришёл утром, и что изменится, если сменить его, а не их.",
+      exampleTeen: "Кажется, что сегодня все друзья бесят? Проверь, может, это ты встал не с той ноги. Попробуй посмотреть на них с интересом, а не с раздражением."
+    },
+    en: {
+      title: "The mind leads, life follows",
+      essence: "You don't live life itself — you live how your mind reads it.",
+      why: "Like a cart rolling behind an ox wherever it steps, your day follows your state of mind. Wake up irritated and by noon 'everyone is being difficult'; wake up curious and the same people are suddenly interesting. You can't choose the first thought any more than the weather, but you can notice it. If you can't change the road, retrain your step.",
+      example: "Colleagues 'slow' all day? Ask what mood you walked in with this morning, and what changes if you shift it instead of them.",
+      exampleTeen: "Feels like all your friends are annoying today? Check whether you got up on the wrong side of bed. Try looking at them with curiosity instead of irritation."
+    }
+  },
+  {
+    id: "buddha-2", source: "buddha", tags: ["growth", "habits", "mindset"],
+    ru: {
+      title: "Книга о плавании не держит на воде",
+      essence: "Учитель только указывает путь. Пройти его можешь только ты.",
+      why: "Нет идеального учителя, книги или истины, которые наконец «починят» тебя. Прочитать о терпении — не значит стать терпеливым, как книга чемпиона о плавании не удержит тебя на воде. Понимать дёшево, практика — всё. Знать хороший совет легко; поймать свой гнев до того, как сказал лишнее, — вот настоящая работа.",
+      example: "Прочитал третью книгу про продуктивность? Выбери из неё один приём и делай его неделю, прежде чем браться за четвёртую.",
+      exampleTeen: "Посмотрел десять роликов, как играть на гитаре? Положи телефон и сыграй сам. Плохо — это нормально, так и учатся."
+    },
+    en: {
+      title: "A book on swimming won't keep you afloat",
+      essence: "A teacher can only point the way. Only you can walk it.",
+      why: "There's no perfect teacher, book or truth that will finally 'fix' you. Reading about patience doesn't make you patient, just as a champion's book on swimming won't keep you afloat. Understanding is cheap; practice is everything. Knowing good advice is easy — catching your anger before you speak is the real work.",
+      example: "Finished your third productivity book? Pick one technique from it and practice it for a week before starting a fourth.",
+      exampleTeen: "Watched ten videos on how to play guitar? Put the phone down and play. Being bad at it is normal — that's how you learn."
+    }
+  },
+  {
+    id: "buddha-3", source: "buddha", tags: ["emotions", "mindset", "spirit"],
+    ru: {
+      title: "Не ты держишь обиду — она держит тебя",
+      essence: "Жадное желание, злость, самообман и жажда управляют нами, пока мы их не видим.",
+      why: "Злость вцепляется, как коготь: тебе кажется, что держишь обидчика, а он давно ушёл, и сжатым остаётся твой кулак. Самообман похож на сеть: изнутри её не видно. Сильное желание несёт, как быстрая река, а ты думаешь, что сам выбираешь курс. Эти силы не стыдно чувствовать, но из сети не выйти, пока не заметишь, что ты в ней.",
+      example: "Неделю прокручиваешь в голове ссору с коллегой? Спроси себя: кто сейчас кого держит — ты его или эта злость тебя?",
+      exampleTeen: "Хочется новый телефон так, что ни о чём другом не думается? Заметь, что это желание тобой управляет, а не ты им. Подожди неделю — оно станет тише."
+    },
+    en: {
+      title: "You don't hold a grudge — it holds you",
+      essence: "Craving, anger, self-deception and desire steer us until we see them.",
+      why: "Anger grips like a claw: you think you're holding the person who wronged you, but they've moved on and the clenched fist is yours. Self-deception is like a net — from inside you can't see it. Strong desire sweeps you along like a fast river while you think you're steering. There's no shame in feeling these forces, but you can't step out of a net until you notice you're in it.",
+      example: "Replaying an argument with a colleague for a week? Ask: who's holding whom right now — you holding them, or the anger holding you?",
+      exampleTeen: "Want a new phone so badly you can't think of anything else? Notice that the wanting is steering you, not the other way round. Wait a week — it gets quieter."
+    }
+  },
+  {
+    id: "buddha-4", source: "buddha", tags: ["mindset", "emotions", "spirit"],
+    ru: {
+      title: "Всё проходит — и плохое тоже",
+      essence: "Всё меняется: худшее время закончилось, и лучшее тоже. Отпусти и радуйся, пока оно здесь.",
+      why: "Вспомни самый тяжёлый период в жизни — он закончился. Самый счастливый тоже. Значит, «это худший год в моей жизни» не будет правдой навсегда. Понимание, что всё временно, — не пессимизм. Пессимист говорит: «Ничего не вечно, зачем стараться?», а мудрый: «Ничего не вечно, так что отпусти и наслаждайся, пока оно есть».",
+      example: "Тяжёлый квартал на работе? Напомни себе, что и прошлый кризис закончился. А хороший вечер с семьёй проживи полностью, раз он не повторится в точности.",
+      exampleTeen: "Неудачная четверть или ссора с другом кажутся концом света? Это пройдёт, как проходило раньше. А летние каникулы проживай по-настоящему, пока они идут."
+    },
+    en: {
+      title: "Everything passes — the bad too",
+      essence: "Everything changes: your worst stretch ended, and so did your best. Let go and enjoy it while it's here.",
+      why: "Think of the hardest stretch of your life — it ended. So did the happiest one. So 'this is the worst year of my life' won't stay true forever. Seeing that everything is temporary isn't pessimism. The pessimist says 'nothing lasts, so why try?'; the wise one says 'nothing lasts, so let go and enjoy it while it's here.'",
+      example: "Rough quarter at work? Remind yourself the last crisis ended too. And live a good evening with your family fully, since it won't come back exactly the same.",
+      exampleTeen: "A bad term or a fight with a friend feels like the end of the world? It will pass, like before. And live your summer break for real while it lasts."
+    }
+  },
+  {
+    id: "buddha-5", source: "buddha", tags: ["focus", "mindset", "spirit"],
+    ru: {
+      title: "Не держись даже за настоящее",
+      essence: "Отпусти прошлое, будущее — и даже попытку удержать хороший момент.",
+      why: "Отпустить прошлое и не тревожиться о будущем понятно. Труднее с настоящим: оно тоже становится ловушкой, как только хочешь его присвоить, продлить или застрять в роли «я сейчас успешный». Лучшие моменты — увлечённый разговор, долгая прогулка, любимое дело — случаются, когда внутренний счётчик молчит и ничего не кажется недостающим.",
+      example: "Отпуск ещё идёт, а ты уже грустишь, что он закончится? Заметь эту мысль и вернись к тому, что происходит прямо сейчас.",
+      exampleTeen: "Классный вечер с друзьями, а ты всё снимаешь на телефон, чтобы «сохранить»? Убери телефон — так ты его и правда проживёшь."
+    },
+    en: {
+      title: "Don't cling even to the present",
+      essence: "Let go of the past, the future — and even the urge to hold on to a good moment.",
+      why: "Letting go of the past and not fretting about the future is easy to grasp. The present is harder: it becomes a trap too once you try to own it, stretch it or cling to 'me, succeeding right now'. The best moments — a deep conversation, a long walk, work you love — happen when the inner scorekeeper goes quiet and nothing feels missing.",
+      example: "Still on holiday but already sad it will end? Notice the thought and come back to what's happening right now.",
+      exampleTeen: "A great evening with friends and you keep filming it to 'keep it'? Put the phone away — that's how you actually live it."
+    }
   }
 ];
 
@@ -1931,7 +2022,12 @@ const RELATED_PAIRS = [
   ["surrender-4", "hill-6"], ["surrender-4", "excitement-7"],
   ["surrender-5", "psy-20"], ["surrender-5", "happy7-4"], ["surrender-5", "gita-3"],
   ["surrender-6", "placethem-1"], ["surrender-6", "placethem-2"], ["surrender-6", "psy-5"],
-  ["surrender-7", "gita-1"], ["surrender-7", "unfair-8"], ["surrender-7", "hill-5"]
+  ["surrender-7", "gita-1"], ["surrender-7", "unfair-8"], ["surrender-7", "hill-5"],
+  ["buddha-1", "psy-4"], ["buddha-1", "gita-2"], ["buddha-1", "psy-12"],
+  ["buddha-2", "gita-6"], ["buddha-2", "cheatcodes-7"], ["buddha-2", "cheatcodes-11"],
+  ["buddha-3", "gita-7"], ["buddha-3", "placethem-4"], ["buddha-3", "psy-2"],
+  ["buddha-4", "surrender-7"], ["buddha-4", "happy7-4"], ["buddha-4", "surrender-5"],
+  ["buddha-5", "happy7-4"], ["buddha-5", "unfair-6"], ["buddha-5", "happy7-6"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });
