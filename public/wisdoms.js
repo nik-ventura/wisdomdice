@@ -88,6 +88,19 @@ const SOURCES = {
       { kind: "person", ru: "Джеймс Доти", en: "James R. Doty" }
     ],
     added: "2026-12-01"
+  },
+  dostoevsky: {
+    title: "The Genius of Dostoevsky. These Are His 7 Rules For Your Best Life Right Now",
+    author: "Thomas Oppong",
+    url: "https://thomas-oppong.medium.com/the-genius-of-dostoevsky-these-are-his-7-rules-for-your-best-life-right-now-780a2187cd09",
+    refs: [
+      { kind: "person", ru: "Фёдор Достоевский", en: "Fyodor Dostoevsky" },
+      { kind: "book", ru: "«Записки из подполья»", en: "Notes from Underground" },
+      { kind: "book", ru: "«Братья Карамазовы»", en: "The Brothers Karamazov" },
+      { kind: "book", ru: "«Преступление и наказание»", en: "Crime and Punishment" },
+      { kind: "person", ru: "Сёрен Кьеркегор", en: "Søren Kierkegaard" }
+    ],
+    added: "2026-12-01"
   }
 };
 
@@ -1978,6 +1991,91 @@ const WISDOMS = [
       example: "Still on holiday but already sad it will end? Notice the thought and come back to what's happening right now.",
       exampleTeen: "A great evening with friends and you keep filming it to 'keep it'? Put the phone away — that's how you actually live it."
     }
+  },
+  {
+    id: "dostoevsky-1", source: "dostoevsky", tags: ["mindset", "focus", "spirit"],
+    ru: {
+      title: "Зал ожидания — это и есть жизнь",
+      essence: "Репетиции не будет: то время, которое ты пережидаешь, и есть твоя жизнь.",
+      why: "Мы проводим годы в зале ожидания: ждём выходных, зарплаты, лучших отношений и той версии себя, которая наконец будет «готова». Достоевский, переживший инсценированную казнь, понял, что «потом» нет — человек каждую минуту стоит на краю вечности. Чтобы проснуться, не нужен ужас. Нужно присутствие прямо сейчас.",
+      example: "Откладываешь поездку с семьёй «до спокойного года на работе»? Спокойного года может не быть — выбери даты сейчас.",
+      exampleTeen: "Ждёшь, когда «начнётся настоящая жизнь» — после школы, после экзаменов? Она уже идёт: сегодняшняя тренировка и вечер с друзьями — это она."
+    },
+    en: {
+      title: "The waiting room is your life",
+      essence: "There's no rehearsal: the time you spend waiting is your life.",
+      why: "We spend years in the waiting room: waiting for the weekend, the raise, a better relationship and the version of ourselves that will finally feel 'ready'. Dostoevsky, after facing a staged execution, saw that there is no 'later' — every person stands at each moment on the edge of eternity. You don't need terror to wake up. You need presence right now.",
+      example: "Putting off a family trip 'until work calms down'? That calm year may never come — pick the dates now.",
+      exampleTeen: "Waiting for 'real life to start' after school, after exams? It's already running: today's practice and tonight with friends are it."
+    }
+  },
+  {
+    id: "dostoevsky-2", source: "dostoevsky", tags: ["mindset", "growth", "focus"],
+    ru: {
+      title: "Сначала действие, потом понимание",
+      essence: "Слишком много думать — болезнь: ясность приходит после шага, а не до него.",
+      why: "Герой «Записок из подполья» так много анализирует, что не может жить: прокручивает каждый разговор и каждую обиду, пока не застывает. Обдумывание кажется старательностью, но часто просто защищает от риска ошибиться. Как писал Кьеркегор, понять жизнь можно только оглядываясь назад, а жить — только вперёд. Действие даёт знание, которого не даст никакое размышление.",
+      example: "Месяц прокручиваешь в голове разговор с руководителем о повышении? Назначь встречу — после неё ты узнаешь больше, чем за все репетиции.",
+      exampleTeen: "Неделю думаешь, как подойти к новой компании и что сказать? Просто подойди и поздоровайся. Дальше станет понятно по ходу."
+    },
+    en: {
+      title: "Act first, understand after",
+      essence: "Overthinking is a disease: clarity comes after the step, not before.",
+      why: "The hero of Notes from Underground analyses so much that he can't live: he replays every conversation and insult until he freezes. Overthinking feels like diligence, but often it just protects you from the risk of being wrong. As Kierkegaard put it, life can only be understood backwards but must be lived forwards. Action gives you knowledge no amount of thinking will.",
+      example: "Been rehearsing a talk with your manager about a raise for a month? Book the meeting — afterwards you'll know more than all the rehearsals taught you.",
+      exampleTeen: "Spent a week planning how to join a new group of kids? Just walk over and say hi. The rest becomes clear as you go."
+    }
+  },
+  {
+    id: "dostoevsky-3", source: "dostoevsky", tags: ["emotions", "growth", "spirit"],
+    ru: {
+      title: "Боль будит",
+      essence: "Страдание — не противоположность хорошей жизни, а цена осознанной.",
+      why: "Быть живым и внимательным — значит чувствовать не только радость, но и боль. Боль выдёргивает из автопилота и заставляет спросить, так ли ты живёшь: даже зубная боль может сделать философом, а утрата меняет отношение ко времени. Это не призыв искать страдания, а приглашение не убегать от них и спросить, что они показывают.",
+      example: "Провалился проект, который ты вёл год? Прежде чем отвлекаться, спроси себя: что эта неудача показала о том, куда ты на самом деле шёл?",
+      exampleTeen: "Проиграли важный матч или поссорился с другом, и неприятно? Не заглушай это сразу играми — подумай, что это чувство тебе подсказывает."
+    },
+    en: {
+      title: "Pain wakes you up",
+      essence: "Suffering isn't the opposite of a good life — it's the price of a conscious one.",
+      why: "To be alive and aware is to feel the pain as well as the joy. Pain jolts you off autopilot and makes you ask whether you're living the way you want: even a toothache can make you a philosopher, and loss changes your relationship with time. It's not a call to seek suffering, but an invitation not to run from it and to ask what it shows you.",
+      example: "A project you led for a year failed? Before distracting yourself, ask what the failure showed you about where you were really heading.",
+      exampleTeen: "Lost an important game or fell out with a friend, and it hurts? Don't drown it straight away in games — think about what the feeling is telling you."
+    }
+  },
+  {
+    id: "dostoevsky-4", source: "dostoevsky", tags: ["boundaries", "mindset", "growth"],
+    ru: {
+      title: "Свобода — это ноша. Не отдавай её",
+      essence: "Если не понесёшь свою свободу думать сам, её с радостью понесёт кто-то другой.",
+      why: "В «Братьях Карамазовых» Великий инквизитор говорит, что людям не нужна свобода: им нужны хлеб, чудо и тот, кто скажет, что делать. Сегодня свободу легко отдать идеологии, гуру, алгоритму, групповому чату или блогеру — лишь бы не оставаться с неопределённостью. Настоящая свобода — это ответственность за собственную совесть, без гарантии, что ты прав.",
+      example: "Решение о крупной покупке принимаешь по совету популярного блогера? Сначала сформулируй, что важно именно тебе, а потом сверяйся с мнениями.",
+      exampleTeen: "Мнение о человеке или фильме складывается из того, что сказали в общем чате? Попробуй сначала решить сам, а потом сравнить."
+    },
+    en: {
+      title: "Freedom is a burden. Don't hand it over",
+      essence: "If you won't carry your freedom to think for yourself, someone else will gladly carry it for you.",
+      why: "In The Brothers Karamazov, the Grand Inquisitor says people don't want freedom: they want bread, miracles and someone to tell them what to do. Today it's easy to hand your freedom to an ideology, a guru, an algorithm, a group chat or an influencer — anything to avoid sitting with uncertainty. Real freedom is owning your own conscience, with no guarantee you're right.",
+      example: "Making a big purchase on a popular influencer's advice? First write down what matters to you, then check opinions.",
+      exampleTeen: "Your opinion of a person or a movie comes from what the group chat said? Try deciding for yourself first, then compare."
+    }
+  },
+  {
+    id: "dostoevsky-5", source: "dostoevsky", tags: ["self-worth", "growth", "mindset"],
+    ru: {
+      title: "Главное — не лги себе",
+      essence: "Хочешь победить мир — начни с себя. И прежде всего перестань себе врать.",
+      why: "Мир несправедлив, люди трудные, системы сломаны — но это не освобождает от единственной битвы, которую ты можешь выиграть: с собственными оправданиями, ленью и удобной ложью. Достоевский писал, что тот, кто лжёт себе, перестаёт различать правду в себе и вокруг, теряет уважение к себе и другим, а потом и способность любить.",
+      example: "Говоришь себе «я бы занялся спортом, но нет времени», а вечером час листаешь ленту? Признай честно, что дело не во времени, — и с этого начни.",
+      exampleTeen: "«Учитель ко мне придирается» — а ты правда готовился? Честный ответ себе неприятен, зато даёт то, что можно изменить."
+    },
+    en: {
+      title: "Above all, don't lie to yourself",
+      essence: "To overcome the world, start with yourself — and first stop lying to yourself.",
+      why: "The world is unfair, people are difficult, systems are broken — but none of that excuses you from the one fight you can win: against your own excuses, laziness and comfortable lies. Dostoevsky wrote that a person who lies to himself stops telling truth from falsehood within and around him, loses respect for himself and others, and then the ability to love.",
+      example: "Telling yourself 'I'd exercise but I have no time' while scrolling for an hour each evening? Admit honestly that it isn't about time — and start there.",
+      exampleTeen: "'The teacher picks on me' — but did you actually prepare? The honest answer stings, but it gives you something you can change."
+    }
   }
 ];
 
@@ -2043,7 +2141,12 @@ const RELATED_PAIRS = [
   ["buddha-2", "gita-6"], ["buddha-2", "cheatcodes-7"], ["buddha-2", "cheatcodes-11"],
   ["buddha-3", "gita-7"], ["buddha-3", "placethem-4"], ["buddha-3", "psy-2"],
   ["buddha-4", "surrender-7"], ["buddha-4", "happy7-4"], ["buddha-4", "surrender-5"],
-  ["buddha-5", "happy7-4"], ["buddha-5", "unfair-6"], ["buddha-5", "happy7-6"]
+  ["buddha-5", "happy7-4"], ["buddha-5", "unfair-6"], ["buddha-5", "happy7-6"],
+  ["dostoevsky-1", "happy7-4"], ["dostoevsky-1", "buddha-5"], ["dostoevsky-1", "cheatcodes-12"],
+  ["dostoevsky-2", "cheatcodes-11"], ["dostoevsky-2", "surrender-1"], ["dostoevsky-2", "nietzsche-3"],
+  ["dostoevsky-3", "surrender-3"], ["dostoevsky-3", "cheatcodes-9"], ["dostoevsky-3", "buddha-4"],
+  ["dostoevsky-4", "nietzsche-1"], ["dostoevsky-4", "gita-3"], ["dostoevsky-4", "cheatcodes-6"],
+  ["dostoevsky-5", "unfair-1"], ["dostoevsky-5", "psy-4"], ["dostoevsky-5", "buddha-3"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });

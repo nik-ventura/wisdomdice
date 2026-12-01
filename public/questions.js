@@ -480,5 +480,30 @@ const QUESTIONS = {
     {"t": "check", "ru": "Какой хороший момент ты недавно пытался удержать вместо того, чтобы прожить?", "en": "Which good moment did you recently try to hold on to instead of living it?"},
     {"t": "recall", "ru": "Когда ты в последний раз так увлёкся, что ничего не казалось недостающим?", "en": "When were you last so absorbed that nothing felt missing?"},
     {"t": "argue", "ru": "Разве плохо хотеть, чтобы счастливый момент длился дольше?", "en": "Is it bad to want a happy moment to last longer?"}
+  ],
+  "dostoevsky-1": [
+    {"t": "check", "ru": "Чего ты сейчас ждёшь, чтобы «наконец начать»?", "en": "What are you waiting for right now before you 'finally start'?"},
+    {"t": "recall", "ru": "Когда ты в последний раз был так присутствующим, что время исчезло?", "en": "When were you last so present that time disappeared?"},
+    {"t": "argue", "ru": "Разве ожидание не бывает разумным? Когда стоит подождать?", "en": "Isn't waiting sometimes wise? When is it worth waiting?"}
+  ],
+  "dostoevsky-2": [
+    {"t": "check", "ru": "Что ты сейчас обдумываешь вместо того, чтобы сделать первый шаг?", "en": "What are you mulling over instead of taking the first step?"},
+    {"t": "recall", "ru": "Вспомни, когда ты понял что-то важное только после того, как начал.", "en": "Remember understanding something important only after you started."},
+    {"t": "argue", "ru": "Когда всё-таки лучше сначала подумать, а потом действовать?", "en": "When is it better to think first and act later after all?"}
+  ],
+  "dostoevsky-3": [
+    {"t": "recall", "ru": "Какая трудность заставила тебя пересмотреть, как ты живёшь?", "en": "Which hardship made you rethink how you were living?"},
+    {"t": "argue", "ru": "А разве счастливые моменты не будят так же сильно, как боль?", "en": "Don't happy moments wake you up just as much as pain?"},
+    {"t": "together", "ru": "Расскажите друг другу о трудном времени, которое чему-то научило.", "en": "Tell each other about a hard time that taught you something."}
+  ],
+  "dostoevsky-4": [
+    {"t": "check", "ru": "Кому или чему ты сейчас отдаёшь право решать за тебя?", "en": "Who or what are you letting decide for you right now?"},
+    {"t": "argue", "ru": "Разве плохо доверять мнению тех, кто разбирается лучше?", "en": "Is it bad to trust people who know more than you?"},
+    {"t": "together", "ru": "О чём у вас разные мнения? Объясните, как каждый к нему пришёл.", "en": "Where do your opinions differ? Explain how each of you got there."}
+  ],
+  "dostoevsky-5": [
+    {"t": "check", "ru": "Какое удобное оправдание ты повторяешь себе чаще всего?", "en": "Which comfortable excuse do you tell yourself most often?"},
+    {"t": "recall", "ru": "Вспомни, когда честность с собой оказалась неприятной, но полезной.", "en": "Remember when being honest with yourself stung but helped."},
+    {"t": "argue", "ru": "Бывает ли маленькая ложь себе полезной — например, чтобы не сдаться?", "en": "Can a small lie to yourself ever help — say, to keep from giving up?"}
   ]
 };
