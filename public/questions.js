@@ -525,5 +525,16 @@ const QUESTIONS = {
     {"t": "check", "ru": "Когда сегодня ты был наедине со своими мыслями без экрана и наушников?", "en": "When today were you alone with your thoughts, with no screen or earbuds?"},
     {"t": "recall", "ru": "Какая хорошая мысль пришла к тебе в тишине или от скуки?", "en": "Which good idea came to you in silence or out of boredom?"},
     {"t": "together", "ru": "Попробуйте прогулку вдвоём без телефонов. О чём вы заговорили?", "en": "Try a walk together without phones. What did you end up talking about?"}
+  ],
+  "oneskill-1": [
+    {"t": "check", "ru": "Какое одно умение изменило бы твою жизнь сильнее всего, если бы ты его прокачал?", "en": "Which one skill would change your life most if you built it up?"},
+    {"t": "recall", "ru": "Что ты когда-то делал понемногу каждый день, и это дало большой результат?", "en": "What did you once do a little every day that added up to something big?"},
+    {"t": "argue", "ru": "А если выбрал не тот рычаг? Когда стоит сменить его?", "en": "What if you picked the wrong lever? When is it worth switching?"},
+    {"t": "together", "ru": "Назовите друг другу свой рычаг и проверьте через месяц, как идёт.", "en": "Tell each other your lever and check in a month how it's going."}
+  ],
+  "oneskill-2": [
+    {"t": "check", "ru": "Закончи фразу: «Я человек, который…». Что из этого правда уже сейчас?", "en": "Finish it: 'I'm someone who…'. What part of that is already true?"},
+    {"t": "recall", "ru": "Когда ты начал считать себя кем-то — и после этого стало легче это делать?", "en": "When did you start seeing yourself as something — and doing it got easier?"},
+    {"t": "argue", "ru": "Не самообман ли называть себя тем, кем ты ещё не стал?", "en": "Isn't it self-deception to call yourself something you aren't yet?"}
   ]
 };

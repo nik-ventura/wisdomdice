@@ -115,6 +115,20 @@ const SOURCES = {
       { kind: "person", ru: "Марк Аврелий", en: "Marcus Aurelius" }
     ],
     added: "2026-12-02"
+  },
+  oneskill: {
+    title: "You’re One Skill (or One Habit) Away From a Completely Different Life",
+    author: "Thomas Oppong",
+    url: "https://medium.com/personal-growth/youre-one-skill-or-one-habit-away-from-a-completely-different-life-4da828e984de",
+    refs: [
+      { kind: "person", ru: "Александр Солженицын", en: "Aleksandr Solzhenitsyn" },
+      { kind: "book", ru: "«Архипелаг ГУЛАГ»", en: "The Gulag Archipelago" },
+      { kind: "idea", ru: "Кайдзен", en: "Kaizen" },
+      { kind: "person", ru: "Джеймс Клир", en: "James Clear" },
+      { kind: "person", ru: "Архимед", en: "Archimedes" },
+      { kind: "person", ru: "Аристотель", en: "Aristotle" }
+    ],
+    added: "2026-12-02"
   }
 };
 
@@ -2158,6 +2172,40 @@ const WISDOMS = [
       example: "Listening to a podcast even on the way to buy bread? Take at least one walk a day without earbuds and notice what thoughts show up.",
       exampleTeen: "Put on a video the second you're bored? Try ten minutes of just being bored — that's often when the best ideas arrive."
     }
+  },
+  {
+    id: "oneskill-1", source: "oneskill", tags: ["growth", "habits", "work"],
+    ru: {
+      title: "Найди свой рычаг",
+      essence: "Одно умение или одна привычка, которые ты повторяешь каждый день, могут сдвинуть всю жизнь.",
+      why: "«Дайте мне точку опоры, и я переверну мир», — говорил Архимед. Не нужно менять всё сразу: найди одну область, где небольшое постоянное усилие даёт непропорционально большой результат, — умение ясно писать, выступать, слушать, доводить дела до конца. Улучшение на 1% в день за год даёт рост почти в 37 раз. Привычка маленькая, а результат — нет. Дай ей больше времени, чем кажется разумным.",
+      example: "Хочешь расти в работе? Не бери пять курсов сразу — выбери одно умение, например писать короткие ясные письма, и тренируй его каждое утро по 20 минут.",
+      exampleTeen: "Хочешь сразу и учиться лучше, и в спорте вырасти, и на гитаре играть? Выбери что-то одно и занимайся 15 минут каждый день. Через полгода сам не поверишь, как вырос."
+    },
+    en: {
+      title: "Find your lever",
+      essence: "One skill or one habit, repeated daily, can shift your whole life.",
+      why: "'Give me a lever long enough and a place to stand, and I'll move the world,' said Archimedes. You don't need to change everything at once: find the one area where a small, steady force brings an outsized result — writing clearly, speaking, listening, finishing what you start. Getting 1% better a day adds up to roughly 37 times better in a year. The habit is small; the result isn't. Give it longer than feels reasonable.",
+      example: "Want to grow at work? Don't sign up for five courses — pick one skill, like writing short, clear emails, and practice it 20 minutes every morning.",
+      exampleTeen: "Want to do better at school, get stronger at sport and learn guitar all at once? Pick one and do it 15 minutes every day. In six months you won't believe how far you've come."
+    }
+  },
+  {
+    id: "oneskill-2", source: "oneskill", tags: ["habits", "self-worth", "growth"],
+    ru: {
+      title: "Сначала реши, кто ты",
+      essence: "Не умение рождает новую личность, а решение «я такой человек» рождает действия.",
+      why: "Обычно думают: сначала научусь, потом стану. Чаще работает наоборот. Реши, кто ты — «я человек, который пишет», «я человек, который держит слово», — и нужные действия начинают ощущаться не как дисциплина, а как естественное следствие. «Совершенство — не поступок, а привычка», — говорил Аристотель. Со временем делать превращается в быть.",
+      example: "Вместо «надо бы начать бегать» скажи себе «я бегаю» — и спроси, что сегодня сделал бы бегун. Хотя бы надел кроссовки и вышел на десять минут.",
+      exampleTeen: "Вместо «попробую почитать» скажи себе «я читающий человек». Что сделает такой человек перед сном вместо ленты? Откроет книгу хотя бы на пять страниц."
+    },
+    en: {
+      title: "Decide who you are first",
+      essence: "It's not the skill that creates a new you — deciding 'I'm that kind of person' creates the actions.",
+      why: "We usually think: first I'll learn, then I'll become. It more often works the other way. Decide who you are — 'I'm someone who writes', 'I'm someone who keeps their word' — and the actions start to feel less like discipline and more like a natural consequence. 'Excellence is not an act but a habit,' as Aristotle put it. Over time, doing becomes being.",
+      example: "Instead of 'I should start running', tell yourself 'I'm a runner' — and ask what a runner would do today. Even just lace up and go out for ten minutes.",
+      exampleTeen: "Instead of 'I'll try to read', tell yourself 'I'm a reader'. What would a reader do before bed instead of scrolling? Open a book for at least five pages."
+    }
   }
 ];
 
@@ -2232,7 +2280,9 @@ const RELATED_PAIRS = [
   ["laotzu-1", "hill-8"], ["laotzu-1", "gita-2"], ["laotzu-1", "buddha-1"],
   ["laotzu-2", "placethem-4"], ["laotzu-2", "gita-1"], ["laotzu-2", "surrender-7"],
   ["laotzu-3", "buddha-3"], ["laotzu-3", "rules20-18"], ["laotzu-3", "surrender-2"],
-  ["laotzu-4", "cheatcodes-6"], ["laotzu-4", "rules20-1"], ["laotzu-4", "buddha-2"]
+  ["laotzu-4", "cheatcodes-6"], ["laotzu-4", "rules20-1"], ["laotzu-4", "buddha-2"],
+  ["oneskill-1", "excitement-5"], ["oneskill-1", "cheatcodes-7"], ["oneskill-1", "hill-4"],
+  ["oneskill-2", "psy-14"], ["oneskill-2", "psy-17"], ["oneskill-2", "excitement-8"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });
