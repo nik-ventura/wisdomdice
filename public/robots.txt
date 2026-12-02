@@ -1,0 +1,7 @@
+# Мудрости дня — a curated deck of life wisdoms. Search engines and AI search assistants are welcome.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /a/
+
+Sitemap: https://wisdomdice.com/sitemap.xml

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Мудрости из прочитанных статей — по одной, со смыслом и примером. Wisdoms from great articles, one at a time.">
+<meta name="description" content="Мудрости дня — курируемая колода мудростей из лучших статей о психологии, философии и саморазвитии. По одной карточке: суть, объяснение, пример и вопрос для разговора. A curated deck of life wisdoms.">
 <meta name="theme-color" content="#2346d8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -532,7 +532,7 @@ const UI = {
         installTitle: "Установи «Мудрости» на телефон", installText: "Одна мудрость в день прямо с главного экрана: открывается как приложение, во весь экран и без вкладок браузера.",
         installBtn: "Установить", installLater: "Не сейчас", installMenu: "Установить приложение",
         installIos: "В Safari нажми <b>Поделиться</b> <span class=\"ios-share\" aria-hidden=\"true\"></span>, затем <b>«На экран „Домой“»</b>.",
-        stats: (w, s, f) => `В коллекции ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
+        stats: (w, s, f) => `Курируемая колода: ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
   en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From", refsLabel: "Draws on", refKinds: { book: "book", person: "author", idea: "idea", study: "study" },
         share: "Share", linkCopied: "Link copied",
         askBtn: "Ask someone close", askTitle: "Ask someone close", askName: "How should we sign it?", askNamePh: "For example, Dad",
@@ -561,7 +561,7 @@ const UI = {
         installTitle: "Install Wisdoms on your phone", installText: "One wisdom a day right from your home screen: it opens like an app, full screen, with no browser tabs.",
         installBtn: "Install", installLater: "Not now", installMenu: "Install the app",
         installIos: "In Safari, tap <b>Share</b> <span class=\"ios-share\" aria-hidden=\"true\"></span>, then <b>Add to Home Screen</b>.",
-        stats: (w, s, f) => `${w} wisdom${w === 1 ? "" : "s"} from ${s} article${s === 1 ? "" : "s"} · ${f} in favorites` }
+        stats: (w, s, f) => `A curated deck: ${w} wisdom${w === 1 ? "" : "s"} from ${s} article${s === 1 ? "" : "s"} · ${f} in favorites` }
 };
 
 // ===== Логика =====

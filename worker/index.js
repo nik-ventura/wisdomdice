@@ -61,28 +61,89 @@ async function page(request, env, url) {
   const res = await env.ASSETS.fetch(new Request(url.origin + "/"));
   if (!info || !(res.headers.get("content-type") || "").includes("text/html")) return res;
 
-  const brand = lang === "en" ? "Wisdom of the day" : "Мудрости дня";
-  const title = askLine ? `${askLine.title} · ${brand}` : id === "default" ? brand : `${info.title} · ${brand}`;
-  const pageUrl = askLine ? url.origin + url.pathname : id === "default" ? `${url.origin}/` : `${url.origin}/w/${id}${lang === "en" ? "?lang=en" : ""}`;
+  const en = lang === "en", brand = en ? "Wisdom of the day" : "Мудрости дня";
+  const site = m._site || { count: 0, articles: 0, order: [] };
+  const deck = en ? `a curated deck of ${site.count} life wisdoms from ${site.articles} articles`
+                  : `курируемая колода из ${site.count} мудростей из ${site.articles} статей`;
+  const home = id === "default" && !askLine;
+  const title = askLine ? `${askLine.title} · ${brand}` : home ? `${brand} — ${en ? "a curated deck of life wisdoms" : "курируемая колода мудростей"}` : `${info.title} · ${brand}`;
+  const description = askLine ? askLine.text : home
+    ? (en ? `Wisdom of the day is ${deck} on psychology, philosophy and personal growth. One card at a time: the essence, why it works, an example and a question to discuss.`
+          : `Мудрости дня — ${deck} о психологии, философии и саморазвитии. По одной карточке: суть, объяснение, пример и вопрос для разговора.`)
+    : `${info.essence} ${info.why || ""}`.trim().slice(0, 300);
+  const path = home ? "/" : `/w/${id}`;
+  const pageUrl = askLine ? url.origin + url.pathname : `${url.origin}${path}${en ? "?lang=en" : ""}`;
   const image = `${url.origin}/og/${id}-${lang}.jpg?v=${info.h}`;
   const tags = [
-    ["og:type", "website"], ["og:site_name", brand], ["og:title", askLine ? askLine.title : info.title], ["og:description", askLine ? askLine.text : info.essence],
+    ["og:type", home ? "website" : "article"], ["og:site_name", brand], ["og:title", askLine ? askLine.title : info.title], ["og:description", askLine ? askLine.text : info.essence],
     ["og:url", pageUrl], ["og:image", image], ["og:image:width", "1200"], ["og:image:height", "630"],
-    ["og:locale", lang === "en" ? "en_US" : "ru_RU"],
+    ["og:locale", en ? "en_US" : "ru_RU"],
   ].map(([p, c]) => `<meta property="${p}" content="${attr(c)}">`).join("") +
-    `<meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${attr(pageUrl)}">`;
+    `<meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${attr(pageUrl)}">` +
+    (askLine ? '<meta name="robots" content="noindex">' :
+      `<link rel="alternate" hreflang="ru" href="${url.origin}${path}"><link rel="alternate" hreflang="en" href="${url.origin}${path}?lang=en">` +
+      `<link rel="alternate" hreflang="x-default" href="${url.origin}${path}">`) +
+    `<link rel="sitemap" type="application/xml" href="/sitemap.xml">` +
+    `<script type="application/ld+json">${jsonLd(m, id, lang, home, pageUrl, image, deck, url.origin).replace(/</g, "\\u003c")}</script>`;
 
   const out = new HTMLRewriter()
+    .on("html", { element(el) { el.setAttribute("lang", lang); } })
     .on("head", { element(el) {
       if (url.pathname !== "/") el.prepend('<base href="/">', { html: true }); // relative paths keep working under /w/ and /a/
       el.append(tags, { html: true });
     } })
     .on("title", { element(el) { el.setInnerContent(title); } })
-    .on('meta[name="description"]', { element(el) { el.setAttribute("content", askLine ? askLine.text : info.essence); } })
+    .on('meta[name="description"]', { element(el) { el.setAttribute("content", description); } })
+    // the same text the app shows, already in the HTML: search engines and AI crawlers that don't run JavaScript can read it
+    // (the app replaces it with the interactive card as soon as its script runs)
+    .on("#list", { element(el) { if (!askLine) el.setInnerContent(home ? homeHTML(m, lang, deck) : wisdomHTML(m, id, lang), { html: true }); } })
     .transform(res);
   const headers = new Headers(out.headers);
   headers.set("cache-control", "no-cache");
   return new Response(out.body, { status: 200, headers });
+}
+
+const text = s => attr(s).replace(/>/g, "&gt;");
+
+function wisdomHTML(m, id, lang) {
+  const w = m[id][lang], src = m[id].src || {}, en = lang === "en", q = (m[id].q || {})[lang] || [];
+  return `<article class="seo"><p>${en ? "Wisdom of the day · a curated deck" : "Мудрости дня · курируемая колода"}</p>
+<h1>${text(w.title)}</h1><p><strong>${text(w.essence)}</strong></p><p>${text(w.why || "")}</p>
+${w.example ? `<p>${en ? "Example" : "Пример"}: ${text(w.example)}</p>` : ""}
+${q.length ? `<h2>${en ? "Questions to think about" : "Вопросы, чтобы подумать"}</h2><ul>${q.map(x => `<li>${text(x)}</li>`).join("")}</ul>` : ""}
+${w.tags ? `<p>${en ? "Topics" : "Темы"}: ${text(w.tags.join(", "))}</p>` : ""}
+<p>${en ? "From the article" : "Из статьи"} <a href="${attr(src.url || "")}">${text(src.title || "")}</a>, ${text(src.author || "")}.</p>
+<p><a href="/${en ? "?lang=en" : ""}">${en ? "All wisdoms in the deck" : "Все мудрости колоды"}</a></p></article>`;
+}
+
+function homeHTML(m, lang, deck) {
+  const en = lang === "en", order = (m._site && m._site.order) || [];
+  const items = order.filter(id => m[id]).map(id =>
+    `<li><a href="/w/${id}${en ? "?lang=en" : ""}">${text(m[id][lang].title)}</a> — ${text(m[id][lang].essence)}</li>`).join("");
+  return `<article class="seo"><h1>${en ? "Wisdom of the day" : "Мудрости дня"}</h1>
+<p>${en ? `Wisdom of the day is ${deck}, chosen and rewritten by hand: one card at a time, with the essence, why it works, an example for adults and for teens, and questions to discuss with someone close.`
+         : `Мудрости дня — ${deck}, отобранных и пересказанных вручную: по одной карточке, с сутью, объяснением, примером для взрослых и подростков и вопросами для разговора с близкими.`}</p>
+<ul>${items}</ul></article>`;
+}
+
+function jsonLd(m, id, lang, home, pageUrl, image, deck, origin) {
+  const en = lang === "en";
+  const site = { "@type": "WebSite", "@id": `${origin}/#site`, name: en ? "Wisdom of the day" : "Мудрости дня", alternateName: "Wisdom Dice",
+    url: `${origin}/`, inLanguage: ["ru", "en"], description: en ? `${deck[0].toUpperCase()}${deck.slice(1)}.` : `${deck[0].toUpperCase()}${deck.slice(1)}.` };
+  if (home) {
+    const order = (m._site && m._site.order) || [];
+    return JSON.stringify({ "@context": "https://schema.org", "@graph": [site, {
+      "@type": "CollectionPage", url: pageUrl, name: site.name, description: site.description, inLanguage: lang, isPartOf: { "@id": site["@id"] },
+      mainEntity: { "@type": "ItemList", numberOfItems: order.length, itemListElement: order.map((wid, i) => ({
+        "@type": "ListItem", position: i + 1, url: `${origin}/w/${wid}${en ? "?lang=en" : ""}`, name: (m[wid] && m[wid][lang].title) || wid })) },
+    }] });
+  }
+  const w = m[id][lang], src = m[id].src || {};
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": [site, {
+    "@type": "CreativeWork", url: pageUrl, name: w.title, headline: w.title, description: w.essence, text: `${w.essence} ${w.why || ""}`.trim(),
+    image, inLanguage: lang, keywords: (w.tags || []).join(", "), isPartOf: { "@id": site["@id"] },
+    isBasedOn: { "@type": "Article", name: src.title, url: src.url, author: { "@type": "Person", name: src.author } },
+  }] });
 }
 
 // ── Ask someone ───────────────────────────────────────────────────────────────

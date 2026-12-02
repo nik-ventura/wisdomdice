@@ -32,7 +32,7 @@ BRAND = {"ru": "Мудрости дня", "en": "Wisdom of the day"}
 def load():
     js = ("const fs=require('fs');const src=fs.readFileSync(process.argv[1],'utf8');"
           "const qs=fs.readFileSync(process.argv[2],'utf8');"
-          "const m=new Function(src+qs+';return {WISDOMS,TAGS,QUESTIONS}')();process.stdout.write(JSON.stringify(m));")
+          "const m=new Function(src+qs+';return {WISDOMS,TAGS,QUESTIONS,SOURCES}')();process.stdout.write(JSON.stringify(m));")
     return json.loads(subprocess.check_output(["node", "-e", js, str(ROOT / "public" / "wisdoms.js"), str(ROOT / "public" / "questions.js")]))
 
 
@@ -82,8 +82,8 @@ def main():
     meta_path = OUT / "meta.json"
     old = json.loads(meta_path.read_text()) if meta_path.exists() else {}
     meta, jobs = {}, []
-    home = {"ru": ("Мудрости дня", "Мудрости из прочитанных статей — по одной, со смыслом, примером и вопросом."),
-            "en": ("Wisdom of the day", "Wisdoms from great articles — one at a time, with meaning, an example and a question.")}
+    home = {"ru": ("Мудрости дня", "Курируемая колода мудростей из лучших статей — по одной, со смыслом, примером и вопросом."),
+            "en": ("Wisdom of the day", "A curated deck of wisdoms from great articles — one at a time, with meaning, an example and a question.")}
     items = [("default", None, home)] + [(w["id"], w, {l: (w[l]["title"], w[l]["essence"]) for l in ("ru", "en")}) for w in data["WISDOMS"]]
     for i, (wid, w, texts) in enumerate(items):
         meta[wid] = {}
@@ -106,14 +106,70 @@ def main():
                 pg.screenshot(path=str(img), type="jpeg", quality=86)
             b.close()
     # the questions (adult wording) too: the Worker puts them into the preview of a sent question (/a/<id>)
+    # and the text of each wisdom + its source: the Worker pre-renders it into the page for search engines and AI crawlers
     for w in data["WISDOMS"]:
         qs = data["QUESTIONS"].get(w["id"], [])
         meta[w["id"]]["q"] = {l: [q[l] for q in qs] for l in ("ru", "en")}
+        for l in ("ru", "en"):
+            meta[w["id"]][l].update(why=w[l]["why"], example=w[l]["example"], tags=[data["TAGS"][t][l] for t in w["tags"]])
+        src = data["SOURCES"][w["source"]]
+        meta[w["id"]]["src"] = {"title": src["title"], "author": src["author"], "url": src["url"], "added": src.get("added", "")}
+    meta["_site"] = {"count": len(data["WISDOMS"]), "articles": len(data["SOURCES"]),
+                     "order": [w["id"] for w in data["WISDOMS"]]}
+    write_seo(data)
     known = {f"{wid}-{l}.jpg" for wid in meta for l in ("ru", "en")}
     for f in OUT.glob("*.jpg"):
         if f.name not in known: f.unlink()
     meta_path.write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")))
     print(f"og: {len(jobs)} redrawn, {len(meta)} entries")
+
+
+SITE = "https://wisdomdice.com"
+
+
+def write_seo(data):
+    """sitemap.xml (every wisdom in Russian and English), llms.txt (a plain map of the deck for AI tools) and robots.txt."""
+    from xml.sax.saxutils import escape
+    pub = ROOT / "public"
+    urls = [("/", max((s.get("added", "") for s in data["SOURCES"].values()), default=""))]
+    urls += [(f"/w/{w['id']}", data["SOURCES"][w["source"]].get("added", "")) for w in data["WISDOMS"]]
+    rows = []
+    for path, added in urls:
+        ru, en = SITE + path, SITE + path + ("?lang=en" if path != "/" else "?lang=en")
+        alt = (f'<xhtml:link rel="alternate" hreflang="ru" href="{escape(ru)}"/>'
+               f'<xhtml:link rel="alternate" hreflang="en" href="{escape(en)}"/>'
+               f'<xhtml:link rel="alternate" hreflang="x-default" href="{escape(ru)}"/>')
+        for loc in (ru, en):
+            rows.append(f"<url><loc>{escape(loc)}</loc>{f'<lastmod>{added}</lastmod>' if added else ''}{alt}</url>")
+    (pub / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + "\n".join(rows) + "\n</urlset>\n")
+
+    n, a = len(data["WISDOMS"]), len(data["SOURCES"])
+    lines = [
+        "# Мудрости дня — Wisdom Dice",
+        "",
+        f"> A curated deck of {n} life wisdoms, distilled by hand from {a} articles on psychology, philosophy and personal growth.",
+        "> One card at a time: the essence, why it works, a real-life example (for adults and for teens) and questions to discuss.",
+        "> Russian by default, English at ?lang=en. Free, no account. Each wisdom credits and links its source article.",
+        "",
+        "Курируемая колода мудростей из лучших статей о психологии, философии и саморазвитии: суть, объяснение, пример и вопрос для разговора.",
+        "",
+        "## Wisdoms",
+        "",
+    ]
+    for w in data["WISDOMS"]:
+        lines.append(f"- [{w['en']['title']}]({SITE}/w/{w['id']}?lang=en): {w['en']['essence']} "
+                     f"(RU: [{w['ru']['title']}]({SITE}/w/{w['id']}))")
+    lines += ["", "## Sources", ""]
+    for s in data["SOURCES"].values():
+        lines.append(f"- [{s['title']}]({s['url']}) by {s['author']}")
+    (pub / "llms.txt").write_text("\n".join(lines) + "\n")
+
+    (pub / "robots.txt").write_text(
+        "# Мудрости дня — a curated deck of life wisdoms. Search engines and AI search assistants are welcome.\n"
+        "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /a/\n\n"
+        f"Sitemap: {SITE}/sitemap.xml\n")
 
 
 if __name__ == "__main__":

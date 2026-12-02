@@ -37,12 +37,15 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
 - Give the article's `SOURCES` entry `added: "YYYY-MM-DD"` (today). Its wisdoms show as «Новое» for `NEW_DAYS` (7) days, get the ✦ Новое filter chip, and come first in each new dice round.
 - Tags from `TAGS` in `public/wisdoms.js`; add a new tag only if no existing one fits.
 - Link each new wisdom to 1–3 similar ones in `RELATED_PAIRS`, preferably from other articles.
-- Run `python3 tools/make_og.py` (link-preview pictures + `public/og/meta.json` for `/w/<id>`; only changed ones are redrawn),
+- Run `python3 tools/make_og.py` (link-preview pictures + `public/og/meta.json` for `/w/<id>`, plus `sitemap.xml`, `llms.txt`, `robots.txt`; only changed pictures are redrawn),
   then `node tests/check.mjs`, then follow the Loop above. Tell Nik how many wisdoms were added and the new total.
 
 ## Notes
 - Every wisdom has its own address `wisdomdice.com/w/<id>` (`?lang=en` for English). The Worker fills in title and Open Graph tags
   from `public/og/meta.json`, so shared links show a preview picture. The address bar follows the open card; the ⤴ button on the card shares it.
+- Search and AI discovery: the site is described everywhere as a curated deck («курируемая колода»). The Worker pre-renders each
+  wisdom's text (and on `/` the list of all wisdoms) into `#list`, adds hreflang ru/en, canonical and schema.org JSON-LD
+  (CreativeWork with `isBasedOn` the source article; CollectionPage + ItemList on `/`). `/a/` pages are `noindex`.
 - «Спросить близкого»: the button under a question sends it to one person as `wisdomdice.com/a/<id>` (Worker `/api/ask`, one `Thread`
   Durable Object per question). The asker may answer first; the first person to answer becomes the replier; both answers show only to
   those two, once both answered. Devices keep their own threads (`wisdom-asks`, `wisdom-replies`, `wisdom-name`); the menu row «Ответы»
