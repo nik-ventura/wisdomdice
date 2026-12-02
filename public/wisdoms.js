@@ -101,6 +101,20 @@ const SOURCES = {
       { kind: "person", ru: "Сёрен Кьеркегор", en: "Søren Kierkegaard" }
     ],
     added: "2026-12-01"
+  },
+  laotzu: {
+    title: "Lao Tzu’s Forgotten Secrets For Life That 99% of People Never Discover",
+    author: "Thomas Oppong",
+    url: "https://thomas-oppong.medium.com/lao-tzus-forgotten-secrets-for-life-that-99-of-people-never-discover-fb41253de568",
+    refs: [
+      { kind: "person", ru: "Лао-цзы", en: "Laozi" },
+      { kind: "book", ru: "«Дао дэ цзин»", en: "Tao Te Ching" },
+      { kind: "idea", ru: "У-вэй", en: "Wu wei" },
+      { kind: "person", ru: "Рабиндранат Тагор", en: "Rabindranath Tagore" },
+      { kind: "person", ru: "Генри Дэвид Торо", en: "Henry David Thoreau" },
+      { kind: "person", ru: "Марк Аврелий", en: "Marcus Aurelius" }
+    ],
+    added: "2026-12-02"
   }
 };
 
@@ -2076,6 +2090,74 @@ const WISDOMS = [
       example: "Telling yourself 'I'd exercise but I have no time' while scrolling for an hour each evening? Admit honestly that it isn't about time — and start there.",
       exampleTeen: "'The teacher picks on me' — but did you actually prepare? The honest answer stings, but it gives you something you can change."
     }
+  },
+  {
+    id: "laotzu-1", source: "laotzu", tags: ["emotions", "mindset", "focus"],
+    ru: {
+      title: "Дай мути осесть",
+      essence: "Чем сильнее пытаешься прояснить взбаламученную воду, тем мутнее она становится.",
+      why: "В тревоге, злости или растерянности мысли как поднятый со дна ил: чем больше мешаешь, тем меньше видно. Лао-цзы спрашивал: хватит ли у тебя терпения подождать, пока муть осядет и вода станет прозрачной? В бурлящей воде отражение рвётся, а неподвижная — как зеркало. Беспокойный ум видит угрозы, которых нет, спокойный — то, что есть. Это не лень, а умение дать всему улечься, прежде чем действовать.",
+      example: "Получил резкое письмо и уже набираешь ответ? Закрой его до утра. Завтра увидишь, что там на самом деле написано.",
+      exampleTeen: "Поссорился с другом и хочется сразу написать ему всё, что думаешь? Подожди хотя бы час. Когда остынешь, слова найдутся другие."
+    },
+    en: {
+      title: "Let the mud settle",
+      essence: "The harder you try to clear stirred-up water, the muddier it gets.",
+      why: "When you're anxious, angry or confused, your thoughts are like silt kicked up from the bottom: the more you stir, the less you see. Lao Tzu asked whether you have the patience to wait until the mud settles and the water is clear. Moving water breaks a reflection; still water is a mirror. A restless mind sees threats that aren't there, a still one sees what is. That's not laziness but the discipline of letting things settle before you act.",
+      example: "Got a sharp email and you're already typing a reply? Close it until morning. Tomorrow you'll see what it actually says.",
+      exampleTeen: "Fell out with a friend and want to text them everything right now? Wait at least an hour. Once you cool down, you'll find different words."
+    }
+  },
+  {
+    id: "laotzu-2", source: "laotzu", tags: ["work", "mindset", "energy"],
+    ru: {
+      title: "Трудиться, а не воевать с реальностью",
+      essence: "Упорная работа бывает нужна. Борьба с тем, как всё устроено, почти всегда пустая трата сил.",
+      why: "Лао-цзы называл это у-вэй — действие без борьбы. Делай то, что нужно, но в согласии с тем, как устроены вещи, и сил уйдёт меньше. Нельзя заставить человека понять или согласиться — можно только дать ему повод подумать. Нельзя подогнать жизнь под своё расписание. Иногда умный ход — не давить сильнее, а найти направление, где меньше сопротивления.",
+      example: "Третий раз пытаешься переубедить партнёра тем же аргументом? Перестань давить: задай вопрос, который поможет ему подумать самому.",
+      exampleTeen: "Пытаешься уговорить родителей продлить время с телефоном, и только ссоритесь? Спроси, чего они боятся, и предложи вариант, который это учтёт."
+    },
+    en: {
+      title: "Work hard, but don't fight reality",
+      essence: "Hard work is sometimes necessary. Fighting the way things are is almost always wasted effort.",
+      why: "Lao Tzu called it wu wei — action without struggle. Do what you must, but in step with how things work, and it costs less energy. You can't force someone to understand or agree; you can only give them a reason to think. You can't make life follow your timetable. Sometimes the smart move isn't to push harder but to find the direction with less resistance.",
+      example: "Trying for the third time to win your partner over with the same argument? Stop pushing: ask a question that helps them think it through themselves.",
+      exampleTeen: "Trying to talk your parents into more phone time and just ending up arguing? Ask what they're worried about and offer a plan that takes it into account."
+    }
+  },
+  {
+    id: "laotzu-3", source: "laotzu", tags: ["mindset", "self-worth", "spirit"],
+    ru: {
+      title: "Каждое лишнее желание — крючок",
+      essence: "Хоти меньше — и станешь удивительно свободным.",
+      why: "Желания сами себя подпитывают: получил одно — цель тут же сдвигается дальше. Хотеть успеха, отношений и удовольствий нормально, плохо, когда погоня за ними становится образом жизни. Не нужно, чтобы тебя одобряли все, и не нужно, чтобы жизнь выглядела впечатляюще со стороны. Каждое ненужное «хочу» — ещё один крючок, за который тебя дёргают. Сними крючки.",
+      example: "Хочешь машину подороже, чтобы «соответствовать»? Спроси себя, чья это цель — твоя или того, как ты хочешь выглядеть.",
+      exampleTeen: "Хочется кроссовки, как у всех, хотя твои ещё отличные? Подожди месяц и посмотри, останется ли желание — или это был просто крючок."
+    },
+    en: {
+      title: "Every needless want is a hook",
+      essence: "Want less, and you become surprisingly free.",
+      why: "Desire feeds itself: get one thing and the goal moves further. Wanting success, relationships and pleasure is fine — the trouble starts when chasing them becomes your whole way of life. You don't need everyone's approval, and your life doesn't need to look impressive from the outside. Every unnecessary 'I want' is another hook that tugs you around. Take the hooks out.",
+      example: "Want a pricier car to 'keep up'? Ask whose goal it is — yours, or the image you want to project.",
+      exampleTeen: "Want the sneakers everyone has, though yours are still great? Wait a month and see if the want lasts — or if it was just a hook."
+    }
+  },
+  {
+    id: "laotzu-4", source: "laotzu", tags: ["focus", "energy", "habits"],
+    ru: {
+      title: "Не заполняй каждую паузу",
+      essence: "Уму нужна тишина, чтобы прояснеть. Убери лишнее, чтобы осталось место главному.",
+      why: "Музыка на прогулке, подкаст на тренировке, уведомления весь день, экран перед сном, новости до завтрака — неудивительно, что трудно думать ясно. Больше саморазвития не всегда значит больше развития: можно прочитать сотни книг и не понять, как жить. «Упрощай, упрощай», — писал Торо. Спокойствие не нужно добывать — достаточно убрать то, что ему мешает.",
+      example: "Слушаешь подкаст даже по дороге в магазин за хлебом? Хотя бы одну прогулку в день проведи без наушников и заметь, какие мысли придут.",
+      exampleTeen: "Включаешь видео, как только становится скучно? Попробуй десять минут просто поскучать — часто именно так приходят лучшие идеи."
+    },
+    en: {
+      title: "Don't fill every pause",
+      essence: "The mind needs quiet to clear. Subtract the extra so there's room for what matters.",
+      why: "Music on walks, podcasts during workouts, notifications all day, screens before bed, news before breakfast — no wonder it's hard to think clearly. More self-help doesn't always mean more growth: you can read hundreds of books and still not know how to live. 'Simplify, simplify,' Thoreau wrote. You don't need to chase calm — just remove what blocks it.",
+      example: "Listening to a podcast even on the way to buy bread? Take at least one walk a day without earbuds and notice what thoughts show up.",
+      exampleTeen: "Put on a video the second you're bored? Try ten minutes of just being bored — that's often when the best ideas arrive."
+    }
   }
 ];
 
@@ -2146,7 +2228,11 @@ const RELATED_PAIRS = [
   ["dostoevsky-2", "cheatcodes-11"], ["dostoevsky-2", "surrender-1"], ["dostoevsky-2", "nietzsche-3"],
   ["dostoevsky-3", "surrender-3"], ["dostoevsky-3", "cheatcodes-9"], ["dostoevsky-3", "buddha-4"],
   ["dostoevsky-4", "nietzsche-1"], ["dostoevsky-4", "gita-3"], ["dostoevsky-4", "cheatcodes-6"],
-  ["dostoevsky-5", "unfair-1"], ["dostoevsky-5", "psy-4"], ["dostoevsky-5", "buddha-3"]
+  ["dostoevsky-5", "unfair-1"], ["dostoevsky-5", "psy-4"], ["dostoevsky-5", "buddha-3"],
+  ["laotzu-1", "hill-8"], ["laotzu-1", "gita-2"], ["laotzu-1", "buddha-1"],
+  ["laotzu-2", "placethem-4"], ["laotzu-2", "gita-1"], ["laotzu-2", "surrender-7"],
+  ["laotzu-3", "buddha-3"], ["laotzu-3", "rules20-18"], ["laotzu-3", "surrender-2"],
+  ["laotzu-4", "cheatcodes-6"], ["laotzu-4", "rules20-1"], ["laotzu-4", "buddha-2"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });

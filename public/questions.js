@@ -505,5 +505,25 @@ const QUESTIONS = {
     {"t": "check", "ru": "Какое удобное оправдание ты повторяешь себе чаще всего?", "en": "Which comfortable excuse do you tell yourself most often?"},
     {"t": "recall", "ru": "Вспомни, когда честность с собой оказалась неприятной, но полезной.", "en": "Remember when being honest with yourself stung but helped."},
     {"t": "argue", "ru": "Бывает ли маленькая ложь себе полезной — например, чтобы не сдаться?", "en": "Can a small lie to yourself ever help — say, to keep from giving up?"}
+  ],
+  "laotzu-1": [
+    {"t": "recall", "ru": "Вспомни решение, принятое на эмоциях. Как бы ты решил его на следующий день?", "en": "Remember a decision made in the heat of the moment. How would you have decided the next day?"},
+    {"t": "check", "ru": "Какую проблему ты сейчас «мешаешь палкой», вместо того чтобы дать ей осесть?", "en": "Which problem are you stirring right now instead of letting it settle?"},
+    {"t": "argue", "ru": "Когда ждать нельзя и надо действовать сразу, даже в смятении?", "en": "When can't you wait, and have to act right away, even when stirred up?"}
+  ],
+  "laotzu-2": [
+    {"t": "check", "ru": "С чем ты сейчас воюешь, хотя это не изменить?", "en": "What are you fighting right now that can't be changed?"},
+    {"t": "recall", "ru": "Когда отказ давить сработал лучше, чем напор?", "en": "When did easing off work better than pushing hard?"},
+    {"t": "argue", "ru": "Как отличить «не воевать с реальностью» от простого «сдаться»?", "en": "How do you tell 'not fighting reality' from simply giving up?"}
+  ],
+  "laotzu-3": [
+    {"t": "check", "ru": "Какое твоё желание на самом деле про то, как ты выглядишь в глазах других?", "en": "Which of your wants is really about how you look to others?"},
+    {"t": "recall", "ru": "Вспомни вещь, которую очень хотел. Как долго она радовала?", "en": "Remember something you wanted badly. How long did it keep you happy?"},
+    {"t": "together", "ru": "Назовите по одному «крючку», без которого вам обоим было бы легче.", "en": "Each name one 'hook' you'd both be lighter without."}
+  ],
+  "laotzu-4": [
+    {"t": "check", "ru": "Когда сегодня ты был наедине со своими мыслями без экрана и наушников?", "en": "When today were you alone with your thoughts, with no screen or earbuds?"},
+    {"t": "recall", "ru": "Какая хорошая мысль пришла к тебе в тишине или от скуки?", "en": "Which good idea came to you in silence or out of boredom?"},
+    {"t": "together", "ru": "Попробуйте прогулку вдвоём без телефонов. О чём вы заговорили?", "en": "Try a walk together without phones. What did you end up talking about?"}
   ]
 };
