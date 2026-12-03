@@ -318,6 +318,7 @@ body.focus .example { font-size: 15.5px; line-height: 1.55; padding: 14px 16px; 
 .q-text { margin: 0; font-family: var(--display); font-size: 17px; line-height: 1.4; font-weight: 500; }
 @media (prefers-reduced-motion: no-preference) { .q-text.swap { animation: q-swap .25s ease-out; } @keyframes q-swap { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } } }
 .size-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; border-top: 1px solid var(--line); }
+.size-row[hidden] { display: none; }
 .size-row .topics-label { padding-top: 4px; }
 .list { zoom: var(--text-scale, 1); }
 .topics { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; border-top: 1px solid var(--line); }
@@ -424,6 +425,13 @@ body.focus .new-badge { display: none; }
         <button class="lang-btn aud-btn" data-aud="teen" id="aud-teen">Подростки</button>
       </div>
     </div>
+    <div class="size-row" id="nf-row">
+      <span class="topics-label" id="nf-label">Кубик</span>
+      <div class="lang" role="group" id="nf-group">
+        <button class="lang-btn nf-btn" data-nf="1" id="nf-on">Сначала новое</button>
+        <button class="lang-btn nf-btn" data-nf="0" id="nf-off">Вся колода</button>
+      </div>
+    </div>
     <div class="topics">
       <div class="topics-label" id="topics-label">Темы</div>
       <div class="chips" id="filter-chips"></div>
@@ -518,7 +526,7 @@ const UI = {
         thAskBack: "Задать вопрос в ответ", thOpen: "Открыть «Мудрости дня»", thResend: "Отправить ещё раз", thGone: "Этот вопрос не найден.",
         answers: "Ответы", answersTitle: "Твои вопросы", ansWaiting: "Ждём ответа", ansNew: "Новый ответ", ansDone: n => `Ответ: ${n || "собеседник"}`, ansYouAnswered: n => `Вопрос от: ${n || "друга"}`, question: "Вопрос", qMore: "Другой вопрос", qTypes: { recall: "Вспомни", check: "Проверь себя", argue: "Поспорь", together: "Вдвоём" },
         favOn: "Убрать из избранного", favOff: "В избранное", emptyFavs: "Пока пусто. Нажми ★ на карточке, чтобы сохранить мудрость сюда.", empty: "Коллекция пуста.",
-        title: "Мудрости дня", locale: "ru-RU", aiLabel: "Обсудить с ИИ", aiApply: "Применить", aiDeep: "Копнуть глубже", audLabel: "Примеры", audAdult: "Взрослые", audTeen: "Подростки", newTag: "Новое", newBadge: "Новое", added: "добавлено", ofTotal: "всего",
+        title: "Мудрости дня", locale: "ru-RU", aiLabel: "Обсудить с ИИ", aiApply: "Применить", aiDeep: "Копнуть глубже", audLabel: "Примеры", audAdult: "Взрослые", audTeen: "Подростки", nfLabel: "Кубик", nfOn: "Сначала новое", nfOff: "Вся колода", newTag: "Новое", newBadge: "Новое", added: "добавлено", ofTotal: "всего",
         adChip: "Реклама", adWord: "реклама", adSlot: "Здесь будет рекламное объявление", adDemo: "Демо: настоящей рекламы пока нет",
         adRemove: "Убрать рекламу навсегда — $3", adRemoveShort: "Убрать за $3", adSkip: "Нажми на карточку, чтобы продолжить",
         coTitle: "Мудрости без рекламы", coPoints: ["Больше никакой рекламы между карточками", "Один платёж, без подписки", "Поддерживает проект и новые статьи"],
@@ -547,7 +555,7 @@ const UI = {
         thAskBack: "Ask a question back", thOpen: "Open Wisdom of the day", thResend: "Send again", thGone: "This question wasn't found.",
         answers: "Answers", answersTitle: "Your questions", ansWaiting: "Waiting for an answer", ansNew: "New answer", ansDone: n => `Answer from ${n || "them"}`, ansYouAnswered: n => `Question from ${n || "a friend"}`, question: "Question", qMore: "Another question", qTypes: { recall: "Remember", check: "Check yourself", argue: "Push back", together: "Together" },
         favOn: "Remove from favorites", favOff: "Add to favorites", emptyFavs: "Nothing here yet. Tap ★ on a card to save it here.", empty: "The collection is empty.",
-        title: "Daily wisdoms", locale: "en-GB", aiLabel: "Explore with AI", aiApply: "Apply it", aiDeep: "Go deeper", audLabel: "Examples", audAdult: "Adults", audTeen: "Teens", newTag: "New", newBadge: "New", added: "added", ofTotal: "of",
+        title: "Daily wisdoms", locale: "en-GB", aiLabel: "Explore with AI", aiApply: "Apply it", aiDeep: "Go deeper", audLabel: "Examples", audAdult: "Adults", audTeen: "Teens", nfLabel: "Dice", nfOn: "New first", nfOff: "Whole deck", newTag: "New", newBadge: "New", added: "added", ofTotal: "of",
         adChip: "Ad", adWord: "ad", adSlot: "An ad will appear here", adDemo: "Demo: no real ads yet",
         adRemove: "Remove ads forever — $3", adRemoveShort: "Remove for $3", adSkip: "Tap the card to continue",
         coTitle: "Wisdoms without ads", coPoints: ["No more ads between cards", "One payment, no subscription", "Supports the project and new articles"],
@@ -586,7 +594,20 @@ function applyAudience() {
   document.getElementById("aud-adult").textContent = t.audAdult;
   document.getElementById("aud-teen").textContent = t.audTeen;
   document.querySelectorAll(".aud-btn").forEach(b => b.setAttribute("aria-pressed", b.dataset.aud === audience));
+  // «Кубик»: новые мудрости первыми в каждом круге или вся колода вперемешку (строка видна, только пока есть новые)
+  document.getElementById("nf-label").textContent = t.nfLabel;
+  document.getElementById("nf-on").textContent = t.nfOn;
+  document.getElementById("nf-off").textContent = t.nfOff;
+  document.querySelectorAll(".nf-btn").forEach(b => b.setAttribute("aria-pressed", (b.dataset.nf === "1") === newFirst));
+  document.getElementById("nf-row").hidden = !WISDOMS.some(isNew);
 }
+let newFirst = store.get("wisdom-new-first", true) !== false;
+document.getElementById("nf-group").addEventListener("click", e => {
+  const b = e.target.closest(".nf-btn"); if (!b) return;
+  newFirst = b.dataset.nf === "1"; store.set("wisdom-new-first", newFirst);
+  store.set("wisdom-bag", []);   // новый круг сразу по новому правилу
+  applyAudience();
+});
 document.getElementById("aud-group").addEventListener("click", e => {
   const b = e.target.closest(".aud-btn"); if (!b) return;
   audience = b.dataset.aud; store.set("wisdom-audience", audience); render();
@@ -612,7 +633,7 @@ function nextId(exclude) {
     bag = ids.slice();
     for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
     // новые мудрости — в начало каждого нового круга, чтобы их было легко встретить
-    const fresh = bag.filter(id => isNew(WISDOMS.find(w => w.id === id)));
+    const fresh = newFirst ? bag.filter(id => isNew(WISDOMS.find(w => w.id === id))) : [];
     if (fresh.length && fresh.length < bag.length) bag = [...fresh, ...bag.filter(id => !fresh.includes(id))];
     if (bag.length > 1 && bag[0] === exclude) bag.push(bag.shift());
   }
