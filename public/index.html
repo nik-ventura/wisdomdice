@@ -231,6 +231,18 @@ body.has-dice::after { content: ""; position: fixed; left: 0; right: 0; bottom: 
   height: calc(140px + env(safe-area-inset-bottom));
   background: linear-gradient(to top, var(--bg) 0%, var(--bg) 38%, color-mix(in srgb, var(--bg) 75%, transparent) 62%, transparent 100%); }
 body:not(.focus) .wrap { padding-top: 60px; }
+/* Фон для широких экранов: дзен-сад из песка и камней за карточкой. На телефонах картинка не грузится вовсе.
+   В тёмной теме поверх неё тёмная вуаль, чтобы карточка оставалась главной. */
+@media (min-width: 900px) {
+  html { background: var(--bg); }
+  body { background: transparent !important; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: url("bg-zen.jpg") center / cover no-repeat; }
+  :root[data-skin="dark"] body::before, :root:not([data-skin]) body::before { box-shadow: inset 0 0 0 100vmax var(--bg-veil, transparent); }
+  :root[data-skin="dark"] { --bg-veil: rgba(12, 16, 24, .72); }
+  body.has-dice::after { background: linear-gradient(to top, color-mix(in srgb, var(--bg) 55%, transparent), transparent); height: 110px; }
+}
+@media (min-width: 900px) and (prefers-color-scheme: dark) { :root:not([data-skin]) { --bg-veil: rgba(12, 16, 24, .72); } }
 @media (prefers-reduced-motion: no-preference) {
   .dice.rolling .die { animation: roll .5s ease-out; }
   @keyframes roll { from { transform: rotate(0); } to { transform: rotate(360deg); } }
