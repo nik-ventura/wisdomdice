@@ -145,6 +145,18 @@ const SOURCES = {
       { kind: "idea", ru: "Теория привязанности", en: "Attachment theory" }
     ],
     added: "2026-12-04"
+  },
+  quiet: {
+    title: "The Quiet Life Is the Most Underrated Path to Success",
+    author: "Darius Foroux",
+    url: "https://dariusforoux.medium.com/the-quiet-life-is-the-most-underrated-path-to-success-6ca119163c6b",
+    refs: [
+      { kind: "person", ru: "Сенека", en: "Seneca the Younger" },
+      { kind: "idea", ru: "Гедонистическая адаптация", en: "Hedonic treadmill" },
+      { kind: "person", ru: "Энтони де Мелло", en: "Anthony de Mello" },
+      { kind: "person", ru: "Марк Аврелий", en: "Marcus Aurelius" }
+    ],
+    added: "2026-12-04"
   }
 };
 
@@ -2358,6 +2370,74 @@ const WISDOMS = [
       example: "Started speaking plainly and offering plans, and waiting for your partner or boss to notice? Let it go. Do the same with your neighbour and the cashier, simply because this is who you are now.",
       exampleTeen: "Got more confident to impress someone in class and keep checking their reaction? Be the same with your little brother and at practice, where nobody's impressed. That's when it becomes real."
     }
+  },
+  {
+    id: "quiet-1", source: "quiet", tags: ["mindset", "growth", "self-worth"],
+    ru: {
+      title: "Чужая мечта в твоей голове",
+      essence: "Многое из того, чего ты «должен» хотеть, ты впитал раньше, чем смог выбрать.",
+      why: "Фильмы, сериалы, друзья, лента — к двадцати годам у нас готова картинка успеха: офис с видом на город, ужины до полуночи, громкая жизнь. Почти ничего в ней не выбрано нами. Можно годами терпеть настоящее ради этой картинки и вдруг понять: «Я не хотел этой жизни — я думал, что должен её хотеть». Ловушка не в желаниях, а в желании того, что тебе даже не нравится, просто потому что мир сказал, что так правильно. Сенека: беден не тот, у кого мало, а тот, кто всё время хочет больше.",
+      example: "Мечтаешь о должности руководителя, потому что «так растут»? Представь обычный вторник на этой должности — совещания, отчёты, конфликты. Хочешь именно этот вторник или только звание?",
+      exampleTeen: "Хочешь стать блогером, потому что все хотят? Спроси себя, нравится ли тебе снимать и монтировать каждый день — или нравится только картинка успешной жизни из роликов."
+    },
+    en: {
+      title: "Someone else's dream in your head",
+      essence: "Much of what you think you 'should' want, you absorbed before you could choose.",
+      why: "Movies, shows, friends, the feed — by twenty we have a ready-made picture of success: the skyline office, dinners past midnight, a loud life. Almost none of it was chosen by us. You can spend years putting up with the present for that picture and suddenly realize: 'I didn't want that life — I thought I was supposed to want it.' The trap isn't wanting things; it's wanting things you don't even like, just because the world said they were right. As Seneca put it, poor is not the one with too little, but the one always after more.",
+      example: "Dreaming of a manager's title because 'that's how you grow'? Picture an ordinary Tuesday in that job — meetings, reports, conflicts. Do you want that Tuesday, or just the title?",
+      exampleTeen: "Want to be a content creator because everyone does? Ask whether you'd enjoy filming and editing every day — or just the picture of a successful life from the videos."
+    }
+  },
+  {
+    id: "quiet-2", source: "quiet", tags: ["growth", "mindset", "emotions"],
+    ru: {
+      title: "Попробуй то, о чём мечтаешь",
+      essence: "Непроверенное желание не умирает: оно годами шепчет, что ты что-то упускаешь.",
+      why: "Не нужно сразу отказываться от громкой жизни ради тихой — наоборот: если что-то тянет, попробуй по-настоящему. Пожить в большом городе, попутешествовать с рюкзаком, поработать в стартапе. Иногда окажется, что это твоё. А иногда — как у автора, пожившего в Лондоне, — что картинка была красивее реальности. Такая проба бесценна: потом желание можно сверять не с экраном, а с собственным опытом, и тяга «а вдруг там лучше» теряет власть.",
+      example: "Годами мечтаешь о жизни в большом городе? Сними там жильё на месяц и поработай удалённо. Через месяц ты будешь знать, а не гадать.",
+      exampleTeen: "Кажется, что в другой секции или кружке было бы намного интереснее? Попроси сходить на пробное занятие. Либо найдёшь своё, либо перестанешь об этом думать."
+    },
+    en: {
+      title: "Taste what you dream of",
+      essence: "An untested desire never dies: for years it whispers that you're missing out.",
+      why: "You don't have to skip the loud life and go straight to the quiet one — the opposite: if something pulls at you, really try it. Live in a big city, go backpacking, work at a startup. Sometimes you'll find it's yours. And sometimes — like the author after living in London — that the picture was prettier than the reality. That taste is priceless: afterwards you can check the craving against your own experience instead of a screen, and 'what if it's better there' loses its grip.",
+      example: "Been dreaming of big-city life for years? Rent a place there for a month and work remotely. After a month you'll know instead of guessing.",
+      exampleTeen: "Feel like another club or sport would be way more fun? Ask to go to a trial session. You'll either find your thing or stop wondering."
+    }
+  },
+  {
+    id: "quiet-3", source: "quiet", tags: ["mindset", "energy", "spirit"],
+    ru: {
+      title: "Жизнь, от которой не нужен отпуск",
+      essence: "Правильная жизнь — та, от собственной недели которой не хочется сбежать.",
+      why: "Проверка простая: ты всё время ждёшь выходных и считаешь дни до отпуска — или обычные часы обычной недели и есть то, чего ты хочешь? Мы гонимся за громкой версией жизни по двум причинам. Первая — гедонистическая адаптация: к новой машине или должности привыкаешь за месяцы и тянешься к следующей. Вторая честнее — страх показаться невпечатляющим. Но тихо — не значит мелко, это значит без лишнего шума. Большинство людей, построивших что-то настоящее, делали это из скучной рутины: тот же стол, те же часы, тот же круг близких.",
+      example: "Каждое воскресенье вечером тебе тяжело от мысли о понедельнике? Это сигнал не к новому отпуску, а к тому, чтобы спросить, что в самой неделе стоит поменять.",
+      exampleTeen: "Весь учебный год просто «доживаешь до каникул»? Подумай, что могло бы сделать обычный будний день лучше — секция, друг, любимое дело после уроков."
+    },
+    en: {
+      title: "A life you don't need a holiday from",
+      essence: "The right life is one you don't want to escape from your own week.",
+      why: "The test is simple: are you always waiting for the weekend and counting down to the holiday — or are the ordinary hours of an ordinary week the thing you want? We chase the loud version of life for two reasons. The first is the hedonic treadmill: you get used to the new car or title within months and reach for the next one. The second is more honest — the fear of being unimpressive. But quiet doesn't mean small; it means undistracted. Most people who built something real did it from a boring routine: the same desk, the same hours, the same few close people.",
+      example: "Dread Monday every Sunday evening? That's not a signal for another holiday but a prompt to ask what in the week itself should change.",
+      exampleTeen: "Just 'surviving until the holidays' all school year? Think about what could make an ordinary weekday better — a club, a friend, something you love after class."
+    }
+  },
+  {
+    id: "quiet-4", source: "quiet", tags: ["growth", "mindset", "work"],
+    ru: {
+      title: "Довольство и амбиции — не враги",
+      essence: "Можно любить свою нынешнюю неделю и при этом строить большое десятилетие.",
+      why: "Мечта, которая была у тебя в двадцать, собрана из неполных знаний о себе, — поэтому ей положено меняться. Узнаёшь себя лучше, и мечта догоняет. Многие боятся, что если перестать быть недовольным, исчезнет и стремление расти. Но довольство не выключает амбиции: оно лишь убирает идею, что жизнь начнётся «потом», когда получишь город, должность или статус. Если жизнь снаружи не выглядит захватывающей, а изнутри ощущается хорошей, — ты на верном пути. Перестань смотреть на себя со стороны.",
+      example: "Тебе хорошо на нынешней работе, но кажется, что «довольство = застой»? Оставь себе хорошие будни и при этом поставь одну большую цель на пять лет — одно не мешает другому.",
+      exampleTeen: "Тебе нравится твоя обычная жизнь — школа, друзья, тренировки, — но кажется, что надо мечтать о чём-то грандиозном? Можно радоваться сегодняшнему и спокойно расти к большому."
+    },
+    en: {
+      title: "Contentment and ambition aren't enemies",
+      essence: "You can love your current week and still build toward a bigger decade.",
+      why: "The dream you had at twenty was built on incomplete information about yourself — so it's supposed to change. As you learn who you are, the dream catches up. Many fear that if they stop being dissatisfied, the drive to grow will disappear too. But contentment doesn't switch off ambition: it only drops the idea that life starts 'later', once you get the city, the title or the status. If your life doesn't look exciting from the outside but feels good from the inside, you're doing it right. Stop looking at yourself from the outside.",
+      example: "Happy in your current job but worried that 'content means stuck'? Keep the good weekdays and set one big five-year goal — one doesn't cancel the other.",
+      exampleTeen: "Like your ordinary life — school, friends, practice — but feel you should be dreaming of something huge? You can enjoy today and calmly grow toward something big."
+    }
   }
 ];
 
@@ -2442,7 +2522,11 @@ const RELATED_PAIRS = [
   ["lead-5", "psy-10"], ["lead-5", "placethem-5"], ["lead-5", "laotzu-1"],
   ["lead-6", "excitement-7"], ["lead-6", "surrender-6"], ["lead-6", "oneskill-1"],
   ["lead-7", "psy-18"], ["lead-7", "placethem-2"], ["lead-7", "surrender-6"],
-  ["lead-8", "gita-1"], ["lead-8", "dostoevsky-5"], ["lead-8", "oneskill-2"]
+  ["lead-8", "gita-1"], ["lead-8", "dostoevsky-5"], ["lead-8", "oneskill-2"],
+  ["quiet-1", "gita-3"], ["quiet-1", "nietzsche-1"], ["quiet-1", "laotzu-3"],
+  ["quiet-2", "excitement-1"], ["quiet-2", "nietzsche-2"], ["quiet-2", "surrender-1"],
+  ["quiet-3", "dostoevsky-1"], ["quiet-3", "happy7-4"], ["quiet-3", "happy7-6"],
+  ["quiet-4", "surrender-5"], ["quiet-4", "cheatcodes-12"], ["quiet-4", "oneskill-1"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });

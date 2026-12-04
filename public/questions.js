@@ -577,5 +577,25 @@ const QUESTIONS = {
     {"t": "check", "ru": "Что хорошее ты делаешь в основном ради чужой реакции?", "en": "What good thing do you do mainly for someone's reaction?"},
     {"t": "recall", "ru": "Вспомни поступок, который ты сделал правильно, хотя никто не видел.", "en": "Remember doing the right thing when nobody was watching."},
     {"t": "argue", "ru": "Разве плохо хотеть, чтобы твои старания заметили?", "en": "Is it wrong to want your efforts to be noticed?"}
+  ],
+  "quiet-1": [
+    {"t": "check", "ru": "Какая твоя цель на самом деле пришла из фильмов, ленты или чужих ожиданий?", "en": "Which of your goals really came from films, the feed or others' expectations?"},
+    {"t": "recall", "ru": "Вспомни, когда ты добился того, что «положено», а радости не было.", "en": "Remember getting what you were 'supposed' to want, with no joy in it."},
+    {"t": "together", "ru": "Какой «успех» вы оба впитали в детстве? Что из этого правда ваше?", "en": "What picture of 'success' did you each absorb as kids? What of it is truly yours?"}
+  ],
+  "quiet-2": [
+    {"t": "check", "ru": "Какое желание уже давно шепчет тебе «а вдруг там лучше»?", "en": "Which desire has long been whispering 'what if it's better there'?"},
+    {"t": "recall", "ru": "Что ты попробовал и понял: картинка была красивее реальности?", "en": "What did you try and find the picture prettier than the reality?"},
+    {"t": "argue", "ru": "А если попробовать дорого или рискованно? Когда лучше не пробовать?", "en": "What if trying is costly or risky? When is it better not to?"}
+  ],
+  "quiet-3": [
+    {"t": "check", "ru": "Ты больше ждёшь выходных или живёшь своей неделей? Почему?", "en": "Do you mostly wait for the weekend or live your week? Why?"},
+    {"t": "recall", "ru": "Какая новая вещь или статус радовали тебя меньше, чем ты ожидал?", "en": "Which new thing or status made you less happy than you expected?"},
+    {"t": "argue", "ru": "Разве плохо мечтать об отпуске? Где граница с бегством от жизни?", "en": "Is it bad to look forward to holidays? Where's the line with escaping life?"}
+  ],
+  "quiet-4": [
+    {"t": "check", "ru": "Чем ты доволен в своей жизни сейчас, и к чему большому всё равно хочешь идти?", "en": "What are you content with now, and what big thing do you still want to build?"},
+    {"t": "argue", "ru": "Не делает ли довольство ленивым? Когда недовольство полезно?", "en": "Doesn't contentment make you lazy? When is dissatisfaction useful?"},
+    {"t": "together", "ru": "Как изменилась ваша мечта за последние годы? Расскажите друг другу.", "en": "How has your dream changed in recent years? Tell each other."}
   ]
 };
