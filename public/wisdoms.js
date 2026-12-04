@@ -626,7 +626,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "rules20-13", source: "rules20", tags: ["work", "productivity"],
+    id: "rules20-13", source: "rules20", tags: ["work", "productivity", "leadership"],
     ru: {
       title: "Нет цели — нет встречи",
       essence: "Встреча без чёткого результата не должна случиться.",
@@ -643,7 +643,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "rules20-14", source: "rules20", tags: ["work", "mindset"],
+    id: "rules20-14", source: "rules20", tags: ["work", "mindset", "leadership"],
     ru: {
       title: "Две минуты перед встречей",
       essence: "Твоё состояние входит в комнату раньше тебя.",
@@ -1000,7 +1000,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-10", source: "psy20", tags: ["relationships", "emotions", "work"],
+    id: "psy-10", source: "psy20", tags: ["relationships", "emotions", "work", "leadership"],
     ru: {
       title: "Люди отражают твоё состояние",
       essence: "Твоё спокойствие успокаивает других, а твой хаос заражает их.",
@@ -1272,7 +1272,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "unfair-1", source: "unfair", tags: ["relationships", "self-worth", "mindset"],
+    id: "unfair-1", source: "unfair", tags: ["relationships", "self-worth", "mindset", "leadership"],
     ru: {
       title: "Радикальная честность",
       essence: "Говори правду — это редкость, и она многое меняет.",
@@ -1374,7 +1374,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "unfair-7", source: "unfair", tags: ["work", "relationships", "growth"],
+    id: "unfair-7", source: "unfair", tags: ["work", "relationships", "growth", "leadership"],
     ru: {
       title: "Научись убеждать",
       essence: "Мало сделать что-то ценное — нужно, чтобы об этом узнали.",
@@ -1646,7 +1646,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "hill-6", source: "hill", tags: ["relationships", "growth", "work"],
+    id: "hill-6", source: "hill", tags: ["relationships", "growth", "work", "leadership"],
     ru: {
       title: "Найди свой «мастермайнд»",
       essence: "Успех — дело коллективное: окружи себя целеустремлёнными людьми, которые помогают друг другу.",
@@ -1663,7 +1663,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "hill-7", source: "hill", tags: ["mindset", "productivity", "work"],
+    id: "hill-7", source: "hill", tags: ["mindset", "productivity", "work", "leadership"],
     ru: {
       title: "Решай быстро и твёрдо",
       essence: "Нерешительность — это тоже решение, только обычно худшее.",
@@ -2139,7 +2139,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "laotzu-2", source: "laotzu", tags: ["work", "mindset", "energy"],
+    id: "laotzu-2", source: "laotzu", tags: ["work", "mindset", "energy", "leadership"],
     ru: {
       title: "Трудиться, а не воевать с реальностью",
       essence: "Упорная работа бывает нужна. Борьба с тем, как всё устроено, почти всегда пустая трата сил.",
@@ -2241,7 +2241,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "lead-2", source: "lead", tags: ["mindset", "relationships", "self-worth"],
+    id: "lead-2", source: "lead", tags: ["leadership", "mindset", "relationships", "self-worth"],
     ru: {
       title: "Направление, а не напор",
       essence: "Притягивает не громкость и не власть, а человек, который знает, куда идёт, говорит об этом просто и остаётся спокойным, согласны с ним или нет.",
@@ -2258,7 +2258,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "lead-3", source: "lead", tags: ["relationships", "productivity", "mindset"],
+    id: "lead-3", source: "lead", tags: ["leadership", "relationships", "productivity", "mindset"],
     ru: {
       title: "Предлагай план, а не вопрос",
       essence: "«Чем займёмся?» добавляет человеку ещё одно решение. «Я иду туда в два — пойдёшь?» снимает его.",
@@ -2292,7 +2292,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "lead-5", source: "lead", tags: ["emotions", "relationships", "boundaries"],
+    id: "lead-5", source: "lead", tags: ["emotions", "relationships", "boundaries", "leadership"],
     ru: {
       title: "Не становись второй бурей",
       essence: "Когда другой на взводе, задай себе два вопроса: это моё — чинить? это правда обо мне? Чаще всего — нет и нет.",
@@ -2343,7 +2343,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "lead-8", source: "lead", tags: ["self-worth", "growth", "mindset"],
+    id: "lead-8", source: "lead", tags: ["self-worth", "growth", "mindset", "leadership"],
     ru: {
       title: "Характер, а не тактика",
       essence: "Если делать всё правильно, но ради одобрения, — не сработает. Качества, которые ценят больше всего, не нуждаются в чужой любви.",
@@ -2455,6 +2455,7 @@ const TAGS = {
   "self-worth":  { ru: "Самоценность",  en: "Self-worth" },
   mindset:       { ru: "Мышление",      en: "Mindset" },
   work:          { ru: "Работа",        en: "Work" },
+  leadership:    { ru: "Лидерство",     en: "Leadership" },
   productivity:  { ru: "Продуктивность", en: "Productivity" },
   energy:        { ru: "Энергия",       en: "Energy" },
   health:        { ru: "Здоровье",      en: "Health" },
