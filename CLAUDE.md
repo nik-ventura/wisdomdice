@@ -55,6 +55,8 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
   those two, once both answered. Devices keep their own threads (`wisdom-asks`, `wisdom-replies`, `wisdom-name`); the menu row «Ответы»
   lists them and a dot on the menu button marks a new answer. Answers are people's own text, shown only to the two of them.
   Sending needs the API, so in the Claude preview the sheet opens but the send button is off.
+- Language: saved choice → `?lang=` in the link → first-visit guess from the browser languages (ru/uk/be/kk → Russian, else English),
+  with a one-time «Showing English · Переключить на русский» hint. The guess is not saved; the server never guesses (`/` is Russian for SEO).
 - Monetization and launch steps live in `GO-LIVE.md` (learning project: ads + $3 ad-free). Tick items there as they get done.
 - Favorites sync across devices through the personal link (`worker/index.js`, see README). Language, text size, filter and the dice "bag" stay per device. No accounts.
 - The Claude preview has no API, so sync is off there (the menu says so); test sync with `npx wrangler dev`.

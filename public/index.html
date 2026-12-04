@@ -85,6 +85,12 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); font-
 .sheet-title { font-family: var(--display); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .sheet-x { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--line); color: var(--ink); font-size: 16px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
 body.sheet-open { overflow: hidden; }
+.lang-hint { position: fixed; left: 50%; top: calc(max(10px, env(safe-area-inset-top)) + 54px); z-index: 6; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 999px; background: var(--ink); color: var(--card);
+  font-family: var(--display); font-size: 13px; box-shadow: 0 8px 24px rgba(10, 14, 22, .25); white-space: nowrap; }
+.lang-hint[hidden] { display: none; }
+.lang-hint button { border: 0; border-radius: 999px; padding: 6px 12px; font: inherit; font-weight: 600; cursor: pointer; background: var(--card); color: var(--ink); }
+.lang-hint button.x { background: transparent; color: var(--card); padding: 6px 8px; opacity: .7; }
 .install-body { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 0 8px 6px; }
 .install-icon { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 6px 18px rgba(20, 30, 60, .18); }
 .install-body h2 { margin: 4px 0 0; font-family: var(--display); font-size: 20px; line-height: 1.25; }
@@ -415,6 +421,7 @@ body.focus .new-badge { display: none; }
   </button>
   <button class="quick-btn q-lang" id="q-lang" aria-expanded="false" aria-controls="pop-lang" aria-label="Язык / Language">RU</button>
   <div class="scrim" id="scrim" hidden></div>
+  <div class="lang-hint" id="lang-hint" role="status" hidden></div>
   <div class="pop sheet" id="pop-topics" role="dialog" aria-label="Темы" hidden>
     <div class="sheet-head"><span class="sheet-title" id="pop-topics-title">Темы</span><button class="sheet-x" aria-label="Закрыть / Close">✕</button></div>
     <div class="chips" id="pop-chips"></div>
@@ -600,10 +607,19 @@ const store = {
 };
 let favs = new Set(store.get("wisdom-favs", []));
 let view = "today";
-let lang = store.get("wisdom-lang", "ru") === "en" ? "en" : "ru";
-// Ссылка вида /w/<id>?lang=en: язык из ссылки берём, только если человек ещё сам его не выбирал
+// Язык: 1) свой выбор человека (сохранён) → 2) язык из ссылки ?lang= → 3) догадка по языкам браузера при первом визите:
+// русский, если среди предпочтительных есть ru / uk / be / kk, иначе английский. После догадки один раз показываем подсказку
+// с переключением. Сервер язык не угадывает: «/» — русский, «?lang=en» — английский (так проще поисковикам).
 const linkLang = new URLSearchParams(location.search).get("lang");
-if (!localStorage.getItem("wisdom-lang") && (linkLang === "en" || linkLang === "ru")) lang = linkLang;
+const savedLang = (() => { try { return localStorage.getItem("wisdom-lang"); } catch (e) { return null; } })();
+let langGuessed = false;
+let lang = (() => {
+  if (savedLang) return store.get("wisdom-lang", "ru") === "en" ? "en" : "ru";
+  if (linkLang === "en" || linkLang === "ru") return linkLang;
+  langGuessed = true;
+  const prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]).map(l => String(l).toLowerCase());
+  return prefs.some(l => /^(ru|uk|be|kk)\b/.test(l)) ? "ru" : "en";
+})();
 // Примеры на карточках: для взрослых (по умолчанию) или для подростков. Сами мудрости одинаковые.
 let audience = store.get("wisdom-audience", "adult") === "teen" ? "teen" : "adult";
 // Режим ИИ-подсказки: "apply" — применить к своей жизни, "deep" — откуда идея, на чём держится и где её пределы.
@@ -1100,6 +1116,19 @@ function toggleTag(tg) {
 function plural(n, a, b, c) { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; }
 
 document.getElementById("lang-ru").onclick = () => { lang = "ru"; store.set("wisdom-lang", lang); render(); };
+// Подсказка после догадки о языке: один раз, на первом визите; любое действие с ней или выбор языка её убирает
+function showLangHint() {
+  if (!langGuessed || store.get("wisdom-lang-hint", 0)) return;
+  store.set("wisdom-lang-hint", 1);
+  const el = document.getElementById("lang-hint"), other = lang === "ru" ? "en" : "ru";
+  el.innerHTML = lang === "ru" ? `Сайт на русском <button data-sw="en">Switch to English</button><button class="x" aria-label="Закрыть">✕</button>`
+                               : `Showing English <button data-sw="ru">Переключить на русский</button><button class="x" aria-label="Close">✕</button>`;
+  el.hidden = false;
+  const hide = () => { el.hidden = true; };
+  el.onclick = e => { const b = e.target.closest("[data-sw]"); if (b) { lang = other; store.set("wisdom-lang", lang); render(); } hide(); };
+  setTimeout(hide, 9000);
+}
+setTimeout(showLangHint, 1200);
 document.getElementById("lang-en").onclick = () => { lang = "en"; store.set("wisdom-lang", lang); render(); };
 const panel = document.getElementById("panel"), menuBtn = document.getElementById("menu-btn");
 function setMenu(open) { panel.hidden = !open; menuBtn.setAttribute("aria-expanded", open); syncScrim(); }
