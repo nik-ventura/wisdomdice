@@ -1,6 +1,6 @@
 # Мудрости дня — Wisdom Dice
 
-> A curated deck of 122 life wisdoms, distilled by hand from 15 articles on psychology, philosophy and personal growth.
+> A curated deck of 130 life wisdoms, distilled by hand from 16 articles on psychology, philosophy and personal growth.
 > One card at a time: the essence, why it works, a real-life example (for adults and for teens) and questions to discuss.
 > Russian by default, English at ?lang=en. Free, no account. Each wisdom credits and links its source article.
 
@@ -130,6 +130,14 @@
 - [Don't fill every pause](https://wisdomdice.com/w/laotzu-4?lang=en): The mind needs quiet to clear. Subtract the extra so there's room for what matters. (RU: [Не заполняй каждую паузу](https://wisdomdice.com/w/laotzu-4))
 - [Find your lever](https://wisdomdice.com/w/oneskill-1?lang=en): One skill or one habit, repeated daily, can shift your whole life. (RU: [Найди свой рычаг](https://wisdomdice.com/w/oneskill-1))
 - [Decide who you are first](https://wisdomdice.com/w/oneskill-2?lang=en): It's not the skill that creates a new you — deciding 'I'm that kind of person' creates the actions. (RU: [Сначала реши, кто ты](https://wisdomdice.com/w/oneskill-2))
+- ['Whatever you want' costs more than it seems](https://wisdomdice.com/w/lead-1?lang=en): Always agreeing looks like politeness, but it drains your energy, time and self-respect — and it wears others out too. (RU: [«Мне всё равно» стоит дороже, чем кажется](https://wisdomdice.com/w/lead-1))
+- [Direction, not force](https://wisdomdice.com/w/lead-2?lang=en): What draws people isn't volume or dominance but someone who knows where they're going, says it plainly and stays steady whether others agree or not. (RU: [Направление, а не напор](https://wisdomdice.com/w/lead-2))
+- [Offer a plan, not a question](https://wisdomdice.com/w/lead-3?lang=en): 'What do you want to do?' hands someone one more decision. 'I'm going there at two — want to come?' takes it away. (RU: [Предлагай план, а не вопрос](https://wisdomdice.com/w/lead-3))
+- [You're not see-through](https://wisdomdice.com/w/lead-4?lang=en): Your feelings seem obvious to you. To others they're invisible — say it plainly; being clear is being kind. (RU: [Тебя не видно насквозь](https://wisdomdice.com/w/lead-4))
+- [Don't become a second storm](https://wisdomdice.com/w/lead-5?lang=en): When someone is on edge, ask yourself two things: is this mine to fix? is it really about me? Most of the time: no and no. (RU: [Не становись второй бурей](https://wisdomdice.com/w/lead-5))
+- [A life that doesn't orbit one person](https://wisdomdice.com/w/lead-6?lang=en): Wanting someone and needing someone are different things. Everyone can feel which one you are. (RU: [Жизнь, которая не вращается вокруг одного человека](https://wisdomdice.com/w/lead-6))
+- [Be able to walk away](https://wisdomdice.com/w/lead-7?lang=en): Only someone who can survive losing you can be trusted to stay. (RU: [Умей уйти](https://wisdomdice.com/w/lead-7))
+- [Character, not tactics](https://wisdomdice.com/w/lead-8?lang=en): Do everything right but for approval, and it falls apart. The qualities people value most don't need anyone's love to exist. (RU: [Характер, а не тактика](https://wisdomdice.com/w/lead-8))
 
 ## Sources
 
@@ -148,3 +156,4 @@
 - [The Genius of Dostoevsky. These Are His 7 Rules For Your Best Life Right Now](https://thomas-oppong.medium.com/the-genius-of-dostoevsky-these-are-his-7-rules-for-your-best-life-right-now-780a2187cd09) by Thomas Oppong
 - [Lao Tzu’s Forgotten Secrets For Life That 99% of People Never Discover](https://thomas-oppong.medium.com/lao-tzus-forgotten-secrets-for-life-that-99-of-people-never-discover-fb41253de568) by Thomas Oppong
 - [You’re One Skill (or One Habit) Away From a Completely Different Life](https://medium.com/personal-growth/youre-one-skill-or-one-habit-away-from-a-completely-different-life-4da828e984de) by Thomas Oppong
+- [99% of Women Love This, But They’ll Never Ask You | Deep Female Psychology](https://medium.com/@bennyrose_83213/99-of-women-love-this-but-theyll-never-ask-you-deep-female-psychology-de5a0a2048e7) by Benny Rose

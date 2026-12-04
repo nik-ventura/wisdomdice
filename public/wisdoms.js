@@ -129,6 +129,22 @@ const SOURCES = {
       { kind: "person", ru: "Аристотель", en: "Aristotle" }
     ],
     added: "2026-12-02"
+  },
+  lead: {
+    title: "99% of Women Love This, But They’ll Never Ask You | Deep Female Psychology",
+    author: "Benny Rose",
+    url: "https://medium.com/@bennyrose_83213/99-of-women-love-this-but-theyll-never-ask-you-deep-female-psychology-de5a0a2048e7",
+    refs: [
+      { kind: "person", ru: "Эпиктет", en: "Epictetus" },
+      { kind: "person", ru: "Марк Аврелий", en: "Marcus Aurelius" },
+      { kind: "person", ru: "Сенека", en: "Seneca the Younger" },
+      { kind: "idea", ru: "Усталость от решений", en: "Decision fatigue" },
+      { kind: "idea", ru: "Иллюзия прозрачности", en: "Illusion of transparency" },
+      { kind: "idea", ru: "Эмоциональное заражение", en: "Emotional contagion" },
+      { kind: "idea", ru: "Теория самодетерминации", en: "Self-determination theory" },
+      { kind: "idea", ru: "Теория привязанности", en: "Attachment theory" }
+    ],
+    added: "2026-12-04"
   }
 };
 
@@ -2206,6 +2222,142 @@ const WISDOMS = [
       example: "Instead of 'I should start running', tell yourself 'I'm a runner' — and ask what a runner would do today. Even just lace up and go out for ten minutes.",
       exampleTeen: "Instead of 'I'll try to read', tell yourself 'I'm a reader'. What would a reader do before bed instead of scrolling? Open a book for at least five pages."
     }
+  },
+  {
+    id: "lead-1", source: "lead", tags: ["boundaries", "self-worth", "relationships"],
+    ru: {
+      title: "«Мне всё равно» стоит дороже, чем кажется",
+      essence: "Вечное согласие выглядит как вежливость, а на деле отнимает силы, время и уважение к себе — и раздражает других.",
+      why: "«Как хочешь», «мне без разницы», «всё нормально» — а внутри весь день крутится расчёт: что от меня хотят услышать, как никого не разочаровать. Это вторая работа — профессиональный угадыватель. Она съедает энергию, растягивает любой простой выбор на десять минут и не даёт расслабиться, потому что твоё настроение зависит от чужой реакции. Хуже всего, что не работает и главная цель — понравиться: человек напротив не чувствует облегчения, он получает на себя все решения сразу. А через несколько лет ты не просто прячешь свои желания — ты перестаёшь их знать. Проверь: сколько секунд тебе нужно, чтобы ответить, чего ты на самом деле хочешь на ужин?",
+      example: "Коллеги выбирают, куда пойти на обед, и ты, как обычно, говоришь «мне всё равно»? Хотя бы раз назови конкретное место — и заметь, что никто не обиделся, а решать стало легче всем.",
+      exampleTeen: "Друзья спрашивают, во что поиграть или какой фильм посмотреть, а ты всегда «да мне всё равно»? Предложи своё. Если всем не понравится, выберете другое — зато ты будешь знать, чего хочешь сам."
+    },
+    en: {
+      title: "'Whatever you want' costs more than it seems",
+      essence: "Always agreeing looks like politeness, but it drains your energy, time and self-respect — and it wears others out too.",
+      why: "'Whatever you want', 'I don't mind', 'it's fine' — while all day a quiet calculation runs inside: what do they want me to say, how do I avoid disappointing anyone. It's a second job as a professional guesser. It eats energy, turns every simple choice into ten minutes of debate and keeps you from relaxing, because your mood hangs on someone else's reaction. Worst of all, it fails at its own goal of being liked: the other person doesn't feel relief, they get handed every decision. And after a few years you don't just hide what you want — you lose track of it. Test it: how many seconds does it take you to say what you actually want for dinner?",
+      example: "Colleagues are choosing where to have lunch and, as usual, you say 'I don't mind'? Just once, name a specific place — and notice that nobody minds and deciding got easier for everyone.",
+      exampleTeen: "Friends ask what to play or which movie to watch and you always say 'whatever'? Suggest your own. If nobody likes it, you'll pick something else — but you'll know what you actually want."
+    }
+  },
+  {
+    id: "lead-2", source: "lead", tags: ["mindset", "relationships", "self-worth"],
+    ru: {
+      title: "Направление, а не напор",
+      essence: "Притягивает не громкость и не власть, а человек, который знает, куда идёт, говорит об этом просто и остаётся спокойным, согласны с ним или нет.",
+      why: "Есть две ловушки. Первая — быть удобным: плыть по течению, никогда не быть обузой. Вторая — громкая «альфа»-поза, вся из демонстрации силы. Обе — спектакли: один отдаёт свои решения тому, кто стоит перед ним, другой — образу, который боится уронить. Тот, кто давит и контролирует, так же неуверен, как тот, кто во всём подчиняется, — просто боится он громче. Тихое лидерство — это когда у тебя есть свой план и ты открыт к чужому, у тебя есть мнение и тебя может переубедить лучший довод. Разница в том, что решения рождаются внутри, а не из опроса чужих ожидаемых реакций.",
+      example: "На семейном совете о летнем отпуске не жди, пока все выскажутся и начнётся спор: принеси один продуманный вариант с датами и бюджетом и спокойно спроси, что бы они поменяли.",
+      exampleTeen: "В групповом проекте не обязательно командовать или молчать. Скажи: «Предлагаю так: я делаю слайды, ты — текст. Есть идея лучше?» Это и есть лидерство без давления."
+    },
+    en: {
+      title: "Direction, not force",
+      essence: "What draws people isn't volume or dominance but someone who knows where they're going, says it plainly and stays steady whether others agree or not.",
+      why: "There are two traps. The first is being agreeable: go with the flow, never be a burden. The second is the loud 'alpha' act, all show of strength. Both are performances: one hands its decisions to whoever is in front of it, the other to an image it's afraid to drop. Someone who pushes and controls is as insecure as someone who always obeys — just scared in a louder voice. Quiet leadership means having your own plan while staying open to theirs, holding an opinion and still being moved by a better argument. The difference is that your decisions come from inside, not from a survey of everyone's expected reactions.",
+      example: "At the family meeting about the summer holiday, don't wait for everyone to talk and start arguing: bring one well-thought-out option with dates and a budget and calmly ask what they'd change.",
+      exampleTeen: "In a group project you don't have to boss people around or stay silent. Say: 'How about I do the slides and you do the text? Got a better idea?' That's leading without pushing."
+    }
+  },
+  {
+    id: "lead-3", source: "lead", tags: ["relationships", "productivity", "mindset"],
+    ru: {
+      title: "Предлагай план, а не вопрос",
+      essence: "«Чем займёмся?» добавляет человеку ещё одно решение. «Я иду туда в два — пойдёшь?» снимает его.",
+      why: "Открытый вопрос кажется вежливым, но к вечеру у людей накапливается усталость от решений: каждый выбор утомляет, и уставший человек проще откажется решать вообще. Так начинается круг «не знаю, а ты как хочешь?», который заканчивается тем, что никто ничего не делает и оба тихо обижены. Конкретный план — время, место, причина — оставляет другому лёгкий выбор: согласиться или поправить. Решительность не значит упрямство: если тебе ответят «давай лучше дома», ты говоришь «отлично, тогда я готовлю» — и всё равно двигаешь вечер вперёд. Это готовность немного ошибиться на людях; каждое пережитое маленькое «не угадал» учит, что ошибаться не страшно.",
+      example: "Вместо сообщения «Что делаем в субботу?» напиши: «Предлагаю в два пойти в парк, а потом в ту пиццерию, что ты хотела. Как тебе?»",
+      exampleTeen: "Вместо «Чем займёмся после школы?» в общем чате напиши: «Кто со мной в четыре на площадку, потом ко мне играть?» Ответить «да» или «давай иначе» гораздо проще."
+    },
+    en: {
+      title: "Offer a plan, not a question",
+      essence: "'What do you want to do?' hands someone one more decision. 'I'm going there at two — want to come?' takes it away.",
+      why: "An open question feels polite, but by evening people carry decision fatigue: every choice wears them down, and a tired person would rather not decide at all. So begins the 'I don't know, what do you want?' loop that ends with nobody doing anything and both quietly resentful. A concrete plan — a time, a place, a reason — leaves the other person an easy choice: say yes or adjust it. Decisive doesn't mean stubborn: if they say 'let's stay in', you answer 'perfect, then I'll cook' — and you've still moved the evening forward. It's a willingness to be slightly wrong in public, and every small miss you survive teaches you that being wrong is survivable.",
+      example: "Instead of texting 'What are we doing Saturday?', write: 'How about the park at two, then that pizza place you wanted to try? Sound good?'",
+      exampleTeen: "Instead of 'What should we do after school?' in the group chat, write: 'Who's coming to the court at four, then mine to play?' Saying 'yes' or 'let's do something else' is much easier."
+    }
+  },
+  {
+    id: "lead-4", source: "lead", tags: ["relationships", "emotions", "love"],
+    ru: {
+      title: "Тебя не видно насквозь",
+      essence: "Тебе кажется, что твои чувства очевидны. Другим они не видны — говори прямо, ясность — это доброта.",
+      why: "Психологи называют это иллюзией прозрачности: мы уверены, что другие видят, что у нас внутри, гораздо лучше, чем на самом деле. Поэтому молчание читается не как глубина, а как отстранённость, а «всё нормально», когда не нормально, учит близких, что твои слова и реальность не совпадают. Сказать «меня задело то замечание, и я решил сказать, а не носить в себе» — не слабость, а твёрдый пол под ногами у другого. Это касается и хорошего: скажи, что тебе было здорово, что хочешь увидеться снова. Расплывчатость — тихая форма эгоизма: она оставляет тебе запасной выход за чужой счёт. Цена честности — несколько неловких секунд, цена молчания — отношения с версией тебя, которой нет.",
+      example: "После ужина с друзьями партнёра тебя задела шутка про твою работу. Вместо «всё нормально» скажи спокойно: «Меня зацепила одна фраза, хочу сказать сейчас, а не копить».",
+      exampleTeen: "Обиделся, что друг не позвал тебя на день рождения, и молчишь неделю? Он, скорее всего, даже не догадывается. Скажи прямо: «Мне было обидно, что меня не позвали». Так же прямо говори и хорошее: «Классно было вчера, давай ещё»."
+    },
+    en: {
+      title: "You're not see-through",
+      essence: "Your feelings seem obvious to you. To others they're invisible — say it plainly; being clear is being kind.",
+      why: "Psychologists call it the illusion of transparency: we assume others can see what's going on inside us far better than they can. So silence reads not as depth but as distance, and 'I'm fine' when you're not teaches people that your words and your reality don't match. Saying 'that comment bothered me and I wanted to tell you instead of sitting on it' isn't weakness — it gives the other person solid ground. It goes for good things too: say you enjoyed the evening, that you want to see them again. Vagueness is a quiet kind of selfishness: it keeps your exit open at their expense. Honesty costs a few awkward seconds; silence costs a relationship with a version of you that doesn't exist.",
+      example: "At dinner with your partner's friends, a joke about your job stung. Instead of 'I'm fine', calmly say: 'One remark got to me, and I'd rather say it now than let it build up.'",
+      exampleTeen: "Upset a friend didn't invite you to their birthday and you've been silent for a week? They probably have no idea. Say it straight: 'It hurt not to be invited.' Say the good things just as plainly: 'Yesterday was great, let's do it again.'"
+    }
+  },
+  {
+    id: "lead-5", source: "lead", tags: ["emotions", "relationships", "boundaries"],
+    ru: {
+      title: "Не становись второй бурей",
+      essence: "Когда другой на взводе, задай себе два вопроса: это моё — чинить? это правда обо мне? Чаще всего — нет и нет.",
+      why: "Человек пришёл после ужасного дня и огрызнулся из-за мелочи. Можно обороняться, обидеться и замолчать или начать извиняться за то, чего не делал, — и во всех трёх случаях в доме становится две бури. Эпиктет учил: тревожат не события, а наши суждения о них. Резкий тон — событие, «на меня нападают» — суждение, и можно выбрать другое: «он вымотан, и это почти не про меня». Эмоции заразны, и в комнате побеждает самая устойчивая нервная система. Устойчивость — не холодность и не молчание: ты слышишь человека, но не берёшь его настроение себе и не нуждаешься, чтобы он повеселел, чтобы остаться спокойным. Тогда ссоры на два часа сжимаются до десяти минут.",
+      example: "Партнёр с порога резко говорит про немытую посуду. Сделай медленный вдох и скажи: «Слышу, тяжёлый день. Давай я сделаю чай, а посуду помою потом» — и останься рядом.",
+      exampleTeen: "Мама пришла уставшая и сорвалась на тебя из-за беспорядка? Вместо того чтобы огрызнуться в ответ, скажи: «Понял, сейчас уберу» — и спроси, как прошёл её день. Это не проигрыш, а взрослость."
+    },
+    en: {
+      title: "Don't become a second storm",
+      essence: "When someone is on edge, ask yourself two things: is this mine to fix? is it really about me? Most of the time: no and no.",
+      why: "Someone comes home after a terrible day and snaps over something small. You can get defensive, go quiet and hurt, or apologize for things you didn't do — and in all three cases the house now has two storms. Epictetus taught that we're disturbed not by events but by our judgments of them. A sharp tone is an event; 'I'm being attacked' is a judgment, and you can choose another: 'they're exhausted, and this is barely about me.' Emotions are contagious, and the steadiest nervous system in the room sets the tone. Steady isn't cold or silent: you hear them, but you don't take on their mood or need them to cheer up for you to stay calm. Then two-hour arguments shrink to ten minutes.",
+      example: "Your partner walks in and snaps about the dishes. Take one slow breath and say: 'I hear you — rough day. Let me make tea, I'll do the dishes after' — and stay in the room.",
+      exampleTeen: "Mum comes home tired and snaps at you about the mess? Instead of snapping back, say: 'Got it, I'll tidy up' — and ask how her day was. That's not losing, it's being grown up."
+    }
+  },
+  {
+    id: "lead-6", source: "lead", tags: ["self-worth", "love", "growth"],
+    ru: {
+      title: "Жизнь, которая не вращается вокруг одного человека",
+      essence: "Хотеть кого-то и нуждаться в ком-то — разные вещи. Разницу чувствуют все.",
+      why: "Когда вся самооценка висит на одобрении одного человека, ты ждёшь его ответа, перекраиваешь под него недели и не можешь успокоиться, пока он не напишет. Теория самодетерминации говорит, что людям нужны автономия и чувство, что они в чём-то растут. Своё дело, ремесло, тренировки, проект — это не хобби, а опора: с ней ты приходишь в отношения с чем-то, что можешь дать, а не с тем, что нужно доказать. Важно строить её заранее: проект, начатый в неделю расставания, — это просто отвлечение, то есть та же погоня. Хорошая жизнь та, к которой отношения добавляют, а не на которой всё держится.",
+      example: "Друг отменил встречу в последний момент? Если у тебя есть своё дело — доделать полку, тренировка к забегу, книга, — ты спокойно напишешь «без проблем, давай в четверг» и действительно не будешь расстроен весь вечер.",
+      exampleTeen: "Лучший друг теперь больше общается с другой компанией, и ты только и проверяешь, что он пишет? Займись тем, что твоё: спорт, рисование, программирование. Не чтобы его вернуть, а чтобы твоя жизнь стояла на своих ногах."
+    },
+    en: {
+      title: "A life that doesn't orbit one person",
+      essence: "Wanting someone and needing someone are different things. Everyone can feel which one you are.",
+      why: "When all your self-worth hangs on one person's approval, you wait for their reply, rearrange your weeks around them and can't relax until they text. Self-determination theory says people need autonomy and a sense of getting better at something. Your own craft, training or project isn't a hobby — it's a foundation: with it you come into relationships with something to offer rather than something to prove. Build it before you need it: a project started the week you're rejected is just distraction, which is still chasing. A good life is one a relationship adds to, not one it holds up.",
+      example: "A friend cancels at the last minute? If you have something of your own — the shelf you're finishing, training for a race, a book — you'll calmly write 'no problem, let's do Thursday' and genuinely not sulk all evening.",
+      exampleTeen: "Your best friend now hangs out more with another group and you keep checking what they post? Put time into what's yours: sport, drawing, coding. Not to win them back, but so your life stands on its own feet."
+    }
+  },
+  {
+    id: "lead-7", source: "lead", tags: ["boundaries", "self-worth", "relationships"],
+    ru: {
+      title: "Умей уйти",
+      essence: "Тот, кто может пережить потерю, — единственный, кому можно доверить остаться.",
+      why: "Человек с тревожной привязанностью цепляется сильнее, когда чувствует дистанцию: переобъясняет, переизвиняется и терпит то, чего терпеть нельзя, потому что потеря кажется невыносимой. Надёжный человек может быть близко и не раствориться, может быть отдельно и не разрушиться. Граница — не наказание и не угроза, а информация о том, в какой жизни ты готов жить. Сказать её можно спокойно, один раз и без речи: «Со мной так нельзя — ни при людях, ни наедине. Если повторится, я уйду». Чаще всего «уйти» — это мелочь: закончить разговор, который стал неуважительным, или сказать «поговорим, когда оба остынем». Стоики заранее представляли потери, чтобы понять, что переживут их — и перестать торговаться своим самоуважением.",
+      example: "Партнёр при родственниках отпустил колкость в твой адрес и посмеялся. Не смейся вместе со всеми и не устраивай сцену — потом, наедине, спокойно назови границу один раз.",
+      exampleTeen: "Друг постоянно подкалывает тебя при всех, а потом говорит «да ладно, шучу»? Скажи ему один раз спокойно: «Мне это неприятно, перестань». Если не перестанет — меньше с ним общайся. Это не обида, а уважение к себе."
+    },
+    en: {
+      title: "Be able to walk away",
+      essence: "Only someone who can survive losing you can be trusted to stay.",
+      why: "Someone with an anxious attachment style clings harder when they sense distance: they over-explain, over-apologize and put up with what they shouldn't, because loss feels unbearable. A secure person can be close without being consumed and apart without being destroyed. A boundary isn't punishment or a threat — it's information about the life you're willing to live. You can say it once, calmly, with no speech: 'I won't be spoken to that way, in front of people or alone. If it happens again, I'll leave.' Most of the time walking away is small: ending a conversation that has turned disrespectful, or saying 'let's talk when we're both calm.' The Stoics imagined losses in advance to learn they'd survive them — and to stop bargaining away their self-respect.",
+      example: "Your partner makes a cutting remark about you in front of relatives and laughs it off. Don't laugh along or make a scene — later, in private, calmly name the boundary once.",
+      exampleTeen: "A friend keeps mocking you in front of others, then says 'relax, I'm joking'? Tell them once, calmly: 'I don't like it, stop.' If they don't, spend less time with them. That's not sulking, it's self-respect."
+    }
+  },
+  {
+    id: "lead-8", source: "lead", tags: ["self-worth", "growth", "mindset"],
+    ru: {
+      title: "Характер, а не тактика",
+      essence: "Если делать всё правильно, но ради одобрения, — не сработает. Качества, которые ценят больше всего, не нуждаются в чужой любви.",
+      why: "Можно научиться решать, говорить прямо, держать спокойствие и границы — и всё равно краем глаза следить: работает ли? Это слежение и выдаёт: та же жажда одобрения, только в кожаной куртке. Люди чувствуют разрыв между уверенными словами и тревожными глазами, и доверие падает. Сенека и Эпиктет указывали в одну сторону: поступай хорошо ради самого поступка и отпусти результат. Тренируй это в спортзале, на работе, в очереди в банке — там, где никто не смотрит. Тактике нужны зрители, характеру — нет, поэтому одинаковое поведение во вторник наедине и в субботу на людях невозможно подделать. А сорвался — начни снова, без драмы.",
+      example: "Начал говорить прямо и предлагать планы — и ждёшь, когда партнёр или начальник это оценит? Отпусти. Делай так же с соседом и кассиром, просто потому что теперь это ты.",
+      exampleTeen: "Стал увереннее, чтобы понравиться кому-то в классе, и постоянно смотришь на реакцию? Будь таким же и с младшим братом, и на тренировке, где никто не впечатлён. Тогда это станет настоящим."
+    },
+    en: {
+      title: "Character, not tactics",
+      essence: "Do everything right but for approval, and it falls apart. The qualities people value most don't need anyone's love to exist.",
+      why: "You can learn to decide, speak plainly, stay calm and hold boundaries — and still keep one eye on whether it's working. That watching is the tell: the same hunger for approval, now in a leather jacket. People feel the gap between confident words and anxious eyes, and trust drops. Seneca and Epictetus pointed the same way: act well for the sake of acting well, and let go of the outcome. Practice it at the gym, at work, in the queue at the bank — where nobody's watching. Tactics need an audience and character doesn't, so behaving the same on a quiet Tuesday as on a Saturday night is impossible to fake. And when you slip, begin again without drama.",
+      example: "Started speaking plainly and offering plans, and waiting for your partner or boss to notice? Let it go. Do the same with your neighbour and the cashier, simply because this is who you are now.",
+      exampleTeen: "Got more confident to impress someone in class and keep checking their reaction? Be the same with your little brother and at practice, where nobody's impressed. That's when it becomes real."
+    }
   }
 ];
 
@@ -2282,7 +2434,15 @@ const RELATED_PAIRS = [
   ["laotzu-3", "buddha-3"], ["laotzu-3", "rules20-18"], ["laotzu-3", "surrender-2"],
   ["laotzu-4", "cheatcodes-6"], ["laotzu-4", "rules20-1"], ["laotzu-4", "buddha-2"],
   ["oneskill-1", "excitement-5"], ["oneskill-1", "cheatcodes-7"], ["oneskill-1", "hill-4"],
-  ["oneskill-2", "psy-14"], ["oneskill-2", "psy-17"], ["oneskill-2", "excitement-8"]
+  ["oneskill-2", "psy-14"], ["oneskill-2", "psy-17"], ["oneskill-2", "excitement-8"],
+  ["lead-1", "unfair-5"], ["lead-1", "placethem-3"], ["lead-1", "nietzsche-5"],
+  ["lead-2", "dostoevsky-4"], ["lead-2", "laotzu-2"], ["lead-2", "lead-8"],
+  ["lead-3", "cheatcodes-11"], ["lead-3", "hill-7"], ["lead-3", "dostoevsky-2"],
+  ["lead-4", "unfair-1"], ["lead-4", "psy-2"], ["lead-4", "surrender-2"],
+  ["lead-5", "psy-10"], ["lead-5", "placethem-5"], ["lead-5", "laotzu-1"],
+  ["lead-6", "excitement-7"], ["lead-6", "surrender-6"], ["lead-6", "oneskill-1"],
+  ["lead-7", "psy-18"], ["lead-7", "placethem-2"], ["lead-7", "surrender-6"],
+  ["lead-8", "gita-1"], ["lead-8", "dostoevsky-5"], ["lead-8", "oneskill-2"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });

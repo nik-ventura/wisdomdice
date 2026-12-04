@@ -536,5 +536,46 @@ const QUESTIONS = {
     {"t": "check", "ru": "Закончи фразу: «Я человек, который…». Что из этого правда уже сейчас?", "en": "Finish it: 'I'm someone who…'. What part of that is already true?"},
     {"t": "recall", "ru": "Когда ты начал считать себя кем-то — и после этого стало легче это делать?", "en": "When did you start seeing yourself as something — and doing it got easier?"},
     {"t": "argue", "ru": "Не самообман ли называть себя тем, кем ты ещё не стал?", "en": "Isn't it self-deception to call yourself something you aren't yet?"}
+  ],
+  "lead-1": [
+    {"t": "check", "ru": "Где ты на этой неделе сказал «мне всё равно», хотя было не всё равно?", "en": "Where this week did you say 'I don't mind' when you did?"},
+    {"t": "recall", "ru": "Вспомни, когда ты назвал своё желание, и это всех даже обрадовало.", "en": "Remember naming what you wanted and everyone actually being glad."},
+    {"t": "argue", "ru": "А разве уступать — это не забота о других? Где граница?", "en": "Isn't giving way a form of caring for others? Where's the line?"}
+  ],
+  "lead-2": [
+    {"t": "check", "ru": "Ты чаще подстраиваешься под других или давишь? В чём это проявляется?", "en": "Do you more often bend to others or push them? How does it show?"},
+    {"t": "recall", "ru": "Вспомни человека, рядом с которым спокойно, потому что он знает, куда идёт.", "en": "Think of someone who's calming to be around because they know where they're going."},
+    {"t": "together", "ru": "Как вы принимаете решения вдвоём? Кто обычно ведёт и устраивает ли это обоих?", "en": "How do you two make decisions? Who usually leads, and does that suit you both?"}
+  ],
+  "lead-3": [
+    {"t": "check", "ru": "Какой вопрос «чем займёмся?» ты можешь заменить планом прямо сегодня?", "en": "Which 'what shall we do?' could you swap for a plan today?"},
+    {"t": "recall", "ru": "Когда тебе было приятно, что кто-то просто предложил готовый план?", "en": "When were you glad someone just brought a ready plan?"},
+    {"t": "argue", "ru": "А не навязываешь ли ты так свои желания? Когда лучше спросить?", "en": "Aren't you imposing your wishes that way? When is it better to ask?"}
+  ],
+  "lead-4": [
+    {"t": "check", "ru": "Какое чувство ты сейчас носишь в себе, думая, что «и так видно»?", "en": "Which feeling are you carrying now, assuming it's 'obvious anyway'?"},
+    {"t": "recall", "ru": "Вспомни, когда прямое «мне обидно» что-то сразу исправило.", "en": "Remember when a plain 'that hurt' fixed something right away."},
+    {"t": "argue", "ru": "Бывает ли, что промолчать мудрее, чем сказать?", "en": "Is it ever wiser to stay quiet than to say it?"},
+    {"t": "together", "ru": "Скажите друг другу по одной хорошей вещи, которую давно хотели сказать.", "en": "Tell each other one good thing you've been meaning to say."}
+  ],
+  "lead-5": [
+    {"t": "recall", "ru": "Вспомни ссору, которая выросла, потому что вы оба завелись.", "en": "Remember an argument that grew because you both got worked up."},
+    {"t": "check", "ru": "Чьё плохое настроение ты чаще всего забираешь себе?", "en": "Whose bad mood do you most often take on as your own?"},
+    {"t": "argue", "ru": "А если резкость правда про тебя? Как это понять?", "en": "What if the sharpness really is about you? How do you tell?"}
+  ],
+  "lead-6": [
+    {"t": "check", "ru": "Что у тебя есть своё — то, что останется, даже если кто-то уйдёт?", "en": "What do you have that's yours — that stays even if someone leaves?"},
+    {"t": "recall", "ru": "Когда ты слишком подстраивал свою жизнь под одного человека? Что понял?", "en": "When did you bend your life too much around one person? What did you learn?"},
+    {"t": "argue", "ru": "Разве в близких отношениях не нормально нуждаться друг в друге?", "en": "Isn't it normal to need each other in a close relationship?"}
+  ],
+  "lead-7": [
+    {"t": "check", "ru": "Какую границу ты давно откладываешь, боясь потерять человека?", "en": "Which boundary have you been putting off for fear of losing someone?"},
+    {"t": "recall", "ru": "Вспомни, когда ты ушёл из разговора или ситуации — и стало лучше.", "en": "Remember walking away from a conversation or situation, and it got better."},
+    {"t": "argue", "ru": "Когда стоит остаться и разобраться, а не уходить?", "en": "When is it better to stay and work it out rather than walk away?"}
+  ],
+  "lead-8": [
+    {"t": "check", "ru": "Что хорошее ты делаешь в основном ради чужой реакции?", "en": "What good thing do you do mainly for someone's reaction?"},
+    {"t": "recall", "ru": "Вспомни поступок, который ты сделал правильно, хотя никто не видел.", "en": "Remember doing the right thing when nobody was watching."},
+    {"t": "argue", "ru": "Разве плохо хотеть, чтобы твои старания заметили?", "en": "Is it wrong to want your efforts to be noticed?"}
   ]
 };

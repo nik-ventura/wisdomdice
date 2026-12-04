@@ -15,7 +15,9 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
 
 ## Adding an article
 - Read the article (Medium is paywalled: open it in Nik's Chrome via Claude in Chrome, where he is signed in).
-- One wisdom per distinct idea; merge ideas that repeat within the article.
+- One wisdom per distinct idea; merge ideas that repeat within the article. Deep articles can give many wisdoms.
+- Write every wisdom so it works for anyone: a narrow audience in the article (e.g. men dating women) becomes a general principle,
+  with adult examples from work, family and partners and teen examples from friends, school and sport.
 - Check every idea fits the format before adding it. A wisdom is a principle you can apply to life in many ways
   ("one hard thing a day", "say no boldly"). Skip narrow tactics and to-dos tied to a specific tool, platform or
   career move ("start a YouTube channel", "start a Substack", "record a video daily"). Tell Nik what was skipped and why.
@@ -23,7 +25,9 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
   from a new angle, offers a fresh metaphor or a different practical method. If it does, keep it as its own wisdom
   (word it around that new angle, not the shared core) and link it to the existing one in `RELATED_PAIRS`.
   Skip only true repeats that add nothing new.
-- Every wisdom in Russian (default) and English: `title`, `essence` (one line), `why` (2–4 sentences, paraphrased, no long quotes), and two examples:
+- Depth over brevity: keep each wisdom concise, but never cut its depth to make the card short. If the idea needs the mechanism,
+  the nuance (what it is NOT) or the trap behind it, write it out, even if `why` grows to 5–6 sentences.
+- Every wisdom in Russian (default) and English: `title`, `essence` (one line), `why` (2–6 sentences, paraphrased, no long quotes), and two examples:
   `example` for adults (work, family, money, projects) and `exampleTeen` for teens (school, friends, sport, hobbies, phone).
   Title, essence and why must read well for both. The menu setting «Примеры: Взрослые / Подростки» picks which example shows (adults by default).
 - Questions: give every new wisdom 2–4 questions in `public/questions.js` (`QUESTIONS[id]`), each of a different type:
