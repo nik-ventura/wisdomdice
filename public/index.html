@@ -549,7 +549,7 @@ const UI = {
         syncNoKey: "Отметь ★ первую мудрость, и здесь появится твоя личная ссылка. С ней избранное откроется на любом устройстве.",
         syncHas: "Открой эту ссылку на другом устройстве, и там появится твоё избранное. Это твой личный ключ: не показывай его чужим.",
         copy: "Копировать", copied: "Скопировано", synced: "Сохранено в облаке", syncing: "Сохраняю…", offline: "Нет связи: сохранено на устройстве, отправлю позже", prev: "Предыдущая в избранном", next: "Следующая в избранном", counter: "Номер мудрости из всех в коллекции", related: "Похожие", size: "Размер текста", smaller: "Меньше", bigger: "Больше", topics: "Темы", anyTopic: "Все темы", clear: "Сбросить фильтр", emptyFilter: "Нет мудростей с этими темами.",
-        installTitle: "Установи «Мудрости» на телефон", installText: "Одна мудрость в день прямо с главного экрана: открывается как приложение, во весь экран и без вкладок браузера.",
+        installTitle: "Установи «Мудрости» на телефон", installTitleDesk: "Установи «Мудрости» на компьютер", installTextDesk: "Колода откроется в своём окне, без вкладок и адресной строки, и будет под рукой в Dock, на панели задач или в меню «Пуск».", installText: "Одна мудрость в день прямо с главного экрана: открывается как приложение, во весь экран и без вкладок браузера.",
         installBtn: "Установить", installLater: "Не сейчас", installMenu: "Установить приложение",
         installIos: "В Safari нажми <b>Поделиться</b> <span class=\"ios-share\" aria-hidden=\"true\"></span>, затем <b>«На экран „Домой“»</b>.",
         stats: (w, s, f) => `Курируемая колода: ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
@@ -578,7 +578,7 @@ const UI = {
         syncNoKey: "Star your first wisdom and your personal link appears here. With it, your favorites open on any device.",
         syncHas: "Open this link on another device and your favorites appear there. It is your personal key: don't share it with strangers.",
         copy: "Copy", copied: "Copied", synced: "Saved to the cloud", syncing: "Saving…", offline: "Offline: saved on this device, will send later", prev: "Previous favorite", next: "Next favorite", counter: "Wisdom number out of the whole collection", related: "Related", size: "Text size", smaller: "Smaller", bigger: "Bigger", topics: "Topics", anyTopic: "All topics", clear: "Clear filter", emptyFilter: "No wisdoms with these topics.",
-        installTitle: "Install Wisdoms on your phone", installText: "One wisdom a day right from your home screen: it opens like an app, full screen, with no browser tabs.",
+        installTitle: "Install Wisdoms on your phone", installTitleDesk: "Install Wisdoms on your computer", installTextDesk: "The deck opens in its own window, with no tabs or address bar, and stays handy in your Dock, taskbar or Start menu.", installText: "One wisdom a day right from your home screen: it opens like an app, full screen, with no browser tabs.",
         installBtn: "Install", installLater: "Not now", installMenu: "Install the app",
         installIos: "In Safari, tap <b>Share</b> <span class=\"ios-share\" aria-hidden=\"true\"></span>, then <b>Add to Home Screen</b>.",
         stats: (w, s, f) => `A curated deck: ${w} wisdom${w === 1 ? "" : "s"} from ${s} article${s === 1 ? "" : "s"} · ${f} in favorites` }
@@ -1114,8 +1114,9 @@ function isPreview() { return /claude/i.test(location.hostname) || window.top !=
 const canInstall = () => !isStandalone() && !isPreview() && (install.evt || isIOS());
 function fillInstall() {
   const t = UI[lang], ios = !install.evt && isIOS();
-  document.getElementById("install-title").textContent = t.installTitle;
-  document.getElementById("install-text").textContent = t.installText;
+  const desk = isDesktop();
+  document.getElementById("install-title").textContent = desk ? t.installTitleDesk : t.installTitle;
+  document.getElementById("install-text").textContent = desk ? t.installTextDesk : t.installText;
   const iosP = document.getElementById("install-ios"); iosP.hidden = !ios; iosP.innerHTML = t.installIos;
   const go = document.getElementById("install-go"); go.hidden = ios; go.textContent = t.installBtn;
   document.getElementById("install-later").textContent = ios ? "OK" : t.installLater;
@@ -1133,7 +1134,11 @@ function closeInstall(remember = true) {
   el.hidden = true; syncScrim();
   if (remember) store.set("wisdom-install-later", Date.now());
 }
+// Компьютер: нет сенсорного экрана и точный указатель. Там Chrome и Edge тоже умеют ставить сайт как приложение,
+// но сами мы не навязываемся: на компьютере установка только по строке «Установить приложение» в меню.
+function isDesktop() { return !isIOS() && !/android|mobile/i.test(navigator.userAgent) && matchMedia("(pointer: fine)").matches; }
 function maybeOfferInstall() {
+  if (isDesktop()) return;
   if (++install.views !== 3 || !canInstall()) return;
   if (Date.now() - store.get("wisdom-install-later", 0) < 14 * 864e5) return;
   if ([...document.querySelectorAll(".sheet")].some(el => !el.hidden)) return;
