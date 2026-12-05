@@ -341,7 +341,8 @@ body.focus .example { font-size: 15.5px; line-height: 1.55; padding: 14px 16px; 
 .q-text { margin: 0; font-family: var(--display); font-size: 17px; line-height: 1.4; font-weight: 500; }
 @media (prefers-reduced-motion: no-preference) { .q-text.swap { animation: q-swap .25s ease-out; } @keyframes q-swap { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } } }
 .size-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; border-top: 1px solid var(--line); }
-.size-row[hidden] { display: none; }
+.size-row[hidden], .nf-btn[hidden] { display: none; }
+#nf-group { flex-wrap: wrap; }
 .size-row .topics-label { padding-top: 4px; }
 .list { zoom: var(--text-scale, 1); }
 .topics { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; border-top: 1px solid var(--line); }
@@ -455,8 +456,9 @@ body.focus .new-badge { display: none; }
     <div class="size-row" id="nf-row">
       <span class="topics-label" id="nf-label">Кубик</span>
       <div class="lang" role="group" id="nf-group">
-        <button class="lang-btn nf-btn" data-nf="1" id="nf-on">Сначала новое</button>
-        <button class="lang-btn nf-btn" data-nf="0" id="nf-off">Вся колода</button>
+        <button class="lang-btn nf-btn" data-nf="new" id="nf-on">Сначала новое</button>
+        <button class="lang-btn nf-btn" data-nf="shuffle" id="nf-off">Вся колода</button>
+        <button class="lang-btn nf-btn" data-nf="order" id="nf-order">По порядку</button>
       </div>
     </div>
     <div class="topics">
@@ -553,7 +555,7 @@ const UI = {
         thAskBack: "Задать вопрос в ответ", thOpen: "Открыть «Мудрости дня»", thResend: "Отправить ещё раз", thGone: "Этот вопрос не найден.",
         answers: "Ответы", answersTitle: "Твои вопросы", ansWaiting: "Ждём ответа", ansNew: "Новый ответ", ansDone: n => `Ответ: ${n || "собеседник"}`, ansYouAnswered: n => `Вопрос от: ${n || "друга"}`, question: "Вопрос", qMore: "Другой вопрос", qTypes: { recall: "Вспомни", check: "Проверь себя", argue: "Поспорь", together: "Вдвоём" },
         favOn: "Убрать из избранного", favOff: "В избранное", emptyFavs: "Пока пусто. Нажми ★ на карточке, чтобы сохранить мудрость сюда.", empty: "Коллекция пуста.",
-        title: "Мудрости дня", locale: "ru-RU", aiLabel: "Обсудить с ИИ", aiApply: "Применить", aiDeep: "Копнуть глубже", audLabel: "Примеры", audAdult: "Взрослые", audTeen: "Подростки", nfLabel: "Кубик", nfOn: "Сначала новое", nfOff: "Вся колода", newTag: "Новое", newBadge: "Новое", added: "добавлено", ofTotal: "всего",
+        title: "Мудрости дня", locale: "ru-RU", aiLabel: "Обсудить с ИИ", aiApply: "Применить", aiDeep: "Копнуть глубже", audLabel: "Примеры", audAdult: "Взрослые", audTeen: "Подростки", nfLabel: "Кубик", nfOn: "Сначала новое", nfOff: "Вся колода", nfOrder: "По порядку", newTag: "Новое", newBadge: "Новое", added: "добавлено", ofTotal: "всего",
         adChip: "Реклама", adWord: "реклама", adSlot: "Здесь будет рекламное объявление", adDemo: "Демо: настоящей рекламы пока нет",
         adRemove: "Убрать рекламу навсегда — $3", adRemoveShort: "Убрать за $3", adSkip: "Каждая пятая карточка — реклама.", adNext: "Дальше — следующая мудрость",
         coTitle: "Мудрости без рекламы", coPoints: ["Больше никакой рекламы между карточками", "Один платёж, без подписки", "Поддерживает проект и новые статьи"],
@@ -582,7 +584,7 @@ const UI = {
         thAskBack: "Ask a question back", thOpen: "Open Wisdom of the day", thResend: "Send again", thGone: "This question wasn't found.",
         answers: "Answers", answersTitle: "Your questions", ansWaiting: "Waiting for an answer", ansNew: "New answer", ansDone: n => `Answer from ${n || "them"}`, ansYouAnswered: n => `Question from ${n || "a friend"}`, question: "Question", qMore: "Another question", qTypes: { recall: "Remember", check: "Check yourself", argue: "Push back", together: "Together" },
         favOn: "Remove from favorites", favOff: "Add to favorites", emptyFavs: "Nothing here yet. Tap ★ on a card to save it here.", empty: "The collection is empty.",
-        title: "Daily wisdoms", locale: "en-GB", aiLabel: "Explore with AI", aiApply: "Apply it", aiDeep: "Go deeper", audLabel: "Examples", audAdult: "Adults", audTeen: "Teens", nfLabel: "Dice", nfOn: "New first", nfOff: "Whole deck", newTag: "New", newBadge: "New", added: "added", ofTotal: "of",
+        title: "Daily wisdoms", locale: "en-GB", aiLabel: "Explore with AI", aiApply: "Apply it", aiDeep: "Go deeper", audLabel: "Examples", audAdult: "Adults", audTeen: "Teens", nfLabel: "Dice", nfOn: "New first", nfOff: "Whole deck", nfOrder: "In order", newTag: "New", newBadge: "New", added: "added", ofTotal: "of",
         adChip: "Ad", adWord: "ad", adSlot: "An ad will appear here", adDemo: "Demo: no real ads yet",
         adRemove: "Remove ads forever — $3", adRemoveShort: "Remove for $3", adSkip: "Every fifth card is an ad.", adNext: "Next wisdom",
         coTitle: "Wisdoms without ads", coPoints: ["No more ads between cards", "One payment, no subscription", "Supports the project and new articles"],
@@ -634,13 +636,19 @@ function applyAudience() {
   document.getElementById("nf-label").textContent = t.nfLabel;
   document.getElementById("nf-on").textContent = t.nfOn;
   document.getElementById("nf-off").textContent = t.nfOff;
-  document.querySelectorAll(".nf-btn").forEach(b => b.setAttribute("aria-pressed", (b.dataset.nf === "1") === newFirst));
-  document.getElementById("nf-row").hidden = !WISDOMS.some(isNew);
+  document.getElementById("nf-order").textContent = t.nfOrder;
+  document.querySelectorAll(".nf-btn").forEach(b => b.setAttribute("aria-pressed", b.dataset.nf === diceMode));
+  document.getElementById("nf-on").hidden = !WISDOMS.some(isNew) && diceMode !== "new";   // «Сначала новое» — только пока есть новые
 }
-let newFirst = store.get("wisdom-new-first", true) !== false;
+// Режим кубика: "new" — вперемешку, новые первыми в каждом круге; "shuffle" — вся колода вперемешку;
+// "order" — по порядку добавления (с первой статьи до последней), по кругу
+let diceMode = store.get("wisdom-dice-mode", store.get("wisdom-new-first", true) === false ? "shuffle" : "new");
+if (!["new", "shuffle", "order"].includes(diceMode)) diceMode = "new";
+let orderRestart = false;
 document.getElementById("nf-group").addEventListener("click", e => {
   const b = e.target.closest(".nf-btn"); if (!b) return;
-  newFirst = b.dataset.nf === "1"; store.set("wisdom-new-first", newFirst);
+  if (b.dataset.nf === "order" && diceMode !== "order") orderRestart = true;   // включили «По порядку» — следующий бросок с самой первой
+  diceMode = b.dataset.nf; store.set("wisdom-dice-mode", diceMode);
   store.set("wisdom-bag", []);   // новый круг сразу по новому правилу
   applyAudience();
 });
@@ -664,12 +672,23 @@ const pool = () => WISDOMS.filter(matches);
 function nextId(exclude) {
   const ids = pool().map(w => w.id);
   if (!ids.length) return null;
+  if (diceMode === "order") {
+    // следующая после текущей в порядке добавления: статьи по порядку SOURCES, внутри статьи — по номеру; после последней — снова первая
+    const srcOrder = Object.keys(SOURCES), num = id => Number((id.match(/(\d+)$/) || [])[1] || 0);
+    const byW = Object.fromEntries(WISDOMS.map(w => [w.id, w]));
+    ids.sort((a, b) => srcOrder.indexOf(byW[a].source) - srcOrder.indexOf(byW[b].source) || num(a) - num(b));
+    const i = orderRestart ? -1 : ids.indexOf(currentId);
+    orderRestart = false;
+    const id = ids[(i + 1) % ids.length];
+    store.set("wisdom-current", id);
+    return id;
+  }
   let bag = store.get("wisdom-bag", []).filter(id => ids.includes(id));
   if (!bag.length) {
     bag = ids.slice();
     for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
     // новые мудрости — в начало каждого нового круга, чтобы их было легко встретить
-    const fresh = newFirst ? bag.filter(id => isNew(WISDOMS.find(w => w.id === id))) : [];
+    const fresh = diceMode === "new" ? bag.filter(id => isNew(WISDOMS.find(w => w.id === id))) : [];
     if (fresh.length && fresh.length < bag.length) bag = [...fresh, ...bag.filter(id => !fresh.includes(id))];
     if (bag.length > 1 && bag[0] === exclude) bag.push(bag.shift());
   }
