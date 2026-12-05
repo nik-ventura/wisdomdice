@@ -1,6 +1,6 @@
 # Мудрости дня — Wisdom Dice
 
-> A curated deck of 134 life wisdoms, distilled by hand from 17 articles on psychology, philosophy and personal growth.
+> A curated deck of 137 life wisdoms, distilled by hand from 18 articles on psychology, philosophy and personal growth.
 > One card at a time: the essence, why it works, a real-life example (for adults and for teens) and questions to discuss.
 > Russian by default, English at ?lang=en. Free, no account. Each wisdom credits and links its source article.
 
@@ -142,6 +142,9 @@
 - [Taste what you dream of](https://wisdomdice.com/w/quiet-2?lang=en): An untested desire never dies: for years it whispers that you're missing out. (RU: [Попробуй то, о чём мечтаешь](https://wisdomdice.com/w/quiet-2))
 - [A life you don't need a holiday from](https://wisdomdice.com/w/quiet-3?lang=en): The right life is one you don't want to escape from your own week. (RU: [Жизнь, от которой не нужен отпуск](https://wisdomdice.com/w/quiet-3))
 - [Contentment and ambition aren't enemies](https://wisdomdice.com/w/quiet-4?lang=en): You can love your current week and still build toward a bigger decade. (RU: [Довольство и амбиции — не враги](https://wisdomdice.com/w/quiet-4))
+- [Rushing is a symptom of scarcity](https://wisdomdice.com/w/abundance-1?lang=en): When it feels like there's never enough, the mind narrows into a tunnel: you react fast and choose badly. (RU: [Спешка — симптом нехватки](https://wisdomdice.com/w/abundance-1))
+- [You're not falling behind — you're just not panicking](https://wisdomdice.com/w/abundance-2?lang=en): Calm feels like laziness because we're used to confusing intensity with importance. (RU: [Ты не отстаёшь — ты просто не паникуешь](https://wisdomdice.com/w/abundance-2))
+- [Scarcity grabs, confidence waits](https://wisdomdice.com/w/abundance-3?lang=en): When you trust that something good will come, you can afford to wait for the right thing. (RU: [Нехватка хватает, уверенность ждёт](https://wisdomdice.com/w/abundance-3))
 
 ## Sources
 
@@ -162,3 +165,4 @@
 - [You’re One Skill (or One Habit) Away From a Completely Different Life](https://medium.com/personal-growth/youre-one-skill-or-one-habit-away-from-a-completely-different-life-4da828e984de) by Thomas Oppong
 - [99% of Women Love This, But They’ll Never Ask You | Deep Female Psychology](https://medium.com/@bennyrose_83213/99-of-women-love-this-but-theyll-never-ask-you-deep-female-psychology-de5a0a2048e7) by Benny Rose
 - [The Quiet Life Is the Most Underrated Path to Success](https://dariusforoux.medium.com/the-quiet-life-is-the-most-underrated-path-to-success-6ca119163c6b) by Darius Foroux
+- [When you settle into the frequency of abundance, you stop rushing to meet life](https://medium.com/readers-club/when-you-settle-into-the-frequency-of-abundance-you-stop-rushing-to-meet-life-a601c446778b) by Sadhvi Pharasi

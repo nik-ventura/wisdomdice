@@ -157,6 +157,17 @@ const SOURCES = {
       { kind: "person", ru: "Марк Аврелий", en: "Marcus Aurelius" }
     ],
     added: "2026-12-04"
+  },
+  abundance: {
+    title: "When you settle into the frequency of abundance, you stop rushing to meet life",
+    author: "Sadhvi Pharasi",
+    url: "https://medium.com/readers-club/when-you-settle-into-the-frequency-of-abundance-you-stop-rushing-to-meet-life-a601c446778b",
+    refs: [
+      { kind: "book", ru: "«Дефицит» (Муллайнатан, Шафир)", en: "Scarcity (Mullainathan, Shafir)" },
+      { kind: "idea", ru: "У-вэй", en: "Wu wei" },
+      { kind: "person", ru: "Уоррен Баффет", en: "Warren Buffett" }
+    ],
+    added: "2026-12-05"
   }
 };
 
@@ -2438,6 +2449,57 @@ const WISDOMS = [
       example: "Happy in your current job but worried that 'content means stuck'? Keep the good weekdays and set one big five-year goal — one doesn't cancel the other.",
       exampleTeen: "Like your ordinary life — school, friends, practice — but feel you should be dreaming of something huge? You can enjoy today and calmly grow toward something big."
     }
+  },
+  {
+    id: "abundance-1", source: "abundance", tags: ["mindset", "focus", "productivity"],
+    ru: {
+      title: "Спешка — симптом нехватки",
+      essence: "Когда кажется, что всего мало, ум сужается в туннель: реагируешь быстро, а выбираешь плохо.",
+      why: "Лев спит по двадцать часов в сутки — он не тревожится о следующей добыче. Газель не перестаёт бегать. Многие живут как газель: соглашаются на всё, отвечают через четыре минуты, путают движение с прогрессом, а усталость — с важностью. Под этим часто лежит одно чувство: всего не хватит — времени, шансов, людей. Экономисты Сендхил Муллайнатан и Эльдар Шафир показали, что ощущение нехватки создаёт туннельное зрение: внимание прилипает к тому, чего нет, и забирает ресурс у всего остального. Решения ухудшаются, а долгосрочное мышление исчезает. Не замедлиться значит не облениться, а вернуть себе воздух, чтобы думать.",
+      example: "Календарь забит, ты хватаешься за каждое предложение, боясь упустить шанс? Выбери на неделю три главных дела и откажись от двух «а вдруг пригодится» — заметь, как изменится качество решений.",
+      exampleTeen: "Записался во все кружки сразу и вечно бегом, а толком ничего не получается? Оставь два самых любимых. Лучше хорошо в двух, чем в спешке в пяти."
+    },
+    en: {
+      title: "Rushing is a symptom of scarcity",
+      essence: "When it feels like there's never enough, the mind narrows into a tunnel: you react fast and choose badly.",
+      why: "A lion sleeps twenty hours a day — it isn't anxious about its next meal. The gazelle never stops running. Many of us live like the gazelle: saying yes to everything, replying within four minutes, mistaking motion for progress and exhaustion for importance. Underneath it often lies one feeling: there won't be enough — time, chances, people. Economists Sendhil Mullainathan and Eldar Shafir showed that a sense of scarcity creates tunnel vision: attention sticks to what's missing and borrows bandwidth from everything else. Decisions get worse and long-term thinking collapses. Slowing down isn't laziness — it's getting enough air to think.",
+      example: "Calendar packed, grabbing every offer for fear of missing out? Pick three key things for the week and drop two 'just in case' ones — notice how your decisions change.",
+      exampleTeen: "Signed up for every club at once and always rushing, but nothing goes well? Keep your two favourites. Better to be good at two than rushed through five."
+    }
+  },
+  {
+    id: "abundance-2", source: "abundance", tags: ["emotions", "mindset", "energy"],
+    ru: {
+      title: "Ты не отстаёшь — ты просто не паникуешь",
+      essence: "Спокойствие кажется ленью, потому что мы привыкли путать напряжение с важностью.",
+      why: "Нехватка ощущается электрической: кортизол, адреналин, всё срочно и всё кажется огромным. Спокойная уверенность, что всего хватит, — наоборот, похожа на тихий послеобеденный час и поэтому кажется неправильной: будто надо делать больше, будто ты отстаёшь. Но лучшие моменты — когда приходил нужный проект, когда отношения становились настоящими — часто случаются именно в спокойствии: медленнее, чем кажется продуктивным, и с меньшим числом решений. Можно мерить день не количеством сделанного, а тем, насколько ты спокоен вечером: три дела без отчаяния часто дают больше, чем десять в панике.",
+      example: "Закончил день, сделав три важных дела, и грызёшь себя, что «мало»? Спроси иначе: в каком состоянии ты их делал и насколько хорошо они получились?",
+      exampleTeen: "Спокойно сделал уроки и пошёл гулять, а чувство, что «надо было ещё что-то»? Это не лень. Ты просто не в панике — и голова от этого работает лучше."
+    },
+    en: {
+      title: "You're not falling behind — you're just not panicking",
+      essence: "Calm feels like laziness because we're used to confusing intensity with importance.",
+      why: "Scarcity feels electric: cortisol, adrenaline, everything urgent and enormous. Calm confidence that there's enough feels like a quiet afternoon instead — and so it seems wrong, as if you should be doing more, as if you're falling behind. Yet the best moments — when the right project came, when a relationship became real — often happen in calm: moving slower than feels productive, making fewer decisions. You can measure a day not by output but by how settled you feel in the evening: three things done without desperation often give more than ten done in panic.",
+      example: "Finished the day with three important things done and beating yourself up that it's 'not enough'? Ask differently: what state were you in, and how well did they turn out?",
+      exampleTeen: "Calmly did your homework and went out, yet feel you 'should have done more'? That's not laziness. You're just not panicking — and your head works better for it."
+    }
+  },
+  {
+    id: "abundance-3", source: "abundance", tags: ["mindset", "work", "growth"],
+    ru: {
+      title: "Нехватка хватает, уверенность ждёт",
+      essence: "Когда веришь, что придёт хорошее, можешь позволить себе подождать именно его.",
+      why: "В состоянии нехватки мозг кричит «бери сейчас, потом не будет» и выбирает маленькую награду сегодня вместо большой завтра — в деньгах, в работе, в любви, даже в том, как отвечаешь на сообщение. Уоррен Баффет читает по многу часов в день и принимает всего несколько крупных решений в год: он может ждать, потому что не боится, что последнее место в самолёте займут. Дуб растёт медленно, сорняк — быстро; угадай, кто простоит сорок лет. Это не про «сидеть на диване и ждать чуда»: работа остаётся, просто уходит судорожное «хватай всё подряд», которое приводит туда, где ты на самом деле не хотел быть.",
+      example: "Берёшь первый попавшийся проект или работу, потому что «а вдруг больше не предложат»? Сформулируй, что тебе на самом деле нужно, и дай себе время дождаться подходящего.",
+      exampleTeen: "Соглашаешься на первую же компанию, лишь бы не остаться одному? Лучше немного подождать и найти людей, с которыми тебе правда хорошо."
+    },
+    en: {
+      title: "Scarcity grabs, confidence waits",
+      essence: "When you trust that something good will come, you can afford to wait for the right thing.",
+      why: "In a state of scarcity the brain screams 'take it now, it may be gone later' and picks a small reward today over a big one tomorrow — in money, work, love, even in how you answer a text. Warren Buffett reads for hours a day and makes only a few major decisions a year: he can wait because he isn't afraid someone will take the last seat on the plane. The oak grows slowly, the weed grows fast; guess which one is standing in forty years. This isn't about sitting on the couch waiting for a miracle: the work stays, only the frantic 'grab everything' goes — the kind that lands you in rooms you never wanted to be in.",
+      example: "Taking the first project or job that comes along because 'what if nothing else comes'? Write down what you actually need and give yourself time to wait for the right one.",
+      exampleTeen: "Joining the first group that'll have you just so you're not alone? Better to wait a little and find people you actually feel good with."
+    }
   }
 ];
 
@@ -2526,7 +2588,10 @@ const RELATED_PAIRS = [
   ["quiet-1", "gita-3"], ["quiet-1", "nietzsche-1"], ["quiet-1", "laotzu-3"],
   ["quiet-2", "excitement-1"], ["quiet-2", "nietzsche-2"], ["quiet-2", "surrender-1"],
   ["quiet-3", "dostoevsky-1"], ["quiet-3", "happy7-4"], ["quiet-3", "happy7-6"],
-  ["quiet-4", "surrender-5"], ["quiet-4", "cheatcodes-12"], ["quiet-4", "oneskill-1"]
+  ["quiet-4", "surrender-5"], ["quiet-4", "cheatcodes-12"], ["quiet-4", "oneskill-1"],
+  ["abundance-1", "laotzu-1"], ["abundance-1", "unfair-6"], ["abundance-1", "lead-1"],
+  ["abundance-2", "surrender-5"], ["abundance-2", "psy-16"], ["abundance-2", "quiet-3"],
+  ["abundance-3", "laotzu-2"], ["abundance-3", "surrender-7"], ["abundance-3", "oneskill-1"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });

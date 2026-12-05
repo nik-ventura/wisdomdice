@@ -597,5 +597,20 @@ const QUESTIONS = {
     {"t": "check", "ru": "Чем ты доволен в своей жизни сейчас, и к чему большому всё равно хочешь идти?", "en": "What are you content with now, and what big thing do you still want to build?"},
     {"t": "argue", "ru": "Не делает ли довольство ленивым? Когда недовольство полезно?", "en": "Doesn't contentment make you lazy? When is dissatisfaction useful?"},
     {"t": "together", "ru": "Как изменилась ваша мечта за последние годы? Расскажите друг другу.", "en": "How has your dream changed in recent years? Tell each other."}
+  ],
+  "abundance-1": [
+    {"t": "check", "ru": "Где ты сейчас бежишь как газель — из страха, что не хватит?", "en": "Where are you running like a gazelle right now, afraid there won't be enough?"},
+    {"t": "recall", "ru": "Вспомни решение, принятое в спешке, о котором потом пожалел.", "en": "Remember a rushed decision you later regretted."},
+    {"t": "argue", "ru": "А разве иногда скорость не решает всё? Когда спешить правильно?", "en": "Doesn't speed sometimes decide everything? When is hurrying right?"}
+  ],
+  "abundance-2": [
+    {"t": "check", "ru": "Как ты меришь удачный день: количеством дел или тем, как себя чувствуешь вечером?", "en": "How do you measure a good day: by tasks done or by how you feel in the evening?"},
+    {"t": "recall", "ru": "Когда что-то хорошее случилось, пока ты был спокоен, а не гнался?", "en": "When did something good happen while you were calm, not chasing?"},
+    {"t": "together", "ru": "Расскажите друг другу о самом спокойном и при этом удачном дне за последнее время.", "en": "Tell each other about a recent day that was both calm and good."}
+  ],
+  "abundance-3": [
+    {"t": "check", "ru": "Что ты сейчас готов схватить, лишь бы не упустить, хотя оно тебе не очень нужно?", "en": "What are you ready to grab just so you don't miss it, though you don't really need it?"},
+    {"t": "recall", "ru": "Вспомни, когда ты подождал — и пришло что-то лучше.", "en": "Remember waiting, and something better came."},
+    {"t": "argue", "ru": "Как отличить терпеливое ожидание от упущенного шанса?", "en": "How do you tell patient waiting from a missed chance?"}
   ]
 };
