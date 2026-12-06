@@ -216,14 +216,14 @@ const WISDOMS = [
     ru: {
       title: "Спи как лев",
       essence: "Сон не лень, а топливо для больших усилий.",
-      why: "Львы спят до 21 часа в сутки, и это не слабость: охота требует столько сил, что без такого отдыха её просто не потянуть. Люди же гордятся тем, что спят по 6 часов, а потом удивляются, откуда туман в голове и срывы. Чем серьёзнее твоя «охота», тем важнее восстановление.",
+      why: "Лев спит до двадцати часов в сутки — и это не лень: охота отнимает так много сил, что без такого отдыха он бы её не выдержал. Люди часто гордятся, что обходятся шестью часами, и не связывают это с туманом в голове, срывами и простудами. Во сне мозг закрепляет выученное и разбирает пережитое, а тело восстанавливается; недосып незаметно отнимает внимание, терпение и способность решать. Ловушка в том, что уставший человек хуже всего замечает собственную усталость и уверен, что «нормально справляется». Чем серьёзнее твоя «охота», тем важнее сон — это не награда за сделанное, а условие, чтобы сделать.",
       example: "Перед важной встречей или запуском лучше лечь вовремя, чем доделывать слайды до 2 ночи. Свежая голова за час сделает больше, чем уставшая за вечер.",
       exampleTeen: "Перед контрольной лучше выспаться, чем зубрить до двух ночи. Свежая голова вспомнит больше, чем уставшая."
     },
     en: {
       title: "Sleep like a lion",
       essence: "Sleep isn't laziness. It's fuel for big efforts.",
-      why: "Lions sleep up to 21 hours a day, and that's no weakness: the hunt takes so much energy that they couldn't manage it without that rest. People brag about getting by on 6 hours, then wonder where the brain fog and breakdowns come from. The more serious your 'hunt', the more recovery matters.",
+      why: "A lion sleeps up to twenty hours a day — and it isn't laziness: the hunt takes so much energy that it couldn't manage without that rest. People are often proud of getting by on six hours and don't connect it with brain fog, outbursts and colds. In sleep the brain consolidates what you learned and sorts through what happened, and the body recovers; too little sleep quietly takes away attention, patience and the ability to decide. The trap is that a tired person is the worst judge of their own tiredness and is sure they're 'coping fine'. The bigger your 'hunt', the more sleep matters — it isn't a reward for the work, it's what makes the work possible.",
       example: "Before an important meeting or a launch, go to bed on time instead of polishing slides until 2 a.m. A fresh mind gets more done in an hour than a tired one does in an evening.",
       exampleTeen: "Before a test, sleep instead of cramming until 2 a.m. A rested head remembers more than a tired one."
     }
@@ -318,14 +318,14 @@ const WISDOMS = [
     ru: {
       title: "Минимальный зачётный день",
       essence: "Поставь планку победы так низко, чтобы взять её даже в плохой день.",
-      why: "Каждый день должен заканчиваться маленькой победой, хоть одним шагом вперёд. Планка нарочно низкая: её можно взять даже после бессонной ночи или в плохом настроении. Так ни один день не пропадает зря, а цепочка шагов не рвётся.",
+      why: "Большие планы ломаются в плохие дни: не выспался, заболел, всё пошло не так — и день списан, а за ним часто и неделя. Минимальный день устроен иначе: ты заранее решаешь, какой крошечный шаг считается победой, такой, что его можно сделать даже в худшем состоянии. Смысл не в том, чтобы делать мало, а в том, чтобы не рвать цепочку: регулярность в долгую побеждает рывки. Часто, сделав минимум, ты продолжаешь — начать было самым трудным. Ловушка — сделать минимум планкой на каждый день: он страховка для плохих дней, а не потолок для хороших.",
       example: "Для автора: «Написал хоть строчку — победил». Для проекта: «Сделал одно действие по продукту — день засчитан», даже если это одно письмо.",
       exampleTeen: "Плохой день, ничего не хочется? Реши хоть одну задачу по математике или выучи пять слов. День засчитан."
     },
     en: {
       title: "Minimum viable day",
       essence: "Set the bar for a win so low you can clear it even on a bad day.",
-      why: "Every day should end with a small win, at least one step forward. The bar is deliberately low: you can hit it after a sleepless night or in a bad mood. That way no day is wasted and the chain of steps never breaks.",
+      why: "Big plans break on bad days: no sleep, feeling ill, everything going wrong — and the day is written off, often the week with it. A minimum viable day works differently: you decide in advance which tiny step counts as a win, small enough to do even in your worst state. The point isn't doing little; it's not breaking the chain: consistency beats bursts in the long run. Often, once you've done the minimum, you keep going — starting was the hardest part. The trap is making the minimum the bar for every day: it's insurance for bad days, not a ceiling for good ones.",
       example: "For a writer: 'If I wrote a line, I won.' For a project: 'One action on the product and the day counts', even if it's a single email.",
       exampleTeen: "Bad day, no energy? Solve one math problem or learn five words. The day counts."
     }
@@ -335,14 +335,14 @@ const WISDOMS = [
     ru: {
       title: "Убери дешёвый дофамин",
       essence: "Получай удовольствие от того, что приближает к целям, а не от ленты.",
-      why: "Дофамин сам по себе не враг: он награждает за то, что вышло лучше ожиданий. Беда в источниках. Телефон с утра выдаёт столько мгновенных наград, что на настоящие дела не остаётся мотивации. Убери дешёвые источники (сладкое, драмы, бесконечные ролики) и замени их тем, что двигает вперёд. Это трудно, и именно поэтому работает.",
+      why: "Дофамин — не «гормон удовольствия», а сигнал «это стоит повторить». Мозг тянется туда, где награда быстрая и лёгкая: лента, сладкое, сплетни, уведомления. Если с утра получить много таких наград, обычные дела — работа, учёба, тренировка — кажутся пресными, и браться за них нет сил. Это не слабость характера, а настройка, которую можно изменить. Убери самые дешёвые источники хотя бы на время, и через пару недель удовольствие снова начнёт приносить то, что требует усилий. Цель не жить без удовольствий, а получать их от того, что двигает тебя вперёд.",
       example: "Удали TikTok с телефона на месяц, а освободившиеся вечерние полчаса отдай прототипу или спорту. Награда «сделал» постепенно станет приятнее, чем «досмотрел».",
       exampleTeen: "Поставь лимит в 30 минут в день на короткие видео, а освободившееся время отдай тренировке или своему проекту."
     },
     en: {
       title: "Cut cheap dopamine",
       essence: "Get your rewards from what moves you toward your goals, not from the feed.",
-      why: "Dopamine isn't the enemy: it rewards things that turned out better than expected. The problem is the sources. Your phone floods you with instant rewards first thing in the morning, leaving no drive for real work. Remove the cheap sources (sugar, drama, endless clips) and replace them with things that move you forward. It's hard, and that's exactly why it works.",
+      why: "Dopamine isn't the 'pleasure hormone' — it's the signal 'this is worth repeating'. The brain is drawn to quick, easy rewards: the feed, sweets, gossip, notifications. Load up on those in the morning, and ordinary things — work, study, training — feel flat, and you can't make yourself start. That isn't weak character; it's a setting you can change. Remove the cheapest sources, even temporarily, and within a couple of weeks things that take effort start feeling rewarding again. The aim isn't a life without pleasure but getting it from what moves you forward.",
       example: "Delete TikTok for a month and give the freed-up half hour each evening to your prototype or a workout. Over time, 'I made it' starts to feel better than 'I finished watching'.",
       exampleTeen: "Set a 30-minute daily limit on short videos and give the freed-up time to practice or your own project."
     }
@@ -352,14 +352,14 @@ const WISDOMS = [
     ru: {
       title: "Создавай больше, чем потребляешь",
       essence: "Потребляй с целью, а не чтобы убить скуку.",
-      why: "Сериалы, ролики и ленты дают удовольствие, но ничего не оставляют после себя. Если заменить часть потребления созданием (текстами, проектами, вещами), через пару лет жизнь станет неузнаваемой. Потреблять можно, но только когда это нужно для дела.",
+      why: "Потреблять приятно и легко: сериалы, ролики, ленты не требуют усилий и дают ощущение, что время прошло не зря. Но через год от них почти ничего не остаётся — ни навыка, ни результата, ни истории. Создание труднее: текст, проект, поделка, песня сначала получаются плохо, и это неприятно. Зато именно они копятся и меняют жизнь: каждая сделанная вещь учит и открывает новые возможности. Это не призыв отказаться от фильмов и книг — хорошее потребление питает творчество. Вопрос в балансе и в намерении: смотришь, чтобы что-то взять, или чтобы не встречаться со скукой?",
       example: "Вместо вечера на YouTube напиши пост о том, чему научился за неделю. Смотришь видео — потому что ищешь решение конкретной задачи, а не «просто так».",
       exampleTeen: "Вместо ещё одного стрима сними своё короткое видео, нарисуй комикс или собери что-то своё."
     },
     en: {
       title: "Create more than you consume",
       essence: "Consume with a purpose, not to kill boredom.",
-      why: "Shows, clips and feeds feel good but leave nothing behind. Swap part of your consumption for creation (writing, projects, things you build), and in a few years your life will be unrecognizable. Consuming is fine, but only when it serves something.",
+      why: "Consuming is pleasant and easy: shows, clips and feeds take no effort and feel like time well spent. But a year later almost nothing is left of them — no skill, no result, no story. Creating is harder: a piece of writing, a project, a craft, a song comes out badly at first, and that's uncomfortable. Yet these are what add up and change your life: each thing you make teaches you something and opens doors. It isn't a call to give up films and books — good consumption feeds creation. It's about balance and intent: are you watching to take something away, or to avoid facing boredom?",
       example: "Instead of an evening on YouTube, write a post about what you learned this week. You watch a video because you need it to solve a specific problem, not 'just because'.",
       exampleTeen: "Instead of one more stream, film your own short video, draw a comic or build something of your own."
     }
@@ -369,14 +369,14 @@ const WISDOMS = [
     ru: {
       title: "Следуй любопытству, а не моде на деньги",
       essence: "Искренний интерес — лучший фундамент для карьеры, чем то, что сейчас приносит деньги.",
-      why: "Это мысль Навала Равиканта. Тренды на заработок быстро меняются, а интерес держит тебя в деле годами и даёт глубину, которую не догонят те, кто пришёл за быстрыми деньгами.",
+      why: "Денежные тренды меняются быстро: то, что выгодно сейчас, через пару лет делают все, и преимущество исчезает. Любопытство работает дольше: когда тебе правда интересно, ты копаешь глубже, не замечая усилий, и годами накапливаешь знания, которые трудно скопировать. Наваль Равикант говорит, что лучшая работа — та, которая для тебя похожа на игру, а для других на труд. Ловушка — считать, что интерес должен сразу приносить деньги: часто глубина появляется раньше, а доход позже. Это не значит игнорировать деньги, а значит не выбирать дорогу только по ним.",
       example: "Выбирая следующий проект из нескольких идей, спроси себя: о какой из них мне интересно думать даже без гарантии дохода? С неё и начни.",
       exampleTeen: "Выбирая кружок или профиль в школе, спроси себя не «что престижнее», а «о чём мне интересно думать даже без оценок»."
     },
     en: {
       title: "Follow curiosity, not the money trend",
       essence: "Genuine interest is a better career foundation than whatever pays right now.",
-      why: "This is Naval Ravikant's idea. Money-making trends change fast, but curiosity keeps you at it for years and builds a depth that people chasing quick money can't match.",
+      why: "Money trends change fast: what pays now, everyone does in a couple of years, and the advantage disappears. Curiosity lasts longer: when you're genuinely interested, you dig deeper without noticing the effort and build up, over years, knowledge that's hard to copy. Naval Ravikant says the best work feels like play to you and like work to others. The trap is expecting interest to pay off immediately: often depth comes first and income later. It doesn't mean ignoring money — it means not choosing your path by money alone.",
       example: "When choosing your next project from several ideas, ask: which one would I enjoy thinking about even with no guaranteed income? Start there.",
       exampleTeen: "When picking a club or school track, ask not 'what's more prestigious' but 'what would I enjoy thinking about even without grades'."
     }
@@ -386,14 +386,14 @@ const WISDOMS = [
     ru: {
       title: "Фильтруй то, что впускаешь",
       essence: "Ты то, что потребляешь: еда, контент и люди.",
-      why: "Звучит банально, но опровергнуть сложно. Еда, видео, разговоры и сплетни вокруг тебя влияют на настроение и мысли, хочешь ты того или нет. Если что-то тебя не наполняет, выплюнь это.",
+      why: "Мы привыкли думать, что сами формируем свои мысли и настроение. Но многое приходит снаружи: что ешь, что смотришь, кого слушаешь, с кем обедаешь. Злые комментарии делают тебя раздражённее, бесконечные жалобы коллеги — мрачнее, хорошие книги и вдохновлённые люди — смелее. Это происходит незаметно, поэтому и кажется, что «это просто мой характер». Отбор не значит закрыться от всего неприятного или жить в пузыре: трудные разговоры и разные мнения тоже нужны. Но то, что регулярно делает тебе хуже и ничего не даёт взамен, можно и нужно убирать.",
       example: "Отпишись от пяти аккаунтов, после которых чувствуешь себя хуже, и реже ходи на обеды с коллегой, который только жалуется.",
       exampleTeen: "Отпишись от аккаунтов, после которых чувствуешь себя хуже, и меньше времени проводи с теми, кто всё время всех обсуждает."
     },
     en: {
       title: "Curate your inputs",
       essence: "You are what you consume: food, content and people.",
-      why: "It sounds cliché, but it's hard to disprove. Food, videos, conversations and gossip around you shape your mood and thinking whether you like it or not. If something doesn't nourish you, spit it out.",
+      why: "We like to think we shape our own thoughts and moods. But much of it comes from outside: what you eat, what you watch, who you listen to, who you have lunch with. Angry comments make you more irritable, a colleague's endless complaints make you gloomier, good books and inspired people make you braver. It happens quietly, which is why it feels like 'just my personality'. Curating doesn't mean shutting out everything unpleasant or living in a bubble: hard conversations and different views matter too. But whatever regularly makes you worse and gives nothing back can and should go.",
       example: "Unfollow five accounts that leave you feeling worse, and have fewer lunches with the coworker who only complains.",
       exampleTeen: "Unfollow accounts that leave you feeling worse, and spend less time with people who gossip about everyone."
     }
@@ -403,14 +403,14 @@ const WISDOMS = [
     ru: {
       title: "Правило ста",
       essence: "Сделай что-то 100 раз, прежде чем судить или бросать.",
-      why: "Мы бросаем новое после пары попыток, когда результат ещё и не мог появиться. Сто повторений дают честный ответ, подходит тебе это или нет. Автор сделал около 30 видео для YouTube и решил, что судить рано: осталось ещё 70.",
+      why: "Мы бросаем новое после нескольких попыток — ровно тогда, когда результата ещё и не могло быть. Первые десятки раз уходят на то, чтобы перестать путаться, бояться и делать грубые ошибки; настоящая обратная связь появляется позже. Правило ста повторений защищает от раннего приговора: ты заранее решаешь, что оценивать будешь только после сотни. К тому моменту ты либо видишь прогресс, либо честно знаешь, что это не твоё, — и это тоже ценный ответ. Ловушка — повторять сто раз одно и то же без изменений: каждое повторение должно чуть отличаться и чему-то учить.",
       example: "100 холодных писем потенциальным клиентам, 100 постов, 100 звонков. Только после этого делай выводы, работает ли канал.",
       exampleTeen: "100 бросков в кольцо, 100 рисунков, 100 попыток трюка на скейте. Только после этого решай, твоё это или нет."
     },
     en: {
       title: "The rule of 100",
       essence: "Do something 100 times before judging it or quitting.",
-      why: "We drop new things after a few tries, before results could even show up. A hundred reps give you an honest answer about whether it's for you. The author had made about 30 YouTube videos and decided it was too early to judge: 70 to go.",
+      why: "We drop new things after a few tries — exactly when no result could have shown up yet. The first few dozen attempts go into getting less confused, less scared and making fewer crude mistakes; real feedback comes later. The rule of 100 protects you from an early verdict: you decide in advance that you'll judge only after a hundred. By then you'll either see progress or honestly know it's not for you — and that's a valuable answer too. The trap is repeating the same thing a hundred times without change: each repetition should be a little different and teach you something.",
       example: "100 cold emails to prospects, 100 posts, 100 calls. Only then decide whether the channel works.",
       exampleTeen: "100 free throws, 100 drawings, 100 tries of a skateboard trick. Only then decide whether it's for you."
     }
@@ -420,14 +420,14 @@ const WISDOMS = [
     ru: {
       title: "Закрывай открытые петли",
       essence: "Если дело занимает пару минут, сделай его сразу.",
-      why: "Неотвеченное сообщение, несделанный звонок, гора посуды — каждая мелочь висит в голове фоновым грузом. Мы откладываем на дни то, что заняло бы минуты, и платим за это вниманием. Закрывая петли сразу, ты освобождаешь голову для важного.",
+      why: "Каждая отложенная мелочь — неотвеченное сообщение, незаписанный звонок, гора посуды — остаётся в голове фоном: ум периодически к ней возвращается, даже если ты этого не замечаешь. Десяток таких хвостов создаёт ощущение, что дел много и ты не успеваешь, хотя каждое заняло бы пару минут. Закрыть сразу — значит освободить внимание для главного. Это не значит бросаться на всё, что прилетает: правило работает для мелочей, а не для каждой задачи. Если дело большое — его не нужно делать немедленно, но стоит записать, чтобы голова перестала его держать.",
       example: "Пришло письмо, на которое можно ответить в две строки, — ответь сейчас, а не ставь звёздочку «на потом».",
       exampleTeen: "Учитель попросил сдать подписанный листок — отдай его сразу, а не таскай в рюкзаке неделю."
     },
     en: {
       title: "Close open loops",
       essence: "If something takes a couple of minutes, do it now.",
-      why: "An unanswered message, a call you haven't made, a pile of dishes: each little thing sits in your head as background load. We put off for days what would take minutes, and pay for it with attention. Closing loops right away frees your mind for what matters.",
+      why: "Every little thing you put off — an unanswered message, a call not made, a pile of dishes — stays in your head as background: the mind keeps returning to it even if you don't notice. A dozen such loose ends create the feeling that there's too much and you're falling behind, though each would take a couple of minutes. Closing them right away frees your attention for what matters. It doesn't mean jumping on everything that comes in: the rule is for small things, not every task. If something is big, it doesn't need doing now — but write it down so your head can stop holding it.",
       example: "An email you can answer in two lines arrives. Answer it now instead of starring it 'for later'.",
       exampleTeen: "The teacher asked for a signed form: hand it in right away instead of carrying it in your bag for a week."
     }
@@ -437,14 +437,14 @@ const WISDOMS = [
     ru: {
       title: "Задавай лучшие вопросы",
       essence: "Вместо «почему я?» спроси «чему это меня учит?».",
-      why: "Вопрос задаёт направление мысли. «Почему я?» делает тебя жертвой и ведёт в тупик. «Чему это меня учит?» превращает неудачу в материал для роста. Перспективу можно сменить всегда, а с ней и картину мира.",
+      why: "Вопрос, который ты себе задаёшь, решает, куда пойдёт мысль. «Почему со мной всегда так?» ищет доказательства, что ты жертва, и находит их. «Чему это меня учит?» или «что я могу сделать сейчас?» заставляет мозг искать выход — и он тоже находит. Это не самообман и не запрет расстраиваться: сначала можно честно огорчиться, а потом сменить вопрос. Хорошие вопросы конкретны и обращены к тому, что в твоих силах. Ловушка — задавать «правильный» вопрос для галочки, не собираясь отвечать: работает только тот, на который ты действительно ищешь ответ.",
       example: "Инвестор отказал. Вместо «почему мне не везёт» спроси: «Какой вопрос он задал, на который у меня не было сильного ответа?»",
       exampleTeen: "Не взяли в команду. Вместо «почему мне не везёт» спроси: «Что мне подтянуть к следующему отбору?»"
     },
     en: {
       title: "Ask better questions",
       essence: "Instead of 'why me?', ask 'what is this teaching me?'",
-      why: "The question sets the direction of your thinking. 'Why me?' makes you a victim and leads nowhere. 'What is this teaching me?' turns a setback into material for growth. You can always change your perspective, and with it your whole view.",
+      why: "The question you ask yourself decides where your thinking goes. 'Why does this always happen to me?' looks for proof that you're a victim — and finds it. 'What is this teaching me?' or 'what can I do now?' makes the brain look for a way out — and it finds that too. It isn't self-deception or a ban on being upset: you can be honestly disappointed first and then change the question. Good questions are specific and aimed at what's in your control. The trap is asking the 'right' question for show without meaning to answer it: only a question you really try to answer works.",
       example: "An investor said no. Instead of 'why am I so unlucky', ask: 'Which of his questions didn't I have a strong answer to?'",
       exampleTeen: "You didn't make the team. Instead of 'why am I so unlucky', ask: 'What should I improve before the next tryout?'"
     }
@@ -454,14 +454,14 @@ const WISDOMS = [
     ru: {
       title: "Ходи пешком",
       essence: "Тело — часть тебя, двигай его каждый день.",
-      why: "Автор проходит минимум 15 000 шагов в день. Ходьба — самый простой способ двигаться: не нужен зал, и после неё почти всегда лучше. Особенно если рядом природа, а в ушах подкаст.",
+      why: "Тело — не транспорт для головы: настроение, ясность мысли и сон во многом зависят от того, двигался ли ты сегодня. Ходьба — самый доступный способ: не нужен зал, форма и мотивация, и почти всегда после неё становится лучше. На ходу лучше думается: многие трудные решения приходят именно на прогулке, а не за столом. Ещё ходьба снимает напряжение после трудного дня — тело заканчивает реакцию на стресс. Не нужно гнаться за рекордами шагов: важнее ходить каждый день, а не много раз в неделю. Лучше всего — на улице, при дневном свете.",
       example: "Созвон, где не нужен экран, проведи на прогулке. Или выходи из дома на 20 минут раньше и иди часть пути пешком.",
       exampleTeen: "Выйди на одну остановку раньше и пройдись до школы пешком, а вечером погуляй с другом вместо игр в телефоне."
     },
     en: {
       title: "Walk",
       essence: "Your body is part of you. Move it every day.",
-      why: "The author walks at least 15,000 steps a day. Walking is the simplest way to move: no gym needed, and you almost always feel better afterwards. Even more so with nature nearby and a podcast on.",
+      why: "The body isn't just transport for the head: mood, clear thinking and sleep depend a lot on whether you moved today. Walking is the most accessible way: no gym, kit or motivation needed, and you almost always feel better afterwards. Thinking flows better on the move: many hard decisions come on a walk rather than at a desk. Walking also drains tension after a hard day — the body completes its stress response. No need to chase step records: walking every day matters more than walking a lot now and then. Best of all outdoors, in daylight.",
       example: "Take a call that doesn't need a screen as a walk. Or leave home 20 minutes earlier and walk part of the way.",
       exampleTeen: "Get off the bus one stop early and walk to school, and in the evening take a walk with a friend instead of phone games."
     }
@@ -471,14 +471,14 @@ const WISDOMS = [
     ru: {
       title: "Будь человеком действия",
       essence: "Меньше сомнений, больше дела.",
-      why: "Колебания съедают больше сил, чем само действие. Тот, кто делает, пусть и неидеально, со временем обгоняет того, кто ждёт идеального момента.",
+      why: "Сомнения забирают больше сил, чем кажется: вопрос, который неделю крутится в голове, утомляет сильнее, чем час работы. Тот, кто делает — пусть неидеально, — получает обратную связь, исправляет и учится; тот, кто ждёт идеального момента, остаётся с той же неопределённостью. Большинство решений обратимы: сообщение можно уточнить, черновик переписать, план поменять. Быть деятелем не значит действовать бездумно: подумать стоит, но в какой-то момент обдумывание превращается в способ не начинать. Признак — когда новых мыслей уже нет, а ты всё ещё «думаешь».",
       example: "Неделю думаешь, писать ли человеку, с которым хочешь сотрудничать? Отправь сообщение сегодня до обеда. Худшее, что случится, — тебе не ответят.",
       exampleTeen: "Давно хочешь в секцию, но стесняешься? Сегодня же спроси тренера, когда можно прийти на пробное занятие."
     },
     en: {
       title: "Be a doer",
       essence: "Less hesitation, more action.",
-      why: "Hesitating drains more energy than acting. Someone who does things, even imperfectly, eventually overtakes the one waiting for the perfect moment.",
+      why: "Hesitation costs more energy than it seems: a question spinning in your head for a week is more draining than an hour of work. Someone who acts — even imperfectly — gets feedback, corrects and learns; someone waiting for the perfect moment stays stuck in the same uncertainty. Most decisions can be undone: a message can be clarified, a draft rewritten, a plan changed. Being a doer doesn't mean acting thoughtlessly: thinking matters, but at some point thinking becomes a way of not starting. The sign is when there are no new thoughts left and you're still 'thinking'.",
       example: "Been wondering for a week whether to message someone you'd like to work with? Send it before lunch today. The worst case is no reply.",
       exampleTeen: "Been wanting to join a team but feel shy? Ask the coach today when you can come to a trial practice."
     }
@@ -488,14 +488,14 @@ const WISDOMS = [
     ru: {
       title: "Живи уже сейчас так, как хочешь жить потом",
       essence: "Сегодняшние привычки и есть твоё будущее.",
-      why: "Если ты живёшь так, как не хотел бы жить через пять лет, — остановись. Будущее не наступит само: оно складывается из того, как ты проводишь обычные дни. Начни вести ту жизнь, которую хочешь видеть впереди.",
+      why: "Будущее не наступает однажды, а складывается из обычных дней: того, как ты проводишь вечера, с кем общаешься, что делаешь, когда никто не видит. Поэтому лучший прогноз твоей жизни через пять лет — посмотреть на свой сегодняшний вторник. Многие откладывают желаемую жизнь «на потом» — когда будет время, деньги, уверенность. Но привычки откладывания тоже укрепляются, и «потом» не приходит. Это не значит жить так, будто цель уже достигнута, а значит уже сейчас делать маленькую версию того, кем хочешь быть: здоровым, творческим, добрым — понемногу, но сегодня.",
       example: "Хочешь в будущем быть человеком, который запускает продукты? Запусти маленький уже в этом месяце, пусть даже для десяти пользователей.",
       exampleTeen: "Хочешь потом быть человеком, который делает игры? Сделай первую простую игру уже в этом месяце."
     },
     en: {
       title: "Live now the way you want to live later",
       essence: "Today's habits are your future.",
-      why: "If you're living in a way you wouldn't want in five years, stop. The future doesn't just arrive: it's built from how you spend ordinary days. Start living the life you want ahead of you.",
+      why: "The future doesn't arrive one day — it's built from ordinary days: how you spend evenings, who you talk to, what you do when nobody's watching. So the best forecast of your life in five years is a look at today's Tuesday. Many people put off the life they want 'until later' — when there's time, money, confidence. But the habit of postponing strengthens too, and 'later' never comes. It doesn't mean living as if you'd already reached the goal; it means doing a small version now of who you want to be: healthy, creative, kind — a little, but today.",
       example: "Want to be someone who launches products? Launch a small one this month, even if it's for ten users.",
       exampleTeen: "Want to be someone who makes games one day? Make your first simple game this month."
     }
@@ -1491,14 +1491,14 @@ const WISDOMS = [
     ru: {
       title: "Бюджет на приключения",
       essence: "Откладывай немного каждый месяц именно на то, чего ещё никогда не делал.",
-      why: "Однообразие появляется, когда дни похожи друг на друга. Небольшая сумма, которую нельзя копить «на потом», а нужно потратить на новое, ломает этот шаблон: гончарный мастер-класс, скалодром, импровизация, странное кафе, мимо которого ходишь каждый день. Главное — обещание потратить её именно на новизну.",
+      why: "Скука часто приходит не от отсутствия событий, а от того, что дни похожи друг на друга: та же дорога, те же места, те же разговоры. Мозг перестаёт замечать повторяющееся, и время начинает лететь незаметно — потом недели и не вспомнить. Новый опыт будто растягивает время: дни с чем-то впервые запоминаются ярче. Фонд приключений превращает «когда-нибудь попробую» в обязательство: деньги отложены именно на новое, и их нужно потратить. Сумма может быть маленькой — важна регулярность и правило «то, чего я никогда не делал».",
       example: "Откладывай 50 евро в месяц на новое: курс гончарного дела, скалодром, поездка в город, где ещё не был. Главное — потратить, а не копить «на потом».",
       exampleTeen: "Договорись с семьёй: раз в месяц 20 евро на то, чего никто из вас ещё не пробовал. В этом месяце — скалодром, в следующем — мастер-класс по суши."
     },
     en: {
       title: "An adventure fund",
       essence: "Set aside a little each month for something you've never done before.",
-      why: "Monotony creeps in when days look alike. A small sum that you can't save 'for someday' but must spend on novelty breaks the pattern: a pottery class, rock climbing, improv, that odd restaurant you walk past every day. The key is the promise to spend it on something new.",
+      why: "Boredom often comes not from a lack of events but from days being alike: the same route, the same places, the same conversations. The brain stops noticing the repetitive, and time starts flying unnoticed — whole weeks you can't recall afterwards. New experiences seem to stretch time: days with a first in them are remembered more vividly. An adventure fund turns 'I'll try it someday' into a commitment: the money is set aside for something new and has to be spent. The amount can be small — what matters is regularity and the rule 'something I've never done'.",
       example: "Put aside 50 euros a month for something new: a pottery class, climbing, a trip to a town you've never visited. The point is to spend it, not save it 'for someday'.",
       exampleTeen: "Agree with your family: once a month, 20 euros for something none of you has tried. This month climbing, next month a sushi class."
     }
@@ -1508,14 +1508,14 @@ const WISDOMS = [
     ru: {
       title: "Одно трудное дело в день",
       essence: "Небольшой ежедневный выход из зоны комфорта даёт непропорционально большую награду.",
-      why: "Что считать трудным, решаешь сам: это то, что немного тянет тебя за пределы привычного и двигает жизнь вперёд. Такие шаги часто приносят и пользу больше ожидаемой, и глубокое чувство удовлетворения. Автор держит это как ежедневную галочку в своём списке дел.",
+      why: "Зона комфорта со временем сжимается: что не тренируешь, то становится страшнее, — неприятный звонок, новый вид спорта, разговор с незнакомцем. Одно трудное дело в день держит её открытой и потихоньку расширяет. «Трудное» каждый определяет сам: не подвиг, а то, что ты обычно откладываешь из-за страха или лени. Такие шаги часто дают больше, чем ожидаешь, и оставляют особое чувство — уважение к себе. Ловушка — выбирать трудное ради галочки, без пользы для жизни: смысл в том, чтобы шаг двигал тебя туда, куда тебе важно.",
       example: "Сегодня трудное — наконец позвонить клиенту, которому давно обещал. Завтра — выступить на встрече с идеей, которую откладывал.",
       exampleTeen: "Сегодня трудное — поднять руку на уроке и ответить, хотя страшно. Завтра — первым подойти поздороваться с новеньким в классе."
     },
     en: {
       title: "One hard thing a day",
       essence: "A small daily stretch out of your comfort zone brings an outsized reward.",
-      why: "What counts as hard is up to you: whatever stretches you a bit beyond the familiar and moves your life forward. Such steps often pay off more than expected and leave a deep sense of satisfaction. The author keeps it as a daily checkbox on his to-do list.",
+      why: "The comfort zone shrinks over time: what you don't practise becomes scarier — an awkward call, a new sport, talking to a stranger. One hard thing a day keeps it open and slowly widens it. Everyone defines 'hard' for themselves: not a heroic feat, but whatever you usually put off out of fear or laziness. Such steps often pay back more than you expect and leave a particular feeling — self-respect. The trap is picking something hard just to tick a box, with no use to your life: the point is that the step moves you where it matters to you.",
       example: "Today's hard thing: finally call the client you've been promising to call. Tomorrow: pitch the idea you've been putting off at the meeting.",
       exampleTeen: "Today's hard thing: raise your hand in class and answer, even though it's scary. Tomorrow: be the first to say hi to the new kid."
     }
@@ -1525,14 +1525,14 @@ const WISDOMS = [
     ru: {
       title: "Вызов на 30 дней",
       essence: "Выбери одно дело, которое точно сделает жизнь лучше, и делай его 30 дней подряд.",
-      why: "Срок в 30 дней превращает полезное дело в игру с понятным финишем: проще начать и интереснее не сорваться. За месяц маленькое ежедневное действие успевает стать привычкой и показать результат.",
+      why: "Новую привычку трудно начать «навсегда»: слишком далеко и неясно, когда будет результат. Тридцать дней — понятный срок с финишем: начать легче, а сломать серию жалко. За месяц маленькое ежедневное действие успевает стать привычнее и показать первые плоды. После финиша можно честно решить: продолжать, менять или бросить. Ловушка — выбрать слишком много или слишком трудное: челлендж должен быть таким, чтобы его можно было сделать и в плохой день. И если пропустил — не начинай с нуля, просто продолжай со следующего дня.",
       example: "30 дней по 200 слов своей книги, или по пять сообщений полезным людям, или по 15 минут на инструменте. Отмечай каждый день в календаре.",
       exampleTeen: "30 дней по 10 минут на гитаре, или по странице книги на английском, или по одному письму другу. Отмечай крестиком каждый день на календаре."
     },
     en: {
       title: "A 30-day challenge",
       essence: "Pick one thing that will surely make life better and do it 30 days in a row.",
-      why: "A 30-day window turns a good habit into a game with a clear finish line: easier to start, more fun not to break. In a month, a small daily action has time to become a habit and show results.",
+      why: "A new habit is hard to start 'forever': it's too far off, and it's unclear when results will come. Thirty days is a clear window with a finish line: easier to start, and a pity to break the streak. In a month a small daily action has time to feel more natural and show first results. After the finish you can honestly decide: continue, adjust or drop it. The trap is choosing too much or too hard: the challenge should be doable even on a bad day. And if you miss a day, don't restart from zero — just carry on from the next.",
       example: "30 days of 200 words of your book, or five messages to useful contacts, or 15 minutes on an instrument. Mark each day on a calendar.",
       exampleTeen: "30 days of 10 minutes on the guitar, or a page of an English book, or one message to a friend. Cross off each day on a calendar."
     }
@@ -1542,14 +1542,14 @@ const WISDOMS = [
     ru: {
       title: "Неожиданная доброта раз в неделю",
       essence: "Скуке часто способствует то, что мы делаем жизнь только про себя.",
-      why: "Выбери одного человека в неделю и удиви его доброй мелочью: записка от руки, оплаченный кофе для того, кто стоит за тобой, ободряющее сообщение соседу. Так ты ломаешь свои привычные шаблоны и запускаешь круги добра, которые возвращаются хорошим настроением.",
+      why: "Скука и уныние часто растут, когда всё внимание крутится вокруг себя: моих проблем, моих желаний, моего настроения. Маленькая неожиданная доброта переключает фокус наружу — и это приятно не только другому. Помогая, мы чувствуем себя нужными, а неожиданность ломает привычный ход дня. Важно, чтобы доброта была без расчёта: не ради благодарности и не для того, чтобы потом напомнить. И она не обязана быть большой — записка, комплимент, помощь с сумками часто запоминаются дольше дорогих подарков.",
       example: "Напиши коллеге записку от руки со спасибо за помощь или оплати кофе тому, кто стоит за тобой в очереди.",
       exampleTeen: "Положи маме в сумку записку «Ты лучшая, хорошего дня!» или нарисуй открытку учительнице без повода."
     },
     en: {
       title: "Unexpected kindness once a week",
       essence: "We often get bored because we make life all about ourselves.",
-      why: "Pick one person a week and surprise them with a small kindness: a handwritten note, paying for the coffee of the person behind you, an encouraging message to a neighbor. You break your own patterns and start ripples of goodness that come back as a better mood.",
+      why: "Boredom and low mood often grow when all your attention circles around yourself: my problems, my wants, my mood. A small unexpected kindness turns the focus outward — and that feels good not only for the other person. Helping makes us feel needed, and the surprise breaks the usual flow of the day. It matters that the kindness has no agenda: not for thanks, and not to bring up later. And it needn't be big — a note, a compliment, help with someone's bags are often remembered longer than expensive gifts.",
       example: "Write a colleague a handwritten thank-you note, or pay for the coffee of the person behind you in line.",
       exampleTeen: "Slip a note into your mom's bag saying 'You're the best, have a great day!', or draw a card for your teacher for no reason."
     }
@@ -1559,14 +1559,14 @@ const WISDOMS = [
     ru: {
       title: "Стань мастером в маленьком",
       essence: "Выбери то, о чём давно мечтал, и стань в этом по-настоящему хорош — хоть по 10 минут в день.",
-      why: "Фотография, рисование, сочинение историй — что угодно, к чему тайно тянет. Если времени совсем мало, сузь цель до крошечной: например, научиться идеально готовить яичницу. Даже 10 минут в день дают творческую отдушину, которой могло давно не хватать.",
+      why: "У многих есть занятие, к которому давно тянет, но «нет времени» или «уже поздно начинать». Мастерство в маленькой вещи даёт то, чего не даёт рутина: чувство роста, которое видно своими глазами. Чтобы это поместилось в занятую жизнь, сузь задачу до предела: не «рисовать», а «скетчи кофейных чашек», не «готовить», а «идеальный омлет». Десять минут каждый день дают больше, чем пара часов раз в месяц: навык растёт от частоты. И мастерство в одном часто приносит уверенность, которая переносится на другое.",
       example: "Мало времени, но хочешь фотографировать? Научись идеально снимать портреты при окне. 10 минут в день, и через месяц будет заметный навык.",
       exampleTeen: "Хочешь рисовать, но времени мало? Научись идеально рисовать одного котика в разных позах. Через месяц у тебя будет настоящий навык."
     },
     en: {
       title: "Master a small thing",
       essence: "Pick something you've always secretly wanted and get truly good at it, even 10 minutes a day.",
-      why: "Photography, painting, writing stories: whatever quietly pulls at you. If you're very busy, narrow it right down, like learning to cook eggs perfectly. Even 10 minutes a day gives you a creative outlet you may have been missing.",
+      why: "Many people have something they've long been drawn to but 'have no time' or think it's 'too late to start'. Mastering a small thing gives what routine doesn't: a sense of growth you can see with your own eyes. To fit it into a busy life, narrow it down hard: not 'drawing' but 'sketches of coffee cups', not 'cooking' but 'the perfect omelette'. Ten minutes a day beats a couple of hours once a month: skill grows with frequency. And mastery in one thing often brings confidence that carries over to others.",
       example: "Little time but want to do photography? Learn to shoot great window-light portraits. 10 minutes a day, and in a month you'll see a real skill.",
       exampleTeen: "Want to draw but have little time? Learn to draw one cat perfectly in different poses. In a month you'll have a real skill."
     }
@@ -1576,14 +1576,14 @@ const WISDOMS = [
     ru: {
       title: "Замени, а не просто брось",
       essence: "Вместо того чтобы просто бороться с привычкой, которая крадёт силы, поставь на её место яркую противоположность.",
-      why: "Пустое место от брошенной привычки быстро заполняется ею же снова. Гораздо надёжнее заменить её на новую, захватывающую привычку, которая уравновешивает старую. Автор приводит пример: бросающий курить может начать тренироваться дольше задерживать дыхание под водой.",
+      why: "Привычка — это не просто действие, а способ закрыть какую-то потребность: снять напряжение, заполнить паузу, получить быстрое удовольствие. Если её просто убрать, потребность остаётся, а с ней и пустое место, которое быстро заполняется старым. Поэтому надёжнее не воевать, а заменить: найти новое занятие, которое закрывает ту же потребность и ещё и радует. Чем ярче замена, тем меньше места для старой привычки. И стоит заранее решить, когда именно ты будешь делать новое — в тот самый момент, когда раньше тянуло к старому.",
       example: "Вместо «перестать листать ленту вечером» — «каждый вечер 20 минут гитары или прогулка». Старой привычке просто не остаётся времени.",
       exampleTeen: "Вместо «не сидеть в телефоне перед сном» — «каждый вечер 15 минут собирать Лего-модель». Старой привычке просто не остаётся времени."
     },
     en: {
       title: "Replace, don't just quit",
       essence: "Instead of just fighting a habit that drains you, put a vivid opposite in its place.",
-      why: "The empty spot a dropped habit leaves quickly fills up with the same habit again. It's far more reliable to replace it with a new, exciting habit that counterbalances the old one. The author's example: someone quitting smoking could train to hold their breath longer underwater.",
+      why: "A habit isn't just an action — it's a way to meet some need: release tension, fill a gap, get quick pleasure. If you simply remove it, the need remains, and so does an empty spot that the old habit quickly fills again. So it's more reliable not to fight but to replace: find a new activity that meets the same need and is enjoyable too. The more vivid the replacement, the less room for the old habit. And decide in advance exactly when you'll do the new thing — at the very moment you used to reach for the old one.",
       example: "Instead of 'stop scrolling in the evening', try '20 minutes of guitar or a walk every evening'. The old habit simply runs out of time.",
       exampleTeen: "Instead of 'no phone before bed', try 'build a Lego model for 15 minutes every evening'. The old habit simply runs out of time."
     }
@@ -1593,14 +1593,14 @@ const WISDOMS = [
     ru: {
       title: "Заведи того, о ком заботиться",
       essence: "Иногда не хватает именно ответственности за кого-то живого.",
-      why: "Питомец, растение, рыбки в аквариуме, сад или хотя бы тамагочи — что-то, что требует ежедневного внимания и заботы. Это даёт чувство нужности, ответственности и маленького лидерства, а дни наполняются смыслом.",
+      why: "Иногда в жизни не хватает не развлечений, а ответственности за что-то живое. Растение, питомец, сад, младший, о ком заботишься, задают ритм: каждый день нужно что-то сделать, и от тебя правда что-то зависит. Это даёт чувство нужности, которое трудно получить иначе, и учит терпению — живое растёт в своём темпе. Важно честно оценить силы: живое существо — не способ развлечься на неделю, а обязательство. Начать можно с малого — с цветка на подоконнике — и посмотреть, как это меняет дни.",
       example: "Заведи растения на балконе или возьми собаку из приюта, если готов. Ежедневная забота наполняет дни смыслом и ритмом.",
       exampleTeen: "Посади фасоль в стаканчике на подоконнике: каждый день поливай и отмечай, на сколько сантиметров она выросла."
     },
     en: {
       title: "Get something to care for",
       essence: "Sometimes what's missing is responsibility for something alive.",
-      why: "A pet, a plant, fish in a tank, a garden, or even a Tamagotchi: something that needs daily attention and care. It brings a sense of being needed, of responsibility and a little leadership, and it fills days with meaning.",
+      why: "Sometimes what life lacks isn't entertainment but responsibility for something alive. A plant, a pet, a garden, a younger person you look after set a rhythm: every day something needs doing, and something genuinely depends on you. It brings a sense of being needed that's hard to get any other way, and teaches patience — living things grow at their own pace. Be honest about your capacity: a living creature isn't a week's distraction, it's a commitment. You can start small — a plant on the windowsill — and see how it changes your days.",
       example: "Start a balcony garden, or adopt a shelter dog if you're ready. Daily care fills your days with meaning and rhythm.",
       exampleTeen: "Plant a bean in a cup on the windowsill: water it every day and note how many centimeters it has grown."
     }
@@ -1610,14 +1610,14 @@ const WISDOMS = [
     ru: {
       title: "Твои 3–5 главных привычек",
       essence: "Найди несколько ежедневных привычек, которые двигают тебя вперёд сильнее всего, и следи за ними.",
-      why: "Привычки — сердце успешной жизни. Спроси себя: какие 3–5 дел, если делать их каждый день, дадут самый большой рост? Запиши их на видном месте и отмечай каждый день. Так ты видишь, на чём держится твой прогресс.",
+      why: "Привычек может быть десятки, но двигают вперёд обычно три–пять. Это ключевые привычки: они тянут за собой остальное. Тренировка улучшает сон, сон — настроение, ранний подъём даёт время на главное. Если найти свои, не нужно пытаться менять всё сразу — достаточно держать эти несколько, и многое подстроится само. Отслеживать их полезно, потому что память врёт: кажется, что делаешь каждый день, а на деле — через раз. Ловушка — набрать двадцать пунктов и сдаться через неделю; меньше, но каждый день, работает лучше.",
       example: "Например: час глубокой работы утром, тренировка, 20 минут чтения, сон до 23:00. Повесь список у рабочего места и отмечай каждый день.",
       exampleTeen: "Например: 20 минут чтения, прогулка, 10 минут английского, лечь до 22:00. Повесь список на холодильник и ставь галочки."
     },
     en: {
       title: "Your 3–5 key habits",
       essence: "Find the few daily habits that move you forward most, and track them.",
-      why: "Habits sit at the heart of a successful life. Ask yourself: which 3–5 things, done daily, would bring the biggest growth? Write them where you can see them and tick them off every day. That shows you what your progress actually rests on.",
+      why: "You might have dozens of habits, but usually three to five move you forward. These are keystone habits: they pull the rest along. Exercise improves sleep, sleep improves mood, getting up earlier gives time for what matters. Once you find yours, you don't need to change everything at once — keep these few, and much adjusts by itself. Tracking them helps because memory lies: it feels like you do it every day, while in fact it's every other. The trap is listing twenty items and giving up in a week; fewer, but daily, works better.",
       example: "For example: an hour of deep work in the morning, a workout, 20 minutes of reading, bed by 11 p.m. Pin the list by your desk and tick it daily.",
       exampleTeen: "For example: 20 minutes of reading, a walk, 10 minutes of English, bed by 10 p.m. Stick the list on the fridge and tick it off."
     }
@@ -1797,14 +1797,14 @@ const WISDOMS = [
     ru: {
       title: "Благодарность — в деталях",
       essence: "Каждый вечер запиши три конкретные вещи, за которые благодарен.",
-      why: "Мозг по умолчанию ищет, чего не хватает. Регулярная благодарность переучивает его замечать хорошее, а чем больше хорошего замечаешь, тем лучше себя чувствуешь. Работает именно конкретика: не «моя семья», а точный момент, который тебя тронул.",
+      why: "По умолчанию мозг ищет, чего не хватает и что может пойти не так, — это помогало выжить, но мешает радоваться. Благодарность — тренировка внимания в обратную сторону: если каждый вечер искать хорошее, мозг начинает замечать его и днём. Работает именно конкретика: «благодарен за семью» быстро превращается в формулу, а «дочь сама предложила помочь с ужином» возвращает тебя в момент и чувство. Благодарность не значит закрывать глаза на трудное или притворяться, что всё прекрасно: можно видеть проблемы и при этом не терять из виду хорошее.",
       example: "Вместо «спасибо за работу» запиши: «коллега сам предложил помочь с отчётом, и я ушёл домой вовремя».",
       exampleTeen: "Не «у меня есть друзья», а «Миша поделился зарядкой, когда телефон садился перед тренировкой»."
     },
     en: {
       title: "Gratitude lives in the details",
       essence: "Every evening, write down three specific things you're grateful for.",
-      why: "By default the brain scans for what's missing. Regular gratitude retrains it to notice the good, and the more good you notice, the better you feel. Specifics are what make it work: not 'my family', but the exact moment that moved you.",
+      why: "By default the brain looks for what's missing and what could go wrong — that helped people survive, but it gets in the way of joy. Gratitude trains attention in the other direction: look for the good every evening, and the brain starts noticing it during the day too. Specifics are what make it work: 'grateful for my family' quickly turns into a formula, while 'my daughter offered to help with dinner' brings back the moment and the feeling. Gratitude doesn't mean ignoring what's hard or pretending everything's great: you can see problems and still keep the good in view.",
       example: "Instead of 'grateful for my job', write: 'a colleague offered to help with the report, and I got home on time.'",
       exampleTeen: "Not 'I have friends', but 'Max lent me his charger when my phone was dying before practice.'"
     }
@@ -1814,14 +1814,14 @@ const WISDOMS = [
     ru: {
       title: "Легче или тяжелее?",
       essence: "После встречи с человеком спроси себя: мне стало легче или тяжелее?",
-      why: "Настроение заразно: и радость, и вечное нытьё передаются от человека к человеку. Если постоянно быть рядом с теми, кто жалуется и сплетничает, сам начинаешь видеть мир так же. Это не значит бросать тех, кому трудно, — просто осознанно выбирай, с кем проводишь больше времени.",
+      why: "Настроение заразительно: мы перенимаем у близких людей тон, темп и взгляд на мир, сами того не замечая. Если большую часть времени проводить с теми, кто жалуется и осуждает, мир начинает казаться серее, а собственные силы — меньше. Простой вопрос после встречи — «мне легче или тяжелее?» — помогает увидеть то, что обычно ускользает. Это не повод бросать людей в трудный период: поддержать друга в беде важно, и после этого может быть тяжело. Речь о постоянном фоне — с кем ты проводишь больше всего времени и как ты себя после этого чувствуешь.",
       example: "Заметил, что после обедов с одной компанией весь день раздражён? Иногда обедай с теми, после кого хочется работать.",
       exampleTeen: "Если после переписки в одном чате всегда портится настроение, проводи больше времени с теми, с кем смеёшься."
     },
     en: {
       title: "Lighter or heavier?",
       essence: "After time with someone, ask yourself: do I feel lighter or heavier?",
-      why: "Moods are contagious: both joy and constant complaining pass from person to person. Spend most of your time with people who gripe and gossip, and you start seeing the world their way. That doesn't mean dropping people who are struggling — just be deliberate about who you spend the most time with.",
+      why: "Mood is contagious: we pick up the tone, pace and outlook of people close to us without noticing. Spend most of your time with people who complain and judge, and the world starts to look greyer and your own strength smaller. A simple question after time together — 'do I feel lighter or heavier?' — helps you see what usually slips past. It's no reason to drop people going through a hard time: supporting a friend in trouble matters, and it can be heavy afterwards. This is about the steady background — who you spend the most time with and how you feel after.",
       example: "Notice you're irritated all afternoon after lunch with one group? Sometimes eat with the people who leave you wanting to work.",
       exampleTeen: "If one group chat always sours your mood, spend more time with the friends you laugh with."
     }
@@ -1831,14 +1831,14 @@ const WISDOMS = [
     ru: {
       title: "Дружи с телом, а не воюй",
       essence: "Спрашивай не «как себя исправить?», а «как сегодня позаботиться о теле?».",
-      why: "Когда движение — наказание, а еда — повод для вины, забота о себе превращается в войну. Если двигаться, спать и есть с заботой, а не с одержимостью, тело само становится легче и энергичнее. Идеальный режим не нужен: хватает одного маленького доброго решения в день.",
+      why: "Когда тело — проект, который надо исправить, забота превращается в войну: тренировка становится наказанием, еда — поводом для вины, зеркало — экзаменом. Такая война изматывает и редко длится долго. Если относиться к телу как к партнёру, вопрос меняется: не «что со мной не так?», а «что поможет мне сегодня чувствовать себя лучше?» Тогда движение, сон и еда выбираются из заботы, и их проще держать. Не нужен идеальный режим: один добрый выбор в день — прогулка, стакан воды, лечь пораньше — со временем складывается в большую разницу.",
       example: "Вместо часа в зале «в наказание» за выходные просто выйди на прогулку в обед и выпей стакан воды перед кофе.",
       exampleTeen: "Не надо «идеального плана тренировок»: сегодня хватит растяжки перед сном или пройтись до школы пешком."
     },
     en: {
       title: "Partner with your body",
       essence: "Ask not 'how do I fix myself?' but 'how can I be kind to my body today?'",
-      why: "When exercise is punishment and food is a source of guilt, self-care turns into a war. Move, sleep and eat with care rather than obsession, and your body naturally feels lighter and more energetic. You don't need a perfect routine: one small kind choice a day is enough.",
+      why: "When your body is a project to fix, self-care turns into a war: exercise becomes punishment, food a source of guilt, the mirror an exam. That war is exhausting and rarely lasts. If you treat your body as a partner, the question changes: not 'what's wrong with me?' but 'what would help me feel better today?' Then movement, sleep and food are chosen out of care, and they're easier to keep up. You don't need a perfect routine: one kind choice a day — a walk, a glass of water, an earlier night — adds up to a big difference over time.",
       example: "Instead of an hour at the gym as 'punishment' for the weekend, take a walk at lunch and drink a glass of water before coffee.",
       exampleTeen: "Skip the 'perfect workout plan': today a stretch before bed or walking to school is enough."
     }
@@ -1848,14 +1848,14 @@ const WISDOMS = [
     ru: {
       title: "Хватит жить в «когда-нибудь»",
       essence: "«Буду счастлив, когда…» никогда не кончается: после каждого «когда» появляется новое.",
-      why: "Мы откладываем радость до повышения, переезда или покупки, а получив желаемое, тут же ставим новое условие. Это бесконечная гонка. Счастливые моменты не ждут в будущем: они спрятаны в настоящем, если его замечать — по-настоящему пробовать вкус кофе, а не глотать его над почтой.",
+      why: "«Буду счастлив, когда…» — получу повышение, перееду, куплю — звучит как план, а работает как беговая дорожка. Мозг быстро привыкает к любому достижению, и через пару недель новое становится нормой, а счастье отодвигается к следующему «когда». Так можно прожить годы, ни разу не дойдя до радости. Это не значит отказаться от целей: стремиться к лучшему нормально. Но радость не стоит откладывать до финиша — она прячется в обычных моментах сейчас, если их замечать: вкус кофе, разговор, свет в окне. Цели — направление, а не условие, чтобы жить.",
       example: "Моешь посуду или гуляешь с собакой? Остановись на минуту: запахи, звуки, ощущения. Это и есть твоя жизнь, а не пауза перед ней.",
       exampleTeen: "«Вот закончу школу — тогда заживу» — ловушка. Обед с друзьями или игра на поле — это уже жизнь, а не разминка перед ней."
     },
     en: {
       title: "Stop living in 'someday'",
       essence: "'I'll be happy when…' never ends: every 'when' is followed by another.",
-      why: "We postpone joy until the promotion, the move or the purchase, and once we get it we set a new condition. It's a never-ending chase. The happy moments aren't waiting in the future: they're tucked into the present if you notice it — actually tasting your coffee instead of gulping it over email.",
+      why: "'I'll be happy when…' — I get promoted, move, buy it — sounds like a plan but works like a treadmill. The brain gets used to any achievement quickly, and within a couple of weeks the new thing is normal and happiness moves on to the next 'when'. You can spend years like that without ever reaching joy. It doesn't mean giving up goals: wanting better is fine. But joy shouldn't wait for the finish line — it's hidden in ordinary moments now, if you notice them: the taste of coffee, a conversation, light in the window. Goals are a direction, not a condition for living.",
       example: "Washing dishes or walking the dog? Pause for a minute: smells, sounds, textures. This is your life, not a pause before it.",
       exampleTeen: "'Once I finish school, then life starts' is a trap. Lunch with friends or a game on the field already is life, not a warm-up."
     }
@@ -1865,14 +1865,14 @@ const WISDOMS = [
     ru: {
       title: "Ищи смысл, а не только удовольствие",
       essence: "Самые счастливые люди гонятся не за счастьем, а за смыслом.",
-      why: "Удовольствие проходит вместе с моментом. Счастье, связанное со смыслом, держится дольше: помочь другу с переездом не весело, но после чувствуешь прилив сил, а не усталость. Для смысла не нужны большие жесты — достаточно спросить себя, чей день я могу сделать хоть на 1% лучше.",
+      why: "Удовольствие и смысл — разные вещи. Удовольствие яркое, но короткое: закончился фильм, съеден десерт — и всё. Смысл часто неудобен в моменте: помочь другу с переездом, посидеть с больным родственником, довести трудное дело. Но после остаётся то, чего не даёт удовольствие: чувство, что ты нужен и что твоё время пошло на что-то важное. Люди, которые ищут только удовольствие, быстрее пресыщаются и скучают. Не нужно великой миссии — смысл живёт в вопросе «чей день я могу сделать немного лучше?» и в делах, которые связывают тебя с другими.",
       example: "Напиши коротко «спасибо» человеку, который тебе когда-то помог, или позвони другу, которому давно собирался.",
       exampleTeen: "Помоги младшему разобраться с задачей или поддержи друга после проигрыша — это заряжает сильнее, чем ещё час в телефоне."
     },
     en: {
       title: "Chase meaning, not just pleasure",
       essence: "The happiest people aren't chasing happiness. They're chasing meaning.",
-      why: "Pleasure fades when the moment ends. Happiness tied to meaning lasts: helping a friend move isn't fun, but afterwards you feel energized, not drained. Meaning doesn't need grand gestures — just ask whose day you can make 1% better.",
+      why: "Pleasure and meaning are different things. Pleasure is bright but brief: the film ends, the dessert's eaten — that's it. Meaning is often inconvenient in the moment: helping a friend move, sitting with a sick relative, finishing something hard. But afterwards there's what pleasure doesn't leave: a sense that you're needed and your time went into something that matters. People who chase only pleasure get jaded and bored faster. No grand mission required — meaning lives in the question 'whose day can I make a little better?' and in things that connect you to others.",
       example: "Send a short thank-you to someone who once helped you, or call the friend you've been meaning to check on.",
       exampleTeen: "Help a younger kid with homework or back up a friend after a loss — it recharges you more than another hour on your phone."
     }
@@ -1882,14 +1882,14 @@ const WISDOMS = [
     ru: {
       title: "Маленькие ритуалы радости",
       essence: "Заведи один ежедневный ритуал радости и защищай его, даже если это 10 минут.",
-      why: "Счастье чаще живёт не в отпусках и праздниках, а в маленьких повторяющихся моментах. Важно не само действие, а намерение: замедлиться и прожить его целиком, без спешки и многозадачности. Такие ритуалы напоминают, что жизнь — не гонка, а то, чем можно наслаждаться.",
+      why: "Счастье меньше живёт в праздниках и отпусках, чем кажется: они редки, и к ним быстро привыкаешь. Гораздо больше даёт маленькое, но повторяемое — утренний кофе без телефона, прогулка на закате, вечерний звонок маме. Ритуал отличается от привычки намерением: ты не просто делаешь, а проживаешь это целиком, не торопясь и не совмещая с другим. Такие моменты становятся опорой в трудные дни, потому что они твои при любых обстоятельствах. Ритуал важно защищать — иначе его первым съедают срочные дела, хотя он нужен именно тогда.",
       example: "Пять минут утреннего кофе без телефона и новостей, вечерняя прогулка на закате или воскресный звонок маме.",
       exampleTeen: "Любимая песня на полную громкость перед школой, десять минут рисования вечером или прогулка с собакой без наушников."
     },
     en: {
       title: "Small joy rituals",
       essence: "Start one daily joy ritual and defend it, even if it's just 10 minutes.",
-      why: "Happiness lives less in holidays and big celebrations than in small, repeated moments. What matters isn't the act itself but the intention: slowing down and living it fully, without rushing or multitasking. These rituals remind you that life isn't a race but something to savor.",
+      why: "Happiness lives less in holidays and trips than it seems: they're rare, and you get used to them fast. Much more comes from small, repeated things — morning coffee without the phone, a sunset walk, an evening call to mum. A ritual differs from a habit by intention: you don't just do it, you live it fully, without rushing or multitasking. Such moments become an anchor on hard days, because they're yours whatever happens. A ritual needs protecting — otherwise urgent tasks eat it first, though that's exactly when you need it.",
       example: "Five minutes of morning coffee with no phone or news, a sunset walk, or a Sunday call with your mom.",
       exampleTeen: "Your favorite song at full volume before school, ten minutes of drawing in the evening, or walking the dog without earbuds."
     }
