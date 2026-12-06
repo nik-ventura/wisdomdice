@@ -1,6 +1,6 @@
 # Мудрости дня — Wisdom Dice
 
-> A curated deck of 162 life wisdoms, distilled by hand from 20 articles on psychology, philosophy and personal growth.
+> A curated deck of 156 life wisdoms, distilled by hand from 20 articles on psychology, philosophy and personal growth.
 > One card at a time: the essence, why it works, a real-life example (for adults and for teens) and questions to discuss.
 > Russian by default, English at ?lang=en. Free, no account. Each wisdom credits and links its source article.
 
@@ -25,23 +25,17 @@
 - [Walk](https://wisdomdice.com/w/cheatcodes-10?lang=en): Your body is part of you. Move it every day. (RU: [Ходи пешком](https://wisdomdice.com/w/cheatcodes-10))
 - [Be a doer](https://wisdomdice.com/w/cheatcodes-11?lang=en): Less hesitation, more action. (RU: [Будь человеком действия](https://wisdomdice.com/w/cheatcodes-11))
 - [Live now the way you want to live later](https://wisdomdice.com/w/cheatcodes-12?lang=en): Today's habits are your future. (RU: [Живи уже сейчас так, как хочешь жить потом](https://wisdomdice.com/w/cheatcodes-12))
-- [A morning free of other people's tasks](https://wisdomdice.com/w/rules20-1?lang=en): The first 30–60 minutes of the day are yours: no email, no messages, no decisions. (RU: [Утро без чужих задач](https://wisdomdice.com/w/rules20-1))
-- [Water before coffee](https://wisdomdice.com/w/rules20-2?lang=en): Finish about a litre of water before your second coffee. (RU: [Сначала вода, потом кофе](https://wisdomdice.com/w/rules20-2))
-- [The 3×3 weekly plan](https://wisdomdice.com/w/rules20-3?lang=en): On Sunday, pick 3 work goals and 3 personal priorities. (RU: [План 3×3 на неделю](https://wisdomdice.com/w/rules20-3))
-- [Budget your time like a CFO](https://wisdomdice.com/w/rules20-4?lang=en): Every time block should serve revenue, renewal or relationships. (RU: [Распоряжайся временем как финдиректор](https://wisdomdice.com/w/rules20-4))
-- [Three wins a day](https://wisdomdice.com/w/rules20-5?lang=en): Plan the day around three outcomes, not fifteen tasks. (RU: [Три победы на день](https://wisdomdice.com/w/rules20-5))
+- [A morning free of other people's tasks](https://wisdomdice.com/w/rules20-1?lang=en): The first 30–60 minutes of the day are yours: no email, no messages, no other people's decisions. (RU: [Утро без чужих задач](https://wisdomdice.com/w/rules20-1))
+- [A few main goals for the week](https://wisdomdice.com/w/rules20-3?lang=en): At the start of the week, pick three goals for work and three for life — and measure the week by them. (RU: [Несколько главных целей на неделю](https://wisdomdice.com/w/rules20-3))
+- [Budget your time like a CFO](https://wisdomdice.com/w/rules20-4?lang=en): Time is a budget. Every block should serve your work, your recovery or your relationships. (RU: [Распоряжайся временем как финдиректор](https://wisdomdice.com/w/rules20-4))
+- [Three wins a day — and write them down](https://wisdomdice.com/w/rules20-5?lang=en): Plan the day around three outcomes, not fifteen tasks. And write down what you got done. (RU: [Три победы в день — и записывай их](https://wisdomdice.com/w/rules20-5))
 - [The 10-minute reset](https://wisdomdice.com/w/rules20-6?lang=en): End the workday by clearing your desk and leaving a note for tomorrow. (RU: [10 минут на сброс](https://wisdomdice.com/w/rules20-6))
-- [A phone-free evening](https://wisdomdice.com/w/rules20-7?lang=en): No social media in the last hour before bed, and the phone sleeps outside the bedroom. (RU: [Вечер без телефона](https://wisdomdice.com/w/rules20-7))
-- [Write down your wins](https://wisdomdice.com/w/rules20-8?lang=en): Your brain notices what's missing. Wins have to be logged by hand. (RU: [Записывай свои победы](https://wisdomdice.com/w/rules20-8))
-- [Zero-notification mode](https://wisdomdice.com/w/rules20-9?lang=en): Guard your focus like a million-dollar asset. (RU: [Режим без уведомлений](https://wisdomdice.com/w/rules20-9))
-- [A weekly review with a partner](https://wisdomdice.com/w/rules20-10?lang=en): 30 minutes a week: what worked, where you got stuck, what's next. (RU: [Еженедельный разбор с напарником](https://wisdomdice.com/w/rules20-10))
-- [One-touch email](https://wisdomdice.com/w/rules20-12?lang=en): Open an email, decide what to do with it right away. (RU: [Одно касание к письму](https://wisdomdice.com/w/rules20-12))
-- [No goal, no meeting](https://wisdomdice.com/w/rules20-13?lang=en): A meeting without a clear outcome shouldn't happen. (RU: [Нет цели — нет встречи](https://wisdomdice.com/w/rules20-13))
-- [Two minutes before a meeting](https://wisdomdice.com/w/rules20-14?lang=en): Your state walks into the room before you do. (RU: [Две минуты перед встречей](https://wisdomdice.com/w/rules20-14))
-- [End meetings 5 minutes early](https://wisdomdice.com/w/rules20-15?lang=en): Your brain isn't built for a zero-margin calendar. (RU: [Заканчивай встречи на 5 минут раньше](https://wisdomdice.com/w/rules20-15))
-- [Walking meetings](https://wisdomdice.com/w/rules20-16?lang=en): Move your body to unlock your mind. (RU: [Встречи на ходу](https://wisdomdice.com/w/rules20-16))
-- [Active recovery](https://wisdomdice.com/w/rules20-17?lang=en): Don't just rest, regenerate. (RU: [Активное восстановление](https://wisdomdice.com/w/rules20-17))
-- [The same breakfast every day](https://wisdomdice.com/w/rules20-18?lang=en): Simplify your fuel, free your mind. (RU: [Один и тот же завтрак](https://wisdomdice.com/w/rules20-18))
+- [A phone-free evening](https://wisdomdice.com/w/rules20-7?lang=en): No feed in the last hour before bed, and the phone sleeps outside the bedroom. (RU: [Вечер без телефона](https://wisdomdice.com/w/rules20-7))
+- [Zero-notification mode](https://wisdomdice.com/w/rules20-9?lang=en): Guard your attention like your most valuable asset: don't let it jump at every ping. (RU: [Режим без уведомлений](https://wisdomdice.com/w/rules20-9))
+- [A weekly review with a partner](https://wisdomdice.com/w/rules20-10?lang=en): Half an hour a week with someone you trust: what worked, where you got stuck, what's next. (RU: [Еженедельный разбор с напарником](https://wisdomdice.com/w/rules20-10))
+- [Respect people's time and attention](https://wisdomdice.com/w/rules20-13?lang=en): A meeting needs a goal, you need to arrive focused, and there needs to be air between meetings. (RU: [Береги чужое время и внимание](https://wisdomdice.com/w/rules20-13))
+- [Active recovery](https://wisdomdice.com/w/rules20-17?lang=en): Don't just rest — recover. (RU: [Активное восстановление](https://wisdomdice.com/w/rules20-17))
+- [Decide the unimportant in advance](https://wisdomdice.com/w/rules20-18?lang=en): Every decision costs energy. Make the small ones once — and don't come back to them. (RU: [Решай заранее то, что не важно](https://wisdomdice.com/w/rules20-18))
 - [Do the work, release the result](https://wisdomdice.com/w/gita-1?lang=en): You control the action, not its fruits. (RU: [Делай дело, отпусти результат](https://wisdomdice.com/w/gita-1))
 - [Master your mind, or it runs your life](https://wisdomdice.com/w/gita-2?lang=en): You're not your thoughts' passenger. You're the one who notices them. (RU: [Управляй умом, или он управляет тобой](https://wisdomdice.com/w/gita-2))
 - [Play your own position](https://wisdomdice.com/w/gita-3?lang=en): Better your own path done imperfectly than someone else's done well. (RU: [Играй свою позицию](https://wisdomdice.com/w/gita-3))

@@ -88,13 +88,9 @@ const QUESTIONS = {
     {"t": "argue", "ru": "Что, если утром правда может прийти что-то срочное?", "en": "What if something truly urgent arrives in the morning?"},
     {"t": "together", "ru": "Как бы выглядел ваш первый час дня без телефона? Попробуйте завтра оба.", "en": "What would your first hour look like without a phone? Both try it tomorrow."}
   ],
-  "rules20-2": [
-    {"t": "check", "ru": "Сколько воды ты выпил сегодня до первого кофе?", "en": "How much water did you drink today before your first coffee?", "ruTeen": "Сколько воды ты выпил сегодня до первого сладкого напитка?", "enTeen": "How much water did you drink today before your first sugary drink?"},
-    {"t": "together", "ru": "Поспорьте, кто дольше продержится с водой первым делом утром.", "en": "Bet on who keeps up 'water first thing in the morning' the longest."}
-  ],
   "rules20-3": [
     {"t": "check", "ru": "Назови три главные цели этой недели. Получилось сразу?", "en": "Name your three main goals for this week. Could you do it right away?"},
-    {"t": "together", "ru": "Составьте в воскресенье свои 3×3 и сравните через неделю, что сбылось.", "en": "Make your 3×3 on Sunday and compare next week what came true."}
+    {"t": "together", "ru": "Выберите в воскресенье по три цели на работу и на жизнь и сравните через неделю, что сбылось.", "en": "On Sunday, each pick three work and three life goals, and compare next week what came true."}
   ],
   "rules20-4": [
     {"t": "check", "ru": "На что ушёл вчерашний вечер: деньги, восстановление, отношения или ни на что?", "en": "Where did last night go: money, recovery, relationships, or nothing?", "ruTeen": "На что ушёл вчерашний вечер: учёба, отдых, друзья или ни на что?", "enTeen": "Where did last night go: learning, rest, friends, or nothing?"},
@@ -102,7 +98,8 @@ const QUESTIONS = {
   ],
   "rules20-5": [
     {"t": "check", "ru": "Какие три вещи сделают сегодняшний день удачным?", "en": "Which three things would make today a good day?"},
-    {"t": "recall", "ru": "Вспомни день, когда ты сделал много мелочей, но главного так и не коснулся.", "en": "Remember a day you did lots of small things but never touched the main one."}
+    {"t": "recall", "ru": "Вспомни день, когда ты сделал много мелочей, но главного так и не коснулся.", "en": "Remember a day you did lots of small things but never touched the main one."},
+    {"t": "together", "ru": "Каждый вечер на этой неделе называйте друг другу одну победу дня.", "en": "Every evening this week, tell each other one win of the day."}
   ],
   "rules20-6": [
     {"t": "check", "ru": "Что ты оставляешь себе на завтра, кроме беспорядка?", "en": "What do you leave for tomorrow besides a mess?"},
@@ -113,10 +110,6 @@ const QUESTIONS = {
     {"t": "together", "ru": "Неделя: телефоны на ночь в одном месте вне спален. Кто первый сорвётся?", "en": "For a week, both phones sleep in one spot outside the bedrooms. Who breaks first?"},
     {"t": "argue", "ru": "А если телефон — это будильник, книга и музыка для сна?", "en": "What if your phone is your alarm, your book and your sleep music?"}
   ],
-  "rules20-8": [
-    {"t": "check", "ru": "Какие три маленькие победы были у тебя на этой неделе?", "en": "What three small wins did you have this week?"},
-    {"t": "together", "ru": "Каждый вечер на этой неделе называйте друг другу одну победу дня.", "en": "Every evening this week, tell each other one win of the day."}
-  ],
   "rules20-9": [
     {"t": "check", "ru": "Какое уведомление чаще всего вырывает тебя из важного?", "en": "Which notification pulls you out of important stuff most often?"},
     {"t": "argue", "ru": "Не пропустишь ли ты что-то важное, если всё отключить?", "en": "Won't you miss something important if you turn everything off?"}
@@ -125,25 +118,10 @@ const QUESTIONS = {
     {"t": "check", "ru": "Кто мог бы стать твоим напарником для еженедельного разбора?", "en": "Who could be your partner for a weekly check-in?"},
     {"t": "together", "ru": "Сделайте разбор недели прямо сейчас: что сработало, где застряли, что дальше?", "en": "Do a weekly review right now: what worked, where you got stuck, what's next?"}
   ],
-  "rules20-12": [
-    {"t": "check", "ru": "Сколько сообщений ты уже открыл и оставил «на потом»?", "en": "How many messages have you opened and left 'for later'?"},
-    {"t": "argue", "ru": "Разве на некоторые сообщения не лучше ответить, остыв?", "en": "Aren't some messages better answered after you've cooled down?"}
-  ],
   "rules20-13": [
     {"t": "recall", "ru": "Вспомни встречу, после которой было непонятно, зачем она была.", "en": "Remember a meeting where afterwards no one knew what it was for.", "ruTeen": "Вспомни разговор или созвон, после которого было непонятно, зачем он был.", "enTeen": "Remember a call or chat that left you wondering what the point was."},
-    {"t": "argue", "ru": "Нужна ли цель встрече с другом? Где правило перестаёт работать?", "en": "Does meeting a friend need a goal? Where does this rule stop working?"}
-  ],
-  "rules20-14": [
-    {"t": "check", "ru": "В каком состоянии ты обычно входишь в важный разговор?", "en": "What state are you usually in when you walk into an important conversation?"},
-    {"t": "recall", "ru": "Вспомни, когда твоё настроение изменило всю встречу — к лучшему или к худшему.", "en": "Remember when your mood changed a whole meeting, for better or worse.", "ruTeen": "Вспомни, когда твоё настроение изменило весь урок, игру или встречу с друзьями.", "enTeen": "Remember when your mood changed a whole class, game or hangout."}
-  ],
-  "rules20-15": [
-    {"t": "check", "ru": "Где в твоём дне нет ни минуты зазора?", "en": "Where in your day is there not a single minute of slack?"},
-    {"t": "argue", "ru": "Пять минут — это мелочь или правда меняет день?", "en": "Is five minutes trivial, or does it really change the day?"}
-  ],
-  "rules20-16": [
-    {"t": "recall", "ru": "Вспомни мысль, которая пришла к тебе на ходу, а не за столом.", "en": "Remember an idea that came to you while walking, not sitting."},
-    {"t": "together", "ru": "Обсудите сложный вопрос не дома, а на прогулке. Стало проще?", "en": "Discuss something hard on a walk instead of at home. Was it easier?"}
+    {"t": "argue", "ru": "Нужна ли цель встрече с другом? Где правило перестаёт работать?", "en": "Does meeting a friend need a goal? Where does this rule stop working?"},
+    {"t": "check", "ru": "В каком состоянии ты обычно входишь в важный разговор?", "en": "What state are you usually in when you walk into an important conversation?"}
   ],
   "rules20-17": [
     {"t": "check", "ru": "Что тебя по-настоящему восстанавливает, а что только отвлекает?", "en": "What truly restores you, and what only distracts you?"},

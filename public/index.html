@@ -658,7 +658,9 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
-let favs = new Set(store.get("wisdom-favs", []));
+// Merged/removed wisdoms (MOVED in wisdoms.js): favorites and links follow the new id
+const moved = id => (typeof MOVED !== "undefined" && id in MOVED) ? MOVED[id] : id;
+let favs = new Set(store.get("wisdom-favs", []).map(moved).filter(Boolean));
 let view = "today";
 // Язык: 1) свой выбор человека (сохранён) → 2) язык из ссылки ?lang= → 3) догадка по языкам браузера при первом визите:
 // русский, если среди предпочтительных есть ru / uk / be / kk, иначе английский. После догадки один раз показываем подсказку
@@ -752,9 +754,9 @@ function nextId(exclude) {
   store.set("wisdom-current", id);
   return id;
 }
-let currentId = store.get("wisdom-current", null);
+let currentId = moved(store.get("wisdom-current", null)) || null;
 // Своя ссылка у каждой мудрости: wisdomdice.com/w/<id> открывает именно её (фильтр, если мешает, снимаем)
-const linkId = (location.pathname.match(/^\/w\/([a-z0-9-]+)/) || [])[1];
+const linkId = moved((location.pathname.match(/^\/w\/([a-z0-9-]+)/) || [])[1]);
 const askLinkId = (location.pathname.match(/^\/a\/([A-Za-z0-9]{16})/) || [])[1];   // присланный вопрос, см. «Спросить близкого»
 if (linkId && WISDOMS.some(w => w.id === linkId)) {
   currentId = linkId;
@@ -1650,7 +1652,7 @@ function schedulePush() {
 }
 function applyServer(d) {
   if (d.updated > favsUpdated) {
-    favs = new Set(d.favs.filter(id => WISDOMS.some(w => w.id === id)));
+    favs = new Set(d.favs.map(moved).filter(id => WISDOMS.some(w => w.id === id)));
     favsUpdated = d.updated;
     store.set("wisdom-favs", [...favs]);
     store.set("wisdom-favs-updated", favsUpdated);

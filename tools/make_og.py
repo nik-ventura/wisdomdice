@@ -32,7 +32,7 @@ BRAND = {"ru": "Мудрости дня", "en": "Wisdom of the day"}
 def load():
     js = ("const fs=require('fs');const src=fs.readFileSync(process.argv[1],'utf8');"
           "const qs=fs.readFileSync(process.argv[2],'utf8');"
-          "const m=new Function(src+qs+';return {WISDOMS,TAGS,QUESTIONS,SOURCES,BOOKS}')();process.stdout.write(JSON.stringify(m));")
+          "const m=new Function(src+qs+';return {WISDOMS,TAGS,QUESTIONS,SOURCES,BOOKS,MOVED}')();process.stdout.write(JSON.stringify(m));")
     return json.loads(subprocess.check_output(["node", "-e", js, str(ROOT / "public" / "wisdoms.js"), str(ROOT / "public" / "questions.js")]))
 
 
@@ -114,6 +114,7 @@ def main():
             meta[w["id"]][l].update(why=w[l]["why"], example=w[l]["example"], tags=[data["TAGS"][t][l] for t in w["tags"]])
         src = data["SOURCES"][w["source"]]
         meta[w["id"]]["src"] = {"title": src["title"], "author": src["author"], "url": src.get("url", ""), "added": src.get("added", ""), "kind": src.get("kind", "article"), "titleRu": src.get("titleRu", src["title"]), "authorRu": src.get("authorRu", src["author"])}
+    meta["_moved"] = data.get("MOVED", {})   # Worker: /w/<old id> → 301 to the merged card (or home if removed)
     meta["_books"] = {k: {"q": b["q"], **({"isbn": b["isbn"]} if b.get("isbn") else {})} for k, b in data["BOOKS"].items()}   # Worker: cover lookup by key
     meta["_site"] = {"count": len(data["WISDOMS"]), "articles": len(data["SOURCES"]),
                      "order": [w["id"] for w in data["WISDOMS"]]}

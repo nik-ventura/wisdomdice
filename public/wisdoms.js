@@ -504,49 +504,32 @@ const WISDOMS = [
     id: "rules20-1", source: "rules20", tags: ["focus", "energy", "habits"],
     ru: {
       title: "Утро без чужих задач",
-      essence: "Первые 30–60 минут дня — только твои: без почты, мессенджеров и решений.",
-      why: "Если день начинается с почты и Slack, ты сразу живёшь чужими приоритетами и весь день реагируешь вместо того, чтобы вести. Мозгу нужно «прогреться». Утро — время для себя: прогулка, вода, дневник, план на неделю. Даже 20 минут тишины создают буфер между твоим курсом и внешними требованиями.",
-      example: "Автор раньше проверял почту и Instagram сразу после пробуждения и думал, что так проактивен. Теперь он пьёт воду, сидит в тишине, пишет и только потом открывает Slack. В его календаре стали его приоритеты, а не чужие пожары.",
-      exampleTeen: "Не хватай телефон сразу после будильника: сначала вода, душ, завтрак, а уже потом чаты."
+      essence: "Первые 30–60 минут дня — твои: без почты, сообщений и чужих решений.",
+      why: "Тот, кто первым делом открывает почту или чаты, с первой минуты живёт по чужому списку: каждое сообщение — маленькая просьба, срочность или тревога, и весь день превращается в ответы на них. Утро — время, когда ты ещё не потратил внимание и силу воли, и именно его легче всего отдать впустую. Короткий отрезок только для себя — прогулка, тишина, записи, взгляд на главное за день — создаёт буфер: ты входишь в день со своим направлением, а не с чужими пожарами. Это не значит игнорировать срочное: если ждут важного, проверь именно это. Главное — чтобы первым решением дня было твоё, а не чужое.",
+      example: "Автор раньше открывал почту и соцсети, едва проснувшись, и считал это проактивностью. Теперь он пьёт воду, сидит в тишине, пишет — и только потом открывает рабочий чат. Его календарь стал отражать его приоритеты, а не чужие пожары.",
+      exampleTeen: "Не хватай телефон, как только прозвенел будильник: вода, душ, завтрак — чаты потом."
     },
     en: {
       title: "A morning free of other people's tasks",
-      essence: "The first 30–60 minutes of the day are yours: no email, no messages, no decisions.",
-      why: "When the day starts with email and Slack, you're living by other people's priorities from the first minute and spend the day reacting instead of leading. Your brain needs to warm up. The morning is for you: a walk, water, journaling, reviewing the week. Even 20 quiet minutes build a buffer between your own direction and outside demands.",
-      example: "The author used to check email and Instagram as soon as he woke up, thinking it was proactive. Now he drinks water, sits in silence, writes, and only then opens Slack. His calendar now reflects his priorities, not everyone else's fires.",
+      essence: "The first 30–60 minutes of the day are yours: no email, no messages, no other people's decisions.",
+      why: "If you open email or chats first thing, you live by someone else's list from the first minute: every message is a small request, urgency or worry, and the whole day turns into replying to them. Morning is when your attention and willpower are still unspent, and it's the easiest time to give away for nothing. A short stretch just for yourself — a walk, silence, writing, a look at what matters today — creates a buffer: you enter the day with your own direction, not other people's fires. It doesn't mean ignoring the urgent: if you're waiting on something important, check exactly that. The point is that the day's first decision is yours, not someone else's.",
+      example: "The author used to check email and social media as soon as he woke up, thinking it was proactive. Now he drinks water, sits in silence, writes, and only then opens the work chat. His calendar now reflects his priorities, not everyone else's fires.",
       exampleTeen: "Don't grab your phone the moment the alarm goes off: water, shower, breakfast first, chats after."
-    }
-  },
-  {
-    id: "rules20-2", source: "rules20", tags: ["health", "energy", "habits"],
-    ru: {
-      title: "Сначала вода, потом кофе",
-      essence: "Выпей литр воды до второй чашки кофе.",
-      why: "Кофеин без воды — как газовать без масла в двигателе: работает, но быстро ломается. Обезвоживание — одна из самых частых и легко устранимых причин усталости и тумана в голове. Кофе бросать не нужно, просто пей его после воды.",
-      example: "Поставь бутылку воды около литра у кровати. Ритуал: проснулся — пару больших глотков воды — и только потом кофе. Вторую чашку — когда бутылка пуста.",
-      exampleTeen: "Утром перед чаем или какао выпей стакан воды, а бутылку возьми с собой в школу."
-    },
-    en: {
-      title: "Water before coffee",
-      essence: "Finish about a litre of water before your second coffee.",
-      why: "Caffeine without hydration is like revving an engine with no oil: it works, but it breaks down faster. Dehydration is one of the most common and preventable causes of fatigue and brain fog. No need to quit coffee, just have it after water.",
-      example: "Keep a litre bottle by your bed. The ritual: wake up, a few big gulps of water, then coffee. The second cup comes when the bottle is empty.",
-      exampleTeen: "Drink a glass of water before your morning tea or cocoa, and take a bottle to school."
     }
   },
   {
     id: "rules20-3", source: "rules20", tags: ["productivity", "work"],
     ru: {
-      title: "План 3×3 на неделю",
-      essence: "В воскресенье выбери 3 рабочие цели и 3 личных приоритета.",
-      why: "Без плана понедельник начинается с почты и чужих просьб, и ты всю неделю тушишь пожары. Когда целей мало, ты заканчиваешь больше. Бонус: оцени в процентах, насколько выполнил «большую тройку» прошлой недели, — это даёт обратную связь.",
-      example: "Работа: выпустить лендинг, провести 5 интервью с пользователями, отправить инвестору апдейт. Жизнь: две пробежки, ужин с близкими, вечер без экрана.",
-      exampleTeen: "Учёба: сдать доклад, подтянуть алгебру, дочитать книгу. Жизнь: две тренировки, встреча с друзьями, вечер без экрана."
+      title: "Несколько главных целей на неделю",
+      essence: "В начале недели выбери три цели для работы и три для жизни — и меряй неделю ими.",
+      why: "Неделя без выбранных целей заполняется сама: чужими просьбами, срочными мелочами и тем, что громче. В пятницу кажется, что ты много работал, но непонятно, что сдвинулось. Когда целей немного и они названы заранее, у каждого «да» появляется цена: оно либо помогает им, либо отнимает время. Три — не магическое число, а честный предел того, что можно реально довести до конца за неделю наряду с обычной жизнью. Личные цели стоят в списке наравне с рабочими, иначе их всегда будет вытеснять работа. А в конце недели полезно оценить, что получилось, — без самобичевания, чтобы следующий план был точнее.",
+      example: "Работа: запустить лендинг, провести 5 интервью с пользователями, отправить отчёт инвесторам. Жизнь: две пробежки, ужин с семьёй, один вечер без экранов.",
+      exampleTeen: "Учёба: сдать доклад, подтянуть алгебру, дочитать книгу. Жизнь: две тренировки, время с друзьями, один вечер без экранов."
     },
     en: {
-      title: "The 3×3 weekly plan",
-      essence: "On Sunday, pick 3 work goals and 3 personal priorities.",
-      why: "Without a plan, Monday starts with email and other people's requests, and you spend the week firefighting. Aim at fewer things and you finish more of them. Bonus: score last week's 'Big 3' in percent for a feedback loop.",
+      title: "A few main goals for the week",
+      essence: "At the start of the week, pick three goals for work and three for life — and measure the week by them.",
+      why: "A week without chosen goals fills itself: with other people's requests, urgent trifles and whatever is loudest. By Friday you feel you worked a lot, but it's unclear what actually moved. When there are only a few goals and they're named in advance, every 'yes' gets a price: it either serves them or takes time from them. Three isn't a magic number; it's an honest limit of what you can really finish in a week alongside normal life. Personal goals sit on the list next to work ones, or work will always crowd them out. And at the end of the week it helps to score what got done — not to punish yourself, but to make the next plan more accurate.",
       example: "Work: ship the landing page, run 5 user interviews, send an investor update. Life: two runs, dinner with family, one screen-free evening.",
       exampleTeen: "School: hand in the report, catch up on algebra, finish the book. Life: two practices, time with friends, one screen-free evening."
     }
@@ -555,49 +538,49 @@ const WISDOMS = [
     id: "rules20-4", source: "rules20", tags: ["productivity", "work"],
     ru: {
       title: "Распоряжайся временем как финдиректор",
-      essence: "Каждый блок времени должен давать деньги, восстановление или отношения.",
-      why: "Календарь — это бюджет. Финансовый директор не одобряет случайные расходы, а ты не должен соглашаться на случайные встречи и «быстрые созвоны». Раздели время на три категории: доход (главная работа), восстановление (отдых, спорт) и отношения (команда, семья). Встреча должна заслужить место в календаре.",
-      example: "Раскрась календарь: синий — доход, зелёный — восстановление, жёлтый — отношения. Перед каждой новой встречей спроси: это даёт результат или просто движение?",
-      exampleTeen: "Посмотри на свою неделю: сколько времени уходит на учёбу, на отдых и на друзей и семью? Убери то, что не попадает ни в одно."
+      essence: "Время — бюджет. Каждый отрезок должен работать на дело, восстановление или отношения.",
+      why: "Деньги мы считаем, а время раздаём почти бездумно: встреча «на полчасика», «быстрый вопрос», лишний час в ленте. Но времени, в отличие от денег, нельзя заработать больше. Финдиректор не одобряет расходы, которые не работают на компанию; так же полезно смотреть на свой календарь. Три корзины помогают: дело (то, ради чего ты работаешь), восстановление (сон, движение, отдых) и отношения (семья, друзья, команда). Ловушка — считать полезным только первое: без двух других дело быстро начинает буксовать. А то, что не попадает ни в одну корзину, — первый кандидат на отказ.",
+      example: "Раскрась календарь: синий — дело, зелёный — восстановление, жёлтый — отношения. Перед каждой новой встречей спроси: это двигает результат или просто создаёт движение?",
+      exampleTeen: "Посмотри на свою неделю: сколько времени уходит на учёбу, на отдых и на друзей и семью? Убери то, что не подходит ни подо что."
     },
     en: {
       title: "Budget your time like a CFO",
-      essence: "Every time block should serve revenue, renewal or relationships.",
-      why: "Your calendar is a budget. A CFO doesn't approve random expenses, and you shouldn't accept random meetings and 'quick chats'. Sort time into three buckets: revenue (your core work), renewal (rest, exercise) and relationships (team, family). A meeting has to earn its place.",
-      example: "Color-code your calendar: blue for revenue, green for renewal, yellow for relationships. Before each new meeting, ask: does this drive outcomes or just motion?",
-      exampleTeen: "Look at your week: how much time goes to school, rest, and friends and family? Cut what fits none of them."
+      essence: "Time is a budget. Every block should serve your work, your recovery or your relationships.",
+      why: "We count money, but hand out time almost without thinking: a 'quick half-hour' meeting, a 'quick question', an extra hour in the feed. Yet unlike money, you can't earn more time. A CFO doesn't approve spending that doesn't serve the company; it helps to look at your calendar the same way. Three buckets help: the work (what you're actually there to do), recovery (sleep, movement, rest) and relationships (family, friends, team). The trap is counting only the first as useful: without the other two, the work soon stalls. And whatever fits no bucket is the first candidate to drop.",
+      example: "Color-code your calendar: blue for the work, green for recovery, yellow for relationships. Before each new meeting, ask: does this drive results or just create motion?",
+      exampleTeen: "Look at your week: how much time goes to school, to rest, and to friends and family? Cut what fits none of them."
     }
   },
   {
-    id: "rules20-5", source: "rules20", tags: ["productivity", "focus"],
+    id: "rules20-5", source: "rules20", tags: ["productivity", "focus", "self-worth"],
     ru: {
-      title: "Три победы на день",
-      essence: "Планируй день вокруг трёх результатов, а не пятнадцати задач.",
-      why: "Длинный список дел создаёт иллюзию продуктивности и чувство вечного отставания. Начни с вопроса: что сделает этот день успешным? Хорошая тройка: одна задача двигает стратегическую цель, одна предотвращает пожар, одна бережёт твою энергию.",
-      example: "Основатель, с которым работал автор, каждый день писал список из 15 пунктов и всегда чувствовал, что отстаёт. Он перешёл на три победы, и через месяц команда сказала, что он стал спокойнее и увереннее.",
-      exampleTeen: "Вместо длинного списка дел реши: какие три вещи сделают день удачным? Например, сдать проект, сходить на тренировку и созвониться с другом."
+      title: "Три победы в день — и записывай их",
+      essence: "Планируй день вокруг трёх результатов, а не пятнадцати задач. И записывай, что получилось.",
+      why: "Длинный список дел создаёт ощущение продуктивности, но гарантирует вечное отставание: к вечеру половина не сделана, и день кажется проигранным, даже если главное ты успел. Три победы меняют вопрос с «что сделать?» на «что сделает этот день удачным?». Хорошая тройка: шаг к большой цели, одно дело, которое предотвратит пожар, и одно — для своих сил. Вторая половина привычки — записывать сделанное: мозг замечает недостающее и быстро забывает достижения, поэтому без записей кажется, что ты топчешься на месте. Список побед — не хвастовство, а доказательства, на которые можно опереться в день сомнений.",
+      example: "Основатель, с которым работал автор, каждый день писал список из 15 пунктов и всегда чувствовал, что отстаёт. Он перешёл на три победы и стал в конце недели записывать 3–5 сделанных вещей. Через месяц команда сказала, что он кажется спокойнее и увереннее.",
+      exampleTeen: "Утром реши, какие три вещи сделают день удачным: сдать проект, сходить на тренировку, позвонить другу. А в конце недели запиши 3–5 побед: хорошая оценка, помирился с другом, получился новый трюк."
     },
     en: {
-      title: "Three wins a day",
-      essence: "Plan the day around three outcomes, not fifteen tasks.",
-      why: "A long to-do list feels productive but leaves you permanently behind. Start with: what would make today a success? A good trio: one win that moves a strategic goal, one that prevents a fire, one that protects your energy.",
-      example: "A founder the author worked with wrote a 15-item list every day and always felt behind. He switched to three wins, and a month later his team said he seemed calmer and more confident.",
-      exampleTeen: "Instead of a long to-do list, decide which three things would make the day a win. For example: hand in a project, go to practice, call a friend."
+      title: "Three wins a day — and write them down",
+      essence: "Plan the day around three outcomes, not fifteen tasks. And write down what you got done.",
+      why: "A long to-do list feels productive but guarantees you're always behind: by evening half of it is undone, and the day feels lost even if you did the important part. Three wins change the question from 'what do I need to do?' to 'what would make today a success?'. A good trio: a step toward a big goal, one thing that prevents a fire, and one that protects your energy. The other half of the habit is writing down what you did: the brain notices what's missing and quickly forgets achievements, so without a record it feels like you're standing still. A list of wins isn't bragging; it's evidence you can lean on on a day of doubt.",
+      example: "A founder the author worked with wrote a 15-item list every day and always felt behind. He switched to three wins and started writing down 3–5 things he got done at the end of each week. A month later his team said he seemed calmer and more confident.",
+      exampleTeen: "In the morning, decide which three things would make the day a win: hand in a project, go to practice, call a friend. At the end of the week, write down 3–5 wins: a good grade, making up with a friend, landing a new trick."
     }
   },
   {
     id: "rules20-6", source: "rules20", tags: ["productivity", "habits"],
     ru: {
       title: "10 минут на сброс",
-      essence: "Заканчивай рабочий день уборкой стола и запиской на завтра.",
-      why: "Как ты заканчиваешь день, так начинаешь следующий. Беспорядок на столе и в голове переносит вчерашний хаос в завтра. Десятиминутный ритуал даёт чистую стартовую линию и чёткую границу между работой и отдыхом.",
-      example: "Будильник за 10 минут до конца работы: закрыть вкладки, убрать стол, написать на стикере первую задачу на завтра. Никакого «ещё чуть-чуть доделаю».",
-      exampleTeen: "Перед сном собери рюкзак и приготовь одежду на завтра. Утро начнётся без суеты."
+      essence: "Закончи рабочий день: убери стол и оставь записку себе на завтра.",
+      why: "То, как заканчивается день, определяет, как начнётся следующий. Незакрытые вкладки, хаос на столе и мысли о недоделанном переносят вчерашнюю суету в завтрашнее утро — и в вечер, который должен был быть отдыхом. Короткий ритуал завершения делает две вещи: даёт голове сигнал «на сегодня всё» и оставляет чистую стартовую линию. Особенно помогает записать первый шаг на завтра: мозгу проще отпустить задачу, когда он знает, что она не потеряется. Ловушка — «ещё одно дело» вместо ритуала: граница работает, только если её соблюдать.",
+      example: "Будильник за 10 минут до конца работы: закрой вкладки, разбери стол, запиши первую задачу на завтра на стикер. Никаких «ещё одно дело».",
+      exampleTeen: "Перед сном собери рюкзак и приготовь одежду на завтра. Утро начнётся без спешки."
     },
     en: {
       title: "The 10-minute reset",
       essence: "End the workday by clearing your desk and leaving a note for tomorrow.",
-      why: "How you end the day shapes how you start the next one. Clutter on your desk and in your head carries yesterday's chaos into tomorrow. A ten-minute ritual gives you a clean starting line and a clear boundary between work and rest.",
+      why: "How you end the day shapes how you start the next one. Open tabs, a cluttered desk and thoughts of unfinished work carry today's chaos into tomorrow morning — and into an evening that was meant for rest. A short closing ritual does two things: it signals to your head that you're done for today, and it leaves a clean starting line. Writing down tomorrow's first step helps most: the brain lets go of a task more easily when it knows it won't get lost. The trap is 'just one more thing' instead of the ritual: a boundary only works if you keep it.",
       example: "An alarm 10 minutes before you stop: close tabs, clear the desk, write tomorrow's first task on a sticky note. No 'just one more thing'.",
       exampleTeen: "Before bed, pack your bag and lay out tomorrow's clothes. The morning starts without a rush."
     }
@@ -606,49 +589,32 @@ const WISDOMS = [
     id: "rules20-7", source: "rules20", tags: ["health", "energy", "relationships"],
     ru: {
       title: "Вечер без телефона",
-      essence: "Последний час перед сном — без соцсетей, а телефон спит вне спальни.",
-      why: "Экран перед сном мешает выработке мелатонина и возбуждает мозг: ты теряешь не только сон, но и восстановление. Если телефон — последнее, что ты видишь вечером, и первое утром, нервная система привыкает к хаосу. Замени ленту книгой, разговором, музыкой или дневником.",
-      example: "Руководительница, с которой работал автор, постоянно просыпалась разбитой из-за ночного Slack. Она стала оставлять телефон на кухне в 9 вечера и спала лучше, чем за последние годы. А ещё улучшились отношения в браке: вечерами она стала по-настоящему рядом.",
-      exampleTeen: "Заряжай телефон не у кровати, а на кухне. Засыпать станет легче, и утро не начнётся с ленты."
+      essence: "Последний час перед сном — без ленты, а телефон ночует не в спальне.",
+      why: "Экран перед сном мешает уснуть дважды: яркий свет сбивает внутренние часы, а лента и сообщения держат мозг в режиме «что там ещё?». Даже если засыпаешь, сон получается поверхностнее, и утром нет ощущения отдыха. Если телефон — последнее, что видишь вечером, и первое утром, нервная система почти не выходит из режима ожидания. Вечерний час без него освобождает место для того, что действительно восстанавливает: книги, разговора, музыки, записей. Важна и вторая часть — убрать телефон из спальни: пока он рядом, рука тянется сама, и никакая сила воли не помогает.",
+      example: "Руководительница, с которой работал автор, просыпалась вымотанной из-за ночных рабочих чатов. Она стала оставлять телефон на кухне в 21:00 — и спала лучше, чем за многие годы. Отношения в семье тоже стали теплее: по вечерам она наконец была рядом по-настоящему.",
+      exampleTeen: "Заряжай телефон на кухне, а не у кровати. Засыпать станет легче, и утро не начнётся с ленты."
     },
     en: {
       title: "A phone-free evening",
-      essence: "No social media in the last hour before bed, and the phone sleeps outside the bedroom.",
-      why: "Screens before bed suppress melatonin and stimulate your brain: you lose not just sleep but recovery. If your phone is the last thing you see at night and the first in the morning, your nervous system gets used to chaos. Swap the feed for a book, a conversation, music or a journal.",
-      example: "A leader the author coached kept waking up exhausted because of late-night Slack. She started leaving her phone in the kitchen at 9 p.m. and slept better than she had in years. Her marriage improved too, because she was actually present in the evenings.",
+      essence: "No feed in the last hour before bed, and the phone sleeps outside the bedroom.",
+      why: "A screen before bed gets in the way of sleep twice: bright light upsets your internal clock, and the feed and messages keep the brain in 'what else is there?' mode. Even if you fall asleep, sleep is shallower and you don't wake up rested. If your phone is the last thing you see at night and the first in the morning, your nervous system barely leaves waiting mode. An evening hour without it makes room for what really restores you: a book, a conversation, music, writing. The second part matters too — keep the phone out of the bedroom: while it's within reach, your hand goes to it by itself, and willpower doesn't help.",
+      example: "A leader the author coached kept waking up exhausted because of late-night work chats. She started leaving her phone in the kitchen at 9 p.m. and slept better than she had in years. Things at home got warmer too: in the evenings she was finally really present.",
       exampleTeen: "Charge your phone in the kitchen, not by your bed. Falling asleep gets easier and the morning doesn't start with the feed."
-    }
-  },
-  {
-    id: "rules20-8", source: "rules20", tags: ["self-worth", "mindset", "growth"],
-    ru: {
-      title: "Записывай свои победы",
-      essence: "Мозг замечает, чего не хватает. Победы приходится отмечать вручную.",
-      why: "Без записи ты забываешь о прогрессе и уверен, что отстаёшь, а это подтачивает уверенность и радость. Утром за 5 минут запиши 5 маленьких побед за последние сутки-двое, а в конце недели выпиши 3–5 побед на доску у стола. Так ты опираешься на факты, а не на чужие аплодисменты.",
-      example: "Клиентка автора страдала от синдрома самозванца. Через 6 недель с доской побед она сказала: «Я поняла, что действительно делаю работу, просто не ставила себе это в заслугу». После этого она стала руководить командой увереннее.",
-      exampleTeen: "В конце недели запиши 3–5 побед: получил хорошую оценку, помирился с другом, научился новому трюку."
-    },
-    en: {
-      title: "Write down your wins",
-      essence: "Your brain notices what's missing. Wins have to be logged by hand.",
-      why: "Without a record you forget your progress and assume you're behind, which erodes confidence and joy. Spend 5 minutes in the morning writing 5 small wins from the last day or two, and at the end of the week put 3–5 wins on a board by your desk. You lead from evidence, not from other people's applause.",
-      example: "A client of the author struggled with imposter syndrome. After 6 weeks with a board of wins she said: 'I realized I am doing the work. I just wasn't giving myself credit.' She started leading her team with more confidence.",
-      exampleTeen: "At the end of the week, write 3–5 wins: a good grade, making up with a friend, landing a new trick."
     }
   },
   {
     id: "rules20-9", source: "rules20", tags: ["focus", "productivity"],
     ru: {
       title: "Режим без уведомлений",
-      essence: "Береги фокус, как актив на миллион.",
-      why: "Каждый звук и красная точка дробят внимание и держат мозг в ожидании. После переключения на уведомление нужно 11–23 минуты, чтобы вернуться к полной концентрации. Одно «гляну быстро» может стоить часа работы.",
-      example: "Выключи все уведомления, кроме календаря и звонков от важных людей. Почту и мессенджеры проверяй 2–3 раза в день в заранее выбранное время и предупреди об этом команду.",
-      exampleTeen: "Пока делаешь уроки, включи режим «Не беспокоить», а чаты проверь после."
+      essence: "Береги внимание, как самый ценный актив: пусть оно не прыгает за каждым сигналом.",
+      why: "Каждый звук и красный кружок — маленькое прерывание, и цена его не в секунде на просмотр, а в возвращении: после переключения требуется заметное время, чтобы снова глубоко погрузиться в дело. Даже уведомление, которое ты не открыл, держит часть внимания в ожидании. В итоге день состоит из обрывков, и ни одно трудное дело не получает полной сосредоточенности. Режим без уведомлений не значит быть недоступным: ты сам решаешь, когда проверять сообщения, и предупреждаешь об этом людей. Срочное всё равно дозвонится, а остальное прекрасно подождёт час.",
+      example: "Отключи все уведомления, кроме календаря и звонков от ключевых людей. Проверяй почту и чаты 2–3 раза в день в определённое время и предупреди об этом команду.",
+      exampleTeen: "Пока делаешь уроки, включи режим «Не беспокоить», а чаты проверь потом."
     },
     en: {
       title: "Zero-notification mode",
-      essence: "Guard your focus like a million-dollar asset.",
-      why: "Every ding and red dot fractures your attention and keeps your brain waiting. After switching to a notification, it takes 11–23 minutes to get back to full focus. One 'quick check' can cost an hour of work.",
+      essence: "Guard your attention like your most valuable asset: don't let it jump at every ping.",
+      why: "Every sound and red dot is a small interruption, and the cost isn't the second you spend looking but the way back: after a switch it takes real time to get deep into the work again. Even a notification you don't open keeps part of your attention waiting. The day ends up made of fragments, and no hard task gets your full focus. Zero-notification mode doesn't mean being unreachable: you decide when to check messages and tell people so. The urgent will still get through, and the rest can wait an hour just fine.",
       example: "Turn off every notification except calendar reminders and calls from key people. Check email and chat 2–3 times a day at set times, and tell your team.",
       exampleTeen: "While doing homework, turn on Do Not Disturb and check chats afterward."
     }
@@ -657,102 +623,34 @@ const WISDOMS = [
     id: "rules20-10", source: "rules20", tags: ["growth", "productivity", "relationships"],
     ru: {
       title: "Еженедельный разбор с напарником",
-      essence: "30 минут в неделю: что сработало, где застрял, что дальше.",
-      why: "Сам по себе мозг переоценивает успехи, не замечает провалов и придумывает оправдания. Регулярный разбор с человеком, которому доверяешь, превращает размытые усилия в конкретные выводы. Это не давление, а ясность и корректировка курса.",
-      example: "Каждое воскресенье созвон с другом или партнёром по три вопроса: «Что получилось?», «Где было трение?», «Какие 3 рабочих и 3 личных приоритета на неделю?». Записывай в Notion и оценивай неделю от 1 до 10.",
-      exampleTeen: "Раз в неделю обсуди с другом или родителями: что получилось, где было трудно, что важно на следующей неделе."
+      essence: "Полчаса в неделю с тем, кому доверяешь: что сработало, где застрял, что дальше.",
+      why: "В одиночку мы плохие судьи себе: переоцениваем то, что получилось, не замечаем, где буксуем, и легко находим оправдания. Регулярный разговор с человеком, которому доверяешь, превращает смутное «вроде старался» в конкретные выводы. Второй человек видит то, что тебе не видно изнутри, и задаёт неудобные вопросы, которые сам себе не задашь. Важна регулярность: разовая беседа быстро забывается, а еженедельная создаёт ритм и мягкую ответственность — неловко прийти с пустыми руками. Это не экзамен и не давление, а возможность вовремя поправить курс.",
+      example: "Каждое воскресенье — созвон с другом или партнёром по трём вопросам: «Что сработало?», «Где было трудно?», «Какие 3 рабочих и 3 личных приоритета на этой неделе?». Записывай ответы и оценивай неделю от 1 до 10.",
+      exampleTeen: "Раз в неделю поговори с другом или с родителем: что получилось, где было трудно, что важно на следующей неделе."
     },
     en: {
       title: "A weekly review with a partner",
-      essence: "30 minutes a week: what worked, where you got stuck, what's next.",
-      why: "Left alone, your brain overestimates what went well, ignores what didn't and invents excuses. A regular review with someone you trust turns vague effort into concrete insight. It's not pressure, it's clarity and course correction.",
-      example: "Every Sunday, a call with a friend or partner around three questions: 'What worked?', 'Where was the friction?', 'Which 3 work and 3 life priorities matter this week?' Log it in Notion and rate the week from 1 to 10.",
+      essence: "Half an hour a week with someone you trust: what worked, where you got stuck, what's next.",
+      why: "Alone, we're poor judges of ourselves: we overestimate what went well, miss where we're stuck and easily find excuses. A regular conversation with someone you trust turns a vague 'I think I tried' into concrete conclusions. The other person sees what you can't see from inside and asks the awkward questions you wouldn't ask yourself. Regularity matters: a one-off chat is quickly forgotten, while a weekly one creates rhythm and gentle accountability — it's awkward to turn up empty-handed. It isn't an exam or pressure; it's a chance to correct course in time.",
+      example: "Every Sunday, a call with a friend or partner around three questions: 'What worked?', 'Where was it hard?', 'Which 3 work and 3 life priorities matter this week?' Write down the answers and rate the week from 1 to 10.",
       exampleTeen: "Once a week, talk with a friend or a parent: what went well, where it was hard, what matters next week."
-    }
-  },
-  {
-    id: "rules20-12", source: "rules20", tags: ["productivity", "focus", "work"],
-    ru: {
-      title: "Одно касание к письму",
-      essence: "Открыл письмо — сразу реши, что с ним делать.",
-      why: "Каждое повторное открытие одного и того же письма — скрытый налог на внимание. У каждого письма четыре судьбы: ответить сразу (если это меньше 2 минут), разложить по папкам, удалить или передать другому. Читай почту пачками 2–3 раза в день.",
-      example: "Вице-президент стартапа говорила, что почта — «как болото». После правила одного касания она освободила 8 часов в неделю и отдала их стратегии и команде.",
-      exampleTeen: "Пришло сообщение от учителя или тренера — ответь сразу или сразу запиши в планер, а не перечитывай его пять раз."
-    },
-    en: {
-      title: "One-touch email",
-      essence: "Open an email, decide what to do with it right away.",
-      why: "Every time you reopen the same email, you pay a hidden tax on attention. Each email has four fates: reply now (if under 2 minutes), file it, delete it, or delegate it. Batch your inbox 2–3 times a day.",
-      example: "A startup VP said email was 'like wading through a swamp'. After adopting the one-touch rule she freed up 8 hours a week and put them into strategy and her team.",
-      exampleTeen: "A message from your teacher or coach: reply right away or put it in your planner, instead of rereading it five times."
     }
   },
   {
     id: "rules20-13", source: "rules20", tags: ["work", "productivity", "leadership"],
     ru: {
-      title: "Нет цели — нет встречи",
-      essence: "Встреча без чёткого результата не должна случиться.",
-      why: "Многие встречи ставят по привычке. Без цели люди ходят по кругу и изображают работу, а время и мотивация утекают. Относись к встрече как к проекту: у неё должен быть ожидаемый результат.",
-      example: "В каждом приглашении пиши цель: «Решение: выбираем CRM». Встречи без цели вежливо отклоняй или проси сформулировать, что должно получиться.",
-      exampleTeen: "Перед групповым созвоном по проекту договоритесь, что нужно решить, например распределить роли. Без цели созвон превратится в болтовню."
+      title: "Береги чужое время и внимание",
+      essence: "У встречи должна быть цель, ты должен прийти собранным, а между встречами нужен воздух.",
+      why: "Встречи съедают время сразу нескольких людей, поэтому их цена выше, чем кажется. Без ясной цели разговор расплывается, люди изображают участие, и через час никто не знает, что решили. Вторая беда — входить на встречу, ещё прокручивая предыдущую: ты приносишь её напряжение и слушаешь вполуха, а настроение одного быстро становится общим. Третья — календарь без зазоров: когда встречи идут вплотную, не остаётся времени подумать, записать решения и подготовиться к следующей. Уважение к чужому времени складывается из трёх простых вещей: понятная цель, пара минут, чтобы собраться, и небольшой запас между встречами.",
+      example: "Пиши цель в каждом приглашении: «Нужно решение: выбираем CRM». Ставь встречи по 25 и 55 минут вместо 30 и 60. А перед звонком встань, сделай три медленных вдоха и проговори себе, ради чего он.",
+      exampleTeen: "Перед созвоном по групповому проекту договоритесь, что нужно решить, — например, кто что делает. А перед выступлением в классе встань ровно, сделай три медленных вдоха и вспомни первую фразу."
     },
     en: {
-      title: "No goal, no meeting",
-      essence: "A meeting without a clear outcome shouldn't happen.",
-      why: "Many meetings are booked out of habit. Without a goal, people wander and perform, while time and morale leak away. Treat a meeting like a project: it needs a defined outcome.",
-      example: "Put the goal in every invite: 'Decision needed: choose a CRM'. Politely decline goal-less meetings, or ask what the meeting should produce.",
-      exampleTeen: "Before a group call about a project, agree what you need to decide, like who does what. Without a goal it turns into chatting."
-    }
-  },
-  {
-    id: "rules20-14", source: "rules20", tags: ["work", "mindset", "leadership"],
-    ru: {
-      title: "Две минуты перед встречей",
-      essence: "Твоё состояние входит в комнату раньше тебя.",
-      why: "Если прийти на встречу, не отойдя от предыдущей, ты приносишь с собой её стресс. Две минуты перезагрузки превращают тебя из реагирующего участника в спокойного ведущего.",
-      example: "Перед созвоном встань, сделай 3–4 глубоких вдоха и проговори про себя цель встречи. Таймера на телефоне достаточно.",
-      exampleTeen: "Перед выступлением у доски встань ровно, сделай три медленных вдоха и вспомни, что хочешь сказать первым."
-    },
-    en: {
-      title: "Two minutes before a meeting",
-      essence: "Your state walks into the room before you do.",
-      why: "If you arrive still caught up in the last meeting, you bring its stress with you. A two-minute reset turns you from a reactive participant into a calm leader.",
-      example: "Before a call, stand up, take 3–4 deep breaths and restate the meeting's goal to yourself. A phone timer is all you need.",
-      exampleTeen: "Before presenting in class, stand tall, take three slow breaths and remember your opening line."
-    }
-  },
-  {
-    id: "rules20-15", source: "rules20", tags: ["work", "energy"],
-    ru: {
-      title: "Заканчивай встречи на 5 минут раньше",
-      essence: "Мозг не создан для календаря без зазоров.",
-      why: "Выгорание чаще вызывает не объём работы, а ощущение, что всё идёт без остановки. Когда встречи стыкуются впритык, некогда выдохнуть, обдумать и подготовиться. Запас времени — это не роскошь, а преимущество.",
-      example: "Поменяй длительность встреч по умолчанию на 25 и 55 минут. Последнюю минуту трать на то, чтобы зафиксировать следующие шаги.",
-      exampleTeen: "Между уроками и тренировкой оставь себе 15 минут, чтобы перекусить и выдохнуть, а не бежать впритык."
-    },
-    en: {
-      title: "End meetings 5 minutes early",
-      essence: "Your brain isn't built for a zero-margin calendar.",
-      why: "Burnout usually comes not from how much you do but from how nonstop it feels. When meetings run back to back, there's no time to breathe, process or prepare. Buffer time isn't a luxury, it's an edge.",
-      example: "Change your default meeting length to 25 and 55 minutes. Use the last minute to confirm next steps.",
-      exampleTeen: "Leave yourself 15 minutes between school and practice to eat and breathe, instead of rushing straight in."
-    }
-  },
-  {
-    id: "rules20-16", source: "rules20", tags: ["work", "health", "relationships"],
-    ru: {
-      title: "Встречи на ходу",
-      essence: "Двигай телом, чтобы разблокировать голову.",
-      why: "Сидячие встречи гасят творчество. На ходу меняется физиология: стресс снижается, идеи текут свободнее, а разговор становится ближе, особенно один на один. Так делал Стив Джобс.",
-      example: "Созвон один на один или без важных слайдов проведи на прогулке в наушниках. Основатель, которого консультировал автор, так проводил встречи с командой, и сотрудники сказали, что он стал «человечнее и внимательнее».",
-      exampleTeen: "Сложный разговор с другом легче вести на прогулке, чем сидя напротив друг друга."
-    },
-    en: {
-      title: "Walking meetings",
-      essence: "Move your body to unlock your mind.",
-      why: "Sitting meetings drain creativity. Walking changes your physiology: stress drops, ideas flow, and the conversation gets closer, especially in 1:1s. Steve Jobs did this.",
-      example: "Take a 1:1 or slide-free call on a walk with earphones. A founder the author coached did this with his leadership check-ins, and his team said he seemed 'more human and more present'.",
-      exampleTeen: "A hard talk with a friend is easier on a walk than sitting face to face."
+      title: "Respect people's time and attention",
+      essence: "A meeting needs a goal, you need to arrive focused, and there needs to be air between meetings.",
+      why: "Meetings consume several people's time at once, so they cost more than they seem. Without a clear goal the conversation drifts, people perform participation, and an hour later nobody knows what was decided. The second problem is walking into a meeting still replaying the last one: you bring its tension and half-listen, and one person's mood quickly becomes everyone's. The third is a calendar with no gaps: when meetings run back to back, there's no time to think, write down decisions or prepare for the next. Respecting other people's time comes down to three simple things: a clear goal, a couple of minutes to collect yourself, and a small buffer between meetings.",
+      example: "Put the goal in every invite: 'Decision needed: choose a CRM'. Make meetings 25 and 55 minutes instead of 30 and 60. And before a call, stand up, take three slow breaths and remind yourself what it's for.",
+      exampleTeen: "Before a group project call, agree what you need to decide — like who does what. And before presenting in class, stand tall, take three slow breaths and remember your opening line."
     }
   },
   {
@@ -760,33 +658,33 @@ const WISDOMS = [
     ru: {
       title: "Активное восстановление",
       essence: "Не просто отдыхай, а восстанавливайся.",
-      why: "Обычно мы либо падаем без сил перед сериалом, либо тренируемся как профессиональные спортсмены. Есть средний путь: мягкая активность, которая возвращает энергию и ничего от тебя не требует. Относись к восстановлению как к стратегическому вложению.",
-      example: "Раз в неделю поставь в календарь блок на 30 минут прогулки, йоги, дыхательной практики или растяжки под музыку и относись к нему как к важной встрече.",
-      exampleTeen: "В выходной вместо целого дня игр — час на велосипеде или прогулка в парке. Вернёшься бодрее."
+      why: "Обычно мы выбираем одну из двух крайностей: рухнуть перед сериалом или тренироваться так, будто готовимся к соревнованиям. Первое не восстанавливает — тело и голова остаются вялыми, — а второе в усталом состоянии добавляет нагрузки. Между ними есть третий путь: лёгкое движение, которое возвращает силы, не требуя результата, — прогулка, растяжка, плавание, спокойная езда на велосипеде, дыхательные упражнения. Оно разгоняет кровь, снимает напряжение и улучшает сон. Ловушка — считать такое восстановление необязательным: оно работает, только если стоит в расписании так же твёрдо, как важная встреча.",
+      example: "Раз в неделю выдели 30 минут на прогулку, йогу, дыхание или растяжку под музыку и относись к этому как к важной встрече.",
+      exampleTeen: "В выходной вместо целого дня за играми выдели час на велосипед или прогулку в парке. Вернёшься бодрее."
     },
     en: {
       title: "Active recovery",
-      essence: "Don't just rest, regenerate.",
-      why: "We tend to either collapse in front of Netflix or train like pro athletes. There's a middle path: gentle activity that restores energy without demanding performance. Treat recovery as a strategic investment.",
+      essence: "Don't just rest — recover.",
+      why: "We usually pick one of two extremes: collapse in front of a show, or train as if preparing for a competition. The first doesn't restore — body and head stay sluggish — and the second adds strain when you're already tired. There's a third way in between: gentle movement that gives energy back without demanding results — a walk, stretching, a swim, an easy bike ride, breathing exercises. It gets the blood moving, releases tension and improves sleep. The trap is treating this kind of recovery as optional: it only works if it's in your schedule as firmly as an important meeting.",
       example: "Once a week, block 30 minutes for a walk, yoga, breathwork or stretching to music, and treat it like an important meeting.",
       exampleTeen: "On a day off, instead of gaming all day, take an hour on your bike or a walk in the park. You'll come back fresher."
     }
   },
   {
-    id: "rules20-18", source: "rules20", tags: ["health", "habits", "productivity"],
+    id: "rules20-18", source: "rules20", tags: ["habits", "productivity", "focus"],
     ru: {
-      title: "Один и тот же завтрак",
-      essence: "Упрости топливо, освободи голову.",
-      why: "Каждое решение отнимает силы, а вопрос «что съесть?» с утра — лишний лежачий полицейский. Выбери один сытный завтрак с белком и медленными углеводами и ешь его каждый день в одно время.",
-      example: "Три яйца со шпинатом и бататом или греческий йогурт с ягодами и чиа. Раз в неделю закупи продукты, и утром думать не о чем.",
-      exampleTeen: "Выбери один любимый быстрый завтрак, например омлет с тостом или йогурт с бананом, и не трать утро на выбор."
+      title: "Решай заранее то, что не важно",
+      essence: "Каждое решение тратит силы. Мелкие выбери один раз — и не возвращайся к ним.",
+      why: "За день мы принимаем сотни мелких решений: что надеть, что съесть, куда положить, когда ответить. Каждое по отдельности ничего не стоит, но вместе они утомляют, и к вечеру важные решения даются хуже, а импульсивные — легче. Поэтому полезно заранее решить то, что повторяется и не особенно важно: один и тот же завтрак, привычный набор одежды, постоянное время для спорта. Освободившиеся силы уходят на то, где выбор правда имеет значение. Ловушка — превратить всю жизнь в автомат: новизна и спонтанность нужны, просто не в мелочах, которые лишь отнимают внимание.",
+      example: "Выбери один сытный завтрак — например, яйца со шпинатом или йогурт с ягодами — и ешь его по будням. Покупай продукты раз в неделю, и утром не останется ничего, о чём нужно думать.",
+      exampleTeen: "Выбери один любимый быстрый завтрак и собирай одежду с вечера. Утром не придётся тратить время и силы на выбор."
     },
     en: {
-      title: "The same breakfast every day",
-      essence: "Simplify your fuel, free your mind.",
-      why: "Every decision costs energy, and 'what should I eat?' first thing in the morning is a needless speed bump. Pick one high-protein, slow-carb breakfast and eat it at the same time every day.",
-      example: "Three eggs with spinach and sweet potato, or Greek yogurt with berries and chia. Shop once a week and there's nothing to decide in the morning.",
-      exampleTeen: "Pick one favorite quick breakfast, like an omelette with toast or yogurt with a banana, and don't waste your morning deciding."
+      title: "Decide the unimportant in advance",
+      essence: "Every decision costs energy. Make the small ones once — and don't come back to them.",
+      why: "Every day we make hundreds of small decisions: what to wear, what to eat, where to put things, when to reply. Each one costs nothing on its own, but together they wear you out, and by evening important decisions get harder while impulsive ones get easier. So it helps to decide in advance what repeats and doesn't much matter: the same breakfast, a familiar set of clothes, a fixed time for exercise. The energy you save goes where the choice really counts. The trap is turning your whole life into autopilot: novelty and spontaneity matter — just not in the small things that only eat attention.",
+      example: "Pick one filling breakfast — say, eggs with spinach or yogurt with berries — and have it on weekdays. Shop once a week, and there's nothing left to think about in the morning.",
+      exampleTeen: "Pick one favourite quick breakfast and lay out your clothes the night before. No time or energy wasted on choosing in the morning."
     }
   },
   {
@@ -2969,59 +2867,56 @@ const WISDOMS = [
 
 // Связи между похожими мудростями (работают в обе стороны).
 const RELATED_PAIRS = [
-  ["cheatcodes-2", "rules20-5"], ["cheatcodes-2", "rules20-8"], ["cheatcodes-2", "cheatcodes-12"],
-  ["cheatcodes-1", "rules20-7"], ["cheatcodes-10", "rules20-16"], ["cheatcodes-10", "rules20-17"],
-  ["cheatcodes-3", "rules20-9"], ["cheatcodes-3", "cheatcodes-4"], ["cheatcodes-3", "cheatcodes-6"],
-  ["cheatcodes-6", "placethem-2"], ["cheatcodes-8", "rules20-12"], ["cheatcodes-8", "rules20-6"],
+  ["cheatcodes-2", "rules20-5"], ["cheatcodes-2", "cheatcodes-12"], ["cheatcodes-1", "rules20-7"],
+  ["cheatcodes-10", "rules20-17"], ["cheatcodes-3", "rules20-9"], ["cheatcodes-3", "cheatcodes-4"],
+  ["cheatcodes-3", "cheatcodes-6"], ["cheatcodes-6", "placethem-2"], ["cheatcodes-8", "rules20-6"],
   ["cheatcodes-9", "placethem-4"], ["cheatcodes-11", "cheatcodes-7"], ["cheatcodes-5", "cheatcodes-4"],
-  ["rules20-1", "rules20-2"], ["rules20-2", "rules20-18"], ["rules20-3", "rules20-10"],
-  ["rules20-4", "rules20-13"], ["rules20-13", "rules20-15"], ["rules20-14", "rules20-15"],
-  ["placethem-1", "placethem-2"], ["placethem-3", "placethem-4"], ["placethem-5", "placethem-1"],
-  ["gita-1", "placethem-4"], ["gita-1", "gita-2"], ["gita-1", "cheatcodes-7"],
-  ["gita-2", "cheatcodes-9"], ["gita-2", "cheatcodes-3"], ["gita-3", "cheatcodes-5"],
-  ["gita-3", "cheatcodes-12"], ["gita-4", "placethem-5"], ["gita-4", "gita-5"],
-  ["gita-5", "rules20-8"], ["gita-6", "cheatcodes-11"], ["gita-6", "cheatcodes-4"],
-  ["gita-7", "cheatcodes-3"], ["gita-7", "placethem-4"],
-  ["psy-1", "psy-8"], ["psy-2", "gita-2"], ["psy-2", "psy-4"], ["psy-3", "psy-16"],
-  ["psy-4", "cheatcodes-9"], ["psy-4", "placethem-5"], ["psy-5", "psy-11"], ["psy-5", "placethem-1"],
-  ["psy-6", "cheatcodes-6"], ["psy-6", "placethem-2"], ["psy-7", "psy-9"], ["psy-7", "rules20-8"],
-  ["psy-8", "cheatcodes-11"], ["psy-9", "psy-20"], ["psy-10", "gita-4"], ["psy-10", "rules20-14"],
-  ["psy-12", "rules20-9"], ["psy-12", "cheatcodes-3"], ["psy-13", "psy-19"], ["psy-13", "placethem-1"],
-  ["psy-14", "cheatcodes-7"], ["psy-15", "psy-17"], ["psy-16", "rules20-17"], ["psy-16", "cheatcodes-1"],
-  ["psy-17", "cheatcodes-7"], ["psy-17", "rules20-8"], ["psy-18", "placethem-2"], ["psy-18", "placethem-4"],
-  ["psy-19", "cheatcodes-9"], ["psy-20", "gita-5"],
-  ["nietzsche-1", "gita-3"], ["nietzsche-1", "cheatcodes-5"], ["nietzsche-2", "cheatcodes-7"],
-  ["nietzsche-2", "cheatcodes-12"], ["nietzsche-3", "gita-3"], ["nietzsche-3", "psy-14"],
-  ["nietzsche-4", "placethem-4"], ["nietzsche-4", "cheatcodes-11"], ["nietzsche-5", "psy-11"],
-  ["nietzsche-5", "nietzsche-1"], ["nietzsche-2", "nietzsche-3"],
+  ["rules20-3", "rules20-10"], ["rules20-4", "rules20-13"], ["placethem-1", "placethem-2"],
+  ["placethem-3", "placethem-4"], ["placethem-5", "placethem-1"], ["gita-1", "placethem-4"],
+  ["gita-1", "gita-2"], ["gita-1", "cheatcodes-7"], ["gita-2", "cheatcodes-9"],
+  ["gita-2", "cheatcodes-3"], ["gita-3", "cheatcodes-5"], ["gita-3", "cheatcodes-12"],
+  ["gita-4", "placethem-5"], ["gita-4", "gita-5"], ["gita-5", "rules20-5"],
+  ["gita-6", "cheatcodes-11"], ["gita-6", "cheatcodes-4"], ["gita-7", "cheatcodes-3"],
+  ["gita-7", "placethem-4"], ["psy-1", "psy-8"], ["psy-2", "gita-2"],
+  ["psy-2", "psy-4"], ["psy-3", "psy-16"], ["psy-4", "cheatcodes-9"],
+  ["psy-4", "placethem-5"], ["psy-5", "psy-11"], ["psy-5", "placethem-1"],
+  ["psy-6", "cheatcodes-6"], ["psy-6", "placethem-2"], ["psy-7", "psy-9"],
+  ["psy-7", "rules20-5"], ["psy-8", "cheatcodes-11"], ["psy-9", "psy-20"],
+  ["psy-10", "gita-4"], ["psy-10", "rules20-13"], ["psy-12", "rules20-9"],
+  ["psy-12", "cheatcodes-3"], ["psy-13", "psy-19"], ["psy-13", "placethem-1"],
+  ["psy-14", "cheatcodes-7"], ["psy-15", "psy-17"], ["psy-16", "rules20-17"],
+  ["psy-16", "cheatcodes-1"], ["psy-17", "cheatcodes-7"], ["psy-17", "rules20-5"],
+  ["psy-18", "placethem-2"], ["psy-18", "placethem-4"], ["psy-19", "cheatcodes-9"],
+  ["psy-20", "gita-5"], ["nietzsche-1", "gita-3"], ["nietzsche-1", "cheatcodes-5"],
+  ["nietzsche-2", "cheatcodes-7"], ["nietzsche-2", "cheatcodes-12"], ["nietzsche-3", "gita-3"],
+  ["nietzsche-3", "psy-14"], ["nietzsche-4", "placethem-4"], ["nietzsche-4", "cheatcodes-11"],
+  ["nietzsche-5", "psy-11"], ["nietzsche-5", "nietzsche-1"], ["nietzsche-2", "nietzsche-3"],
   ["unfair-1", "placethem-3"], ["unfair-1", "psy-19"], ["unfair-2", "cheatcodes-9"],
-  ["unfair-2", "rules20-13"], ["unfair-3", "rules20-8"], ["unfair-3", "psy-12"],
+  ["unfair-2", "rules20-13"], ["unfair-3", "rules20-5"], ["unfair-3", "psy-12"],
   ["unfair-4", "cheatcodes-4"], ["unfair-5", "rules20-4"], ["unfair-5", "psy-18"],
   ["unfair-6", "rules20-9"], ["unfair-6", "psy-12"], ["unfair-7", "psy-15"],
   ["unfair-7", "gita-1"], ["unfair-8", "cheatcodes-9"], ["unfair-8", "psy-8"],
-  ["unfair-9", "cheatcodes-4"], ["unfair-9", "nietzsche-2"],
-  ["excitement-1", "unfair-3"], ["excitement-1", "nietzsche-2"], ["excitement-2", "gita-7"],
-  ["excitement-2", "cheatcodes-2"], ["excitement-3", "cheatcodes-7"], ["excitement-3", "psy-17"],
-  ["excitement-4", "psy-10"], ["excitement-4", "psy-6"], ["excitement-5", "cheatcodes-5"],
-  ["excitement-5", "unfair-6"], ["excitement-6", "cheatcodes-3"], ["excitement-6", "psy-17"],
-  ["excitement-7", "psy-6"], ["excitement-7", "excitement-4"], ["excitement-8", "rules20-3"],
-  ["excitement-8", "cheatcodes-12"],
+  ["unfair-9", "cheatcodes-4"], ["unfair-9", "nietzsche-2"], ["excitement-1", "unfair-3"],
+  ["excitement-1", "nietzsche-2"], ["excitement-2", "gita-7"], ["excitement-2", "cheatcodes-2"],
+  ["excitement-3", "cheatcodes-7"], ["excitement-3", "psy-17"], ["excitement-4", "psy-10"],
+  ["excitement-4", "psy-6"], ["excitement-5", "cheatcodes-5"], ["excitement-5", "unfair-6"],
+  ["excitement-6", "cheatcodes-3"], ["excitement-6", "psy-17"], ["excitement-7", "psy-6"],
+  ["excitement-7", "excitement-4"], ["excitement-8", "rules20-3"], ["excitement-8", "cheatcodes-12"],
   ["hill-1", "rules20-3"], ["hill-1", "excitement-8"], ["hill-2", "psy-14"],
-  ["hill-2", "excitement-2"], ["hill-3", "psy-8"], ["hill-3", "rules20-14"],
+  ["hill-2", "excitement-2"], ["hill-3", "psy-8"], ["hill-3", "rules20-13"],
   ["hill-4", "excitement-5"], ["hill-4", "cheatcodes-5"], ["hill-5", "cheatcodes-7"],
   ["hill-5", "unfair-8"], ["hill-6", "rules20-10"], ["hill-6", "cheatcodes-6"],
   ["hill-7", "cheatcodes-11"], ["hill-7", "rules20-18"], ["hill-8", "psy-16"],
-  ["hill-8", "rules20-16"], ["hill-9", "gita-7"], ["hill-9", "psy-2"],
-  ["hill-10", "psy-8"], ["hill-10", "psy-4"],
-  ["happy7-1", "rules20-8"], ["happy7-1", "unfair-3"], ["happy7-2", "cheatcodes-6"],
-  ["happy7-2", "psy-10"], ["happy7-2", "hill-6"], ["happy7-3", "cheatcodes-10"],
-  ["happy7-3", "psy-7"], ["happy7-4", "gita-1"], ["happy7-4", "psy-12"],
-  ["happy7-4", "unfair-6"], ["happy7-5", "excitement-4"], ["happy7-5", "excitement-7"],
-  ["happy7-6", "rules20-1"], ["happy7-6", "excitement-8"],
-  ["surrender-1", "nietzsche-2"], ["surrender-1", "gita-1"], ["surrender-1", "happy7-2"],
-  ["surrender-2", "psy-20"], ["surrender-2", "unfair-1"], ["surrender-2", "psy-9"],
-  ["surrender-3", "psy-7"], ["surrender-3", "psy-16"], ["surrender-4", "psy-6"],
-  ["surrender-4", "hill-6"], ["surrender-4", "excitement-7"],
+  ["hill-8", "cheatcodes-10"], ["hill-9", "gita-7"], ["hill-9", "psy-2"],
+  ["hill-10", "psy-8"], ["hill-10", "psy-4"], ["happy7-1", "rules20-5"],
+  ["happy7-1", "unfair-3"], ["happy7-2", "cheatcodes-6"], ["happy7-2", "psy-10"],
+  ["happy7-2", "hill-6"], ["happy7-3", "cheatcodes-10"], ["happy7-3", "psy-7"],
+  ["happy7-4", "gita-1"], ["happy7-4", "psy-12"], ["happy7-4", "unfair-6"],
+  ["happy7-5", "excitement-4"], ["happy7-5", "excitement-7"], ["happy7-6", "rules20-1"],
+  ["happy7-6", "excitement-8"], ["surrender-1", "nietzsche-2"], ["surrender-1", "gita-1"],
+  ["surrender-1", "happy7-2"], ["surrender-2", "psy-20"], ["surrender-2", "unfair-1"],
+  ["surrender-2", "psy-9"], ["surrender-3", "psy-7"], ["surrender-3", "psy-16"],
+  ["surrender-4", "psy-6"], ["surrender-4", "hill-6"], ["surrender-4", "excitement-7"],
   ["surrender-5", "psy-20"], ["surrender-5", "happy7-4"], ["surrender-5", "gita-3"],
   ["surrender-6", "placethem-1"], ["surrender-6", "placethem-2"], ["surrender-6", "psy-5"],
   ["surrender-7", "gita-1"], ["surrender-7", "unfair-8"], ["surrender-7", "hill-5"],
@@ -3056,8 +2951,27 @@ const RELATED_PAIRS = [
   ["abundance-1", "laotzu-1"], ["abundance-1", "unfair-6"], ["abundance-1", "lead-1"],
   ["abundance-2", "surrender-5"], ["abundance-2", "psy-16"], ["abundance-2", "quiet-3"],
   ["abundance-3", "laotzu-2"], ["abundance-3", "surrender-7"], ["abundance-3", "oneskill-1"],
-  ["kabatzinn-1", "psy-5"], ["kabatzinn-1", "dostoevsky-5"], ["kabatzinn-2", "laotzu-4"], ["kabatzinn-2", "rules20-14"], ["kabatzinn-3", "laotzu-2"], ["kabatzinn-3", "buddha-4"], ["kabatzinn-3", "surrender-1"], ["kabatzinn-4", "buddha-3"], ["kabatzinn-4", "laotzu-3"], ["kabatzinn-4", "buddha-5"], ["kabatzinn-5", "gita-4"], ["kabatzinn-5", "psy-4"], ["kabatzinn-5", "lead-5"], ["kabatzinn-6", "psy-19"], ["kabatzinn-6", "cheatcodes-9"], ["kabatzinn-7", "psy-4"], ["kabatzinn-7", "psy-7"], ["kabatzinn-8", "abundance-1"], ["kabatzinn-8", "surrender-5"], ["kabatzinn-8", "psy-17"], ["kabatzinn-9", "excitement-4"], ["kabatzinn-9", "psy-7"], ["kabatzinn-10", "unfair-5"], ["kabatzinn-10", "laotzu-3"], ["kabatzinn-10", "quiet-3"], ["kabatzinn-11", "dostoevsky-1"], ["kabatzinn-11", "gita-1"], ["kabatzinn-11", "happy7-4"], ["kabatzinn-12", "psy-10"], ["kabatzinn-12", "placethem-4"],
-  ["ownership-1", "dostoevsky-4"], ["ownership-1", "placethem-4"], ["ownership-1", "kabatzinn-1"], ["ownership-2", "lead-2"], ["ownership-2", "psy-10"], ["ownership-3", "psy-18"], ["ownership-3", "lead-7"], ["ownership-4", "cheatcodes-9"], ["ownership-4", "nietzsche-3"], ["ownership-5", "psy-7"], ["ownership-5", "lead-8"], ["ownership-6", "hill-6"], ["ownership-6", "kabatzinn-9"], ["ownership-7", "lead-3"], ["ownership-7", "rules20-13"], ["ownership-8", "unfair-6"], ["ownership-8", "laotzu-1"], ["ownership-8", "kabatzinn-2"], ["ownership-9", "lead-2"], ["ownership-9", "gita-3"], ["ownership-10", "unfair-7"], ["ownership-10", "lead-3"], ["ownership-11", "hill-7"], ["ownership-11", "dostoevsky-2"], ["ownership-11", "surrender-1"], ["ownership-12", "rules20-1"], ["ownership-12", "excitement-2"], ["ownership-12", "cheatcodes-11"], ["ownership-13", "gita-4"], ["ownership-13", "lead-5"], ["ownership-1", "ownership-5"], ["ownership-4", "ownership-9"]
+  ["kabatzinn-1", "psy-5"], ["kabatzinn-1", "dostoevsky-5"], ["kabatzinn-2", "laotzu-4"],
+  ["kabatzinn-2", "rules20-13"], ["kabatzinn-3", "laotzu-2"], ["kabatzinn-3", "buddha-4"],
+  ["kabatzinn-3", "surrender-1"], ["kabatzinn-4", "buddha-3"], ["kabatzinn-4", "laotzu-3"],
+  ["kabatzinn-4", "buddha-5"], ["kabatzinn-5", "gita-4"], ["kabatzinn-5", "psy-4"],
+  ["kabatzinn-5", "lead-5"], ["kabatzinn-6", "psy-19"], ["kabatzinn-6", "cheatcodes-9"],
+  ["kabatzinn-7", "psy-4"], ["kabatzinn-7", "psy-7"], ["kabatzinn-8", "abundance-1"],
+  ["kabatzinn-8", "surrender-5"], ["kabatzinn-8", "psy-17"], ["kabatzinn-9", "excitement-4"],
+  ["kabatzinn-9", "psy-7"], ["kabatzinn-10", "unfair-5"], ["kabatzinn-10", "laotzu-3"],
+  ["kabatzinn-10", "quiet-3"], ["kabatzinn-11", "dostoevsky-1"], ["kabatzinn-11", "gita-1"],
+  ["kabatzinn-11", "happy7-4"], ["kabatzinn-12", "psy-10"], ["kabatzinn-12", "placethem-4"],
+  ["ownership-1", "dostoevsky-4"], ["ownership-1", "placethem-4"], ["ownership-1", "kabatzinn-1"],
+  ["ownership-2", "lead-2"], ["ownership-2", "psy-10"], ["ownership-3", "psy-18"],
+  ["ownership-3", "lead-7"], ["ownership-4", "cheatcodes-9"], ["ownership-4", "nietzsche-3"],
+  ["ownership-5", "psy-7"], ["ownership-5", "lead-8"], ["ownership-6", "hill-6"],
+  ["ownership-6", "kabatzinn-9"], ["ownership-7", "lead-3"], ["ownership-7", "rules20-13"],
+  ["ownership-8", "unfair-6"], ["ownership-8", "laotzu-1"], ["ownership-8", "kabatzinn-2"],
+  ["ownership-9", "lead-2"], ["ownership-9", "gita-3"], ["ownership-10", "unfair-7"],
+  ["ownership-10", "lead-3"], ["ownership-11", "hill-7"], ["ownership-11", "dostoevsky-2"],
+  ["ownership-11", "surrender-1"], ["ownership-12", "rules20-1"], ["ownership-12", "excitement-2"],
+  ["ownership-12", "cheatcodes-11"], ["ownership-13", "gita-4"], ["ownership-13", "lead-5"],
+  ["ownership-1", "ownership-5"], ["ownership-4", "ownership-9"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });
@@ -3081,3 +2995,5 @@ const TAGS = {
   emotions:      { ru: "Эмоции",        en: "Emotions" }
 };
 
+// Merged or removed wisdoms: old id → new id ("" = removed). Old links /w/<id> and saved favorites follow it.
+const MOVED = {"rules20-8": "rules20-5", "rules20-14": "rules20-13", "rules20-15": "rules20-13", "rules20-16": "cheatcodes-10", "rules20-2": "", "rules20-12": ""};

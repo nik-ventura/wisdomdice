@@ -47,6 +47,10 @@ async function page(request, env, url) {
   let id = url.pathname === "/" ? "default" : url.pathname.slice(3).replace(/\/+$/, "");
   let lang = url.searchParams.get("lang") === "en" ? "en" : "ru";
   let info, askLine = null;
+  if (url.pathname.startsWith("/w/") && m._moved && id in m._moved) {   // merged or removed card: old links keep working
+    const to = m._moved[id];
+    return Response.redirect(url.origin + (to ? `/w/${to}` : "/") + url.search, 301);
+  }
   if (url.pathname.startsWith("/a/")) {
     // a question someone sent: the preview shows who asks and the question, with the wisdom's picture
     const t = THREAD_RE.test(id) ? await threadInfo(env, id) : null;

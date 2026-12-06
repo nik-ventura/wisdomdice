@@ -48,6 +48,7 @@ Nik doesn't always have new articles, so the deck also takes books, one at a tim
   For every `book` ref also add an entry to `BOOKS` in `public/wisdoms.js` (ru/en title, authors, `q` = Open Library search query,
   `hue` for the drawn fallback cover) and set `book: "<key>"` on the ref — it then appears on the bookshelf under the card.
 - Give the article's `SOURCES` entry `added: "YYYY-MM-DD"` (today). Its wisdoms show as «Новое» for `NEW_DAYS` (7) days and get the ✦ Новое filter chip. The dice is random over the whole deck by default; new-first and newest-first order only if the person picks them in the menu.
+- Merging or removing a wisdom: never just delete its id. Add it to `MOVED` in `public/wisdoms.js` (old id → new id, or "" if removed) so old `/w/<id>` links redirect and saved favorites follow.
 - Tags from `TAGS` in `public/wisdoms.js`; add a new tag only if no existing one fits.
 - Link each new wisdom to 1–3 similar ones in `RELATED_PAIRS`, preferably from other articles.
 - Run `python3 tools/make_og.py` (link-preview pictures + `public/og/meta.json` for `/w/<id>`, plus `sitemap.xml`, `llms.txt`, `robots.txt`; only changed pictures are redrawn),
