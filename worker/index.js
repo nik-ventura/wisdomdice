@@ -156,26 +156,31 @@ function jsonLd(m, id, lang, home, pageUrl, image, deck, origin) {
 async function cover(request, env, url, ctx) {
   const key = url.pathname.slice("/api/cover/".length);
   if (!/^[a-z0-9-]{2,40}$/.test(key)) return bad("not found", 404);
-  const cache = caches.default, cacheKey = new Request(url.origin + "/api/cover/" + key);
+  const cache = caches.default, cacheKey = new Request(url.origin + "/api/cover/v2/" + key);
   const hit = await cache.match(cacheKey);
   if (hit) return hit;
   const book = ((await meta(env, url.origin))._books || {})[key];
   if (!book) return bad("not found", 404);
   let res = null;
-  try {
-    const q = encodeURIComponent(book.q);
+  const ua = { headers: { "user-agent": "wisdomdice.com bookshelf (contact via site)" } };
+  const image = img => img.ok && (img.headers.get("content-type") || "").startsWith("image/")
+    ? new Response(img.body, { headers: { "content-type": img.headers.get("content-type"),
+        "cache-control": "public, max-age=2592000", "x-cover-source": "openlibrary.org" } }) : null;
+  // 1) pinned editions (isbn in BOOKS) — exact cover, no guessing; default=false → 404 instead of a blank picture
+  for (const isbn of book.isbn || []) {
+    if (res) break;
+    try { res = image(await fetch(`https://covers.openlibrary.org/b/isbn/${isbn}-M.jpg?default=false`, ua)); } catch (e) {}
+  }
+  // 2) otherwise search by the query (hyphens dropped: "Kabat-Zinn" reads as "Kabat NOT Zinn")
+  if (!res) try {
+    const q = encodeURIComponent(book.q.replace(/-/g, " "));
     const s = await fetch(`https://openlibrary.org/search.json?q=${q}&fields=cover_i,edition_count&limit=10`,
       { headers: { "user-agent": "wisdomdice.com bookshelf (contact via site)" } });
     const docs = s.ok ? ((await s.json()).docs || []) : [];
     const best = docs.filter(d => d.cover_i).sort((a, b) => (b.edition_count || 0) - (a.edition_count || 0))[0];
-    if (best) {
-      const img = await fetch(`https://covers.openlibrary.org/b/id/${best.cover_i}-M.jpg`);
-      if (img.ok && (img.headers.get("content-type") || "").startsWith("image/"))
-        res = new Response(img.body, { headers: { "content-type": img.headers.get("content-type"),
-          "cache-control": "public, max-age=2592000", "x-cover-source": "openlibrary.org" } });
-    }
+    if (best) res = image(await fetch(`https://covers.openlibrary.org/b/id/${best.cover_i}-M.jpg`, ua));
   } catch (e) {}
-  if (!res) res = new Response("no cover", { status: 404, headers: { "cache-control": "public, max-age=86400" } });
+  if (!res) res = new Response("no cover", { status: 404, headers: { "cache-control": "public, max-age=3600" } });   // retry within the hour
   ctx.waitUntil(cache.put(cacheKey, res.clone()));
   return res;
 }

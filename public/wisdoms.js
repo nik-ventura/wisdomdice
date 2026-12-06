@@ -11,7 +11,7 @@ const BOOKS = {
   "crime-punishment": { ru: "Преступление и наказание", en: "Crime and Punishment", authorRu: "Фёдор Достоевский", authorEn: "Fyodor Dostoevsky", q: "Crime and Punishment Dostoevsky", hue: 0 },
   "tao-te-ching":    { ru: "Дао дэ цзин", en: "Tao Te Ching", authorRu: "Лао-цзы", authorEn: "Laozi", q: "Tao Te Ching", hue: 165 },
   "gulag-archipelago": { ru: "Архипелаг ГУЛАГ", en: "The Gulag Archipelago", authorRu: "Александр Солженицын", authorEn: "Aleksandr Solzhenitsyn", q: "The Gulag Archipelago Solzhenitsyn", hue: 220 },
-  "wherever-you-go": { ru: "Куда бы ты ни шёл — ты уже там", en: "Wherever You Go, There You Are", authorRu: "Джон Кабат-Зинн", authorEn: "Jon Kabat-Zinn", q: "Wherever You Go There You Are Kabat-Zinn", hue: 190 },
+  "wherever-you-go": { ru: "Куда бы ты ни шёл — ты уже там", en: "Wherever You Go, There You Are", authorRu: "Джон Кабат-Зинн", authorEn: "Jon Kabat-Zinn", q: "Wherever You Go There You Are Jon Kabat Zinn", isbn: ["9781401307783", "1401307787", "0786860707", "9780786860708"], hue: 190 },
   "scarcity":        { ru: "Дефицит", en: "Scarcity", authorRu: "Сендхил Муллайнатан, Эльдар Шафир", authorEn: "Sendhil Mullainathan, Eldar Shafir", q: "Scarcity Mullainathan Shafir", hue: 270 }
 };
 
