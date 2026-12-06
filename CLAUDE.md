@@ -13,6 +13,13 @@
 
 Nik sends article links (often Medium, he has a subscription); Claude turns them into wisdoms and ships them.
 
+## Adding a book
+Nik doesn't always have new articles, so the deck also takes books, one at a time.
+- First propose the book's key ideas in chat (title + one line each, overlaps with existing wisdoms marked, planned skips with reasons). Write nothing until Nik approves.
+- Work from the book's text when Nik attaches it; otherwise say plainly the ideas come from general knowledge of the book. Paraphrase only, no long quotes.
+- Then follow the article rules below. The `SOURCES` entry gets `kind: "book"`, `book: "<BOOKS key>"`, `titleRu`, `authorRu`, no `url`; add the book to `BOOKS` and as the first `refs` entry.
+  The card then says «Из книги …» and the title opens the book on the shelf.
+
 ## Adding an article
 - Read the article (Medium is paywalled: open it in Nik's Chrome via Claude in Chrome, where he is signed in).
 - One wisdom per distinct idea; merge ideas that repeat within the article. Deep articles can give many wisdoms.
@@ -40,7 +47,7 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
   passing name-drops that carry no idea. The card shows them under «Опирается на» as chips linking to Wikipedia.
   For every `book` ref also add an entry to `BOOKS` in `public/wisdoms.js` (ru/en title, authors, `q` = Open Library search query,
   `hue` for the drawn fallback cover) and set `book: "<key>"` on the ref — it then appears on the bookshelf under the card.
-- Give the article's `SOURCES` entry `added: "YYYY-MM-DD"` (today). Its wisdoms show as «Новое» for `NEW_DAYS` (7) days, get the ✦ Новое filter chip, and come first in each new dice round.
+- Give the article's `SOURCES` entry `added: "YYYY-MM-DD"` (today). Its wisdoms show as «Новое» for `NEW_DAYS` (7) days and get the ✦ Новое filter chip. The dice is random over the whole deck by default; new-first and newest-first order only if the person picks them in the menu.
 - Tags from `TAGS` in `public/wisdoms.js`; add a new tag only if no existing one fits.
 - Link each new wisdom to 1–3 similar ones in `RELATED_PAIRS`, preferably from other articles.
 - Run `python3 tools/make_og.py` (link-preview pictures + `public/og/meta.json` for `/w/<id>`, plus `sitemap.xml`, `llms.txt`, `robots.txt`; only changed pictures are redrawn),

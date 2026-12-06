@@ -168,6 +168,7 @@ body.focus .shelf { display: block; position: relative; margin: 0; padding: 14px
 .book-hero > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .book-hero .go { display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; text-decoration: none; }
 .shelf-head { justify-content: space-between; }
+.src-book { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
 .shelf-all { border: 0; background: none; padding: 0; font: inherit; font-size: 12px; color: var(--accent); cursor: pointer; }
 .library { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 0 10px; }
 .lib-shelf { display: flex; align-items: flex-end; justify-content: center; height: 160px; padding-bottom: 10px; border-bottom: 10px solid #8a5d35;
@@ -501,8 +502,8 @@ body.focus .new-badge { display: none; }
     <div class="size-row" id="nf-row">
       <span class="topics-label" id="nf-label">Кубик</span>
       <div class="lang" role="group" id="nf-group">
-        <button class="lang-btn nf-btn" data-nf="new" id="nf-on">Сначала новое</button>
         <button class="lang-btn nf-btn" data-nf="shuffle" id="nf-off">Вся колода</button>
+        <button class="lang-btn nf-btn" data-nf="new" id="nf-on">Сначала новое</button>
         <button class="lang-btn nf-btn" data-nf="order" id="nf-order">От новых к старым</button>
       </div>
     </div>
@@ -591,7 +592,7 @@ body.focus .new-badge { display: none; }
 <script src="questions.js"></script>
 <script>
 const UI = {
-  ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи", refsLabel: "Опирается на", shelfTitle: "Книжная полка", shelfSub: "книги, на которых стоят мудрости колоды", shelfHere: "Книги из этой статьи", shelfAll: n => `вся полка · ${n} →`, shelfMenu: "Книжная полка", bookIn: n => `В колоде: ${n} ${plural(n, "мудрость", "мудрости", "мудростей")} из статей об этой книге`, bookFind: "Найти книгу", bookAff: "Партнёрская ссылка — покупка поддерживает колоду", bookCoverNote: "Обложка: Open Library", refKinds: { book: "книга", person: "автор", idea: "идея", study: "исследование" },
+  ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи", fromBook: "Из книги", shelfHereBook: "Книга этих мудростей", refsLabel: "Опирается на", shelfTitle: "Книжная полка", shelfSub: "книги, на которых стоят мудрости колоды", shelfHere: "Книги из этой статьи", shelfAll: n => `вся полка · ${n} →`, shelfMenu: "Книжная полка", bookIn: n => `В колоде: ${n} ${plural(n, "мудрость", "мудрости", "мудростей")}, связанных с этой книгой`, bookFind: "Найти книгу", bookAff: "Партнёрская ссылка — покупка поддерживает колоду", bookCoverNote: "Обложка: Open Library", refKinds: { book: "книга", person: "автор", idea: "идея", study: "исследование" },
         share: "Поделиться", linkCopied: "Ссылка скопирована",
         askBtn: "Спросить близкого", askTitle: "Спросить близкого", askName: "Как тебя подписать?", askNamePh: "Например, Папа",
         askOwn: "Сначала ответь сам", askOwnPh: "Твой ответ…", askOwnHint: "Твой ответ увидят, только когда ответят сами. Можно пропустить.",
@@ -620,7 +621,7 @@ const UI = {
         installBtn: "Установить", installLater: "Не сейчас", installMenu: "Установить приложение",
         installIos: "В Safari нажми <b>Поделиться</b> <span class=\"ios-share\" aria-hidden=\"true\"></span>, затем <b>«На экран „Домой“»</b>.",
         stats: (w, s, f) => `Курируемая колода: ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
-  en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From", refsLabel: "Draws on", shelfTitle: "Bookshelf", shelfSub: "the books this deck stands on", shelfHere: "Books from this article", shelfAll: n => `whole shelf · ${n} →`, shelfMenu: "Bookshelf", bookIn: n => `In the deck: ${n} wisdom${n === 1 ? "" : "s"} from articles drawing on this book`, bookFind: "Find the book", bookAff: "Affiliate link — a purchase supports the deck", bookCoverNote: "Cover: Open Library", refKinds: { book: "book", person: "author", idea: "idea", study: "study" },
+  en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From", fromBook: "From the book", shelfHereBook: "The book behind these wisdoms", refsLabel: "Draws on", shelfTitle: "Bookshelf", shelfSub: "the books this deck stands on", shelfHere: "Books from this article", shelfAll: n => `whole shelf · ${n} →`, shelfMenu: "Bookshelf", bookIn: n => `In the deck: ${n} wisdom${n === 1 ? "" : "s"} connected to this book`, bookFind: "Find the book", bookAff: "Affiliate link — a purchase supports the deck", bookCoverNote: "Cover: Open Library", refKinds: { book: "book", person: "author", idea: "idea", study: "study" },
         share: "Share", linkCopied: "Link copied",
         askBtn: "Ask someone close", askTitle: "Ask someone close", askName: "How should we sign it?", askNamePh: "For example, Dad",
         askOwn: "Answer it yourself first", askOwnPh: "Your answer…", askOwnHint: "They'll see your answer only after they answer. You can skip this.",
@@ -692,13 +693,16 @@ function applyAudience() {
 }
 // Режим кубика: "new" — вперемешку, новые первыми в каждом круге; "shuffle" — вся колода вперемешку;
 // "order" — от новых статей к старым, по кругу
-let diceMode = store.get("wisdom-dice-mode", store.get("wisdom-new-first", true) === false ? "shuffle" : "new");
-if (!["new", "shuffle", "order"].includes(diceMode)) diceMode = "new";
+// По умолчанию — вся колода вперемешку. «Сначала новое» и «От новых к старым» — только если человек сам выбрал.
+// (Раньше по умолчанию было «Сначала новое»: старый сохранённый выбор переносим, только если это «От новых к старым».)
+if (store.get("wisdom-dice-mode2", null) === null) store.set("wisdom-bag", []);
+let diceMode = store.get("wisdom-dice-mode2", store.get("wisdom-dice-mode", "") === "order" ? "order" : "shuffle");
+if (!["new", "shuffle", "order"].includes(diceMode)) diceMode = "shuffle";
 let orderRestart = false;
 document.getElementById("nf-group").addEventListener("click", e => {
   const b = e.target.closest(".nf-btn"); if (!b) return;
   if (b.dataset.nf === "order" && diceMode !== "order") orderRestart = true;   // включили «По порядку» — следующий бросок с самой первой
-  diceMode = b.dataset.nf; store.set("wisdom-dice-mode", diceMode);
+  diceMode = b.dataset.nf; store.set("wisdom-dice-mode2", diceMode);
   store.set("wisdom-bag", []);   // новый круг сразу по новому правилу
   applyAudience();
 });
@@ -1060,7 +1064,7 @@ function shelfHTML(item) {
   if (!here.length) return "";
   const t = UI[lang];
   return `<section class="shelf" aria-label="${t.shelfTitle}">
-    <div class="shelf-head"><b>${t.shelfHere}</b><button class="shelf-all" data-library>${t.shelfAll(libraryFor(item).order.length)}</button></div>
+    <div class="shelf-head"><b>${SOURCES[item.source].kind === "book" ? t.shelfHereBook : t.shelfHere}</b><button class="shelf-all" data-library>${t.shelfAll(libraryFor(item).order.length)}</button></div>
     <div class="shelf-row">${here.map(bookBtn).join("")}</div>
     <div class="plank" aria-hidden="true"></div>
   </section>`;
@@ -1150,7 +1154,9 @@ function cardHTML(item, label) {
     <section class="box box-meta">
     <div class="card-tags">${item.tags.map(tg => `<button class="tag" data-tag="${tg}" aria-pressed="${filter.has(tg)}">${TAGS[tg][lang]}</button>`).join("")}</div>
     ${refsHTML(s)}
-    <div class="src">${t.from} <a href="${s.url}">${esc(s.title)}</a>, ${esc(s.author)}${s.added ? ` · ${t.added} ${addedAt(item).toLocaleDateString(t.locale, { day: "numeric", month: "long" })}` : ""}</div>
+    <div class="src">${s.kind === "book"
+      ? `${t.fromBook} <button class="src-book" data-book="${s.book}">«${esc(lang === "ru" ? s.titleRu || s.title : s.title)}»</button>, ${esc(lang === "ru" ? s.authorRu || s.author : s.author)}`
+      : `${t.from} <a href="${s.url}">${esc(s.title)}</a>, ${esc(s.author)}`}${s.added ? ` · ${t.added} ${addedAt(item).toLocaleDateString(t.locale, { day: "numeric", month: "long" })}` : ""}</div>
     </section>
     </div>
   </article>`;

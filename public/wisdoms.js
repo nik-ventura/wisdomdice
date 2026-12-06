@@ -11,6 +11,7 @@ const BOOKS = {
   "crime-punishment": { ru: "Преступление и наказание", en: "Crime and Punishment", authorRu: "Фёдор Достоевский", authorEn: "Fyodor Dostoevsky", q: "Crime and Punishment Dostoevsky", hue: 0 },
   "tao-te-ching":    { ru: "Дао дэ цзин", en: "Tao Te Ching", authorRu: "Лао-цзы", authorEn: "Laozi", q: "Tao Te Ching", hue: 165 },
   "gulag-archipelago": { ru: "Архипелаг ГУЛАГ", en: "The Gulag Archipelago", authorRu: "Александр Солженицын", authorEn: "Aleksandr Solzhenitsyn", q: "The Gulag Archipelago Solzhenitsyn", hue: 220 },
+  "wherever-you-go": { ru: "Куда бы ты ни шёл — ты уже там", en: "Wherever You Go, There You Are", authorRu: "Джон Кабат-Зинн", authorEn: "Jon Kabat-Zinn", q: "Wherever You Go There You Are Kabat-Zinn", hue: 190 },
   "scarcity":        { ru: "Дефицит", en: "Scarcity", authorRu: "Сендхил Муллайнатан, Эльдар Шафир", authorEn: "Sendhil Mullainathan, Eldar Shafir", q: "Scarcity Mullainathan Shafir", hue: 270 }
 };
 
@@ -182,6 +183,18 @@ const SOURCES = {
       { kind: "person", ru: "Уоррен Баффет", en: "Warren Buffett" }
     ],
     added: "2026-12-05"
+  },
+  kabatzinn: {
+    kind: "book", book: "wherever-you-go",
+    title: "Wherever You Go, There You Are", titleRu: "Куда бы ты ни шёл — ты уже там",
+    author: "Jon Kabat-Zinn", authorRu: "Джон Кабат-Зинн",
+    refs: [
+      { kind: "book", ru: "«Куда бы ты ни шёл — ты уже там»", en: "Wherever You Go, There You Are", book: "wherever-you-go" },
+      { kind: "person", ru: "Джон Кабат-Зинн", en: "Jon Kabat-Zinn" },
+      { kind: "idea", ru: "Осознанность", en: "Mindfulness" },
+      { kind: "person", ru: "Генри Дэвид Торо", en: "Henry David Thoreau" }
+    ],
+    added: "2026-12-06"
   }
 };
 
@@ -2514,6 +2527,210 @@ const WISDOMS = [
       example: "Taking the first project or job that comes along because 'what if nothing else comes'? Write down what you actually need and give yourself time to wait for the right one.",
       exampleTeen: "Joining the first group that'll have you just so you're not alone? Better to wait a little and find people you actually feel good with."
     }
+  },
+  {
+    id: "kabatzinn-1", source: "kabatzinn", tags: ["mindset", "growth"],
+    ru: {
+      title: "Куда бы ты ни шёл — ты уже там",
+      essence: "Сменить место легко. Но ум, который ты везёшь с собой, едет вместе с тобой.",
+      why: "Когда плохо, тянет всё поменять: работу, город, компанию, отношения. Иногда это действительно нужно. Но если дело в том, как ты смотришь, реагируешь и чего от себя ждёшь, тот же узор проявится и на новом месте — через месяц, когда пройдёт новизна. Кабат-Зинн напоминает: куда бы ты ни пошёл, ты приносишь туда себя. Поэтому сначала стоит честно разобраться, что из «плохого» живёт снаружи, а что — внутри. Это не запрет на перемены, а способ не убегать по кругу от одного и того же.",
+      example: "Третья работа подряд «с токсичным начальником»? Прежде чем искать четвёртую, запиши, что повторялось во всех трёх историях — включая твою роль.",
+      exampleTeen: "Хочешь сменить компанию, потому что «с ними скучно»? Сначала заметь, скучно ли тебе и одному. Может, дело не только в них."
+    },
+    en: {
+      title: "Wherever you go, there you are",
+      essence: "Changing places is easy. But the mind you carry goes along with you.",
+      why: "When things feel bad, it's tempting to change everything: the job, the city, the friends, the relationship. Sometimes that really is needed. But if the cause is how you see, react and what you expect of yourself, the same pattern shows up in the new place a month later, once the novelty wears off. Kabat-Zinn's reminder: wherever you go, you bring yourself along. So first look honestly at which part of the 'bad' lives outside and which lives inside. It isn't a ban on change — it's a way to stop running in circles from the same thing.",
+      example: "Third job in a row 'with a toxic boss'? Before looking for a fourth, write down what repeated in all three stories — including your own part.",
+      exampleTeen: "Want to switch friend groups because 'they're boring'? First notice whether you're bored on your own too. Maybe it isn't only them."
+    }
+  },
+  {
+    id: "kabatzinn-2", source: "kabatzinn", tags: ["focus", "energy", "habits"],
+    ru: {
+      title: "Остановись на минуту",
+      essence: "Посреди спешки можно просто остановиться — на несколько вдохов, ничего не исправляя.",
+      why: "Почти всё время мы в режиме «делать»: одно дело тянет следующее, и день проходит на автопилоте. Остановка — самый простой вход в осознанность: замереть, почувствовать дыхание и тело, заметить, где ты и что с тобой сейчас. Это не перерыв ради отдыха и не трюк для продуктивности, а возвращение в собственную жизнь, которая идёт прямо сейчас. Хватает нескольких секунд, но делать это стоит много раз в день — тогда автопилот начинает выключаться сам.",
+      example: "Перед тем как открыть почту или войти на совещание, сделай три медленных вдоха и заметь, с каким настроением ты туда идёшь.",
+      exampleTeen: "Перед тем как разблокировать телефон, остановись на три вдоха: правда хочешь его открыть или руки тянутся сами?"
+    },
+    en: {
+      title: "Stop for a moment",
+      essence: "In the middle of the rush you can simply stop — for a few breaths, fixing nothing.",
+      why: "Most of the time we're in 'doing' mode: one task pulls the next, and the day runs on autopilot. Stopping is the simplest door into mindfulness: pause, feel your breath and body, notice where you are and what's happening to you. It isn't a break to rest, and it isn't a productivity trick — it's coming back into your own life, which is happening right now. A few seconds is enough, but do it many times a day, and the autopilot starts switching off by itself.",
+      example: "Before opening your inbox or walking into a meeting, take three slow breaths and notice the mood you're bringing in.",
+      exampleTeen: "Before unlocking your phone, stop for three breaths: do you really want to open it, or are your hands just reaching for it?"
+    }
+  },
+  {
+    id: "kabatzinn-3", source: "kabatzinn", tags: ["mindset", "emotions"],
+    ru: {
+      title: "Волны не остановить, но можно научиться сёрфингу",
+      essence: "Жизнь всегда будет приносить волны. Выбор не в том, будут ли они, а в том, как ты на них стоишь.",
+      why: "Проблемы, перемены, чужие решения, плохие новости — волны, которые никто не отменит. Можно тратить силы на попытки их остановить и каждый раз падать. А можно учиться держать равновесие: видеть волну заранее, не цепляться за то, как «должно было быть», и двигаться вместе с ней. Сёрфер тоже боится и тоже падает — но считает падения частью учёбы. И научиться можно только на настоящих волнах, а не дожидаясь штиля.",
+      example: "Проект снова поменяли за день до сдачи? Вместо «почему опять» спроси себя: что в новой версии можно сделать хорошо за оставшееся время?",
+      exampleTeen: "Тренер поставил тебя на непривычную позицию? Можно злиться всю игру, а можно принять это как новую волну и поучиться на ней держаться."
+    },
+    en: {
+      title: "You can't stop the waves, but you can learn to surf",
+      essence: "Life will always bring waves. The choice isn't whether they come, but how you stand on them.",
+      why: "Problems, changes, other people's decisions, bad news — waves nobody can cancel. You can spend your strength trying to stop them and fall every time. Or you can learn balance: see the wave coming, stop clinging to how it 'should have been', and move with it. A surfer gets scared and falls too — but counts the falls as part of learning. And you can only learn on real waves, not by waiting for calm water.",
+      example: "The project changed again a day before the deadline? Instead of 'why again', ask: what in the new version can I do well in the time left?",
+      exampleTeen: "The coach put you in an unfamiliar position? You can be angry the whole game, or treat it as a new wave and learn to stay on it."
+    }
+  },
+  {
+    id: "kabatzinn-4", source: "kabatzinn", tags: ["emotions", "mindset"],
+    ru: {
+      title: "Обезьянья ловушка",
+      essence: "Иногда держит не ловушка, а то, что ты не можешь разжать руку.",
+      why: "Есть старый способ ловить обезьян: в ящик с узким отверстием кладут банан. Обезьяна просовывает лапу, хватает его — а с кулаком лапа обратно не пролезает. Чтобы освободиться, достаточно разжать пальцы, но она не отпускает. Мы делаем так же: держимся за обиду, за правоту, за план, за образ себя — и не видим, что в ловушке нас держит сама хватка. Отпустить — не значит решить, что это неважно. Это значит перестать сжимать то, что не даёт двигаться.",
+      example: "Неделю прокручиваешь спор с коллегой, в котором был прав? Спроси себя: что мне даёт эта правота сейчас — и сколько стоит её удерживать?",
+      exampleTeen: "Не можешь перестать думать о том, что тебя не взяли в команду? Разожми кулак: признай, что обидно, и реши, куда направить силы дальше."
+    },
+    en: {
+      title: "The monkey trap",
+      essence: "Sometimes what holds you isn't the trap — it's that you won't open your hand.",
+      why: "There's an old way to catch monkeys: put a banana in a box with a narrow hole. The monkey reaches in and grabs it — but a fist won't fit back out. To be free it only has to open its fingers, yet it won't let go. We do the same: we hold on to a grudge, to being right, to a plan, to an image of ourselves — and don't see that the grip itself is what keeps us trapped. Letting go doesn't mean deciding it doesn't matter. It means you stop squeezing what keeps you from moving.",
+      example: "Replaying for a week an argument with a colleague you were right about? Ask: what does being right give me now — and what does holding on cost?",
+      exampleTeen: "Can't stop thinking about not making the team? Open your hand: admit it hurts, and decide where to put your energy next."
+    }
+  },
+  {
+    id: "kabatzinn-5", source: "kabatzinn", tags: ["emotions", "self-worth"],
+    ru: {
+      title: "Будь горой",
+      essence: "Погода на горе меняется каждый час. Гора остаётся горой.",
+      why: "В медитации горы представляешь себя горой: над ней проходят солнце, туман, снег и грозы, кто-то её хвалит, кто-то ругает — а она стоит. Наши настроения, мысли и чужие слова похожи на погоду: она настоящая, но она не ты. Если отождествляться с каждым облаком, тебя будет швырять весь день. Если помнить, что ты больше погоды, можно пережить бурю, не теряя себя. Устойчивость не в том, чтобы погода всегда была хорошей.",
+      example: "После резкого отзыва клиента день кажется испорченным? Назови это погодой: «сейчас гроза». Она пройдёт, а ты продолжишь работу.",
+      exampleTeen: "Плохая оценка испортила настроение? Это погода, а не ты. Отметь её и не давай ей решать, каким будет весь день."
+    },
+    en: {
+      title: "Be the mountain",
+      essence: "The weather on a mountain changes every hour. The mountain stays a mountain.",
+      why: "In the mountain meditation you picture yourself as a mountain: sun, fog, snow and storms pass over it, some praise it, some curse it — and it stands. Our moods, thoughts and other people's words are like weather: real, but not you. If you identify with every cloud, you'll be thrown around all day. If you remember you're bigger than the weather, you can go through a storm without losing yourself. Steadiness isn't about the weather always being good.",
+      example: "A harsh client review and the day feels ruined? Call it weather: 'a storm right now'. It will pass, and you'll keep working.",
+      exampleTeen: "A bad grade ruined your mood? That's weather, not you. Notice it and don't let it decide what the whole day is like."
+    }
+  },
+  {
+    id: "kabatzinn-6", source: "kabatzinn", tags: ["focus", "relationships"],
+    ru: {
+      title: "Ум новичка",
+      essence: "Смотри на знакомое так, будто видишь его впервые.",
+      why: "Чем лучше мы что-то знаем, тем меньше видим: дорога на работу, близкий человек, своё дело превращаются в ярлык «уже знаю». Ум новичка — готовность замечать то, что есть сейчас, а не то, что ты о нём думаешь. Тогда в привычном вдруг появляется новое: деталь, вопрос, возможность. Особенно это важно с людьми: человек, которого ты «давно знаешь», каждый день немного другой. У знатока часто меньше вариантов, чем у новичка, потому что ответ ему известен заранее.",
+      example: "Назови три вещи о партнёре или коллеге, которые заметил сегодня впервые. Если не получается — завтра присмотрись.",
+      exampleTeen: "Пройди привычной дорогой в школу и найди три вещи, которых раньше не замечал."
+    },
+    en: {
+      title: "Beginner's mind",
+      essence: "Look at the familiar as if you were seeing it for the first time.",
+      why: "The better we know something, the less we see it: the commute, a person close to us, our own work all turn into an 'I already know' label. Beginner's mind is the willingness to notice what is here now, not what you think about it. Then something new appears in the familiar: a detail, a question, a possibility. It matters most with people: someone you've 'known for ages' is a little different every day. An expert often sees fewer options than a beginner, because the answer is known in advance.",
+      example: "Name three things about your partner or a colleague you noticed today for the first time. Can't? Look more closely tomorrow.",
+      exampleTeen: "Walk your usual way to school and find three things you've never noticed before."
+    }
+  },
+  {
+    id: "kabatzinn-7", source: "kabatzinn", tags: ["mindset", "emotions"],
+    ru: {
+      title: "Поймай себя на оценке",
+      essence: "Ум всё время делит мир на «нравится» и «не нравится». Просто заметить это — уже свобода.",
+      why: "Если минуту понаблюдать за мыслями, видно, что почти каждая — оценка: скучно, глупо, хорошо, плохо, не то. Эти ярлыки появляются сами и окрашивают всё, что мы видим, включая нас самих. Задача не в том, чтобы перестать оценивать — так не выйдет, — а в том, чтобы замечать: «вот, снова сужу». Тогда оценка становится просто мыслью, а не правдой о мире. И не нужно судить себя за то, что судишь, — достаточно заметить и это.",
+      example: "На совещании внутри уже звучит «ерунда» про чужую идею? Отметь: «оценка». И задай один вопрос, чтобы понять идею лучше.",
+      exampleTeen: "Новый одноклассник сразу показался странным? Поймай эту мысль и дай ему неделю, прежде чем решать."
+    },
+    en: {
+      title: "Catch yourself judging",
+      essence: "The mind keeps sorting the world into 'like' and 'don't like'. Just noticing that is already freedom.",
+      why: "Watch your thoughts for a minute and you'll see almost every one is a verdict: boring, stupid, good, bad, wrong. The labels appear on their own and colour everything we see, ourselves included. The aim isn't to stop judging — that won't work — but to notice: 'there, judging again'. Then the verdict becomes just a thought, not the truth about the world. And no need to judge yourself for judging — noticing that is enough too.",
+      example: "In a meeting, a voice inside already says 'nonsense' about someone's idea? Note: 'judging'. Then ask one question to understand the idea better.",
+      exampleTeen: "A new classmate seemed weird right away? Catch that thought and give them a week before deciding."
+    }
+  },
+  {
+    id: "kabatzinn-8", source: "kabatzinn", tags: ["growth", "mindset"],
+    ru: {
+      title: "Всему своё время",
+      essence: "Многое раскрывается только в своём темпе, и спешка это ломает.",
+      why: "Терпение — признание, что у вещей есть свой темп. Цветок не раскроется быстрее, если тянуть его за лепестки. Так же растут навыки, доверие, дети, здоровье, большие дела. Нетерпение часто значит, что ты живёшь в будущем и пропускаешь то, что происходит сейчас. Терпение — не бездействие: ты делаешь свою часть и даёшь остальному созреть. И его тоже нужно тренировать — особенно в моменты, когда хочется всё ускорить.",
+      example: "Новая команда работает с тобой месяц, а доверия ещё нет? Это нормальный темп. Продолжай держать слово в мелочах.",
+      exampleTeen: "Учишься играть на гитаре и за неделю не стало лучше? Пальцы и мозг растут медленнее, чем хочется. Продолжай понемногу каждый день."
+    },
+    en: {
+      title: "Things unfold in their own time",
+      essence: "Much only opens at its own pace, and rushing breaks it.",
+      why: "Patience is accepting that things have their own pace. A flower won't open faster if you pull at its petals. Skills, trust, children, health and big projects grow the same way. Impatience often means you're living in the future and missing what's happening now. Patience isn't doing nothing: you do your part and let the rest ripen. And it takes practice too — especially in the moments you most want to speed everything up.",
+      example: "A month with a new team and still no trust? That's a normal pace. Keep your word in small things.",
+      exampleTeen: "Learning guitar and no better after a week? Fingers and brain grow slower than you'd like. Keep at it a little every day."
+    }
+  },
+  {
+    id: "kabatzinn-9", source: "kabatzinn", tags: ["relationships", "self-worth", "spirit"],
+    ru: {
+      title: "Щедрость начинается внутри",
+      essence: "Дари внимание, тепло и силы — и начни с того, чтобы дать их себе.",
+      why: "Кабат-Зинн предлагает щедрость как практику: давать не ради ответа и не из долга, а потому что у тебя это есть. Начинается она внутри — с того, чтобы принять себя и дать себе нужное: отдых, доброе слово, время. Тот, кто пуст, отдаёт с обидой. И давать можно не только вещи, но и присутствие: полное внимание бывает самым ценным подарком. Если ловишь себя на подсчёте, кто кому сколько дал, — хороший повод остановиться.",
+      example: "Вечером дома дай партнёру или ребёнку десять минут полного внимания — без телефона и без советов.",
+      exampleTeen: "Помоги другу с задачей, которую ты уже понял, ничего не ожидая взамен. И не забудь похвалить себя за то, что получилось у тебя."
+    },
+    en: {
+      title: "Generosity starts inside",
+      essence: "Give attention, warmth and energy — and start by giving them to yourself.",
+      why: "Kabat-Zinn offers generosity as a practice: giving not for a return and not out of duty, but because you have it. It starts inside — with accepting yourself and giving yourself what you need: rest, a kind word, time. Someone running on empty gives with resentment. And you can give more than things: presence, full attention, is often the most valuable gift. If you catch yourself keeping score of who gave whom how much, that's a good moment to stop.",
+      example: "At home tonight, give your partner or child ten minutes of full attention — no phone, no advice.",
+      exampleTeen: "Help a friend with a problem you've already figured out, expecting nothing back. And don't forget to give yourself credit for what you got right."
+    }
+  },
+  {
+    id: "kabatzinn-10", source: "kabatzinn", tags: ["focus", "energy"],
+    ru: {
+      title: "Добровольная простота",
+      essence: "Выбери делать меньше — чтобы в том, что делаешь, быть целиком.",
+      why: "Это не бедность и не отказ от всего, а сознательный выбор: не хватать каждую возможность, не соглашаться на всё интересное, не заполнять каждую минуту. Иногда приходится отказываться даже от хороших вещей, чтобы на главное оставались силы и внимание. Когда дел меньше, каждое получает больше тебя — и жизнь становится не беднее, а глубже. Главное слово тут «добровольная»: выбираешь ты сам, а не ждёшь, пока усталость выберет за тебя.",
+      example: "Перед новым проектом спроси: от чего я откажусь, чтобы на это хватило сил? Если ответа нет — может, отказаться стоит от самого проекта.",
+      exampleTeen: "Записался на третий кружок? Проверь, остаётся ли время просто погулять с друзьями и отдохнуть. Два занятия с удовольствием лучше трёх через силу."
+    },
+    en: {
+      title: "Voluntary simplicity",
+      essence: "Choose to do less — so you can be fully in what you do.",
+      why: "This isn't poverty or giving up everything; it's a deliberate choice: not grabbing every opportunity, not saying yes to everything interesting, not filling every minute. Sometimes you have to turn down even good things so there's energy and attention left for what matters. With fewer things, each gets more of you — and life gets not poorer but deeper. The key word is 'voluntary': you choose, instead of waiting for exhaustion to choose for you.",
+      example: "Before a new project, ask: what will I drop so I have the energy for this? No answer? Maybe the project is what to drop.",
+      exampleTeen: "Signed up for a third club? Check there's still time just to hang out with friends and rest. Two activities you enjoy beat three you drag yourself to."
+    }
+  },
+  {
+    id: "kabatzinn-11", source: "kabatzinn", tags: ["spirit", "mindset"],
+    ru: {
+      title: "Никуда не нужно приходить",
+      essence: "Осознанность — не способ стать кем-то получше, а способ быть там, где ты уже есть.",
+      why: "Мы привыкли всё превращать в цель: медитировать, чтобы стать спокойнее, отдыхать, чтобы потом лучше работать. Но если всё время стремиться «туда», «здесь» никогда не наступает. Кабат-Зинн предлагает парадокс: перестань пытаться куда-то попасть — и перемены начнутся сами, потому что ты наконец видишь, что происходит. Это не отказ от целей, а отказ от чувства, что настоящая жизнь начнётся потом. Ничего особенного чувствовать не нужно: если тебе сейчас скучно или тревожно — это и есть материал.",
+      example: "На прогулке не считай шаги и не включай подкаст «для пользы». Просто иди и замечай, что вокруг.",
+      exampleTeen: "На каникулах не пытайся «отдыхать правильно». Проведи час, ничего из него не выжимая."
+    },
+    en: {
+      title: "Don't try to get anywhere",
+      essence: "Mindfulness isn't a way to become someone better — it's a way to be where you already are.",
+      why: "We're used to turning everything into a goal: meditating to become calmer, resting to work better later. But if you're always striving to get 'there', 'here' never arrives. Kabat-Zinn offers a paradox: stop trying to get somewhere, and change starts by itself, because you finally see what's going on. It isn't giving up goals — it's giving up the feeling that real life starts later. You don't need to feel anything special: if right now you're bored or anxious, that's exactly the material.",
+      example: "On a walk, don't count steps or play a podcast 'to be useful'. Just walk and notice what's around you.",
+      exampleTeen: "On holidays, don't try to 'rest the right way'. Spend an hour without squeezing anything out of it."
+    }
+  },
+  {
+    id: "kabatzinn-12", source: "kabatzinn", tags: ["relationships", "growth"],
+    ru: {
+      title: "Близкие — твои учителя",
+      essence: "Те, с кем ты живёшь каждый день, лучше всех показывают тебе тебя.",
+      why: "Кабат-Зинн называет детей учителями, которые живут с тобой: они безошибочно нажимают на твои кнопки и показывают, где ты нетерпелив, упрям или не слышишь. Так же работают партнёр, родители, брат или сестра, лучший друг. Сильное раздражение на близкого часто подсказывает, что задето что-то в тебе самом. Если смотреть на такие моменты как на урок, а не на войну, учиться можно у тех, кто рядом, каждый день. Это не значит терпеть всё — это значит смотреть и на свою половину.",
+      example: "Ребёнок или партнёр опять вывел тебя из себя? Потом спроси: какую мою кнопку он нажал и почему она такая чувствительная?",
+      exampleTeen: "Младший брат или сестра бесит больше всех? Подумай, что именно тебя так задевает. Может, это что-то о тебе."
+    },
+    en: {
+      title: "The people closest to you are your teachers",
+      essence: "Those you live with every day show you yourself better than anyone.",
+      why: "Kabat-Zinn calls children live-in teachers: they press your buttons with perfect aim and show you where you're impatient, stubborn or not listening. A partner, parents, a brother or sister, a best friend work the same way. Strong irritation at someone close often hints that something in you got touched. If you see those moments as a lesson rather than a war, you can learn from the people around you every day. It doesn't mean putting up with everything — it means looking at your half too.",
+      example: "Your child or partner got under your skin again? Afterwards, ask: which button of mine did they press, and why is it so sensitive?",
+      exampleTeen: "Your little brother or sister annoys you most of all? Think about what exactly gets to you. Maybe it says something about you."
+    }
   }
 ];
 
@@ -2605,7 +2822,8 @@ const RELATED_PAIRS = [
   ["quiet-4", "surrender-5"], ["quiet-4", "cheatcodes-12"], ["quiet-4", "oneskill-1"],
   ["abundance-1", "laotzu-1"], ["abundance-1", "unfair-6"], ["abundance-1", "lead-1"],
   ["abundance-2", "surrender-5"], ["abundance-2", "psy-16"], ["abundance-2", "quiet-3"],
-  ["abundance-3", "laotzu-2"], ["abundance-3", "surrender-7"], ["abundance-3", "oneskill-1"]
+  ["abundance-3", "laotzu-2"], ["abundance-3", "surrender-7"], ["abundance-3", "oneskill-1"],
+  ["kabatzinn-1", "psy-5"], ["kabatzinn-1", "dostoevsky-5"], ["kabatzinn-2", "laotzu-4"], ["kabatzinn-2", "rules20-14"], ["kabatzinn-3", "laotzu-2"], ["kabatzinn-3", "buddha-4"], ["kabatzinn-3", "surrender-1"], ["kabatzinn-4", "buddha-3"], ["kabatzinn-4", "laotzu-3"], ["kabatzinn-4", "buddha-5"], ["kabatzinn-5", "gita-4"], ["kabatzinn-5", "psy-4"], ["kabatzinn-5", "lead-5"], ["kabatzinn-6", "psy-19"], ["kabatzinn-6", "cheatcodes-9"], ["kabatzinn-7", "psy-4"], ["kabatzinn-7", "psy-7"], ["kabatzinn-8", "abundance-1"], ["kabatzinn-8", "surrender-5"], ["kabatzinn-8", "psy-17"], ["kabatzinn-9", "excitement-4"], ["kabatzinn-9", "psy-7"], ["kabatzinn-10", "unfair-5"], ["kabatzinn-10", "laotzu-3"], ["kabatzinn-10", "quiet-3"], ["kabatzinn-11", "dostoevsky-1"], ["kabatzinn-11", "gita-1"], ["kabatzinn-11", "happy7-4"], ["kabatzinn-12", "psy-10"], ["kabatzinn-12", "placethem-4"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });

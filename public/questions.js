@@ -612,5 +612,66 @@ const QUESTIONS = {
     {"t": "check", "ru": "Что ты сейчас готов схватить, лишь бы не упустить, хотя оно тебе не очень нужно?", "en": "What are you ready to grab just so you don't miss it, though you don't really need it?"},
     {"t": "recall", "ru": "Вспомни, когда ты подождал — и пришло что-то лучше.", "en": "Remember waiting, and something better came."},
     {"t": "argue", "ru": "Как отличить терпеливое ожидание от упущенного шанса?", "en": "How do you tell patient waiting from a missed chance?"}
+  ],
+  "kabatzinn-1": [
+    {"t": "check", "ru": "Что ты сейчас хочешь поменять снаружи, хотя, возможно, дело внутри?", "en": "What do you want to change on the outside right now, though the cause may be inside?"},
+    {"t": "recall", "ru": "Вспомни переезд или новое начало. Что из старых проблем приехало вместе с тобой?", "en": "Remember a move or fresh start. Which old problems came along with you?"},
+    {"t": "argue", "ru": "Когда сменить место — правда лучшее решение, а не бегство?", "en": "When is changing place truly the right call, not running away?"}
+  ],
+  "kabatzinn-2": [
+    {"t": "check", "ru": "Когда сегодня ты хоть раз остановился, ничего не делая?", "en": "When today did you stop even once, doing nothing?"},
+    {"t": "recall", "ru": "Вспомни день, который пролетел на автопилоте. Что ты из него помнишь?", "en": "Remember a day that flew by on autopilot. What do you remember of it?"},
+    {"t": "together", "ru": "Договоритесь о сигнале, по которому оба делаете три вдоха. Попробуйте неделю.", "en": "Agree on a signal for both of you to take three breaths. Try it for a week."}
+  ],
+  "kabatzinn-3": [
+    {"t": "check", "ru": "Какую волну ты сейчас пытаешься остановить, а не оседлать?", "en": "Which wave are you trying to stop right now instead of riding it?"},
+    {"t": "recall", "ru": "Вспомни перемену, которой ты сопротивлялся, а потом к ней привык.", "en": "Remember a change you resisted, then got used to."},
+    {"t": "argue", "ru": "Когда волну всё-таки стоит остановить, а не подстраиваться?", "en": "When is a wave worth stopping rather than adapting to?"}
+  ],
+  "kabatzinn-4": [
+    {"t": "check", "ru": "Какой «банан» ты сейчас держишь так крепко, что не можешь двинуться?", "en": "Which 'banana' are you gripping so tight you can't move?"},
+    {"t": "recall", "ru": "Вспомни, как тебе стало легче, когда ты наконец отпустил.", "en": "Remember how much lighter you felt when you finally let go."},
+    {"t": "argue", "ru": "Чем «отпустить» отличается от «сдаться»?", "en": "How is letting go different from giving up?"},
+    {"t": "together", "ru": "Расскажите друг другу, за что каждый из вас держится дольше, чем стоит.", "en": "Tell each other what you're each holding on to longer than it's worth."}
+  ],
+  "kabatzinn-5": [
+    {"t": "check", "ru": "Какая «погода» сегодня кажется тебе тобой самим?", "en": "Which 'weather' today feels like it's you?"},
+    {"t": "recall", "ru": "Вспомни бурю, которую ты пережил и остался собой.", "en": "Remember a storm you went through and stayed yourself."},
+    {"t": "argue", "ru": "Не станет ли гора равнодушной ко всему, что с ней происходит?", "en": "Couldn't a mountain become indifferent to everything happening to it?"}
+  ],
+  "kabatzinn-6": [
+    {"t": "check", "ru": "О ком ты думаешь «я его уже знаю» — и, может, ошибаешься?", "en": "Who do you think 'I already know them' about — and might be wrong?"},
+    {"t": "recall", "ru": "Вспомни, как привычное вдруг показалось новым. Что тогда изменилось?", "en": "Remember when something familiar suddenly felt new. What changed?"},
+    {"t": "together", "ru": "Расскажите друг другу что-то, о чём вы ни разу не говорили.", "en": "Tell each other something you've never talked about."}
+  ],
+  "kabatzinn-7": [
+    {"t": "check", "ru": "Сколько оценок ты вынес за последний час — себе и другим?", "en": "How many verdicts have you passed in the last hour — on yourself and others?"},
+    {"t": "recall", "ru": "Вспомни человека, о котором ты сначала подумал плохо, а потом ошибся.", "en": "Remember someone you first judged badly, and were wrong about."},
+    {"t": "argue", "ru": "Разве без оценок можно принимать решения?", "en": "Can you even make decisions without judging?"}
+  ],
+  "kabatzinn-8": [
+    {"t": "check", "ru": "Где ты сейчас тянешь цветок за лепестки?", "en": "Where are you pulling a flower by its petals right now?"},
+    {"t": "recall", "ru": "Вспомни, что у тебя получилось только потому, что ты не бросил.", "en": "Remember something that worked only because you didn't quit."},
+    {"t": "argue", "ru": "Когда терпение — это просто страх что-то менять?", "en": "When is patience really just fear of changing anything?"}
+  ],
+  "kabatzinn-9": [
+    {"t": "check", "ru": "Что ты сейчас даёшь другим, а себе — нет?", "en": "What are you giving others right now but not yourself?"},
+    {"t": "recall", "ru": "Вспомни, когда чьё-то полное внимание значило для тебя больше подарка.", "en": "Remember when someone's full attention meant more to you than a gift."},
+    {"t": "together", "ru": "Подарите друг другу десять минут полного внимания. Что изменилось?", "en": "Give each other ten minutes of full attention. What changed?"}
+  ],
+  "kabatzinn-10": [
+    {"t": "check", "ru": "От какого хорошего дела стоит отказаться ради главного?", "en": "Which good thing should you drop for the sake of what matters most?"},
+    {"t": "recall", "ru": "Вспомни время, когда у тебя было меньше дел — и больше жизни.", "en": "Remember a time with fewer things to do — and more life."},
+    {"t": "argue", "ru": "Не упустишь ли ты так возможности, которые бывают раз в жизни?", "en": "Won't you miss once-in-a-lifetime chances this way?"}
+  ],
+  "kabatzinn-11": [
+    {"t": "check", "ru": "Что ты сейчас делаешь только ради того, что будет потом?", "en": "What are you doing right now only for the sake of what comes later?"},
+    {"t": "recall", "ru": "Вспомни момент, когда ты ничего не добивался — и было хорошо.", "en": "Remember a moment when you weren't after anything — and it felt good."},
+    {"t": "argue", "ru": "Без стремления «куда-то» разве можно чего-то добиться?", "en": "Without striving to get somewhere, can you achieve anything?"}
+  ],
+  "kabatzinn-12": [
+    {"t": "check", "ru": "Какую твою кнопку близкие нажимают чаще всего?", "en": "Which of your buttons do the people close to you press most often?"},
+    {"t": "recall", "ru": "Вспомни ссору с близким, из которой ты что-то понял о себе.", "en": "Remember a fight with someone close that taught you something about yourself."},
+    {"t": "together", "ru": "Расскажите друг другу, чему каждый научился у другого.", "en": "Tell each other what you've each learned from the other."}
   ]
 };

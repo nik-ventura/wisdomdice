@@ -113,7 +113,7 @@ def main():
         for l in ("ru", "en"):
             meta[w["id"]][l].update(why=w[l]["why"], example=w[l]["example"], tags=[data["TAGS"][t][l] for t in w["tags"]])
         src = data["SOURCES"][w["source"]]
-        meta[w["id"]]["src"] = {"title": src["title"], "author": src["author"], "url": src["url"], "added": src.get("added", "")}
+        meta[w["id"]]["src"] = {"title": src["title"], "author": src["author"], "url": src.get("url", ""), "added": src.get("added", ""), "kind": src.get("kind", "article"), "titleRu": src.get("titleRu", src["title"]), "authorRu": src.get("authorRu", src["author"])}
     meta["_books"] = {k: {"q": b["q"]} for k, b in data["BOOKS"].items()}   # Worker: cover lookup by key
     meta["_site"] = {"count": len(data["WISDOMS"]), "articles": len(data["SOURCES"]),
                      "order": [w["id"] for w in data["WISDOMS"]]}
@@ -164,7 +164,7 @@ def write_seo(data):
                      f"(RU: [{w['ru']['title']}]({SITE}/w/{w['id']}))")
     lines += ["", "## Sources", ""]
     for s in data["SOURCES"].values():
-        lines.append(f"- [{s['title']}]({s['url']}) by {s['author']}")
+        lines.append(f"- [{s['title']}]({s['url']}) by {s['author']}" if s.get("url") else f"- {s['title']} (book) by {s['author']}")
     (pub / "llms.txt").write_text("\n".join(lines) + "\n")
 
     (pub / "robots.txt").write_text(

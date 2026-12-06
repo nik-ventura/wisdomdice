@@ -112,7 +112,9 @@ function wisdomHTML(m, id, lang) {
 ${w.example ? `<p>${en ? "Example" : "Пример"}: ${text(w.example)}</p>` : ""}
 ${q.length ? `<h2>${en ? "Questions to think about" : "Вопросы, чтобы подумать"}</h2><ul>${q.map(x => `<li>${text(x)}</li>`).join("")}</ul>` : ""}
 ${w.tags ? `<p>${en ? "Topics" : "Темы"}: ${text(w.tags.join(", "))}</p>` : ""}
-<p>${en ? "From the article" : "Из статьи"} <a href="${attr(src.url || "")}">${text(src.title || "")}</a>, ${text(src.author || "")}.</p>
+${src.kind === "book"
+  ? `<p>${en ? "From the book" : "Из книги"} «${text(en ? src.title || "" : src.titleRu || src.title || "")}», ${text(en ? src.author || "" : src.authorRu || src.author || "")}.</p>`
+  : `<p>${en ? "From the article" : "Из статьи"} <a href="${attr(src.url || "")}">${text(src.title || "")}</a>, ${text(src.author || "")}.</p>`}
 <p><a href="/${en ? "?lang=en" : ""}">${en ? "All wisdoms in the deck" : "Все мудрости колоды"}</a></p></article>`;
 }
 
@@ -142,7 +144,8 @@ function jsonLd(m, id, lang, home, pageUrl, image, deck, origin) {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": [site, {
     "@type": "CreativeWork", url: pageUrl, name: w.title, headline: w.title, description: w.essence, text: `${w.essence} ${w.why || ""}`.trim(),
     image, inLanguage: lang, keywords: (w.tags || []).join(", "), isPartOf: { "@id": site["@id"] },
-    isBasedOn: { "@type": "Article", name: src.title, url: src.url, author: { "@type": "Person", name: src.author } },
+    isBasedOn: src.kind === "book" ? { "@type": "Book", name: src.title, author: { "@type": "Person", name: src.author } }
+      : { "@type": "Article", name: src.title, url: src.url, author: { "@type": "Person", name: src.author } },
   }] });
 }
 
