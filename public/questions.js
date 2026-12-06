@@ -673,5 +673,70 @@ const QUESTIONS = {
     {"t": "check", "ru": "Какую твою кнопку близкие нажимают чаще всего?", "en": "Which of your buttons do the people close to you press most often?"},
     {"t": "recall", "ru": "Вспомни ссору с близким, из которой ты что-то понял о себе.", "en": "Remember a fight with someone close that taught you something about yourself."},
     {"t": "together", "ru": "Расскажите друг другу, чему каждый научился у другого.", "en": "Tell each other what you've each learned from the other."}
+  ],
+  "ownership-1": [
+    {"t": "check", "ru": "В какой своей проблеме ты сейчас ищешь виноватого снаружи?", "en": "In which of your problems are you looking for someone outside to blame?"},
+    {"t": "recall", "ru": "Вспомни, как кто-то честно взял вину на себя. Как ты к нему отнёсся?", "en": "Remember someone honestly taking the blame. How did you see them after?"},
+    {"t": "argue", "ru": "Где кончается ответственность и начинается вина за то, что от тебя не зависело?", "en": "Where does ownership end and blaming yourself for what wasn't in your control begin?"}
+  ],
+  "ownership-2": [
+    {"t": "check", "ru": "Где ты называешь людей «плохими», хотя дело может быть в том, как ты ведёшь?", "en": "Where do you call people 'bad' when it may be how you lead?"},
+    {"t": "recall", "ru": "Вспомни команду или класс, которые изменились с приходом нового человека.", "en": "Remember a team or class that changed when someone new arrived."},
+    {"t": "argue", "ru": "Бывают ли всё-таки люди, которых не вытянет никакой лидер?", "en": "Are there people no leader can lift?"}
+  ],
+  "ownership-3": [
+    {"t": "check", "ru": "Что ты сейчас терпишь, хотя на словах против этого?", "en": "What are you putting up with right now, though you say you're against it?"},
+    {"t": "recall", "ru": "Вспомни правило, которое перестало работать после первого исключения.", "en": "Remember a rule that stopped working after the first exception."},
+    {"t": "together", "ru": "Назовите одно правило, которое вы оба на деле перестали соблюдать.", "en": "Name one rule you've both quietly stopped following."}
+  ],
+  "ownership-4": [
+    {"t": "check", "ru": "Какое правило ты сейчас выполняешь, не понимая зачем?", "en": "Which rule are you following right now without knowing why?"},
+    {"t": "recall", "ru": "Вспомни, как отношение к задаче изменилось, когда ты понял её смысл.", "en": "Remember how you felt about a task change once you understood its point."},
+    {"t": "argue", "ru": "Что делать, если разобрался — и всё равно не согласен?", "en": "What if you've understood it — and still disagree?"}
+  ],
+  "ownership-5": [
+    {"t": "check", "ru": "Где ты сейчас защищаешь свой образ, а не результат?", "en": "Where are you protecting your image right now, not the result?"},
+    {"t": "recall", "ru": "Вспомни, как ты признал ошибку вслух. Что было потом?", "en": "Remember admitting a mistake out loud. What happened next?"},
+    {"t": "argue", "ru": "Без немного раздутого эго разве кто-то рискнёт сделать что-то большое?", "en": "Without a slightly inflated ego, would anyone dare something big?"}
+  ],
+  "ownership-6": [
+    {"t": "check", "ru": "С кем из «своих» ты сейчас соревнуешься, хотя противник снаружи?", "en": "Which of 'your own people' are you competing with, though the real opponent is outside?"},
+    {"t": "recall", "ru": "Вспомни, когда помощь другому помогла и тебе.", "en": "Remember when helping someone else helped you too."},
+    {"t": "together", "ru": "Подумайте, где каждый из вас мог бы прикрыть другого на этой неделе.", "en": "Think where each of you could cover for the other this week."}
+  ],
+  "ownership-7": [
+    {"t": "check", "ru": "Какой твой план сейчас слишком сложен, чтобы пересказать его за минуту?", "en": "Which of your plans is too complex to explain in a minute?"},
+    {"t": "recall", "ru": "Вспомни, как что-то сорвалось, потому что все поняли задачу по-разному.", "en": "Remember something failing because everyone understood the task differently."},
+    {"t": "argue", "ru": "Бывают ли задачи, которые нельзя упростить без потерь?", "en": "Are some tasks impossible to simplify without losing something?"}
+  ],
+  "ownership-8": [
+    {"t": "check", "ru": "Что сейчас самое важное в твоём «пожаре» — одно?", "en": "What's the single most important thing in your current 'fire'?"},
+    {"t": "recall", "ru": "Вспомни, как паника заставила тебя хвататься за всё сразу.", "en": "Remember panic making you grab at everything at once."},
+    {"t": "argue", "ru": "Когда шаг назад — роскошь, на которую нет времени?", "en": "When is stepping back a luxury you don't have time for?"}
+  ],
+  "ownership-9": [
+    {"t": "check", "ru": "Кому ты даёшь инструкции, хотя достаточно объяснить цель?", "en": "Who do you give instructions to when explaining the goal would be enough?"},
+    {"t": "recall", "ru": "Вспомни, когда тебе доверили цель, а не список шагов. Как ты справился?", "en": "Remember being trusted with a goal, not a list of steps. How did it go?"},
+    {"t": "argue", "ru": "Когда лучше дать чёткую инструкцию, а не свободу?", "en": "When is a clear instruction better than freedom?"}
+  ],
+  "ownership-10": [
+    {"t": "check", "ru": "Кому «наверху» ты пока плохо объяснил, что тебе нужно?", "en": "Who 'above you' haven't you explained your needs to well enough yet?"},
+    {"t": "recall", "ru": "Вспомни, как удалось убедить старшего, когда ты зашёл с его стороны.", "en": "Remember winning over someone senior by starting from their side."},
+    {"t": "argue", "ru": "Когда проблема правда наверху, и объяснять бесполезно?", "en": "When is the problem really at the top, and explaining won't help?"}
+  ],
+  "ownership-11": [
+    {"t": "check", "ru": "Какое решение ты откладываешь в ожидании полной ясности?", "en": "Which decision are you putting off while waiting for full clarity?"},
+    {"t": "recall", "ru": "Вспомни, когда ты решил «на 70%» — и всё получилось.", "en": "Remember deciding at '70% sure' — and it worked out."},
+    {"t": "argue", "ru": "Какие решения всё-таки стоит принимать только с полной картиной?", "en": "Which decisions really should wait for the full picture?"}
+  ],
+  "ownership-12": [
+    {"t": "check", "ru": "Какая твоя «свобода» на самом деле держит тебя в плену?", "en": "Which of your 'freedoms' is actually holding you captive?"},
+    {"t": "recall", "ru": "Вспомни день, когда ты сделал трудное первым. Каким был остаток дня?", "en": "Remember a day you did the hard thing first. What was the rest of it like?"},
+    {"t": "argue", "ru": "Может ли дисциплины быть слишком много?", "en": "Can there be too much discipline?"}
+  ],
+  "ownership-13": [
+    {"t": "check", "ru": "В какую крайность ты сейчас ушёл — с работой, детьми, друзьями?", "en": "Which extreme have you drifted to right now — at work, with kids, with friends?", "ruTeen": "В какую крайность ты сейчас ушёл — с друзьями, в спорте, дома?", "enTeen": "Which extreme have you drifted to right now — with friends, in sport, at home?"},
+    {"t": "recall", "ru": "Вспомни, когда тебе было полезно не вести, а следовать.", "en": "Remember when following, not leading, was the right move."},
+    {"t": "together", "ru": "Скажите друг другу, какого качества в другом сейчас «слишком много».", "en": "Tell each other which of the other's qualities is 'too much' right now."}
   ]
 };

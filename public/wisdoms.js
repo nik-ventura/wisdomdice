@@ -12,6 +12,7 @@ const BOOKS = {
   "tao-te-ching":    { ru: "Дао дэ цзин", en: "Tao Te Ching", authorRu: "Лао-цзы", authorEn: "Laozi", q: "Tao Te Ching", hue: 165 },
   "gulag-archipelago": { ru: "Архипелаг ГУЛАГ", en: "The Gulag Archipelago", authorRu: "Александр Солженицын", authorEn: "Aleksandr Solzhenitsyn", q: "The Gulag Archipelago Solzhenitsyn", hue: 220 },
   "wherever-you-go": { ru: "Куда бы ты ни шёл — ты уже там", en: "Wherever You Go, There You Are", authorRu: "Джон Кабат-Зинн", authorEn: "Jon Kabat-Zinn", q: "Wherever You Go There You Are Jon Kabat Zinn", isbn: ["9781401307783", "1401307787", "0786860707", "9780786860708"], hue: 190 },
+  "extreme-ownership": { ru: "Экстремальная воля", en: "Extreme Ownership", authorRu: "Джоко Виллинк, Лейф Бабин", authorEn: "Jocko Willink, Leif Babin", q: "Extreme Ownership Willink Babin", isbn: ["9781250067050", "9781250183866", "9785041132590"], hue: 12 },
   "scarcity":        { ru: "Дефицит", en: "Scarcity", authorRu: "Сендхил Муллайнатан, Эльдар Шафир", authorEn: "Sendhil Mullainathan, Eldar Shafir", q: "Scarcity Mullainathan Shafir", hue: 270 }
 };
 
@@ -193,6 +194,17 @@ const SOURCES = {
       { kind: "person", ru: "Джон Кабат-Зинн", en: "Jon Kabat-Zinn" },
       { kind: "idea", ru: "Осознанность", en: "Mindfulness" },
       { kind: "person", ru: "Генри Дэвид Торо", en: "Henry David Thoreau" }
+    ],
+    added: "2026-12-06"
+  },
+  ownership: {
+    kind: "book", book: "extreme-ownership",
+    title: "Extreme Ownership", titleRu: "Экстремальная воля",
+    author: "Jocko Willink, Leif Babin", authorRu: "Джоко Виллинк, Лейф Бабин",
+    refs: [
+      { kind: "book", ru: "«Экстремальная воля»", en: "Extreme Ownership", book: "extreme-ownership" },
+      { kind: "person", ru: "Джоко Виллинк", en: "Jocko Willink" },
+      { kind: "idea", ru: "Лидерство", en: "Leadership" }
     ],
     added: "2026-12-06"
   }
@@ -2731,6 +2743,227 @@ const WISDOMS = [
       example: "Your child or partner got under your skin again? Afterwards, ask: which button of mine did they press, and why is it so sensitive?",
       exampleTeen: "Your little brother or sister annoys you most of all? Think about what exactly gets to you. Maybe it says something about you."
     }
+  },
+  {
+    id: "ownership-1", source: "ownership", tags: ["leadership", "mindset", "growth"],
+    ru: {
+      title: "Экстремальная ответственность",
+      essence: "Всё, что происходит в твоей зоне, — твоё. Даже чужие ошибки.",
+      why: "Когда что-то пошло не так, первая реакция — найти виноватого: подчинённого, обстоятельства, неудачу. Виллинк и Бабин предлагают противоположное: признать, что за результат отвечаешь ты, — ты мог лучше объяснить, проверить, подготовить. Это не самобичевание и не взятие на себя чужой вины ради красоты, а позиция, из которой можно что-то исправить: пока виноваты другие, ты бессилен. Парадокс в том, что человек, который открыто берёт ответственность, вызывает больше уважения, а не меньше, — и команда начинает делать так же.",
+      example: "Проект сорвал сроки из-за подрядчика? Прежде чем жаловаться, спроси: как я выбирал его, что не проверил, о чём не договорился? Исправь это в следующий раз.",
+      exampleTeen: "Проиграли в групповом проекте, потому что один не сделал свою часть? Подумай, что ты мог сделать: раньше спросить, разделить работу понятнее, предложить помощь."
+    },
+    en: {
+      title: "Extreme ownership",
+      essence: "Everything that happens in your world is yours. Even other people's mistakes.",
+      why: "When something goes wrong, the first reflex is to find who's to blame: a team member, the circumstances, bad luck. Willink and Babin propose the opposite: accept that the result is on you — you could have explained, checked or prepared better. It isn't self-punishment or taking blame to look noble; it's the only position from which you can fix anything: while others are at fault, you're powerless. The paradox is that someone who openly takes ownership earns more respect, not less — and the team starts doing the same.",
+      example: "A project missed its deadline because of a contractor? Before complaining, ask: how did I choose them, what didn't I check, what didn't I agree on? Fix that next time.",
+      exampleTeen: "Your group project flopped because one person didn't do their part? Think about what you could have done: asked earlier, split the work more clearly, offered help."
+    }
+  },
+  {
+    id: "ownership-2", source: "ownership", tags: ["leadership", "relationships"],
+    ru: {
+      title: "Нет плохих команд, есть плохие лидеры",
+      essence: "Одна и та же команда проигрывает или побеждает в зависимости от того, кто её ведёт.",
+      why: "В книге есть история о двух лодочных экипажах на тренировке: один всё время побеждал, другой всё время был последним. Командиров поменяли местами — и худший экипаж почти сразу начал выигрывать. Люди те же, условия те же, другой лидер и другие ожидания. Отсюда вывод: если команда плохо работает, сначала смотри не на людей, а на то, как ты ставишь задачу, чего ждёшь и во что веришь. Это касается не только начальников: семья, класс, компания друзей тоже часто живут на том уровне, который задаёт самый влиятельный человек.",
+      example: "Считаешь, что команда «слабая»? Попробуй месяц ставить задачи яснее и хвалить за конкретное — и посмотри, изменится ли «слабая» команда.",
+      exampleTeen: "Ты капитан, а команда «никакая»? Начни сам приходить первым и подбадривать каждого. Посмотри, что будет через пару недель."
+    },
+    en: {
+      title: "No bad teams, only bad leaders",
+      essence: "The same team loses or wins depending on who leads it.",
+      why: "The book tells of two boat crews in training: one kept winning, the other kept coming last. Their leaders were swapped — and the worst crew started winning almost at once. Same people, same conditions, a different leader and different expectations. The lesson: if a team works badly, look first not at the people but at how you set the task, what you expect and what you believe. It isn't only about bosses: a family, a class or a group of friends often lives at the level set by its most influential person.",
+      example: "Think your team is 'weak'? Spend a month setting clearer tasks and praising specific things — then see if the 'weak' team changes.",
+      exampleTeen: "You're captain and the team is 'hopeless'? Start showing up first and cheering everyone on yourself. See what happens in a couple of weeks."
+    }
+  },
+  {
+    id: "ownership-3", source: "ownership", tags: ["leadership", "boundaries"],
+    ru: {
+      title: "Что ты терпишь, то и становится нормой",
+      essence: "Важно не то, что ты говоришь о стандартах, а то, что ты позволяешь.",
+      why: "Можно сколько угодно говорить о качестве, честности и сроках. Но если ты один раз принял небрежную работу без слова, все поняли настоящий стандарт — именно этот. Люди ориентируются на то, что реально проходит, а не на лозунги. Поэтому каждое «ладно, пусть будет так» — это решение о норме на будущее. Держать стандарт не значит кричать: достаточно спокойно и каждый раз возвращать к тому, о чём договорились.",
+      example: "Договорились в семье убирать за собой, но ты молча моешь чужие кружки? Норма уже другая. Спокойно верни кружку хозяину — в первый раз и каждый следующий.",
+      exampleTeen: "В вашей компании принято опаздывать на час, и ты тоже стал? Скажи, что будешь ждать 15 минут, — и держи слово."
+    },
+    en: {
+      title: "What you tolerate becomes the standard",
+      essence: "What matters isn't what you say about standards but what you let slide.",
+      why: "You can talk about quality, honesty and deadlines all you like. But if you accept sloppy work once without a word, everyone has learned the real standard — that one. People go by what actually passes, not by slogans. So every 'fine, let it be' is a decision about the norm going forward. Holding a standard doesn't mean shouting: it's enough to calmly bring things back to what was agreed, every single time.",
+      example: "Your family agreed everyone cleans up after themselves, but you silently wash other people's mugs? The norm has already changed. Calmly hand the mug back — the first time and every time after.",
+      exampleTeen: "Your friends always turn up an hour late, and now you do too? Say you'll wait 15 minutes — and stick to it."
+    }
+  },
+  {
+    id: "ownership-4", source: "ownership", tags: ["leadership", "work", "mindset"],
+    ru: {
+      title: "Поверь в «зачем»",
+      essence: "Нельзя повести людей туда, во что не веришь сам. Не понимаешь зачем — спрашивай, пока не поймёшь.",
+      why: "Когда тебе спускают решение, с которым ты не согласен, легко передать его дальше с интонацией «мне сказали». Команда это чувствует мгновенно и делает вполсилы. Виллинк и Бабин советуют другое: сначала разобраться, зачем это нужно, — задать вопросы, увидеть картину шире. Чаще всего причина находится, и тогда ты можешь объяснить её своими словами и вести за собой по-настоящему. А если, разобравшись, ты всё равно не согласен, — это повод честно говорить об этом наверх, а не саботировать внизу.",
+      example: "Начальство ввело новый отчёт, который кажется бессмысленным? Прежде чем передать команде, спроси, какую проблему он решает. Объясни им именно это.",
+      exampleTeen: "Учитель ввёл правило «телефоны в коробку на уроке»? Спроси себя или его, зачем это. Когда понимаешь причину, спорить и злиться хочется меньше."
+    },
+    en: {
+      title: "Believe in the why",
+      essence: "You can't lead people into something you don't believe in. If you don't get why, ask until you do.",
+      why: "When a decision you disagree with comes down to you, it's easy to pass it on with a 'they told me to' tone. The team picks that up instantly and does it half-heartedly. Willink and Babin advise otherwise: first figure out why it's needed — ask questions, see the bigger picture. Usually there is a reason, and then you can explain it in your own words and truly lead. And if, after understanding it, you still disagree, that's a reason to say so honestly upward, not to quietly sabotage below.",
+      example: "Management introduced a new report that seems pointless? Before passing it to your team, ask what problem it solves. Explain exactly that to them.",
+      exampleTeen: "Your teacher brought in a 'phones in the box during class' rule? Ask yourself or them why. Once you see the reason, there's less to argue and be angry about."
+    }
+  },
+  {
+    id: "ownership-5", source: "ownership", tags: ["leadership", "self-worth", "growth"],
+    ru: {
+      title: "Проверь своё эго",
+      essence: "Гордость мешает признать ошибку и учиться. Это тихий враг ответственности.",
+      why: "Эго звучит разумно: «я же профессионал», «это не моя зона», «они не поймут». Но именно оно мешает сказать «я ошибся», попросить помощи или принять чужую идею, которая лучше твоей. Уверенность нужна — без неё никто не поведёт за собой. Опасна не уверенность, а момент, когда защищать свой образ становится важнее, чем результат. Проверка простая: если тебе трудно признать ошибку, это сигнал присмотреться к себе, а не к ошибке.",
+      example: "Подчинённый предложил решение лучше твоего? Скажи об этом вслух и возьми его. Команда запомнит не то, что ты был не прав, а то, как ты это принял.",
+      exampleTeen: "Друг показал, как решить задачу проще, чем ты? Скажи «круто, не знал» — от этого ты станешь только сильнее."
+    },
+    en: {
+      title: "Check your ego",
+      essence: "Pride keeps you from admitting mistakes and learning. It's the quiet enemy of ownership.",
+      why: "Ego sounds reasonable: 'I'm the professional', 'that's not my area', 'they wouldn't understand'. But it's exactly what stops you saying 'I was wrong', asking for help or taking someone else's better idea. Confidence is needed — without it nobody follows. The danger isn't confidence; it's the moment protecting your image matters more than the result. The test is simple: if admitting a mistake feels hard, look at yourself, not at the mistake.",
+      example: "A team member suggested a better solution than yours? Say so out loud and take it. The team will remember not that you were wrong but how you handled it.",
+      exampleTeen: "A friend showed you an easier way to solve a problem? Say 'cool, didn't know that' — it only makes you stronger."
+    }
+  },
+  {
+    id: "ownership-6", source: "ownership", tags: ["leadership", "relationships", "work"],
+    ru: {
+      title: "Прикрой и двигайся",
+      essence: "Побеждает команда, а не «моя часть готова, остальное не моё».",
+      why: "В книге это базовый боевой приём: одна группа прикрывает, пока другая продвигается, и наоборот. Без этого каждая погибает поодиночке. В жизни то же: отдел, который гордится своей идеальной частью, пока проект в целом проваливается, тоже проиграл. Легко начать соревноваться с соседями по команде и видеть в них соперников. Но главный противник снаружи — сама задача, и выиграть можно только вместе. Помочь другому продвинуться — значит продвинуться самому.",
+      example: "Твоя часть проекта готова, а у коллеги завал? Вместо того чтобы ждать, предложи забрать один кусок. Сдаёте вы общий результат, а не свои части.",
+      exampleTeen: "В эстафете твой этап прошёл отлично, а команда проиграла? Значит, проиграл и ты. На тренировке помоги тому, кто отстаёт."
+    },
+    en: {
+      title: "Cover and move",
+      essence: "The team wins, not 'my part's done, the rest isn't mine'.",
+      why: "In the book it's a basic tactic: one group covers while the other advances, then they switch. Without it, each fails on its own. Life is the same: a department proud of its perfect piece while the whole project fails has also lost. It's easy to start competing with your own teammates and see them as rivals. But the real opponent is outside — the task itself — and you can only win together. Helping someone else move forward is moving forward yourself.",
+      example: "Your part of the project is done, and a colleague is swamped? Instead of waiting, offer to take one piece. You deliver one result together, not separate parts.",
+      exampleTeen: "You ran your relay leg great, but the team lost? Then you lost too. At practice, help whoever's falling behind."
+    }
+  },
+  {
+    id: "ownership-7", source: "ownership", tags: ["leadership", "work", "focus"],
+    ru: {
+      title: "Проще",
+      essence: "Если люди не могут пересказать план своими словами, он развалится.",
+      why: "Сложный план красиво смотрится на бумаге, но в жизни что-то всегда идёт не так — и тогда люди теряются, потому что не понимают, что главное. Простой план выдерживает хаос: каждый знает цель и свою роль и может принять решение сам. Проверка — попросить кого-то пересказать задачу. Если не получается, проблема не в нём, а в объяснении. Это касается и инструкций, и правил дома, и твоих собственных планов на день.",
+      example: "Объяснил команде задачу на совещании? Попроси одного человека повторить её в двух предложениях. Если он сбивается — упрости.",
+      exampleTeen: "Планируете с друзьями поездку и чат на сто сообщений? Напиши одним сообщением: куда, когда, что взять. Всё остальное — детали."
+    },
+    en: {
+      title: "Keep it simple",
+      essence: "If people can't repeat the plan in their own words, it will fall apart.",
+      why: "A complex plan looks great on paper, but in real life something always goes wrong — and then people get lost because they don't know what matters most. A simple plan survives chaos: everyone knows the goal and their role and can decide on their own. The test is to ask someone to repeat the task back. If they can't, the problem isn't them but the explanation. It applies to instructions, house rules and your own plan for the day.",
+      example: "Explained a task to your team in a meeting? Ask one person to repeat it in two sentences. If they stumble, simplify.",
+      exampleTeen: "Planning a trip with friends and the chat has a hundred messages? Write one message: where, when, what to bring. The rest is detail."
+    }
+  },
+  {
+    id: "ownership-8", source: "ownership", tags: ["focus", "productivity", "emotions"],
+    ru: {
+      title: "Определи главное и сделай",
+      essence: "Когда горит всё сразу, отступи на шаг, выбери одно самое важное, сделай его — и бери следующее.",
+      why: "Под давлением хочется бросаться на всё одновременно — и в итоге ничего не получается. Виллинк советует в такой момент буквально расслабиться, оглядеться и решить: что сейчас важнее всего? Сосредоточиться на этом, довести до конца и только потом переходить к следующему. Это не про спокойные дни со списком дел, а про хаос, когда паника заставляет хватать всё подряд. Шаг назад здесь не трата времени, а единственный способ увидеть картину целиком.",
+      example: "Утро понедельника: пять срочных писем, горящий отчёт и звонок клиента? Сделай вдох, выбери одно, что сильнее всего влияет на остальное, — и начни с него.",
+      exampleTeen: "Перед четвертью висят три контрольные и проект? Не мечись между ними. Выбери ближайшую и самую важную, подготовься — потом следующую."
+    },
+    en: {
+      title: "Prioritize and execute",
+      essence: "When everything's on fire, step back, pick the one most important thing, do it — then the next.",
+      why: "Under pressure you want to rush at everything at once — and end up getting nothing done. Willink advises, in that moment, to literally relax, look around and decide: what matters most right now? Focus on it, finish it, and only then move to the next. This isn't about calm days with a to-do list; it's about chaos, when panic makes you grab at everything. Stepping back here isn't wasted time — it's the only way to see the whole picture.",
+      example: "Monday morning: five urgent emails, an overdue report and a client call? Take a breath, pick the one thing that most affects the rest — and start there.",
+      exampleTeen: "End of term with three tests and a project? Don't jump between them. Pick the nearest and most important, prepare — then the next."
+    }
+  },
+  {
+    id: "ownership-9", source: "ownership", tags: ["leadership", "work", "relationships"],
+    ru: {
+      title: "Объясни замысел, а не только задачу",
+      essence: "Когда люди понимают «зачем», они принимают хорошие решения без тебя.",
+      why: "Один человек не может контролировать всё — особенно когда события развиваются быстро. Если люди знают только «что делать», они встанут, как только ситуация изменится, и будут ждать указаний. Если они понимают замысел — какой результат нужен и почему, — они сами найдут правильный ход. Это требует доверия и чётких границ: вот цель, вот рамки, внутри решай сам. Хороший лидер делает себя всё менее нужным в мелочах, чтобы смотреть дальше.",
+      example: "Поручаешь коллеге встречу с клиентом? Вместо списка фраз объясни, чего ты хочешь добиться и где границы уступок. Дальше он справится сам.",
+      exampleTeen: "Оставляешь младшего брата на хозяйстве? Вместо десяти правил скажи главное: «чтобы все были целы и дома был порядок к приходу мамы»."
+    },
+    en: {
+      title: "Explain the intent, not just the task",
+      essence: "When people understand why, they make good decisions without you.",
+      why: "One person can't control everything — especially when things move fast. If people know only 'what to do', they freeze the moment the situation changes and wait for orders. If they understand the intent — what result is needed and why — they find the right move themselves. It takes trust and clear limits: here's the goal, here are the boundaries, inside them you decide. A good leader makes themselves less and less needed in the details, so they can look further ahead.",
+      example: "Sending a colleague to a client meeting? Instead of a script, explain what you want to achieve and how far they can give ground. They'll handle the rest.",
+      exampleTeen: "Leaving your younger brother in charge? Instead of ten rules, say the main thing: 'everyone safe and the house tidy by the time mum's home'."
+    }
+  },
+  {
+    id: "ownership-10", source: "ownership", tags: ["leadership", "relationships", "work"],
+    ru: {
+      title: "Веди не только вниз, но и вверх",
+      essence: "Если начальник, тренер или родитель тебя не поддерживает, часть этого — на тебе: объясни лучше.",
+      why: "Легко решить, что «наверху ничего не понимают». Но у них другая картина: десятки задач, другие риски, меньше деталей о твоей ситуации. Виллинк и Бабин предлагают и здесь взять ответственность: если тебе не дают нужного, значит, ты пока не показал это так, чтобы было понятно. Дай им информацию, говори на языке их целей, предлагай решение, а не жалобу. Это не подхалимство, а уважение: и вверх, и вниз ведут одинаково — объяснением и доверием.",
+      example: "Руководитель не даёт бюджет на нужный инструмент? Вместо «он не понимает» покажи на одной странице, сколько времени и денег это сэкономит.",
+      exampleTeen: "Родители не отпускают на поездку с друзьями? Вместо спора расскажи план: кто едет, где будете, как с тобой связаться. Им станет спокойнее."
+    },
+    en: {
+      title: "Lead up, not only down",
+      essence: "If your boss, coach or parent doesn't back you, part of that is on you: explain better.",
+      why: "It's easy to decide 'they don't get it up there'. But they see a different picture: dozens of tasks, other risks, fewer details about your situation. Willink and Babin suggest taking ownership here too: if you're not getting what you need, you haven't yet shown it in a way they can understand. Give them information, speak in terms of their goals, bring a solution rather than a complaint. It isn't flattery — it's respect: you lead up and down the same way, with explanation and trust.",
+      example: "Your manager won't fund a tool you need? Instead of 'they don't get it', show on one page how much time and money it saves.",
+      exampleTeen: "Your parents won't let you go on a trip with friends? Instead of arguing, share the plan: who's going, where you'll be, how to reach you. They'll feel calmer."
+    }
+  },
+  {
+    id: "ownership-11", source: "ownership", tags: ["leadership", "mindset"],
+    ru: {
+      title: "Решай без полной картины",
+      essence: "Ста процентов информации не будет никогда. Решай, смотри и поправляй курс.",
+      why: "Ожидание полной ясности — тоже решение, и часто худшее: пока ты ждёшь, ситуация меняется без тебя. Хороший лидер собирает столько, сколько можно за разумное время, принимает решение — и внимательно следит, что из этого выходит, готовый скорректировать. Важно не путать это с поспешностью: решать быстро не значит решать навсегда. Смелость здесь в том, чтобы действовать, зная, что можешь ошибиться, и спокойно менять курс, когда появляются новые данные.",
+      example: "Не можешь выбрать между двумя поставщиками и ждёшь ещё неделю? Выбери того, что лучше по известным данным, и договорись о пробном месяце.",
+      exampleTeen: "Не можешь решить, на какой кружок записаться? Выбери один на месяц. Не понравится — поменяешь, а не потеряешь полгода на сомнения."
+    },
+    en: {
+      title: "Decide without the full picture",
+      essence: "You'll never have 100% of the information. Decide, watch, and adjust course.",
+      why: "Waiting for complete clarity is also a decision, and often the worst one: while you wait, the situation changes without you. A good leader gathers as much as they reasonably can in the time available, makes the call — and watches closely what comes of it, ready to correct. Don't confuse this with haste: deciding quickly doesn't mean deciding forever. The courage here is acting while knowing you might be wrong, and calmly changing course when new facts appear.",
+      example: "Can't choose between two suppliers and waiting another week? Pick the better one on what you know, and agree a trial month.",
+      exampleTeen: "Can't decide which club to join? Pick one for a month. If you don't like it, you'll switch — instead of losing half a year to doubt."
+    }
+  },
+  {
+    id: "ownership-12", source: "ownership", tags: ["habits", "productivity", "self-worth"],
+    ru: {
+      title: "Дисциплина — это свобода",
+      essence: "Ранний подъём, режим и трудное дело первым — именно это покупает тебе свободное время и выбор.",
+      why: "Дисциплину часто представляют как клетку: правила, «надо», никакой спонтанности. Виллинк видит наоборот: кто держит режим, тот свободен — у него есть время, силы, деньги и возможность выбирать. Кто живёт как хочется в моменте, вскоре оказывается в плену у дедлайнов, долгов и усталости. Дисциплина начинается с малого: встать по будильнику, сделать неприятное первым, закончить начатое. Каждый такой выбор — маленький вклад в свободу завтра.",
+      example: "Каждый вечер обещаешь себе разобраться с документами «завтра»? Сделай это первым делом утром за 20 минут — и весь день будет твоим.",
+      exampleTeen: "Сделай домашку сразу после школы, а не в 11 вечера. Весь вечер будет свободен — и без тревоги."
+    },
+    en: {
+      title: "Discipline equals freedom",
+      essence: "Early rising, routine and doing the hard thing first are what buy you free time and choice.",
+      why: "Discipline is often pictured as a cage: rules, 'musts', no spontaneity. Willink sees the opposite: whoever keeps the routine is free — they have time, energy, money and choices. Whoever lives as they feel in the moment soon ends up captive to deadlines, debts and fatigue. Discipline starts small: get up with the alarm, do the unpleasant thing first, finish what you started. Each such choice is a small deposit in tomorrow's freedom.",
+      example: "Every evening you promise yourself to sort the paperwork 'tomorrow'? Do it first thing in the morning for 20 minutes — and the whole day is yours.",
+      exampleTeen: "Do your homework right after school, not at 11 pm. The whole evening is free — and worry-free."
+    }
+  },
+  {
+    id: "ownership-13", source: "ownership", tags: ["leadership", "mindset", "relationships"],
+    ru: {
+      title: "Держи равновесие противоположностей",
+      essence: "Уверенный, но не самоуверенный. Твёрдый, но не жёсткий. Лидер, который умеет и следовать.",
+      why: "Почти у каждого полезного качества лидера есть обратная сторона, если довести его до крайности. Уверенность превращается в высокомерие, требовательность — в давление, забота — в опеку, а умение вести — в неумение слушать. Хороший лидер всё время держит баланс: знает, когда настоять, а когда уступить, когда вмешаться, а когда отпустить. Это не середина между хорошим и плохим, а умение чувствовать, какой стороны сейчас слишком много. Проверка — спросить себя: «в какую крайность я сейчас ушёл?»",
+      example: "Ты требовательный руководитель, и команда стала бояться ошибаться? Сдвинься к другой стороне: на неделю — меньше замечаний, больше вопросов.",
+      exampleTeen: "Ты капитан и всё решаешь сам? Попробуй на одной тренировке дать вести другому и просто быть игроком."
+    },
+    en: {
+      title: "Balance the opposites",
+      essence: "Confident but not arrogant. Firm but not harsh. A leader who can also follow.",
+      why: "Almost every useful leadership quality has a flip side when pushed to the extreme. Confidence turns into arrogance, high standards into pressure, care into micromanaging, and leading into not listening. A good leader keeps adjusting the balance: knowing when to insist and when to yield, when to step in and when to let go. It isn't a midpoint between good and bad; it's sensing which side there's too much of right now. The test: ask yourself, 'which extreme have I drifted to?'",
+      example: "You're a demanding manager and the team has become afraid of mistakes? Shift to the other side: for a week, fewer remarks, more questions.",
+      exampleTeen: "You're captain and decide everything yourself? At one practice, let someone else lead and just be a player."
+    }
   }
 ];
 
@@ -2823,7 +3056,8 @@ const RELATED_PAIRS = [
   ["abundance-1", "laotzu-1"], ["abundance-1", "unfair-6"], ["abundance-1", "lead-1"],
   ["abundance-2", "surrender-5"], ["abundance-2", "psy-16"], ["abundance-2", "quiet-3"],
   ["abundance-3", "laotzu-2"], ["abundance-3", "surrender-7"], ["abundance-3", "oneskill-1"],
-  ["kabatzinn-1", "psy-5"], ["kabatzinn-1", "dostoevsky-5"], ["kabatzinn-2", "laotzu-4"], ["kabatzinn-2", "rules20-14"], ["kabatzinn-3", "laotzu-2"], ["kabatzinn-3", "buddha-4"], ["kabatzinn-3", "surrender-1"], ["kabatzinn-4", "buddha-3"], ["kabatzinn-4", "laotzu-3"], ["kabatzinn-4", "buddha-5"], ["kabatzinn-5", "gita-4"], ["kabatzinn-5", "psy-4"], ["kabatzinn-5", "lead-5"], ["kabatzinn-6", "psy-19"], ["kabatzinn-6", "cheatcodes-9"], ["kabatzinn-7", "psy-4"], ["kabatzinn-7", "psy-7"], ["kabatzinn-8", "abundance-1"], ["kabatzinn-8", "surrender-5"], ["kabatzinn-8", "psy-17"], ["kabatzinn-9", "excitement-4"], ["kabatzinn-9", "psy-7"], ["kabatzinn-10", "unfair-5"], ["kabatzinn-10", "laotzu-3"], ["kabatzinn-10", "quiet-3"], ["kabatzinn-11", "dostoevsky-1"], ["kabatzinn-11", "gita-1"], ["kabatzinn-11", "happy7-4"], ["kabatzinn-12", "psy-10"], ["kabatzinn-12", "placethem-4"]
+  ["kabatzinn-1", "psy-5"], ["kabatzinn-1", "dostoevsky-5"], ["kabatzinn-2", "laotzu-4"], ["kabatzinn-2", "rules20-14"], ["kabatzinn-3", "laotzu-2"], ["kabatzinn-3", "buddha-4"], ["kabatzinn-3", "surrender-1"], ["kabatzinn-4", "buddha-3"], ["kabatzinn-4", "laotzu-3"], ["kabatzinn-4", "buddha-5"], ["kabatzinn-5", "gita-4"], ["kabatzinn-5", "psy-4"], ["kabatzinn-5", "lead-5"], ["kabatzinn-6", "psy-19"], ["kabatzinn-6", "cheatcodes-9"], ["kabatzinn-7", "psy-4"], ["kabatzinn-7", "psy-7"], ["kabatzinn-8", "abundance-1"], ["kabatzinn-8", "surrender-5"], ["kabatzinn-8", "psy-17"], ["kabatzinn-9", "excitement-4"], ["kabatzinn-9", "psy-7"], ["kabatzinn-10", "unfair-5"], ["kabatzinn-10", "laotzu-3"], ["kabatzinn-10", "quiet-3"], ["kabatzinn-11", "dostoevsky-1"], ["kabatzinn-11", "gita-1"], ["kabatzinn-11", "happy7-4"], ["kabatzinn-12", "psy-10"], ["kabatzinn-12", "placethem-4"],
+  ["ownership-1", "dostoevsky-4"], ["ownership-1", "placethem-4"], ["ownership-1", "kabatzinn-1"], ["ownership-2", "lead-2"], ["ownership-2", "psy-10"], ["ownership-3", "psy-18"], ["ownership-3", "lead-7"], ["ownership-4", "cheatcodes-9"], ["ownership-4", "nietzsche-3"], ["ownership-5", "psy-7"], ["ownership-5", "lead-8"], ["ownership-6", "hill-6"], ["ownership-6", "kabatzinn-9"], ["ownership-7", "lead-3"], ["ownership-7", "rules20-13"], ["ownership-8", "unfair-6"], ["ownership-8", "laotzu-1"], ["ownership-8", "kabatzinn-2"], ["ownership-9", "lead-2"], ["ownership-9", "gita-3"], ["ownership-10", "unfair-7"], ["ownership-10", "lead-3"], ["ownership-11", "hill-7"], ["ownership-11", "dostoevsky-2"], ["ownership-11", "surrender-1"], ["ownership-12", "rules20-1"], ["ownership-12", "excitement-2"], ["ownership-12", "cheatcodes-11"], ["ownership-13", "gita-4"], ["ownership-13", "lead-5"], ["ownership-1", "ownership-5"], ["ownership-4", "ownership-9"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });

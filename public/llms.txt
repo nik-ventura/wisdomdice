@@ -1,6 +1,6 @@
 # Мудрости дня — Wisdom Dice
 
-> A curated deck of 149 life wisdoms, distilled by hand from 19 articles on psychology, philosophy and personal growth.
+> A curated deck of 162 life wisdoms, distilled by hand from 20 articles on psychology, philosophy and personal growth.
 > One card at a time: the essence, why it works, a real-life example (for adults and for teens) and questions to discuss.
 > Russian by default, English at ?lang=en. Free, no account. Each wisdom credits and links its source article.
 
@@ -157,6 +157,19 @@
 - [Voluntary simplicity](https://wisdomdice.com/w/kabatzinn-10?lang=en): Choose to do less — so you can be fully in what you do. (RU: [Добровольная простота](https://wisdomdice.com/w/kabatzinn-10))
 - [Don't try to get anywhere](https://wisdomdice.com/w/kabatzinn-11?lang=en): Mindfulness isn't a way to become someone better — it's a way to be where you already are. (RU: [Никуда не нужно приходить](https://wisdomdice.com/w/kabatzinn-11))
 - [The people closest to you are your teachers](https://wisdomdice.com/w/kabatzinn-12?lang=en): Those you live with every day show you yourself better than anyone. (RU: [Близкие — твои учителя](https://wisdomdice.com/w/kabatzinn-12))
+- [Extreme ownership](https://wisdomdice.com/w/ownership-1?lang=en): Everything that happens in your world is yours. Even other people's mistakes. (RU: [Экстремальная ответственность](https://wisdomdice.com/w/ownership-1))
+- [No bad teams, only bad leaders](https://wisdomdice.com/w/ownership-2?lang=en): The same team loses or wins depending on who leads it. (RU: [Нет плохих команд, есть плохие лидеры](https://wisdomdice.com/w/ownership-2))
+- [What you tolerate becomes the standard](https://wisdomdice.com/w/ownership-3?lang=en): What matters isn't what you say about standards but what you let slide. (RU: [Что ты терпишь, то и становится нормой](https://wisdomdice.com/w/ownership-3))
+- [Believe in the why](https://wisdomdice.com/w/ownership-4?lang=en): You can't lead people into something you don't believe in. If you don't get why, ask until you do. (RU: [Поверь в «зачем»](https://wisdomdice.com/w/ownership-4))
+- [Check your ego](https://wisdomdice.com/w/ownership-5?lang=en): Pride keeps you from admitting mistakes and learning. It's the quiet enemy of ownership. (RU: [Проверь своё эго](https://wisdomdice.com/w/ownership-5))
+- [Cover and move](https://wisdomdice.com/w/ownership-6?lang=en): The team wins, not 'my part's done, the rest isn't mine'. (RU: [Прикрой и двигайся](https://wisdomdice.com/w/ownership-6))
+- [Keep it simple](https://wisdomdice.com/w/ownership-7?lang=en): If people can't repeat the plan in their own words, it will fall apart. (RU: [Проще](https://wisdomdice.com/w/ownership-7))
+- [Prioritize and execute](https://wisdomdice.com/w/ownership-8?lang=en): When everything's on fire, step back, pick the one most important thing, do it — then the next. (RU: [Определи главное и сделай](https://wisdomdice.com/w/ownership-8))
+- [Explain the intent, not just the task](https://wisdomdice.com/w/ownership-9?lang=en): When people understand why, they make good decisions without you. (RU: [Объясни замысел, а не только задачу](https://wisdomdice.com/w/ownership-9))
+- [Lead up, not only down](https://wisdomdice.com/w/ownership-10?lang=en): If your boss, coach or parent doesn't back you, part of that is on you: explain better. (RU: [Веди не только вниз, но и вверх](https://wisdomdice.com/w/ownership-10))
+- [Decide without the full picture](https://wisdomdice.com/w/ownership-11?lang=en): You'll never have 100% of the information. Decide, watch, and adjust course. (RU: [Решай без полной картины](https://wisdomdice.com/w/ownership-11))
+- [Discipline equals freedom](https://wisdomdice.com/w/ownership-12?lang=en): Early rising, routine and doing the hard thing first are what buy you free time and choice. (RU: [Дисциплина — это свобода](https://wisdomdice.com/w/ownership-12))
+- [Balance the opposites](https://wisdomdice.com/w/ownership-13?lang=en): Confident but not arrogant. Firm but not harsh. A leader who can also follow. (RU: [Держи равновесие противоположностей](https://wisdomdice.com/w/ownership-13))
 
 ## Sources
 
@@ -179,3 +192,4 @@
 - [The Quiet Life Is the Most Underrated Path to Success](https://dariusforoux.medium.com/the-quiet-life-is-the-most-underrated-path-to-success-6ca119163c6b) by Darius Foroux
 - [When you settle into the frequency of abundance, you stop rushing to meet life](https://medium.com/readers-club/when-you-settle-into-the-frequency-of-abundance-you-stop-rushing-to-meet-life-a601c446778b) by Sadhvi Pharasi
 - Wherever You Go, There You Are (book) by Jon Kabat-Zinn
+- Extreme Ownership (book) by Jocko Willink, Leif Babin
