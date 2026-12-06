@@ -59,7 +59,7 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
   Sending needs the API, so in the Claude preview the sheet opens but the send button is off.
 - Language: saved choice → `?lang=` in the link → first-visit guess from the browser languages (ru/uk/be/kk → Russian, else English),
   with a one-time «Showing English · Переключить на русский» hint. The guess is not saved; the server never guesses (`/` is Russian for SEO).
-- Bookshelf: under the card, all books from `BOOKS` (current article's first, marked). Covers come from Open Library via the Worker
+- Bookshelf: under the card, only the current article's books (no books → no shelf); the whole library opens from the shelf link and the menu row «Книжная полка». Covers come from Open Library via the Worker
   (`/api/cover/<key>`, edge-cached a month); without a cover — or in the Claude preview — a drawn cover in the book's `hue` shows.
   Never draw imitations of real covers. Store links: `AFFILIATES` in `index.html` (empty until Nik sends IDs; LitRes uses `lfrom`).
 - Monetization and launch steps live in `GO-LIVE.md` (learning project: ads + $3 ad-free). Tick items there as they get done.
