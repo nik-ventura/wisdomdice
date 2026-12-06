@@ -75,9 +75,52 @@ Alternative to try: "pay what you want" (from $1) or a tip jar instead of a fixe
 ## 5. Nice to have before sharing beyond the family
 
 - [ ] Cloudflare Web Analytics (free, cookie-less): see visits without a consent banner
-- [ ] Social preview image + description for link previews (WhatsApp, Telegram)
-- [ ] 404 page, offline support (service worker) so the app opens without network
+- [x] Social preview image + description for link previews (WhatsApp, Telegram) — `/w/<id>` pages + `tools/make_og.py`
+- [x] Offline support (service worker) so the installed app opens without network; install prompt
+- [x] SEO and AI discovery: pre-rendered text, JSON-LD, hreflang, `sitemap.xml`, `llms.txt`
+- [ ] 404 page
 - [ ] More articles: aim for 150+ wisdoms before applying to AdSense
+
+## 6. Growth plan: traffic first (agreed 2026-12-06)
+
+Positioning: «Начни и закончи день мудростью вместо ленты» / "Start and end your day with a wisdom instead of the feed".
+A calm daily ritual that replaces doomscrolling — this is how Nik uses it himself. Retention first, then traffic, then app stores.
+Zero budget until the numbers show the ritual works.
+
+**Week 1 — make the ritual part of the product**
+- [ ] **Claude** — Cloudflare Web Analytics (cookie-less) so we can see visits and returning people; **Nik** turns it on in Cloudflare and sends the token
+- [ ] **Claude** — «Утро / Вечер» mode: morning = one wisdom + intention for the day; evening = the same wisdom with a «Вспомни» question
+- [ ] **Claude** — Daily reminders at a chosen time (web push for the installed app, iPhone included)
+- [ ] **Claude** — One shared «Мудрость дня» for everyone, plus a «Поспорь» vote with percentages after answering
+
+**Weeks 2–6 — go where the audience already scrolls**
+- [ ] **Nik** — Thank-you note to each article author (Thomas Oppong, Darius Foroux, Benny Rose, …) with their wisdoms' links; ask them to share
+- [ ] **Nik + Claude** — Medium post: "I replaced morning scrolling with a deck of wisdoms from Medium articles" (Claude drafts, Nik edits and publishes)
+- [ ] **Claude** — Telegram channel autopost: a card every morning, a question every evening (Worker cron + bot); **Nik** creates the channel and bot token
+- [ ] **Claude** — Carousel generator for Instagram / Threads / TikTok: title → essence → example → question → link (from the card pictures)
+- [ ] «Спросить близкого» keeps working as a personal invitation loop
+
+**Month 2–3 — launch and stores**
+- [ ] Product Hunt + Show HN with a short dice-roll video
+- [ ] Google Play via TWA wrapper ($25 once) — only if ~20% of people come back a week later
+- [ ] App Store ($99/year) — only if Google Play shows it's worth it
+
+**Metrics to watch:** returning visitors (day 1 / day 7), dice rolls per visit, shares and «Спросить близкого» per week.
+
+## 7. Book affiliate links (agreed 2026-12-06 — preferred over AdSense)
+
+The «Опирается на» chips already name the books each article builds on. A "where to read it" link there adds value for the reader
+and earns a commission without banners, cookies or a consent popup.
+
+- [ ] **Nik** — Bookshop.org affiliate account (10% commission, free; ships to US/UK, separate UK site) — send Claude the affiliate ID
+- [ ] **Nik** — Amazon Associates (physical books 4.5% in the US; pick the store that suits EU readers, e.g. amazon.de) — send the tag
+- [ ] **Nik** — For Russian books: check a Russian-language store's partner program that can pay out to Estonia before signing up
+      (LitRes has an international partner program, up to 25% — confirm payouts to an Estonian account first)
+- [ ] **Claude** — `AFFILIATES` config + "Читать / Read" link on book chips: language-aware store choice, search link by title
+      (exact book links where an ISBN is known)
+- [ ] **Claude** — «Книжная полка» page: every book the deck draws on, with the wisdoms that come from it (useful + good for search)
+- [ ] **Claude** — Clear disclosure next to the links («партнёрская ссылка — поддерживает колоду») and in the privacy page
+- [ ] After a month: clicks vs. purchases per store; keep the stores that work
 
 ---
 
