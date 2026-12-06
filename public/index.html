@@ -132,7 +132,7 @@ body.sheet-open { overflow: hidden; }
 .ask-body .err { color: #c0392b; font-size: 13px; margin: 0; }
 /* Книжная полка под карточкой */
 .shelf { display: none; }
-body.focus .shelf { display: block; position: relative; margin: 18px 0 4px; padding: 14px 16px 0; border-radius: 18px;
+body.focus .shelf { display: block; position: relative; margin: 0; padding: 14px 16px 0; border-radius: 18px;
   background: linear-gradient(180deg, color-mix(in srgb, #6b4a2b 14%, var(--card)), color-mix(in srgb, #6b4a2b 22%, var(--card)));
   box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 24px rgba(40, 25, 10, .12); overflow: hidden; }
 .shelf-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
@@ -284,11 +284,9 @@ body:not(.focus) .wrap { padding-top: 60px; }
   :root[data-skin="dark"] body::before, :root:not([data-skin]) body::before { box-shadow: inset 0 0 0 100vmax var(--bg-veil, transparent); }
   :root[data-skin="dark"] { --bg-veil: rgba(12, 16, 24, .72); }
   body.has-dice::after { background: linear-gradient(to top, color-mix(in srgb, var(--bg) 55%, transparent), transparent); height: 110px; }
-  /* блок под карточкой (ИИ, похожие, темы, источник) — на матовой подложке, чтобы читался поверх песка */
-  html body.focus .card-refs { margin-top: 18px; padding: 22px 28px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
-    background: color-mix(in srgb, var(--card) 86%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
-    box-shadow: 0 10px 30px rgba(20, 30, 60, .10); }
-  html body.focus .card-refs:empty { display: none; }
+  /* блоки под карточкой (ИИ, похожие, темы, источник) — каждый на матовой подложке, чтобы читался поверх песка */
+  html body.focus .box { padding: 20px 24px; background: color-mix(in srgb, var(--card) 86%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1); box-shadow: 0 10px 30px rgba(20, 30, 60, .10); }
 }
 @media (min-width: 900px) and (prefers-color-scheme: dark) { :root:not([data-skin]) { --bg-veil: rgba(12, 16, 24, .72); } }
 @media (prefers-reduced-motion: no-preference) {
@@ -305,7 +303,7 @@ body:not(.focus) .wrap { padding-top: 60px; }
 .sync-status { font-size: 12px; color: var(--muted); }
 .stats { font-size: 14px; color: var(--muted); }
 .card-main, .card-refs { display: flex; flex-direction: column; gap: 10px; }
-body.focus .card { border: 0; background: transparent; padding: 46px 0 0; gap: 34px; animation: none; }
+body.focus .card { border: 0; background: transparent; padding: 46px 0 0; gap: 14px; animation: none; }
 /* A deck: two cards peek out under the current one */
 body.focus .stack { position: relative; isolation: isolate; margin-top: 22px; }  /* место сверху для краёв колоды */
 body.focus .stack::before, body.focus .stack::after { content: ""; position: absolute; inset: 0; border-radius: 24px; background: var(--card); border: 1px solid var(--line); z-index: -1; transform-origin: 50% 0; box-shadow: 0 8px 22px rgba(20, 30, 60, .07); }
@@ -330,7 +328,12 @@ body.focus .card-main { gap: 0; padding: 10px 10px 28px; border: 3px solid trans
 .card-main[data-edge="6"] { --ea: #20c997; --eb: #4dabf7; --ec: #b197fc; }  /* aurora */
 .card-main[data-edge="7"] { --ea: #ff8fab; --eb: #ffd6a5; --ec: #9bf6ff; }  /* candy */
 @media (prefers-reduced-motion: reduce) { body.focus .card-main { animation: none; } }
-body.focus .card-refs { gap: 12px; padding: 0 8px; }
+body.focus .card-refs { gap: 14px; padding: 0; }
+/* Блоки под карточкой — одинаковые «коробки», как у книжной полки (только без дерева): ИИ, похожие, темы и источник */
+body.focus .box { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  background: color-mix(in srgb, var(--ink) 3%, var(--card)); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 24px rgba(20, 30, 60, .06); }
+body.focus .box-meta { gap: 12px; }
+body.focus .box .refs { margin-bottom: 0; }
 body.focus .related { border-top: 0; padding-top: 0; }
 body.focus h2 { font-size: 23px; font-weight: 700; padding-right: 0; }
 body.focus .card-top { flex-direction: row; align-items: flex-start; gap: 12px; }
@@ -1112,6 +1115,7 @@ function cardHTML(item, label) {
     </div>
     ${shelfHTML(item)}
     <div class="card-refs">
+    <section class="box box-ai">
     <div class="ai-row">
       <span class="ai-label">${t.aiLabel}</span>
       <span class="ai-mode" role="group"><button data-aimode="apply" aria-pressed="${aiMode === "apply"}">${t.aiApply}</button><button data-aimode="deep" aria-pressed="${aiMode === "deep"}">${t.aiDeep}</button></span>
@@ -1121,13 +1125,16 @@ function cardHTML(item, label) {
       <a class="ai-link" data-ai="gemini" href="https://gemini.google.com/app?q=${encodeURIComponent(aiPrompt(w))}" target="_blank" rel="noopener">Gemini ↗</a>
       </span>
     </div>
-    ${(RELATED[item.id] || []).length ? `<div class="related"><b>${t.related}</b>${RELATED[item.id].slice(0, 3).map(rid => {
+    </section>
+    ${(RELATED[item.id] || []).length ? `<section class="box"><div class="related"><b>${t.related}</b>${RELATED[item.id].slice(0, 3).map(rid => {
       const r = WISDOMS.find(x => x.id === rid);
       return r ? `<button class="rel" data-rel="${rid}">${esc(r[lang].title)} →</button>` : "";
-    }).join("")}</div>` : ""}
+    }).join("")}</div></section>` : ""}
+    <section class="box box-meta">
     <div class="card-tags">${item.tags.map(tg => `<button class="tag" data-tag="${tg}" aria-pressed="${filter.has(tg)}">${TAGS[tg][lang]}</button>`).join("")}</div>
     ${refsHTML(s)}
     <div class="src">${t.from} <a href="${s.url}">${esc(s.title)}</a>, ${esc(s.author)}${s.added ? ` · ${t.added} ${addedAt(item).toLocaleDateString(t.locale, { day: "numeric", month: "long" })}` : ""}</div>
+    </section>
     </div>
   </article>`;
 }
