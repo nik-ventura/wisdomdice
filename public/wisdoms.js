@@ -913,14 +913,14 @@ const WISDOMS = [
     ru: {
       title: "Мозг создан не для счастья",
       essence: "Он создан для выживания. Пойми, как он устроен, и обнови настройки.",
-      why: "Мозг перестраховывается: преувеличивает угрозы и бросается защищать. Это не твоя вина, так он устроен. Но теперь управляешь ты. Это одна из главных мыслей книг «Биология добра и зла» Сапольски и «Тело помнит всё».",
+      why: "Мозг тысячи лет отбирался не на радость, а на то, чтобы ты не пропустил опасность. Поэтому плохое он замечает быстрее и помнит дольше хорошего: одна резкая фраза перевешивает десять добрых, одна ошибка — неделю удач. Это не поломка и не твой характер, а заводская настройка, которая когда-то спасала жизнь. Ловушка в том, чтобы верить каждой тревоге как правде о мире. Если знаешь, что сигнализация чувствительная, можно не выключать её, а проверять: это пожар — или просто тост подгорел? Счастье не включается само, его приходится замечать и удерживать сознательно: хорошее нужно прожить чуть дольше, чтобы оно успело запомниться.",
       example: "Резкое сообщение от клиента вызывает волну паники, будто всё рушится. Напомни себе: «Это включилась сигнализация, а не пожар», а потом спокойно ответь по делу.",
       exampleTeen: "Тебя не позвали на вечеринку, и кажется, что все тебя не любят. Напомни себе: мозг просто перестраховывается, это сигнализация, а не правда."
     },
     en: {
       title: "Your brain isn't built for happiness",
       essence: "It's built for survival. Learn the system, then update it.",
-      why: "The brain overreacts: it exaggerates threats and rushes to protect you. That's not your fault, it's how it works. But now you're in charge. This is a core idea of books like Sapolsky's 'Behave' and 'The Body Keeps the Score'.",
+      why: "For thousands of years the brain was selected not for joy but for not missing danger. So it notices the bad faster and remembers it longer than the good: one sharp remark outweighs ten kind ones, one mistake outweighs a week of wins. That isn't a defect or your character — it's a factory setting that once kept people alive. The trap is believing every alarm as the truth about the world. If you know the alarm is oversensitive, you don't switch it off — you check it: is this a fire, or just burnt toast? Happiness doesn't switch on by itself; it has to be noticed and held on purpose: let a good moment last a little longer so it has time to stick.",
       example: "A curt message from a client sets off a wave of panic, as if everything is falling apart. Tell yourself: 'That's the alarm, not a fire', then calmly reply to the substance.",
       exampleTeen: "You weren't invited to a party and it feels like nobody likes you. Remind yourself: your brain is overreacting, it's an alarm, not the truth."
     }
@@ -930,14 +930,14 @@ const WISDOMS = [
     ru: {
       title: "Назови — и приручишь",
       essence: "Говори «я чувствую тревогу», а не «я тревожный».",
-      why: "Слова создают дистанцию между тобой и эмоцией, а дистанция даёт выбор. Назови чувство, но не становись им. Так ты возвращаешь себе контроль. Это основа «Эмоциональной гибкости» Сьюзан Дэвид и «Атласа сердца» Брене Браун.",
+      why: "Когда говоришь «я тревожный» или «я злой», эмоция становится тобой — и от неё некуда отойти. Когда говоришь «я замечаю тревогу», появляется наблюдатель, а с ним и выбор, что делать дальше. Исследования показывают: даже просто назвать чувство словом заметно снижает его накал. Важно называть точно: «раздражение, потому что меня перебили» работает лучше, чем «мне плохо», — точное слово подсказывает, что с этим делать. Это не значит подавить или отмахнуться: эмоция остаётся, просто перестаёт рулить. И не нужно спорить с чувством — достаточно его признать.",
       example: "Вместо «я в бешенстве» скажи себе: «Я замечаю злость, потому что меня перебили». Злость остаётся, но решать, что делать, теперь тебе.",
       exampleTeen: "Вместо «я в бешенстве» скажи себе: «Я злюсь, потому что брат взял мои вещи без спроса». Так проще решить, что делать дальше."
     },
     en: {
       title: "Name it to tame it",
       essence: "Say 'I feel anxious', not 'I am anxious'.",
-      why: "Language creates distance between you and the emotion, and distance gives you a choice. Label the feeling, but don't become it. That's how you take back control. This is the core of Susan David's 'Emotional Agility' and Brené Brown's 'Atlas of the Heart'.",
+      why: "When you say 'I'm anxious' or 'I'm angry', the emotion becomes you — there's nowhere to step back to. When you say 'I notice anxiety', an observer appears, and with it a choice about what to do next. Research shows that simply putting a feeling into words noticeably lowers its intensity. Precision matters: 'irritation because I was interrupted' works better than 'I feel bad' — the exact word hints at what to do about it. It isn't suppressing or brushing it off: the emotion stays, it just stops steering. And there's no need to argue with the feeling — acknowledging it is enough.",
       example: "Instead of 'I'm furious', tell yourself: 'I notice anger because I got interrupted.' The anger is still there, but now you decide what to do.",
       exampleTeen: "Instead of 'I'm furious', say: 'I'm angry because my brother took my stuff without asking.' Then it's easier to decide what to do."
     }
@@ -947,14 +947,14 @@ const WISDOMS = [
     ru: {
       title: "Травма живёт в теле",
       essence: "Нельзя просто «додумать» себя до здоровья. Тело тоже помнит.",
-      why: "Нервная система хранит пережитое, поэтому исцеление — это ещё и физический процесс. Работай с телом, чтобы отпускать напряжение. Чувства нужно прожить, чтобы отпустить, а не подавлять. Так пишут авторы «Тело помнит всё» и «Что с тобой случилось?».",
+      why: "Сильный стресс и тяжёлые события остаются не только в памяти, но и в теле: в зажатых плечах, сбитом дыхании, в том, как резко ты вздрагиваешь. Поэтому иногда всё понимаешь головой, а тело всё равно реагирует так, будто опасность рядом. Логикой это не отменить: нервной системе нужно на деле почувствовать, что сейчас безопасно. Помогает то, что действует через тело: движение, медленный выдох, прогулка, сон, спорт, объятия близкого человека. Подавленное чувство не исчезает, а копится — его нужно прожить, дать ему пройти. При серьёзной травме это стоит делать вместе со специалистом, а не в одиночку.",
       example: "После тяжёлого разговора тебя трясёт, а логика не помогает. Пройдись быстрым шагом, подыши медленно, потянись — дай телу закончить реакцию.",
       exampleTeen: "После ссоры дома трясёт, и успокоиться не получается. Выйди пройтись, подыши медленно или сделай пару упражнений."
     },
     en: {
       title: "Trauma lives in the body",
       essence: "You can't just think your way better. The body remembers too.",
-      why: "Your nervous system stores what you've been through, so healing is physical too. Work with your body to release tension. Feel things in order to let them go, don't suppress them. This comes from 'The Body Keeps the Score' and 'What Happened to You?'.",
+      why: "Strong stress and hard events stay not only in memory but in the body: in tight shoulders, shallow breathing, in how sharply you startle. So sometimes your head understands everything, yet your body still reacts as if danger is near. Logic can't cancel that: the nervous system has to actually feel that it's safe now. What helps works through the body: movement, a slow exhale, a walk, sleep, sport, a hug from someone close. A suppressed feeling doesn't vanish, it builds up — it has to be lived through and allowed to pass. With serious trauma, that's worth doing with a professional, not alone.",
       example: "After a hard conversation you're shaking and logic isn't helping. Take a brisk walk, breathe slowly, stretch: let your body finish the reaction.",
       exampleTeen: "After a fight at home you're shaking and can't calm down. Go for a walk, breathe slowly or do a few exercises."
     }
@@ -964,14 +964,14 @@ const WISDOMS = [
     ru: {
       title: "Мысли — не факты",
       essence: "Не верь всему, что думаешь.",
-      why: "Ум постоянно сочиняет драмы, и эмоции тоже не факты. Всегда сомневайся в драме ума и не цепляйся за то, что проходит. Это одна из главных идей «Ловушки счастья» и книги Итана Кросса «Внутренний голос».",
+      why: "Ум не только думает, но и сочиняет: достраивает чужие мотивы, предсказывает провал, пересказывает прошлое в худшем свете. Эти истории звучат как правда, потому что звучат твоим голосом. Но мысль — это событие в голове, а не отчёт о реальности; и чувство «всё пропало» тоже не доказательство. Полезный приём — посмотреть на мысль со стороны: «я замечаю мысль, что меня не ценят», или поговорить с собой на «ты», как с другом. Это не значит считать все мысли ложью: некоторые точны. Значит — проверять, прежде чем действовать, особенно когда мысль драматична.",
       example: "Мысль «презентация провалилась, все решили, что я дилетант» — это гипотеза, а не факт. Проверь её: спроси у одного участника, что он вынес со встречи.",
       exampleTeen: "Мысль «все надо мной смеялись после ответа у доски» — это догадка, а не факт. Спроси у друга, как это выглядело со стороны."
     },
     en: {
       title: "Thoughts are not facts",
       essence: "Don't believe everything you think.",
-      why: "The mind keeps writing dramas, and emotions aren't facts either. Always question the mind's drama and don't hold on to what's passing. This is a key idea of 'The Happiness Trap' and Ethan Kross's 'Chatter'.",
+      why: "The mind doesn't only think, it writes stories: it fills in other people's motives, predicts failure, retells the past in its worst light. These stories sound true because they sound like your own voice. But a thought is an event in your head, not a report on reality; and the feeling 'it's all ruined' isn't proof either. A useful move is to look at the thought from outside: 'I notice the thought that I'm not valued', or talk to yourself by name, as you would to a friend. It doesn't mean every thought is false: some are accurate. It means checking before acting, especially when the thought is dramatic.",
       example: "'The pitch flopped, everyone thinks I'm an amateur' is a hypothesis, not a fact. Test it: ask one attendee what they took away from the meeting.",
       exampleTeen: "'Everyone laughed at me after my answer in class' is a guess, not a fact. Ask a friend how it looked from outside."
     }
@@ -981,14 +981,14 @@ const WISDOMS = [
     ru: {
       title: "Что не исцелишь, то повторишь",
       essence: "Непрожитые сценарии повторяются, пока ты их не заметишь.",
-      why: "Старые шаблоны в отношениях крутятся по кругу, пока ты их не осознаешь. Дальше начинается трудная работа. Не застревай в поиске виноватых: используй осознанность, чтобы исцелиться. У тебя есть право выбрать лучше.",
+      why: "Если что-то в детстве или в прошлых отношениях осталось непрожитым, мы бессознательно воссоздаём похожие ситуации — выбираем похожих людей, играем ту же роль, — как будто пытаемся наконец закончить старую историю. Но пока сценарий не замечен, он заканчивается так же, как всегда. Первый шаг — увидеть повтор: что происходит снова и снова, независимо от людей и мест. Ловушка — застрять в поиске виноватых, в родителях или бывших: это объясняет, но не меняет. Меняет другое: заметить момент, когда сценарий начинается, и хотя бы раз сделать в нём другой ход.",
       example: "Замечаешь, что третьи отношения подряд заканчиваются одинаково? Выпиши, что повторялось в начале каждых. Повторяющийся пункт и есть твой сценарий.",
       exampleTeen: "Замечаешь, что с разными друзьями ссоришься по одной и той же причине? Подумай, что повторяется именно с твоей стороны."
     },
     en: {
       title: "What you don't repair, you repeat",
       essence: "Unhealed patterns repeat until you notice them.",
-      why: "Old relationship patterns loop until you become aware of them. Then the hard work begins. Don't get stuck on blame: use awareness to heal. You get to choose better.",
+      why: "When something from childhood or past relationships is left unresolved, we unconsciously recreate similar situations — choose similar people, play the same role — as if trying to finally finish the old story. But until the script is noticed, it ends the way it always has. The first step is to see the repeat: what happens again and again, regardless of people and places. The trap is getting stuck on who's to blame, parents or exes: that explains, but doesn't change. What changes it is noticing the moment the script begins and, at least once, making a different move inside it.",
       example: "Notice your third relationship in a row ending the same way? Write down what repeated at the start of each one. The recurring item is your pattern.",
       exampleTeen: "Notice you fall out with different friends for the same reason? Think about what keeps repeating on your side."
     }
@@ -998,14 +998,14 @@ const WISDOMS = [
     ru: {
       title: "Надёжные отношения перестраивают мозг",
       essence: "Безопасность лечит, а близость меняет всё.",
-      why: "Любовь в буквальном смысле меняет нейроны. Выбирай людей, рядом с которыми нервная система успокаивается, а не разгоняется. В отношениях важнее присутствие, чем попытки произвести впечатление. Об этом пишут в «Привязанности» и книгах о поливагальной теории.",
+      why: "Наша нервная система настраивается по людям рядом. С надёжным человеком — который приходит, когда обещал, слушает и не наказывает за слабость — тело успокаивается, и в этом спокойствии появляются силы на рост и риск. С непредсказуемым человеком мы живём настороже, даже если он яркий и интересный. Многие путают тревожное волнение с любовью или дружбой: качели «то близко, то холодно» затягивают сильнее, чем ровное тепло. Но лечит именно ровное. Безопасность в отношениях строится не большими жестами, а присутствием: быть рядом, когда трудно, и держать слово в мелочах.",
       example: "После встречи с одним другом ты спокоен и полон сил, после другого — вымотан и на взводе. Чаще выбирай первого.",
       exampleTeen: "После встречи с одним другом тебе спокойно и весело, а после другого ты весь на нервах. Проводи больше времени с первым."
     },
     en: {
       title: "Secure relationships rewire your brain",
       essence: "Safety heals, and connection changes everything.",
-      why: "Love literally changes your neurons. Choose people who calm your nervous system, not ones who rev it up. In relationships, presence matters more than performance. This comes from 'Attached' and books on polyvagal theory.",
+      why: "Our nervous system tunes itself to the people around us. With someone reliable — who shows up when promised, listens and doesn't punish weakness — the body calms down, and in that calm there's energy for growth and risk. With someone unpredictable we live on guard, even if they're bright and exciting. Many people mistake anxious excitement for love or friendship: a hot-and-cold swing pulls you in harder than steady warmth. But it's the steady kind that heals. Safety in a relationship isn't built with grand gestures but with presence: being there when it's hard and keeping your word in small things.",
       example: "After seeing one friend you feel calm and energized, after another you're drained and on edge. Choose the first one more often.",
       exampleTeen: "After hanging out with one friend you feel calm and happy, after another you're on edge. Spend more time with the first."
     }
@@ -1015,14 +1015,14 @@ const WISDOMS = [
     ru: {
       title: "Самосострадание сильнее самокритики",
       essence: "Обращайся с собой так, как с человеком, которым дорожишь.",
-      why: "Ругая себя, лучше не станешь: работает поддержка. Росту нужна доброта. Принцип простой: сначала успокой себя, потом ставь планку выше. Это основная идея книг Кристин Нефф о самосострадании.",
+      why: "Многие уверены, что жёсткость к себе — двигатель: если себя не пинать, расслабишься и ничего не добьёшься. Исследования говорят обратное: самокритика включает стыд и страх, а с ними — желание спрятаться, оправдаться или бросить. Самосострадание — это не жалость к себе и не снижение планки, а отношение к себе как к другу, у которого не получилось: признать, что больно, вспомнить, что ошибаются все, и спросить, что поможет дальше. Такой человек легче признаёт ошибки, потому что они его не уничтожают, — и поэтому быстрее их исправляет. Сначала поддержка, потом высокая планка.",
       example: "Сорвал дедлайн. Вместо «я ни на что не способен» скажи себе то, что сказал бы другу: «Неделя была тяжёлая. Что поможет в следующий раз?»",
       exampleTeen: "Завалил контрольную. Вместо «я тупой» скажи себе то, что сказал бы другу: «Неудачный день. Что подтянуть к следующей?»"
     },
     en: {
       title: "Self-compassion beats self-criticism",
       essence: "Treat yourself like someone you care about.",
-      why: "Beating yourself up doesn't make you better: encouragement does. Growth needs kindness. The principle is simple: soothe first, then stretch. This is the core idea of Kristin Neff's books on self-compassion.",
+      why: "Many people believe harshness toward themselves is the engine: stop kicking yourself and you'll go soft and achieve nothing. Research says the opposite: self-criticism triggers shame and fear, and with them the urge to hide, make excuses or quit. Self-compassion isn't self-pity or lowering the bar; it's treating yourself like a friend who didn't make it this time: admit it hurts, remember everyone fails, and ask what would help next. Someone like that admits mistakes more easily because mistakes don't destroy them — and so fixes them faster. Support first, then a high bar.",
       example: "You missed a deadline. Instead of 'I'm useless', say what you'd tell a friend: 'Rough week. What would help next time?'",
       exampleTeen: "Failed a test. Instead of 'I'm stupid', say what you'd tell a friend: 'Bad day. What should I work on for the next one?'"
     }
@@ -1032,14 +1032,14 @@ const WISDOMS = [
     ru: {
       title: "Тревога — не опасность, а подготовка",
       essence: "Это тело готовится к действию. Не бойся сигнала, используй его.",
-      why: "Тревога — не знак беды, а мобилизация. Дыши медленнее, чем кажется нужным. И главное: беспокойство растворяется в действии. Так считают авторы «Как перестать тревожиться» Джадсона Брюера и «Набора инструментов против тревоги».",
+      why: "Учащённое сердце, напряжение, быстрые мысли — это тело поднимает энергию для действия. Сам сигнал не означает, что случится плохое; он означает, что тебе что-то важно. Беда начинается, когда мы пугаемся самой тревоги: «со мной что-то не так» — и она растёт по кругу. Помогают две вещи. Первая — медленный, длинный выдох: он даёт телу знак, что можно сбавить обороты. Вторая — маленькое действие: тревога питается неопределённостью, а первый шаг её уменьшает. Это не про хроническую тревогу, которая мешает жить неделями, — с ней стоит идти к специалисту.",
       example: "Перед важным звонком колотится сердце. Скажи себе: «Тело готовится», сделай несколько медленных выдохов и набросай три пункта, с которых начнёшь.",
       exampleTeen: "Перед экзаменом колотится сердце. Это тело готовится. Сделай несколько медленных выдохов и начни с самого лёгкого задания."
     },
     en: {
       title: "Anxiety isn't danger, it's preparation",
       essence: "It's your body getting ready. Don't fear the signal, channel it.",
-      why: "Anxiety isn't a sign of disaster, it's mobilization. Breathe slower than you think you need to. And above all: action dissolves worry. This comes from Judson Brewer's 'Unwinding Anxiety' and 'The Anxiety Toolkit'.",
+      why: "A racing heart, tension, fast thoughts — that's the body raising energy for action. The signal itself doesn't mean something bad will happen; it means something matters to you. Trouble starts when we get scared of the anxiety itself — 'something's wrong with me' — and it spirals. Two things help. First, a slow, long exhale: it tells the body it can ease off. Second, a small action: anxiety feeds on uncertainty, and a first step shrinks it. This isn't about chronic anxiety that disrupts life for weeks — that's worth taking to a professional.",
       example: "Your heart pounds before an important call. Tell yourself 'my body is getting ready', take a few slow exhales and jot down the three points you'll open with.",
       exampleTeen: "Your heart is pounding before an exam. That's your body getting ready. Take a few slow breaths and start with the easiest question."
     }
@@ -1049,14 +1049,14 @@ const WISDOMS = [
     ru: {
       title: "Ненавистью к себе не вырастешь",
       essence: "Перемены из стыда не держатся. Перемены из любви остаются.",
-      why: "Принятие — это дверь, а не конечная точка. Можно любить себя и при этом хотеть большего: одно не мешает другому. Об этом «Радикальное принятие» Тары Брах и «Дары несовершенства» Брене Браун.",
+      why: "Стыд — плохое топливо. Он может дать рывок, но перемены из «я ужасен» держатся недолго: при первом срыве стыд усиливается, и проще всё бросить, чем снова встретиться с собой. Перемены из заботы — «я хочу себе лучшего» — переживают срывы, потому что срыв не превращается в приговор. Принятие часто путают со смирением: «если я приму себя таким, то перестану стараться». Но принятие — это стартовая точка, а не финиш: трудно изменить то, на что не можешь честно смотреть. Можно одновременно быть в порядке и хотеть большего.",
       example: "Начинаешь бегать не потому, что «я жирный и ленивый», а потому, что хочешь больше энергии для своих проектов. Вторая причина продержится дольше.",
       exampleTeen: "Начни тренироваться не потому, что «я ленивый», а потому, что хочешь лучше играть в футбол. Вторая причина продержится дольше."
     },
     en: {
       title: "You can't hate yourself into growth",
       essence: "Change from shame doesn't last. Change from love sticks.",
-      why: "Acceptance is the door, not the end. You can love yourself and still want more: you're allowed both. This comes from Tara Brach's 'Radical Acceptance' and Brené Brown's 'The Gifts of Imperfection'.",
+      why: "Shame is poor fuel. It can give a burst, but change driven by 'I'm awful' doesn't last: at the first slip the shame grows, and it's easier to quit than to face yourself again. Change driven by care — 'I want better for myself' — survives slips, because a slip doesn't become a verdict. Acceptance is often confused with resignation: 'if I accept myself as I am, I'll stop trying'. But acceptance is the starting point, not the finish: it's hard to change what you can't look at honestly. You can be okay and want more at the same time.",
       example: "Start running not because 'I'm fat and lazy' but because you want more energy for your projects. The second reason lasts longer.",
       exampleTeen: "Start training not because 'I'm lazy' but because you want to play football better. The second reason lasts longer."
     }
@@ -1066,14 +1066,14 @@ const WISDOMS = [
     ru: {
       title: "Люди отражают твоё состояние",
       essence: "Твоё спокойствие успокаивает других, а твой хаос заражает их.",
-      why: "Нервные системы людей подстраиваются друг под друга. Энергия заразительна, так что транслируй хорошую. Начинай разговор с ощущения безопасности. Об этом пишут в «Эмоциональном интеллекте 2.0» и «Ненасильственном общении».",
+      why: "Люди невольно подстраиваются друг под друга: темп речи, громкость, напряжение передаются быстрее слов. Поэтому в споре, на встрече или дома состояние самого заметного человека быстро становится общим. Если ты нервничаешь, другие тоже напрягаются, даже не зная почему; если ты спокоен, ты даёшь им опору. Это не значит изображать спокойствие и прятать чувства — фальшь тоже считывается. Значит — сначала заметить своё состояние и немного его выровнять, а уже потом говорить о трудном. Медленнее голос, длиннее паузы, вопрос вместо упрёка.",
       example: "Команда паникует из-за сорванного релиза. Если ты говоришь медленно и спокойно разбираешь шаги, через десять минут успокаиваются все.",
       exampleTeen: "Команда нервничает перед игрой. Если ты сохраняешь спокойствие и подбадриваешь, остальные тоже успокаиваются."
     },
     en: {
       title: "People mirror your emotional state",
       essence: "Your calm regulates others, and so does your chaos.",
-      why: "Nervous systems sync up. Energy is contagious, so send the good kind. Lead with safety. This comes from 'Emotional Intelligence 2.0' and 'Nonviolent Communication'.",
+      why: "People unconsciously tune into each other: speaking pace, volume and tension pass between us faster than words. So in an argument, a meeting or at home, the state of the most visible person quickly becomes everyone's. If you're on edge, others tense up without knowing why; if you're calm, you give them something to lean on. It doesn't mean faking calm and hiding feelings — fakeness gets read too. It means noticing your own state first and steadying it a little before talking about something hard. A slower voice, longer pauses, a question instead of a reproach.",
       example: "The team is panicking over a failed release. If you speak slowly and calmly walk through the steps, in ten minutes everyone settles down.",
       exampleTeen: "Your team is nervous before a game. If you stay calm and encourage them, the others calm down too."
     }
@@ -1083,14 +1083,14 @@ const WISDOMS = [
     ru: {
       title: "Детство пишет взрослые привычки",
       essence: "Мы повторяем то, что казалось нормой, даже если было больно.",
-      why: "Привычное из детства кажется естественным, поэтому мы воспроизводим его во взрослой жизни. Осознанность разрывает этот круг. Ты не равен своему прошлому: ты — свой следующий выбор.",
+      why: "То, что окружало нас в детстве, мозг записал как «так устроен мир»: как говорят о деньгах, как ссорятся, как относятся к ошибкам и слезам. Поэтому взрослыми мы часто повторяем это не потому, что выбрали, а потому, что другое кажется странным и непривычным — даже если старое было болезненным. Обвинять родителей бессмысленно: они тоже повторяли своё. Полезно другое — заметить, какие привычки ты взял не выбирая, и спросить, подходят ли они тебе сейчас. Ты не можешь изменить прошлое, но можешь решать, что из него нести дальше. Каждый раз, сделав по-новому, ты пишешь другую норму.",
       example: "Если в семье конфликты замалчивали, тебе и сейчас хочется промолчать, когда что-то не так. Заметь этот порыв и один раз попробуй спокойно сказать, что тебя задело.",
       exampleTeen: "Если дома о проблемах не говорят, тебе тоже хочется молчать, когда что-то не так. Попробуй один раз спокойно сказать, что тебя задело."
     },
     en: {
       title: "Childhood writes adult habits",
       essence: "We repeat what felt normal, even if it hurt.",
-      why: "What was familiar in childhood feels natural, so we recreate it as adults. Awareness breaks the loop. You're not your past: you're your next choice.",
+      why: "What surrounded us as children the brain recorded as 'this is how the world works': how people talk about money, how they argue, how they treat mistakes and tears. So as adults we often repeat it not because we chose it but because anything else feels strange and unfamiliar — even when the old way hurt. Blaming parents gets you nowhere: they were repeating theirs too. What helps is noticing which habits you picked up without choosing and asking whether they fit you now. You can't change the past, but you can decide what to carry forward. Each time you do it differently, you write a new norm.",
       example: "If conflicts were swept under the rug in your family, you probably still want to stay quiet when something's wrong. Notice the urge and try, just once, to calmly say what bothered you.",
       exampleTeen: "If your family never talks about problems, you probably stay quiet too when something's wrong. Try, just once, to calmly say what bothered you."
     }
@@ -1100,14 +1100,14 @@ const WISDOMS = [
     ru: {
       title: "Внимание управляет жизнью",
       essence: "Куда идёт фокус, туда идёт и жизнь.",
-      why: "То, на чём ты задерживаешь мысли, тем ты и становишься. Борись за своё внимание и убирай шум. Это одна из главных идей «Украденного фокуса» Йохана Хари и «Дофаминовой нации».",
+      why: "Мы проживаем не то, что с нами происходит, а то, что успеваем заметить. Если внимание весь день прыгает между уведомлениями, новостями и чужими жизнями, жизнь ощущается рваной и тревожной, даже когда в ней всё нормально. Внимание — ограниченный ресурс, и за него идёт настоящая борьба: приложения сделаны так, чтобы забирать его как можно больше. Защищать внимание — не значит отказаться от технологий, а значит решать самому, на что его тратить: убирать лишний шум, оставлять время для одного дела. И сознательно направлять его на то, что хочешь, чтобы росло: на людей, дело, хорошее за день.",
       example: "Если весь вечер думать о том, что не получилось, это и станет главным. Вечером выпиши одну вещь, которая сработала, и одну, которую двинешь завтра.",
       exampleTeen: "Если весь вечер прокручивать неудачный день, он и запомнится. Перед сном вспомни одну хорошую вещь, которая сегодня случилась."
     },
     en: {
       title: "Attention is in control",
       essence: "Where focus goes, life follows.",
-      why: "What you dwell on, you become. Fight for your attention and cut the noise. This is a central idea of Johann Hari's 'Stolen Focus' and 'Dopamine Nation'.",
+      why: "We live not what happens to us but what we manage to notice. If attention spends the day jumping between notifications, news and other people's lives, life feels scattered and anxious even when everything's fine. Attention is limited, and there's a real fight for it: apps are built to take as much of it as they can. Protecting attention doesn't mean giving up technology; it means deciding for yourself where it goes: cutting extra noise, keeping time for one thing at a time. And deliberately pointing it at what you want to grow: people, your work, the good things in the day.",
       example: "Spend the evening dwelling on what went wrong and that becomes the main thing. Instead, write down one thing that worked and one thing you'll move forward tomorrow.",
       exampleTeen: "Replay a bad day all evening and that's what you'll remember. Before bed, recall one good thing that happened today."
     }
@@ -1117,14 +1117,14 @@ const WISDOMS = [
     ru: {
       title: "Любое поведение логично в своём контексте",
       essence: "Прежде чем осуждать, спроси: какая боль за этим стоит?",
-      why: "Люди не сломаны, они защищаются. Сострадание — суперсила, любопытство — тоже. Так считают авторы «Биологии добра и зла» и «Нет плохих частей».",
+      why: "Почти любое странное или неприятное поведение когда-то было способом защититься. Грубость прикрывает страх показаться слабым, контроль — опыт, когда всё рушилось, замкнутость — привычку, что откровенность использовали против тебя. Если увидеть, от чего человек защищается, он перестаёт казаться злодеем и становится понятным. Это не значит оправдывать всё и терпеть плохое обращение: понимать причину и ставить границу можно одновременно. Но понимание меняет тон разговора — и часто делает возможным то, что не получалось через упрёки. Тот же взгляд полезен и к себе: твои «плохие» реакции тоже когда-то тебя спасали.",
       example: "Коллега огрызается на любое замечание. Вместо «он хам» подумай: возможно, его раньше жёстко критиковали. Начни разговор с того, что получилось хорошо.",
       exampleTeen: "Одноклассник постоянно грубит. Возможно, у него дома тяжело. Это не значит, что он прав, но поможет не принимать на свой счёт."
     },
     en: {
       title: "All behavior makes sense in context",
       essence: "Before judging, ask: what pain is behind this?",
-      why: "People aren't broken, they're protecting themselves. Compassion is a superpower, and so is curiosity. This comes from 'Behave' and 'No Bad Parts'.",
+      why: "Almost any strange or unpleasant behaviour was once a way to protect yourself. Rudeness covers a fear of looking weak, control comes from times when everything fell apart, withdrawal from a habit where openness was used against you. Once you see what a person is protecting themselves from, they stop looking like a villain and start making sense. It doesn't mean excusing everything or tolerating bad treatment: you can understand the cause and hold a boundary at the same time. But understanding changes the tone of the conversation — and often makes possible what reproaches couldn't. The same lens helps with yourself: your 'bad' reactions once saved you too.",
       example: "A coworker snaps at every remark. Instead of 'he's rude', consider that he may have been harshly criticized before. Start the conversation with what went well.",
       exampleTeen: "A classmate is always rude. Maybe things are hard at home. That doesn't make him right, but it helps you not take it personally."
     }
@@ -1134,14 +1134,14 @@ const WISDOMS = [
     ru: {
       title: "Личность не высечена в камне",
       essence: "Ты не «плох в чём-то» — ты просто ещё этому не учился.",
-      why: "Черты характера меняются, ты не заперт в одной версии себя. Перепиши историю, которую рассказываешь себе в голове: рост заложен в твоей природе. Это идеи «Личность не навсегда» и «Гибкого сознания» Кэрол Дуэк.",
+      why: "Фразы «я такой», «я не умею», «у меня нет таланта» звучат как описание, а работают как приговор: зачем стараться, если это навсегда? Но характер и способности меняются всю жизнь — от опыта, привычек, людей вокруг и того, что ты тренируешь. Одно маленькое слово «пока» превращает тупик в путь: «я пока не умею». Ловушка в том, что история о себе сбывается: кто считает себя «не математиком», избегает математики — и правда не становится лучше. Это не значит, что любой станет кем угодно, но значит, что твой потолок почти всегда выше, чем ты думаешь.",
       example: "«Я не умею продавать» замени на «я ещё не тренировал продажи». После двадцати звонков посмотри, кем ты стал.",
       exampleTeen: "«Я не умею выступать» замени на «я ещё не тренировался». После пяти ответов у доски станет заметно легче."
     },
     en: {
       title: "Identity is fluid, not fixed",
       essence: "You're not 'bad at X'. You just haven't trained it yet.",
-      why: "Traits can change, you're not locked into one version of yourself. Rewrite the story in your head: growth is your nature. These ideas come from 'Personality Isn't Permanent' and Carol Dweck's 'Mindset'.",
+      why: "Phrases like 'that's just how I am', 'I can't do that', 'I'm not talented' sound like a description but work like a verdict: why try if it's permanent? But character and abilities change throughout life — through experience, habits, the people around you and what you practise. One small word, 'yet', turns a dead end into a path: 'I can't do it yet'. The trap is that the story about yourself comes true: someone who thinks they're 'not a maths person' avoids maths — and really doesn't get better. It doesn't mean anyone can become anything, but your ceiling is almost always higher than you think.",
       example: "Replace 'I can't sell' with 'I haven't trained sales yet'. After twenty calls, see who you've become.",
       exampleTeen: "Replace 'I can't speak in public' with 'I haven't practiced yet'. After five answers in front of the class it gets much easier."
     }
@@ -1151,14 +1151,14 @@ const WISDOMS = [
     ru: {
       title: "Мозг учится через эмоции, а не логику",
       essence: "Хочешь, чтобы запомнилось, — сделай это эмоциональным.",
-      why: "История всегда побеждает таблицу: чувство закрепляет обучение. Сначала чувствуем, потом понимаем, а мозг любит смысл. Об этом «Сила момента» братьев Хит и «Думай медленно… решай быстро» Канемана.",
+      why: "Мозг запоминает не всё подряд, а то, что вызвало чувство: удивление, смех, тревогу, гордость. Поэтому сухой список фактов забывается к вечеру, а одна живая история остаётся на годы. Решения мы тоже часто принимаем сначала чувством, а логикой потом объясняем. Это не значит, что логика не нужна, — значит, что ей нужен проводник. Хочешь, чтобы тебя услышали и запомнили, — начни с человека, истории или вопроса, который задевает, а цифры и аргументы дай следом. То же работает в учёбе: связать новое с чем-то личным и интересным — лучший способ его удержать.",
       example: "В питче для инвестора вместо слайда с цифрами начни с истории одного пользователя и его проблемы. Цифры покажи после: их запомнят, потому что уже понятно, зачем они.",
       exampleTeen: "Готовишь доклад? Начни с интересной истории, а не с сухих фактов. Так класс запомнит больше."
     },
     en: {
       title: "Your brain learns from emotion, not logic",
       essence: "Want something to stick? Make it emotional.",
-      why: "Stories beat spreadsheets: feeling wires learning. We feel first and understand second, and the brain loves meaning. This comes from the Heath brothers' 'The Power of Moments' and Kahneman's 'Thinking, Fast and Slow'.",
+      why: "The brain doesn't remember everything — it remembers what triggered a feeling: surprise, laughter, worry, pride. That's why a dry list of facts is gone by evening, while one vivid story stays for years. We often make decisions with feeling first and explain them with logic afterwards. That doesn't mean logic is useless — it means logic needs a carrier. If you want to be heard and remembered, start with a person, a story or a question that hits home, then bring the numbers and arguments. The same works in learning: linking something new to something personal and interesting is the best way to keep it.",
       example: "In an investor pitch, open with one user's story and their problem instead of a slide of numbers. Show the numbers after: they'll stick because the why is already clear.",
       exampleTeen: "Preparing a report? Start with an interesting story instead of dry facts. The class will remember more."
     }
@@ -1168,14 +1168,14 @@ const WISDOMS = [
     ru: {
       title: "Отдых — не награда",
       essence: "Отдых — часть процесса, а не приз в конце.",
-      why: "Перестань чувствовать вину за безделье: это умно. Мозгу нужно время без задач, чтобы переварить пережитое. Работай с восстановлением, а не с чувством вины. Об этом «Отдых» и «Лени не существует».",
+      why: "Многим кажется, что отдых нужно заслужить: сначала всё сделать, потом можно. Но дела не кончаются, и отдых откладывается навсегда — пока усталость не заберёт его сама, болезнью или выгоранием. Мозгу нужно время без задач: именно тогда он раскладывает пережитое, закрепляет выученное и находит неожиданные решения. Поэтому отдых — часть работы, а не перерыв в ней. Ловушка — «отдыхать» в телефоне: это не пауза, а другая нагрузка на внимание. Настоящий отдых — сон, прогулка, движение, время с близкими, безделье без чувства вины.",
       example: "Поставь в календарь вечер без дел так же, как встречу. Если мучает вина, напомни себе, что именно в паузах часто приходят лучшие идеи.",
       exampleTeen: "Вечер без уроков и без чувства вины — это нормально. Мозгу нужно отдыхать, чтобы потом лучше учиться."
     },
     en: {
       title: "Rest isn't a reward",
       essence: "Rest is part of the process, not the payoff.",
-      why: "Stop feeling guilty for doing nothing: it's smart. Your brain needs downtime to process. Hustle with recovery, not guilt. This comes from 'Rest' and 'Laziness Does Not Exist'.",
+      why: "Many people feel rest has to be earned: finish everything first, then you can. But tasks never end, so rest gets postponed forever — until exhaustion takes it for you, through illness or burnout. The brain needs time without tasks: that's when it sorts through experience, consolidates what you learned and finds unexpected solutions. So rest is part of the work, not a break from it. The trap is 'resting' on your phone: that's not a pause, it's a different load on your attention. Real rest is sleep, a walk, movement, time with people you love, doing nothing without guilt.",
       example: "Book a do-nothing evening in your calendar like a meeting. If guilt creeps in, remind yourself that the best ideas often arrive in the pauses.",
       exampleTeen: "An evening with no homework and no guilt is fine. Your brain needs rest to learn better afterward."
     }
@@ -1185,14 +1185,14 @@ const WISDOMS = [
     ru: {
       title: "Повторение перепрошивает реальность",
       essence: "Мозг верит тому, что слышит чаще всего.",
-      why: "Говори и думай то, во что хочешь верить, и делай это часто. Тренируй ум, как мышцу: что вводишь, тем и становишься. Это идея «Атомных привычек» Джеймса Клира и «Ловушки уверенности».",
+      why: "Мозг путает знакомое с правдивым: то, что слышишь часто, начинает казаться верным — и это работает в обе стороны. Если годами говорить себе «я неудачник», это становится фоном, который никто не проверяет. Простое повторение красивых фраз мало что меняет, если ему противоречит опыт. Сильнее работает другое: повторяемые маленькие действия, каждое из которых — доказательство новой истории о себе. Сделал обещанное — голос в пользу «я держу слово»; закончил начатое — голос в пользу «я довожу до конца». Так убеждение строится не на словах, а на собранных фактах.",
       example: "Каждый раз, закрывая маленькую задачу, говори себе: «Я человек, который доводит дела до конца». Через месяц это станет описанием, а не лозунгом.",
       exampleTeen: "Каждый раз, доделав домашку до конца, говори себе: «Я довожу дела до конца». Через месяц ты в это поверишь."
     },
     en: {
       title: "Repetition rewires reality",
       essence: "Your brain believes what it hears most.",
-      why: "Say and think what you want to believe, often. Train your mind like a muscle: input becomes identity. This is an idea from James Clear's 'Atomic Habits' and 'The Confidence Gap'.",
+      why: "The brain confuses familiar with true: what you hear often starts to feel right — and that works both ways. Tell yourself 'I'm a failure' for years and it becomes a background nobody checks. Simply repeating nice phrases changes little if experience contradicts them. What works better is repeated small actions, each one evidence for a new story about yourself. Did what you promised — a vote for 'I keep my word'; finished what you started — a vote for 'I follow through'. That way a belief is built not on words but on collected facts.",
       example: "Every time you finish a small task, tell yourself: 'I'm someone who follows through.' In a month it becomes a description, not a slogan.",
       exampleTeen: "Every time you finish your homework, tell yourself: 'I'm someone who follows through.' In a month you'll believe it."
     }
@@ -1202,14 +1202,14 @@ const WISDOMS = [
     ru: {
       title: "Границы — мосты, а не стены",
       essence: "Границы берегут отношения, а не разрушают их.",
-      why: "Ты сам учишь людей, как с тобой обращаться. Личное пространство не означает отдаление. Чувство вины не доказывает, что ты неправ. Держи линию. Об этом книги Недры Таваб и «Книга о границах».",
+      why: "Граница — это не наказание и не угроза, а информация: вот что мне подходит, а вот что нет. Без границ мы долго терпим, копим обиду и в итоге либо взрываемся, либо отдаляемся — и отношения страдают сильнее, чем от честного «нет». Люди учатся обращаться с нами по тому, что мы позволяем, а не по тому, чего мы молча ждём. Чувство вины после того, как сказал «нет», нормально и не значит, что ты неправ: это просто непривычно. Хорошая граница звучит спокойно, без длинных оправданий, и держится делом — иначе это не граница, а просьба.",
       example: "«Я не отвечаю на рабочие сообщения после 21:00, утром первым делом посмотрю». Сказано один раз спокойно — и всем понятно.",
       exampleTeen: "«Я не отвечаю в чате после 22:00, напишу утром». Скажи это друзьям один раз спокойно."
     },
     en: {
       title: "Boundaries are bridges, not walls",
       essence: "Boundaries protect relationships, they don't destroy them.",
-      why: "You teach people how to treat you. Space doesn't mean distance. Guilt isn't proof you're wrong. Hold the line. This comes from Nedra Tawwab's 'Set Boundaries, Find Peace' and 'The Book of Boundaries'.",
+      why: "A boundary isn't a punishment or a threat — it's information: this works for me, and this doesn't. Without boundaries we put up with things for a long time, build resentment, and end up either exploding or pulling away — which hurts the relationship more than an honest 'no'. People learn how to treat us from what we allow, not from what we silently hope for. Feeling guilty after saying no is normal and doesn't mean you were wrong: it's just unfamiliar. A good boundary is said calmly, without long justifications, and is held in action — otherwise it's not a boundary, it's a request.",
       example: "'I don't answer work messages after 9 p.m., I'll check first thing in the morning.' Said once, calmly, and everyone knows where they stand.",
       exampleTeen: "'I don't answer chats after 10 p.m., I'll reply in the morning.' Tell your friends once, calmly."
     }
@@ -1219,14 +1219,14 @@ const WISDOMS = [
     ru: {
       title: "Любопытство лечит лучше осуждения",
       essence: "Спрашивай «почему», а не только «что».",
-      why: "Ищи причины, а не только результаты. Любопытство снимает оборону собеседника. Ты растёшь, когда слушаешь, особенно когда слушаешь себя. Это идеи «Подумай ещё раз» Адама Гранта и «Трудных разговоров».",
+      why: "Когда человек чувствует, что его осуждают, он защищается: спорит, оправдывается, закрывается — и до сути уже не добраться. Искренний вопрос «почему» или «что тебя беспокоит» снимает оборону, потому что показывает: я хочу понять, а не победить. Часто за жёстким возражением стоит один конкретный страх, и ответить на него проще, чем на сам спор. Любопытство помогает и тебе: проверить, не ошибаешься ли ты, и изменить мнение без потери лица. Это не значит соглашаться со всем — понять не значит принять. Тот же вопрос полезно задавать себе: почему я так реагирую?",
       example: "Партнёр по проекту против твоей идеи. Вместо спора спроси: «Что тебя в этом беспокоит?» Часто за возражением стоит один конкретный страх, который легко снять.",
       exampleTeen: "Друг против твоей идеи для проекта. Вместо спора спроси: «Что тебе в ней не нравится?» Часто причина простая."
     },
     en: {
       title: "Curiosity heals more than judgment",
       essence: "Ask why, not just what.",
-      why: "Seek reasons, not just results. Curiosity disarms defensiveness. You grow when you listen, especially to yourself. These ideas come from Adam Grant's 'Think Again' and 'Difficult Conversations'.",
+      why: "When someone feels judged, they defend: argue, justify, shut down — and you can't get to the real issue. A genuine 'why' or 'what's worrying you' lowers the defences, because it shows you want to understand, not to win. Often a hard objection hides one specific fear, and that's easier to answer than the argument itself. Curiosity helps you too: to check whether you might be wrong and change your mind without losing face. It doesn't mean agreeing with everything — understanding isn't accepting. The same question is worth asking yourself: why am I reacting like this?",
       example: "A project partner pushes back on your idea. Instead of arguing, ask: 'What worries you about it?' Often there's one specific fear behind the objection that's easy to address.",
       exampleTeen: "A friend doesn't like your project idea. Instead of arguing, ask: 'What bothers you about it?' Often the reason is simple."
     }
@@ -1236,14 +1236,14 @@ const WISDOMS = [
     ru: {
       title: "Ты не сломан, ты в процессе",
       essence: "Ты не отстаёшь. Ты учишься быть собой.",
-      why: "Исцеление и рост идут не по прямой. Ты не проваливаешься, ты учишься, и у тебя получается лучше, чем ты думаешь. Об этом «Гора — это ты» Брианны Вист и «Может, тебе стоит с кем-нибудь поговорить».",
+      why: "Мы ждём, что рост пойдёт ровно вверх, и любой откат воспринимаем как доказательство, что ничего не вышло. Но настоящие перемены идут волнами: два шага вперёд, шаг назад, плато, неожиданный рывок. Откат после хорошей недели — не возврат к нулю: навыки и понимание остаются, и в следующий раз подниматься быстрее. Опасна не сама неудача, а вывод «со мной что-то не так», после которого люди бросают. Полезнее сравнивать себя не с идеалом и не с другими, а с собой год назад. Ты не сломанная вещь, которую нужно починить, а человек в процессе — и это нормальное состояние.",
       example: "Откатился к старой привычке после хорошей недели? Это не возврат к нулю, а нормальная часть пути. Отметь, сколько дней держался, и начни снова завтра.",
       exampleTeen: "Неделю делал зарядку, а потом пропустил три дня? Это не провал, просто начни снова завтра."
     },
     en: {
       title: "You're not broken, you're becoming",
       essence: "You're not behind. You're learning how to be you.",
-      why: "Healing and growth aren't a straight line. You're not failing, you're learning, and you're doing better than you think. This comes from Brianna Wiest's 'The Mountain Is You' and 'Maybe You Should Talk to Someone'.",
+      why: "We expect growth to go steadily up, and treat any setback as proof it didn't work. But real change comes in waves: two steps forward, one back, a plateau, an unexpected leap. A slip after a good week isn't a return to zero: skills and understanding stay, and the next climb is faster. The danger isn't the failure itself but the conclusion 'something's wrong with me', after which people quit. It's more useful to compare yourself not with an ideal or with others but with yourself a year ago. You're not a broken thing that needs fixing but a person in progress — and that's a normal state.",
       example: "Slipped back into an old habit after a good week? That's not a reset to zero, it's a normal part of the path. Note how many days you held on and start again tomorrow.",
       exampleTeen: "Did morning exercises for a week, then skipped three days? That's not failure, just start again tomorrow."
     }
