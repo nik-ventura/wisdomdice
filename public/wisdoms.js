@@ -1,5 +1,19 @@
 // Коллекция мудростей. У каждой статьи в SOURCES есть added — дата добавления (по ней работает метка «Новое»). Новые статьи добавляются сюда: источник в SOURCES, мудрости в WISDOMS, связи в RELATED_PAIRS, новые темы в TAGS.
 
+// Книжная полка: книги, на которые опираются статьи (SOURCES[x].refs, kind "book", поле book → ключ здесь).
+// q — запрос для поиска обложки в Open Library (через Worker /api/cover/<ключ>); hue — цвет запасной обложки.
+const BOOKS = {
+  "bhagavad-gita":   { ru: "Бхагавадгита", en: "Bhagavad Gita", authorRu: "Древнеиндийский эпос", authorEn: "Ancient Indian scripture", q: "Bhagavad Gita", hue: 28 },
+  "think-grow-rich": { ru: "Думай и богатей", en: "Think and Grow Rich", authorRu: "Наполеон Хилл", authorEn: "Napoleon Hill", q: "Think and Grow Rich Napoleon Hill", hue: 140 },
+  "dhammapada":      { ru: "Дхаммапада", en: "Dhammapada", authorRu: "Буддийский канон", authorEn: "Buddhist canon", q: "Dhammapada", hue: 42 },
+  "notes-underground": { ru: "Записки из подполья", en: "Notes from Underground", authorRu: "Фёдор Достоевский", authorEn: "Fyodor Dostoevsky", q: "Notes from Underground Dostoevsky", hue: 210 },
+  "brothers-karamazov": { ru: "Братья Карамазовы", en: "The Brothers Karamazov", authorRu: "Фёдор Достоевский", authorEn: "Fyodor Dostoevsky", q: "The Brothers Karamazov Dostoevsky", hue: 350 },
+  "crime-punishment": { ru: "Преступление и наказание", en: "Crime and Punishment", authorRu: "Фёдор Достоевский", authorEn: "Fyodor Dostoevsky", q: "Crime and Punishment Dostoevsky", hue: 0 },
+  "tao-te-ching":    { ru: "Дао дэ цзин", en: "Tao Te Ching", authorRu: "Лао-цзы", authorEn: "Laozi", q: "Tao Te Ching", hue: 165 },
+  "gulag-archipelago": { ru: "Архипелаг ГУЛАГ", en: "The Gulag Archipelago", authorRu: "Александр Солженицын", authorEn: "Aleksandr Solzhenitsyn", q: "The Gulag Archipelago Solzhenitsyn", hue: 220 },
+  "scarcity":        { ru: "Дефицит", en: "Scarcity", authorRu: "Сендхил Муллайнатан, Эльдар Шафир", authorEn: "Sendhil Mullainathan, Eldar Shafir", q: "Scarcity Mullainathan Shafir", hue: 270 }
+};
+
 const SOURCES = {
   cheatcodes: {
     title: "12 Cheatcodes That Make It Impossible To Fail At Life",
@@ -18,7 +32,7 @@ const SOURCES = {
     author: "Thomas Oppong",
     url: "https://medium.com/personal-growth/the-bhagavad-gitas-most-powerful-secrets-for-life-aa2370ccad37",
     refs: [
-      { kind: "book", ru: "Бхагавадгита", en: "Bhagavad Gita" }
+      { kind: "book", ru: "Бхагавадгита", en: "Bhagavad Gita", book: "bhagavad-gita" }
     ],
     added: "2026-11-18"
   },
@@ -48,7 +62,7 @@ const SOURCES = {
     author: "Max Matsinger",
     url: "https://medium.com/illumination/why-how-to-think-and-grow-rich-by-napoleon-hill-actually-makes-you-rich-403fb1012001",
     refs: [
-      { kind: "book", ru: "«Думай и богатей»", en: "Think and Grow Rich" },
+      { kind: "book", ru: "«Думай и богатей»", en: "Think and Grow Rich", book: "think-grow-rich" },
       { kind: "person", ru: "Наполеон Хилл", en: "Napoleon Hill" }
     ],
     added: "2026-11-28"
@@ -82,7 +96,7 @@ const SOURCES = {
     author: "Thomas Oppong",
     url: "https://thomas-oppong.medium.com/5-most-powerful-buddha-quotes-that-sum-up-his-teachings-781e97021349",
     refs: [
-      { kind: "book", ru: "Дхаммапада", en: "Dhammapada" },
+      { kind: "book", ru: "Дхаммапада", en: "Dhammapada", book: "dhammapada" },
       { kind: "person", ru: "Марк Аврелий", en: "Marcus Aurelius" },
       { kind: "person", ru: "Эпиктет", en: "Epictetus" },
       { kind: "person", ru: "Джеймс Доти", en: "James R. Doty" }
@@ -95,9 +109,9 @@ const SOURCES = {
     url: "https://thomas-oppong.medium.com/the-genius-of-dostoevsky-these-are-his-7-rules-for-your-best-life-right-now-780a2187cd09",
     refs: [
       { kind: "person", ru: "Фёдор Достоевский", en: "Fyodor Dostoevsky" },
-      { kind: "book", ru: "«Записки из подполья»", en: "Notes from Underground" },
-      { kind: "book", ru: "«Братья Карамазовы»", en: "The Brothers Karamazov" },
-      { kind: "book", ru: "«Преступление и наказание»", en: "Crime and Punishment" },
+      { kind: "book", ru: "«Записки из подполья»", en: "Notes from Underground", book: "notes-underground" },
+      { kind: "book", ru: "«Братья Карамазовы»", en: "The Brothers Karamazov", book: "brothers-karamazov" },
+      { kind: "book", ru: "«Преступление и наказание»", en: "Crime and Punishment", book: "crime-punishment" },
       { kind: "person", ru: "Сёрен Кьеркегор", en: "Søren Kierkegaard" }
     ],
     added: "2026-12-01"
@@ -108,7 +122,7 @@ const SOURCES = {
     url: "https://thomas-oppong.medium.com/lao-tzus-forgotten-secrets-for-life-that-99-of-people-never-discover-fb41253de568",
     refs: [
       { kind: "person", ru: "Лао-цзы", en: "Laozi" },
-      { kind: "book", ru: "«Дао дэ цзин»", en: "Tao Te Ching" },
+      { kind: "book", ru: "«Дао дэ цзин»", en: "Tao Te Ching", book: "tao-te-ching" },
       { kind: "idea", ru: "У-вэй", en: "Wu wei" },
       { kind: "person", ru: "Рабиндранат Тагор", en: "Rabindranath Tagore" },
       { kind: "person", ru: "Генри Дэвид Торо", en: "Henry David Thoreau" },
@@ -122,7 +136,7 @@ const SOURCES = {
     url: "https://medium.com/personal-growth/youre-one-skill-or-one-habit-away-from-a-completely-different-life-4da828e984de",
     refs: [
       { kind: "person", ru: "Александр Солженицын", en: "Aleksandr Solzhenitsyn" },
-      { kind: "book", ru: "«Архипелаг ГУЛАГ»", en: "The Gulag Archipelago" },
+      { kind: "book", ru: "«Архипелаг ГУЛАГ»", en: "The Gulag Archipelago", book: "gulag-archipelago" },
       { kind: "idea", ru: "Кайдзен", en: "Kaizen" },
       { kind: "person", ru: "Джеймс Клир", en: "James Clear" },
       { kind: "person", ru: "Архимед", en: "Archimedes" },
@@ -163,7 +177,7 @@ const SOURCES = {
     author: "Sadhvi Pharasi",
     url: "https://medium.com/readers-club/when-you-settle-into-the-frequency-of-abundance-you-stop-rushing-to-meet-life-a601c446778b",
     refs: [
-      { kind: "book", ru: "«Дефицит» (Муллайнатан, Шафир)", en: "Scarcity (Mullainathan, Shafir)" },
+      { kind: "book", ru: "«Дефицит» (Муллайнатан, Шафир)", en: "Scarcity (Mullainathan, Shafir)", book: "scarcity" },
       { kind: "idea", ru: "У-вэй", en: "Wu wei" },
       { kind: "person", ru: "Уоррен Баффет", en: "Warren Buffett" }
     ],

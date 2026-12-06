@@ -38,6 +38,8 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
 - References: give the article's `SOURCES` entry `refs: [{ kind, ru, en }]` — the books, authors, ideas and studies the article
   itself names and builds on (`kind`: book / person / idea / study). Only what the article actually mentions, never guessed; skip
   passing name-drops that carry no idea. The card shows them under «Опирается на» as chips linking to Wikipedia.
+  For every `book` ref also add an entry to `BOOKS` in `public/wisdoms.js` (ru/en title, authors, `q` = Open Library search query,
+  `hue` for the drawn fallback cover) and set `book: "<key>"` on the ref — it then appears on the bookshelf under the card.
 - Give the article's `SOURCES` entry `added: "YYYY-MM-DD"` (today). Its wisdoms show as «Новое» for `NEW_DAYS` (7) days, get the ✦ Новое filter chip, and come first in each new dice round.
 - Tags from `TAGS` in `public/wisdoms.js`; add a new tag only if no existing one fits.
 - Link each new wisdom to 1–3 similar ones in `RELATED_PAIRS`, preferably from other articles.
@@ -57,6 +59,9 @@ Nik sends article links (often Medium, he has a subscription); Claude turns them
   Sending needs the API, so in the Claude preview the sheet opens but the send button is off.
 - Language: saved choice → `?lang=` in the link → first-visit guess from the browser languages (ru/uk/be/kk → Russian, else English),
   with a one-time «Showing English · Переключить на русский» hint. The guess is not saved; the server never guesses (`/` is Russian for SEO).
+- Bookshelf: under the card, all books from `BOOKS` (current article's first, marked). Covers come from Open Library via the Worker
+  (`/api/cover/<key>`, edge-cached a month); without a cover — or in the Claude preview — a drawn cover in the book's `hue` shows.
+  Never draw imitations of real covers. Store links: `AFFILIATES` in `index.html` (empty until Nik sends IDs; LitRes uses `lfrom`).
 - Monetization and launch steps live in `GO-LIVE.md` (learning project: ads + $3 ad-free). Tick items there as they get done.
 - Favorites sync across devices through the personal link (`worker/index.js`, see README). Language, text size, filter and the dice "bag" stay per device. No accounts.
 - The Claude preview has no API, so sync is off there (the menu says so); test sync with `npx wrangler dev`.

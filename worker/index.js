@@ -146,6 +146,37 @@ function jsonLd(m, id, lang, home, pageUrl, image, deck, origin) {
   }] });
 }
 
+// ── Book covers for the bookshelf ─────────────────────────────────────────────
+// /api/cover/<book key> → the cover picture from Open Library (openlibrary.org, free and open), found by the book's
+// search query from meta.json (_books). Cached at Cloudflare's edge for a month; 404 when no cover is found, and the
+// app then shows its own drawn cover.
+async function cover(request, env, url, ctx) {
+  const key = url.pathname.slice("/api/cover/".length);
+  if (!/^[a-z0-9-]{2,40}$/.test(key)) return bad("not found", 404);
+  const cache = caches.default, cacheKey = new Request(url.origin + "/api/cover/" + key);
+  const hit = await cache.match(cacheKey);
+  if (hit) return hit;
+  const book = ((await meta(env, url.origin))._books || {})[key];
+  if (!book) return bad("not found", 404);
+  let res = null;
+  try {
+    const q = encodeURIComponent(book.q);
+    const s = await fetch(`https://openlibrary.org/search.json?q=${q}&fields=cover_i,edition_count&limit=10`,
+      { headers: { "user-agent": "wisdomdice.com bookshelf (contact via site)" } });
+    const docs = s.ok ? ((await s.json()).docs || []) : [];
+    const best = docs.filter(d => d.cover_i).sort((a, b) => (b.edition_count || 0) - (a.edition_count || 0))[0];
+    if (best) {
+      const img = await fetch(`https://covers.openlibrary.org/b/id/${best.cover_i}-M.jpg`);
+      if (img.ok && (img.headers.get("content-type") || "").startsWith("image/"))
+        res = new Response(img.body, { headers: { "content-type": img.headers.get("content-type"),
+          "cache-control": "public, max-age=2592000", "x-cover-source": "openlibrary.org" } });
+    }
+  } catch (e) {}
+  if (!res) res = new Response("no cover", { status: 404, headers: { "cache-control": "public, max-age=86400" } });
+  ctx.waitUntil(cache.put(cacheKey, res.clone()));
+  return res;
+}
+
 // ── Ask someone ───────────────────────────────────────────────────────────────
 const THREAD_RE = /^[A-Za-z0-9]{16}$/;
 const SECRET_RE = /^[A-Za-z0-9]{24}$/;
@@ -194,7 +225,7 @@ async function ask(request, env, path) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
 
@@ -211,6 +242,7 @@ export default {
     if (path === "/api/health") return json({ ok: true });
 
     if (path === "/api/ask" || path.startsWith("/api/ask/")) return ask(request, env, path);
+    if (path.startsWith("/api/cover/")) return cover(request, env, url, ctx);
 
     const m = path.match(/^\/api\/favs\/([^/]+)$/);
     if (!m) return bad("not found", 404);

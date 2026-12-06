@@ -6,9 +6,9 @@ import vm from "node:vm";
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(readFileSync(new URL("../public/wisdoms.js", import.meta.url), "utf8") +
-  "\n;globalThis.out = { SOURCES, WISDOMS, RELATED_PAIRS, TAGS };", ctx);
+  "\n;globalThis.out = { SOURCES, WISDOMS, RELATED_PAIRS, TAGS, BOOKS };", ctx);
 vm.runInContext(readFileSync(new URL("../public/questions.js", import.meta.url), "utf8") + "\n;globalThis.out.QUESTIONS = QUESTIONS;", ctx);
-const { SOURCES, WISDOMS, RELATED_PAIRS, TAGS, QUESTIONS } = ctx.out;
+const { SOURCES, WISDOMS, RELATED_PAIRS, TAGS, QUESTIONS, BOOKS } = ctx.out;
 const Q_TYPES = ["recall", "check", "argue", "together"];
 
 const errors = [];
@@ -28,6 +28,7 @@ for (const w of WISDOMS) {
 for (const [key, src] of Object.entries(SOURCES)) for (const r of src.refs || []) {
   if (!["book", "person", "idea", "study"].includes(r.kind)) errors.push(`${key}: unknown ref kind ${r.kind}`);
   if (!r.ru?.trim() || !r.en?.trim()) errors.push(`${key}: ref needs ru and en`);
+  if (r.kind === "book" && !BOOKS[r.book]) errors.push(`${key}: book ref "${r.en}" needs a book key from BOOKS`);
 }
 
 // Вопросы: у каждой мудрости 2–4, известного типа, без повторов типа, RU и EN; teen-версия — обе или ни одной
