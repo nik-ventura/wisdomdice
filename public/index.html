@@ -67,6 +67,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); font-
 .quick-btn { position: fixed; top: max(10px, env(safe-area-inset-top)); z-index: 5; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--muted); display: grid; place-items: center; cursor: pointer; }
 .quick-btn svg { width: 19px; height: 19px; }
 #q-topics { right: 106px; }
+#q-search { right: 154px; }
 #q-lang { right: 58px; font-family: var(--display); font-size: 11px; font-weight: 700; letter-spacing: .03em; }
 .quick-btn[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
 .q-dot { position: absolute; top: 2px; right: 2px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 2px solid var(--card); }
@@ -173,6 +174,10 @@ body.focus .shelf { display: block; position: relative; margin: 0; padding: 14px
 .library { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 0 10px; }
 .lib-shelf { display: flex; align-items: flex-end; justify-content: center; height: 160px; padding-bottom: 10px; border-bottom: 10px solid #8a5d35;
   box-shadow: 0 6px 8px -6px rgba(30, 18, 6, .5); margin-bottom: 14px; }
+.search-input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); margin-bottom: 12px; }
+.search-input:focus { outline: none; border-color: var(--accent); }
+#search-res { display: flex; flex-direction: column; gap: 8px; }
+#search-res .note { margin: 4px 2px 0; }
 .ans-item { text-align: left; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); cursor: pointer; font: inherit; }
 .ans-item span { font-size: 12px; color: var(--muted); font-family: var(--display); }
 .ans-item span.new { color: var(--star); font-weight: 700; }
@@ -466,6 +471,9 @@ body.focus .new-badge { display: none; }
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.2 6.2a1.4 1.4 0 0 1-2 0z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="8.3" cy="8.3" r="1.7" fill="currentColor"/></svg>
     <span class="q-dot" id="q-dot" hidden></span>
   </button>
+  <button class="quick-btn" id="q-search" aria-label="Поиск / Search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+  </button>
   <button class="quick-btn q-lang" id="q-lang" aria-expanded="false" aria-controls="pop-lang" aria-label="Язык / Language">RU</button>
   <div class="scrim" id="scrim" hidden></div>
   <div class="lang-hint" id="lang-hint" role="status" hidden></div>
@@ -541,6 +549,13 @@ body.focus .new-badge { display: none; }
     <div class="sheet-head"><span class="sheet-title" id="book-title"></span><button class="sheet-x" aria-label="Закрыть / Close">✕</button></div>
     <div class="ask-body" id="book-body"></div>
   </div>
+  <div class="sheet dyn" id="search-sheet" role="dialog" aria-labelledby="search-title" hidden>
+    <div class="sheet-head"><span class="sheet-title" id="search-title"></span><button class="sheet-x" aria-label="Закрыть / Close">✕</button></div>
+    <div class="ask-body">
+      <input class="search-input" id="search-input" type="search" autocomplete="off" enterkeyhint="search">
+      <div id="search-res"></div>
+    </div>
+  </div>
   <div class="sheet dyn" id="answers-sheet" role="dialog" aria-labelledby="answers-title" hidden>
     <div class="sheet-head"><span class="sheet-title" id="answers-title"></span><button class="sheet-x" aria-label="Закрыть / Close">✕</button></div>
     <div class="ask-body" id="answers-body"></div>
@@ -592,7 +607,7 @@ body.focus .new-badge { display: none; }
 <script src="questions.js"></script>
 <script>
 const UI = {
-  ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи", fromBook: "Из книги", shelfHereBook: "Книга этих мудростей", refsLabel: "Опирается на", shelfTitle: "Книжная полка", shelfSub: "книги, на которых стоят мудрости колоды", shelfHere: "Книги из этой статьи", shelfAll: n => `вся полка · ${n} →`, shelfMenu: "Книжная полка", bookIn: n => `В колоде: ${n} ${plural(n, "мудрость", "мудрости", "мудростей")}, связанных с этой книгой`, bookFind: "Найти книгу", bookAff: "Партнёрская ссылка — покупка поддерживает колоду", bookCoverNote: "Обложка: Open Library", refKinds: { book: "книга", person: "автор", idea: "идея", study: "исследование" },
+  ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи", fromBook: "Из книги", shelfHereBook: "Книга этих мудростей", refsLabel: "Опирается на", shelfTitle: "Книжная полка", shelfSub: "книги, на которых стоят мудрости колоды", shelfHere: "Книги из этой статьи", shelfAll: n => `вся полка · ${n} →`, shelfMenu: "Книжная полка", searchTitle: "Поиск", searchPh: "Название, слово, автор…", searchRecent: "Недавно открытые", searchNone: "Ничего не нашлось. Попробуй другое слово.", searchCount: n => `${n} ${plural(n, "мудрость", "мудрости", "мудростей")}`, bookIn: n => `В колоде: ${n} ${plural(n, "мудрость", "мудрости", "мудростей")}, связанных с этой книгой`, bookFind: "Найти книгу", bookAff: "Партнёрская ссылка — покупка поддерживает колоду", bookCoverNote: "Обложка: Open Library", refKinds: { book: "книга", person: "автор", idea: "идея", study: "исследование" },
         share: "Поделиться", linkCopied: "Ссылка скопирована",
         askBtn: "Спросить близкого", askTitle: "Спросить близкого", askName: "Как тебя подписать?", askNamePh: "Например, Папа",
         askOwn: "Сначала ответь сам", askOwnPh: "Твой ответ…", askOwnHint: "Твой ответ увидят, только когда ответят сами. Можно пропустить.",
@@ -621,7 +636,7 @@ const UI = {
         installBtn: "Установить", installLater: "Не сейчас", installMenu: "Установить приложение",
         installIos: "В Safari нажми <b>Поделиться</b> <span class=\"ios-share\" aria-hidden=\"true\"></span>, затем <b>«На экран „Домой“»</b>.",
         stats: (w, s, f) => `Курируемая колода: ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
-  en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From", fromBook: "From the book", shelfHereBook: "The book behind these wisdoms", refsLabel: "Draws on", shelfTitle: "Bookshelf", shelfSub: "the books this deck stands on", shelfHere: "Books from this article", shelfAll: n => `whole shelf · ${n} →`, shelfMenu: "Bookshelf", bookIn: n => `In the deck: ${n} wisdom${n === 1 ? "" : "s"} connected to this book`, bookFind: "Find the book", bookAff: "Affiliate link — a purchase supports the deck", bookCoverNote: "Cover: Open Library", refKinds: { book: "book", person: "author", idea: "idea", study: "study" },
+  en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From", fromBook: "From the book", shelfHereBook: "The book behind these wisdoms", refsLabel: "Draws on", shelfTitle: "Bookshelf", shelfSub: "the books this deck stands on", shelfHere: "Books from this article", shelfAll: n => `whole shelf · ${n} →`, shelfMenu: "Bookshelf", searchTitle: "Search", searchPh: "Title, word, author…", searchRecent: "Recently opened", searchNone: "Nothing found. Try another word.", searchCount: n => `${n} wisdom${n === 1 ? "" : "s"}`, bookIn: n => `In the deck: ${n} wisdom${n === 1 ? "" : "s"} connected to this book`, bookFind: "Find the book", bookAff: "Affiliate link — a purchase supports the deck", bookCoverNote: "Cover: Open Library", refKinds: { book: "book", person: "author", idea: "idea", study: "study" },
         share: "Share", linkCopied: "Link copied",
         askBtn: "Ask someone close", askTitle: "Ask someone close", askName: "How should we sign it?", askNamePh: "For example, Dad",
         askOwn: "Answer it yourself first", askOwnPh: "Your answer…", askOwnHint: "They'll see your answer only after they answer. You can skip this.",
@@ -846,6 +861,7 @@ function render() {
   const oldMain = wasFocus ? document.querySelector("#list .card-main") : null;
   const oldId = edgeFor.id;
   renderNow();
+  if (view === "today") trackSeen(currentId);
   if ((view === "today" || view === "favs") && view !== hintShownFor) setTimeout(() => showHint(view), 500);
   if (!motion) return;
   animateDock(before);
@@ -1104,6 +1120,51 @@ document.getElementById("book-body").addEventListener("click", e => {
   closeSheets(); currentId = g.dataset.goto; view = "today"; render(); window.scrollTo({ top: 0, behavior: "smooth" });
 });
 document.getElementById("library-row").addEventListener("click", () => openLibrary());
+
+// ===== Поиск: по названию, сути, тексту и автору (на обоих языках); пустой запрос — недавно открытые =====
+const norm = x => String(x || "").toLowerCase().replace(/ё/g, "е");
+function trackSeen(id) {
+  if (!id) return;
+  const seen = store.get("wisdom-seen", []).filter(x => x !== id);
+  seen.unshift(id); store.set("wisdom-seen", seen.slice(0, 30));
+}
+function searchItem(w, note) {
+  const s = SOURCES[w.source];
+  return `<button class="ans-item" data-goto="${w.id}"><span>${esc(note || (lang === "ru" ? s.authorRu || s.author : s.author))}</span>${esc(w[lang].title)}</button>`;
+}
+function runSearch() {
+  const t = UI[lang], q = norm(document.getElementById("search-input").value.trim()), out = document.getElementById("search-res");
+  if (!q) {
+    const recent = store.get("wisdom-seen", []).map(moved).map(id => WISDOMS.find(w => w.id === id)).filter(Boolean);
+    out.innerHTML = recent.length ? `<p class="note">${t.searchRecent}</p>` + recent.map(w => searchItem(w)).join("") : "";
+    return;
+  }
+  const words = q.split(/\s+/);
+  const scored = WISDOMS.map(w => {
+    const s = SOURCES[w.source], o = lang === "ru" ? "en" : "ru";
+    const title = norm(w[lang].title + " " + w[o].title), body = norm([w[lang].essence, w[lang].why, w[lang].example, w[lang].exampleTeen, w[o].essence].join(" "));
+    const who = norm([s.author, s.authorRu, s.title, s.titleRu].join(" "));
+    let score = 0;
+    for (const x of words) {
+      if (title.includes(x)) score += 10; else if (who.includes(x)) score += 4; else if (body.includes(x)) score += 1; else return null;
+    }
+    return { w, score };
+  }).filter(Boolean).sort((a, b) => b.score - a.score);
+  out.innerHTML = scored.length ? `<p class="note">${t.searchCount(scored.length)}</p>` + scored.slice(0, 40).map(x => searchItem(x.w)).join("") : `<p class="note">${t.searchNone}</p>`;
+}
+function openSearch() {
+  const t = UI[lang], inp = document.getElementById("search-input");
+  document.getElementById("search-title").textContent = t.searchTitle;
+  inp.placeholder = t.searchPh;
+  showSheet("search-sheet"); runSearch();
+  setTimeout(() => inp.focus(), 50);
+}
+document.getElementById("q-search").addEventListener("click", e => { e.stopPropagation(); openSearch(); });
+document.getElementById("search-input").addEventListener("input", runSearch);
+document.getElementById("search-res").addEventListener("click", e => {
+  const g = e.target.closest("[data-goto]"); if (!g) return;
+  closeSheets(); currentId = g.dataset.goto; store.set("wisdom-current", currentId); view = "today"; render(); window.scrollTo({ top: 0, behavior: "smooth" });
+});
 document.addEventListener("error", e => { if (e.target.matches && e.target.matches(".cover img")) e.target.remove(); }, true);
 document.addEventListener("load", e => { if (e.target.matches && e.target.matches(".cover img")) e.target.parentNode.classList.add("has-img"); }, true);
 
