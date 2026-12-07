@@ -1,6 +1,6 @@
 # Мудрости дня — Wisdom Dice
 
-> A curated deck of 156 life wisdoms, distilled by hand from 20 articles on psychology, philosophy and personal growth.
+> A curated deck of 162 life wisdoms, distilled by hand from 21 articles on psychology, philosophy and personal growth.
 > One card at a time: the essence, why it works, a real-life example (for adults and for teens) and questions to discuss.
 > Russian by default, English at ?lang=en. Free, no account. Each wisdom credits and links its source article.
 
@@ -164,6 +164,12 @@
 - [Decide without the full picture](https://wisdomdice.com/w/ownership-11?lang=en): You'll never have 100% of the information. Decide, watch, and adjust course. (RU: [Решай без полной картины](https://wisdomdice.com/w/ownership-11))
 - [Discipline equals freedom](https://wisdomdice.com/w/ownership-12?lang=en): Early rising, routine and doing the hard thing first are what buy you free time and choice. (RU: [Дисциплина — это свобода](https://wisdomdice.com/w/ownership-12))
 - [Balance the opposites](https://wisdomdice.com/w/ownership-13?lang=en): Confident but not arrogant. Firm but not harsh. A leader who can also follow. (RU: [Держи равновесие противоположностей](https://wisdomdice.com/w/ownership-13))
+- [Comfort is a poor main goal](https://wisdomdice.com/w/lastman-1?lang=en): You can build a very comfortable life and lose your appetite for it. (RU: [Комфорт — плохая главная цель](https://wisdomdice.com/w/lastman-1))
+- [Pain with meaning is easier than pain without it](https://wisdomdice.com/w/lastman-2?lang=en): Whoever has a why can bear almost any how. (RU: [Боль со смыслом легче боли без смысла](https://wisdomdice.com/w/lastman-2))
+- [Happiness is a byproduct](https://wisdomdice.com/w/lastman-3?lang=en): You can't chase happiness. You can only earn it — through work, struggle, love. (RU: [Счастье — побочный продукт](https://wisdomdice.com/w/lastman-3))
+- [Outgrow yourself](https://wisdomdice.com/w/lastman-4?lang=en): Becoming yourself isn't finding yourself once — it's constantly growing out of who you were. (RU: [Перерастай себя](https://wisdomdice.com/w/lastman-4))
+- [Gather yourself into one whole](https://wisdomdice.com/w/lastman-5?lang=en): A life scattered across a dozen tasks and roles falls into pieces. You need one thread that ties them together. (RU: [Собери себя в одно целое](https://wisdomdice.com/w/lastman-5))
+- [Choose your struggles yourself](https://wisdomdice.com/w/lastman-6?lang=en): If you don't choose your challenge, life will assign one: as stress, boredom and regret. (RU: [Выбирай свои трудности сам](https://wisdomdice.com/w/lastman-6))
 
 ## Sources
 
@@ -186,4 +192,5 @@
 - [The Quiet Life Is the Most Underrated Path to Success](https://dariusforoux.medium.com/the-quiet-life-is-the-most-underrated-path-to-success-6ca119163c6b) by Darius Foroux
 - [When you settle into the frequency of abundance, you stop rushing to meet life](https://medium.com/readers-club/when-you-settle-into-the-frequency-of-abundance-you-stop-rushing-to-meet-life-a601c446778b) by Sadhvi Pharasi
 - Wherever You Go, There You Are (book) by Jon Kabat-Zinn
+- [Nietzsche Warned Us. This Way of Life is Making People Miserable](https://thomas-oppong.medium.com/nietzsche-warned-us-this-way-of-life-is-making-people-miserable-e961876eac92) by Thomas Oppong
 - Extreme Ownership (book) by Jocko Willink, Leif Babin

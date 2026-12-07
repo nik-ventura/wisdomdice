@@ -716,5 +716,35 @@ const QUESTIONS = {
     {"t": "check", "ru": "В какую крайность ты сейчас ушёл — с работой, детьми, друзьями?", "en": "Which extreme have you drifted to right now — at work, with kids, with friends?", "ruTeen": "В какую крайность ты сейчас ушёл — с друзьями, в спорте, дома?", "enTeen": "Which extreme have you drifted to right now — with friends, in sport, at home?"},
     {"t": "recall", "ru": "Вспомни, когда тебе было полезно не вести, а следовать.", "en": "Remember when following, not leading, was the right move."},
     {"t": "together", "ru": "Скажите друг другу, какого качества в другом сейчас «слишком много».", "en": "Tell each other which of the other's qualities is 'too much' right now."}
+  ],
+  "lastman-1": [
+    {"t": "check", "ru": "Какое неудобство ты избегаешь, хотя оно, возможно, ведёт к важному?", "en": "Which discomfort are you avoiding that might lead somewhere important?"},
+    {"t": "recall", "ru": "Вспомни время, когда было трудно, — но ты чувствовал себя живым.", "en": "Remember a time that was hard — but you felt alive."},
+    {"t": "argue", "ru": "Разве плохо просто хотеть спокойной, удобной жизни?", "en": "Is it wrong to simply want a calm, comfortable life?"}
+  ],
+  "lastman-2": [
+    {"t": "check", "ru": "Какая твоя трудность сейчас ничему не служит?", "en": "Which of your current hardships serves nothing?"},
+    {"t": "recall", "ru": "Вспомни, что было тяжело, но ты знал зачем. Как это ощущалось?", "en": "Remember something hard you knew the reason for. How did it feel?"},
+    {"t": "argue", "ru": "Бывает ли боль, которой не нужен никакой смысл, — её надо просто прекратить?", "en": "Is there pain that needs no meaning — it just needs to stop?"}
+  ],
+  "lastman-3": [
+    {"t": "check", "ru": "За каким удовольствием ты гонишься, хотя оно быстро проходит?", "en": "Which pleasure are you chasing even though it fades fast?"},
+    {"t": "recall", "ru": "Вспомни, когда ты был по-настоящему доволен собой. Что было перед этим?", "en": "Remember being truly pleased with yourself. What came before it?"},
+    {"t": "together", "ru": "Расскажите друг другу, чему каждый из вас хотел бы «отдать себя».", "en": "Tell each other what you'd each like to give yourself to."}
+  ],
+  "lastman-4": [
+    {"t": "check", "ru": "Из какой своей старой версии ты уже вырос, но всё ещё её держишь?", "en": "Which old version of yourself have you outgrown but still hold on to?"},
+    {"t": "recall", "ru": "Вспомни, как ты изменил важное убеждение. Что к этому привело?", "en": "Remember changing an important belief. What led to it?"},
+    {"t": "argue", "ru": "Разве постоянство — это не тоже ценность?", "en": "Isn't constancy a value too?"}
+  ],
+  "lastman-5": [
+    {"t": "check", "ru": "Какая часть твоей жизни сейчас ни с чем не связана?", "en": "Which part of your life right now connects to nothing?"},
+    {"t": "recall", "ru": "Вспомни период, когда всё в жизни было об одном. Каким ты был тогда?", "en": "Remember a period when everything in your life was about one thing. What were you like?"},
+    {"t": "together", "ru": "Попробуйте сказать друг другу в одной фразе, ради чего вы живёте сейчас.", "en": "Try telling each other in one sentence what you're living for right now."}
+  ],
+  "lastman-6": [
+    {"t": "check", "ru": "Какую трудность ты сейчас выбрал сам, а какую тебе назначили?", "en": "Which of your struggles did you choose yourself, and which were assigned to you?"},
+    {"t": "recall", "ru": "Вспомни вызов, который ты взял сам. Что он в тебе построил?", "en": "Remember a challenge you took on yourself. What did it build in you?"},
+    {"t": "argue", "ru": "Не слишком ли много трудностей и так даёт жизнь, чтобы искать новые?", "en": "Doesn't life give enough struggles already without looking for more?"}
   ]
 };

@@ -197,6 +197,18 @@ const SOURCES = {
     ],
     added: "2026-12-06"
   },
+  lastman: {
+    title: "Nietzsche Warned Us. This Way of Life is Making People Miserable",
+    author: "Thomas Oppong",
+    url: "https://thomas-oppong.medium.com/nietzsche-warned-us-this-way-of-life-is-making-people-miserable-e961876eac92",
+    refs: [
+      { kind: "person", ru: "Фридрих Ницше", en: "Friedrich Nietzsche" },
+      { kind: "idea", ru: "Последний человек", en: "Last man" },
+      { kind: "idea", ru: "Сверхчеловек", en: "Übermensch" },
+      { kind: "person", ru: "Виктор Франкл", en: "Viktor Frankl" }
+    ],
+    added: "2026-12-07"
+  },
   ownership: {
     kind: "book", book: "extreme-ownership",
     title: "Extreme Ownership", titleRu: "Экстремальная воля",
@@ -2862,6 +2874,108 @@ const WISDOMS = [
       example: "You're a demanding manager and the team has become afraid of mistakes? Shift to the other side: for a week, fewer remarks, more questions.",
       exampleTeen: "You're captain and decide everything yourself? At one practice, let someone else lead and just be a player."
     }
+  },
+  {
+    id: "lastman-1", source: "lastman", tags: ["mindset", "growth"],
+    ru: {
+      title: "Комфорт — плохая главная цель",
+      essence: "Можно построить очень удобную жизнь и потерять к ней аппетит.",
+      why: "Ницше описывал «последнего человека»: того, кто больше ничего не хочет, кроме уюта и безопасности, и называет это счастьем. Сегодня это узнаваемо: работа, дом, отпуск — всё есть, а внутри пусто и непонятно почему. Ницше не был против удобства: он сам искал места, где ему легче жить и работать. Опасно другое — когда избегание неудобства становится главным принципом. Растение, которое никогда не встречает ветра, не набирает силы; так и человек без трудностей лишается условий, из которых вырастают гордость, сила и настоящее удовлетворение. Убирая весь риск, мы незаметно убираем и рост.",
+      example: "Всё стабильно, но по воскресеньям вечером тоскливо? Спроси себя: когда я в последний раз делал что-то, в чём мог не справиться?",
+      exampleTeen: "Всё свободное время уходит на то, что не требует усилий: сериалы, игры, ленту? Выбери одно дело, где можно и не справиться, — и попробуй."
+    },
+    en: {
+      title: "Comfort is a poor main goal",
+      essence: "You can build a very comfortable life and lose your appetite for it.",
+      why: "Nietzsche described the 'last man': someone who wants nothing more than coziness and safety and calls that happiness. Today it's recognizable: job, home, holidays — it's all there, yet inside it feels empty and you can't say why. Nietzsche wasn't against comfort: he himself looked for places where living and working were easier for him. The danger is when avoiding discomfort becomes the main principle. A plant that never meets wind never gains strength; likewise a person without difficulty loses the conditions that pride, strength and real satisfaction grow from. Removing all risk, we quietly remove growth too.",
+      example: "Everything's stable, but Sunday evenings feel bleak? Ask yourself: when did I last do something I might fail at?",
+      exampleTeen: "All your free time goes on things that take no effort: shows, games, the feed? Pick one thing where you might not succeed — and try it."
+    }
+  },
+  {
+    id: "lastman-2", source: "lastman", tags: ["mindset", "spirit", "emotions"],
+    ru: {
+      title: "Боль со смыслом легче боли без смысла",
+      essence: "У кого есть «зачем», тот вынесет почти любое «как».",
+      why: "Обычная жизнь не избавляет от трудностей: всё равно рано вставать, сидеть на скучных встречах, терпеть тяжёлые разговоры. Разница в том, служит ли это чему-то, что тебе важно. Бегун на марафоне жалуется на боль меньше, чем человек, который ненавидит дорогу на работу: одно страдание выбрано и куда-то направлено, другое просто случается. Эту мысль Ницше позже развил Виктор Франкл, наблюдая, кто выживает в самых тяжёлых условиях. Это не значит, что любую боль надо терпеть ради смысла, — но если трудно в любом случае, лучше пусть трудно будет ради своего.",
+      example: "Работа выматывает, а ради чего — уже не помнишь? Запиши, чему она служит в твоей жизни. Если ответа нет, это повод что-то менять — либо работу, либо то, ради чего ты её делаешь.",
+      exampleTeen: "Тренировки по утрам кажутся мукой? Вспомни, ради чего ты начал: турнир, команда, хочется стать сильнее. С ясным «зачем» вставать легче."
+    },
+    en: {
+      title: "Pain with meaning is easier than pain without it",
+      essence: "Whoever has a why can bear almost any how.",
+      why: "An ordinary life doesn't get rid of difficulty: you still get up early, sit through dull meetings, endure hard conversations. The difference is whether it serves something you care about. A marathon runner complains about pain less than someone who dreads the commute: one suffering is chosen and pointed somewhere, the other just happens. Viktor Frankl later developed Nietzsche's thought, watching who survives the harshest conditions. It doesn't mean every pain must be endured for a meaning — but if things are going to be hard anyway, let them be hard for something that's yours.",
+      example: "Work wears you out, and you no longer remember what for? Write down what it serves in your life. If there's no answer, that's a reason to change something — either the work or what you do it for.",
+      exampleTeen: "Morning practice feels like torture? Remember why you started: a tournament, the team, wanting to get stronger. With a clear 'why', getting up is easier."
+    }
+  },
+  {
+    id: "lastman-3", source: "lastman", tags: ["spirit", "mindset"],
+    ru: {
+      title: "Счастье — побочный продукт",
+      essence: "За счастьем нельзя гнаться. Его можно только заработать — делом, борьбой, любовью.",
+      why: "«Последний человек» считает счастье чувством, которое можно получить: купить, съесть, посмотреть. Поэтому он гонится за маленькими удовольствиями — и они быстро заканчиваются. Ницше видел иначе: настоящая радость приходит как следствие — когда ты создаёшь, преодолеваешь, любишь, становишься кем-то. Удовольствие от того, что ты должен, и удовлетворение от трудной, самим выбранной задачи — разные вещи, и путать их опасно. И радость с трудностью не разделить: пытаясь убрать всё неприятное, ты убираешь и то, что делает жизнь полной. Поэтому лучший вопрос не «как стать счастливым?», а «чему стоит отдать себя?».",
+      example: "Отпуск закончился, а радости хватило на два дня? Вспомни, когда ты был по-настоящему доволен собой, — скорее всего, после трудного дела, а не после покупки.",
+      exampleTeen: "Новая игра радует неделю, а гордость за собранную своими руками модель или выученную песню — гораздо дольше. Заметь разницу."
+    },
+    en: {
+      title: "Happiness is a byproduct",
+      essence: "You can't chase happiness. You can only earn it — through work, struggle, love.",
+      why: "The 'last man' treats happiness as a feeling you can get: buy it, eat it, watch it. So he chases small pleasures — and they run out fast. Nietzsche saw it differently: real joy arrives as a consequence — when you create, overcome, love, become someone. The pleasure of doing what you must and the satisfaction of finishing a hard task you chose yourself are different things, and confusing them is dangerous. And joy can't be separated from difficulty: trying to remove everything unpleasant, you remove what makes life full too. So the better question isn't 'how do I become happy?' but 'what is worth giving myself to?'.",
+      example: "The holiday's over and the joy lasted two days? Remember when you were truly pleased with yourself — most likely after something hard, not after a purchase.",
+      exampleTeen: "A new game makes you happy for a week, but pride in a model you built or a song you learned lasts much longer. Notice the difference."
+    }
+  },
+  {
+    id: "lastman-4", source: "lastman", tags: ["growth", "self-worth"],
+    ru: {
+      title: "Перерастай себя",
+      essence: "Стать собой — не найти себя однажды, а всё время вырастать из того, кем ты был.",
+      why: "Ницше просил стать тем, кто ты есть, — не тем, кем тебе сказали быть, а тем, кто ты под всеми подражаниями. Но это не находка, а процесс: он называл его самопреодолением. Старые ценности и привычки отживают, и новые приходится строить самому — чужие не подойдут по размеру. Проще поддерживать сложившуюся жизнь, чем строить свою, поэтому многие пропускают эту внутреннюю работу. Перерастать себя не значит отвергать прошлое: прежний ты был нужен, чтобы дойти сюда. Но если ты сегодня думаешь и живёшь точно так же, как пять лет назад, стоит спросить, что ты перестал в себе растить.",
+      example: "Ты до сих пор держишься взглядов и правил, которые выбрал десять лет назад? Пересмотри одно: подходит ли оно тому, кем ты стал?",
+      exampleTeen: "Тебе всё ещё нравится то, что нравится друзьям, или ты уже понял, что тебе по-настоящему интересно? Попробуй одно своё, даже если это не «в тренде»."
+    },
+    en: {
+      title: "Outgrow yourself",
+      essence: "Becoming yourself isn't finding yourself once — it's constantly growing out of who you were.",
+      why: "Nietzsche asked us to become who we are — not who we were told to be, but who we are beneath all the imitation. But it's a process, not a discovery: he called it self-overcoming. Old values and habits outlive their use, and new ones have to be built by you — borrowed ones won't fit. It's easier to maintain the life you've got than to build your own, so many people skip this inner work. Outgrowing yourself doesn't mean rejecting the past: your former self was needed to get you here. But if you think and live exactly as you did five years ago, it's worth asking what you've stopped growing in yourself.",
+      example: "Still holding views and rules you chose ten years ago? Review one: does it fit who you've become?",
+      exampleTeen: "Do you still like things because your friends like them, or have you figured out what really interests you? Try one thing of your own, even if it isn't 'trending'."
+    }
+  },
+  {
+    id: "lastman-5", source: "lastman", tags: ["focus", "spirit", "mindset"],
+    ru: {
+      title: "Собери себя в одно целое",
+      essence: "Жизнь, разбросанная по десятку дел и ролей, распадается на части. Нужна одна нить, которая их связывает.",
+      why: "Ницше с ужасом писал, что видит вокруг не людей, а обломки — фрагменты и случайности, которые не складываются в целое. Сегодня это знакомо: мы разбросаны по приложениям, обязанностям и ролям, и в каждой — немного другой человек. Каждая часть по отдельности может быть в порядке, но вместе они не образуют жизни, которую ты бы назвал своей. Собирает человека общая цель или задача — то, ради чего стоит отказаться от части лишнего. Это не значит иметь одну роль: можно быть родителем, специалистом и другом. Но полезно знать, что из этого объединяет остальное.",
+      example: "Работа, семья, подработка, спорт, чаты — и всё по чуть-чуть? Попробуй сформулировать одну фразу: ради чего всё это вместе. Что в неё не помещается — кандидат на отказ.",
+      exampleTeen: "Учёба, три кружка, пять чатов и куча игр? Подумай, что из этого правда твоё, а что просто заполняет время."
+    },
+    en: {
+      title: "Gather yourself into one whole",
+      essence: "A life scattered across a dozen tasks and roles falls into pieces. You need one thread that ties them together.",
+      why: "Nietzsche wrote with horror that around him he saw not people but fragments — pieces and accidents that never add up to a whole. Today it's familiar: we're scattered across apps, obligations and roles, and in each one we're a slightly different person. Each part may be fine on its own, but together they don't make a life you'd call your own. What gathers a person is a shared aim or task — something worth dropping some of the excess for. It doesn't mean having one role: you can be a parent, a professional and a friend. But it helps to know which of them ties the rest together.",
+      example: "Work, family, side job, sport, chats — a little of everything? Try writing one sentence: what it's all for together. Whatever doesn't fit is a candidate to drop.",
+      exampleTeen: "School, three clubs, five group chats and a pile of games? Think about which of these is really yours and which just fills time."
+    }
+  },
+  {
+    id: "lastman-6", source: "lastman", tags: ["growth", "mindset", "habits"],
+    ru: {
+      title: "Выбирай свои трудности сам",
+      essence: "Не выберешь вызов сам — жизнь назначит его тебе: стрессом, скукой и сожалением.",
+      why: "Избежать трудностей нельзя — можно только решить, какие они будут. Если не выбирать их сознательно, они приходят сами: в виде стресса от нелюбимого дела, скуки и сожалений о несделанном. Выбранная трудность — проект, который пугает, творческая работа, сложная цель без гарантий — тоже тяжела, но она что-то в тебе строит. Для этого не нужно бросать работу или переворачивать жизнь: достаточно одного дела, которое требует от тебя многого и не имеет коротких путей. Будет неприятно, захочется отступить в привычное. Именно в этот момент и стоит продолжить — и заодно убрать мелкие удовольствия, которые ничего у тебя не просят и ничего не дают.",
+      example: "Давно думаешь о своём проекте, но «не время»? Выдели на него два вечера в неделю на ближайший месяц. Это и есть выбранная трудность.",
+      exampleTeen: "Хочешь выступить на школьном концерте, но страшно? Запишись. Волнение пройдёт, а смелость останется."
+    },
+    en: {
+      title: "Choose your struggles yourself",
+      essence: "If you don't choose your challenge, life will assign one: as stress, boredom and regret.",
+      why: "You can't avoid difficulty — you can only decide what it will be. If you don't choose it deliberately, it arrives on its own: as stress from work you don't love, boredom and regret over what you never did. A chosen difficulty — a project that scares you, creative work, a hard goal with no guarantees — is also hard, but it builds something in you. You don't need to quit your job or turn your life upside down: one thing that asks a lot of you and has no shortcuts is enough. It will feel bad, and you'll want to retreat into the familiar. That's exactly the moment to keep going — and to cut the small pleasures that ask nothing of you and give nothing back.",
+      example: "Been thinking about your own project for ages, but 'it's not the right time'? Give it two evenings a week for the next month. That's a chosen struggle.",
+      exampleTeen: "Want to perform at the school concert but scared? Sign up. The nerves will pass; the courage will stay."
+    }
   }
 ];
 
@@ -2971,7 +3085,8 @@ const RELATED_PAIRS = [
   ["ownership-10", "lead-3"], ["ownership-11", "hill-7"], ["ownership-11", "dostoevsky-2"],
   ["ownership-11", "surrender-1"], ["ownership-12", "rules20-1"], ["ownership-12", "excitement-2"],
   ["ownership-12", "cheatcodes-11"], ["ownership-13", "gita-4"], ["ownership-13", "lead-5"],
-  ["ownership-1", "ownership-5"], ["ownership-4", "ownership-9"]
+  ["ownership-1", "ownership-5"], ["ownership-4", "ownership-9"],
+  ["lastman-1", "quiet-3"], ["lastman-1", "excitement-2"], ["lastman-1", "dostoevsky-3"], ["lastman-2", "happy7-5"], ["lastman-2", "dostoevsky-3"], ["lastman-2", "ownership-4"], ["lastman-3", "happy7-4"], ["lastman-3", "happy7-5"], ["lastman-3", "cheatcodes-3"], ["lastman-4", "nietzsche-2"], ["lastman-4", "quiet-1"], ["lastman-4", "psy-14"], ["lastman-5", "kabatzinn-10"], ["lastman-5", "psy-12"], ["lastman-6", "excitement-2"], ["lastman-6", "ownership-12"], ["lastman-6", "cheatcodes-4"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });
