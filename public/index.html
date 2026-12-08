@@ -533,6 +533,7 @@ body.focus .new-badge { display: none; }
       <div class="sync-status" id="sync-status"></div>
     </div>
     <button class="install-row answers-row" id="library-row" data-library></button>
+    <a class="install-row answers-row" id="about-row" href="welcome.html" style="text-decoration:none"></a>
     <button class="install-row answers-row" id="answers-row" hidden></button>
     <button class="install-row" id="install-row" hidden></button>
     <div class="stats" id="stats"></div>
@@ -607,7 +608,7 @@ body.focus .new-badge { display: none; }
 <script src="questions.js"></script>
 <script>
 const UI = {
-  ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи", fromBook: "Из книги", shelfHereBook: "Книга этих мудростей", refsLabel: "Опирается на", shelfTitle: "Книжная полка", shelfSub: "книги, на которых стоят мудрости колоды", shelfHere: "Книги из этой статьи", shelfAll: n => `вся полка · ${n} →`, shelfMenu: "Книжная полка", searchTitle: "Поиск", searchPh: "Название, слово, автор…", searchRecent: "Недавно открытые", searchNone: "Ничего не нашлось. Попробуй другое слово.", searchCount: n => `${n} ${plural(n, "мудрость", "мудрости", "мудростей")}`, bookIn: n => `В колоде: ${n} ${plural(n, "мудрость", "мудрости", "мудростей")}, связанных с этой книгой`, bookFind: "Найти книгу", bookAff: "Партнёрская ссылка — покупка поддерживает колоду", bookCoverNote: "Обложка: Open Library", refKinds: { book: "книга", person: "автор", idea: "идея", study: "исследование" },
+  ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи", fromBook: "Из книги", shelfHereBook: "Книга этих мудростей", refsLabel: "Опирается на", shelfTitle: "Книжная полка", shelfSub: "книги, на которых стоят мудрости колоды", shelfHere: "Книги из этой статьи", shelfAll: n => `вся полка · ${n} →`, shelfMenu: "Книжная полка", aboutMenu: "О колоде: как ей пользоваться", searchTitle: "Поиск", searchPh: "Название, слово, автор…", searchRecent: "Недавно открытые", searchNone: "Ничего не нашлось. Попробуй другое слово.", searchCount: n => `${n} ${plural(n, "мудрость", "мудрости", "мудростей")}`, bookIn: n => `В колоде: ${n} ${plural(n, "мудрость", "мудрости", "мудростей")}, связанных с этой книгой`, bookFind: "Найти книгу", bookAff: "Партнёрская ссылка — покупка поддерживает колоду", bookCoverNote: "Обложка: Open Library", refKinds: { book: "книга", person: "автор", idea: "идея", study: "исследование" },
         share: "Поделиться", linkCopied: "Ссылка скопирована",
         askBtn: "Спросить близкого", askTitle: "Спросить близкого", askName: "Как тебя подписать?", askNamePh: "Например, Папа",
         askOwn: "Сначала ответь сам", askOwnPh: "Твой ответ…", askOwnHint: "Твой ответ увидят, только когда ответят сами. Можно пропустить.",
@@ -636,7 +637,7 @@ const UI = {
         installBtn: "Установить", installLater: "Не сейчас", installMenu: "Установить приложение",
         installIos: "В Safari нажми <b>Поделиться</b> <span class=\"ios-share\" aria-hidden=\"true\"></span>, затем <b>«На экран „Домой“»</b>.",
         stats: (w, s, f) => `Курируемая колода: ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
-  en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From", fromBook: "From the book", shelfHereBook: "The book behind these wisdoms", refsLabel: "Draws on", shelfTitle: "Bookshelf", shelfSub: "the books this deck stands on", shelfHere: "Books from this article", shelfAll: n => `whole shelf · ${n} →`, shelfMenu: "Bookshelf", searchTitle: "Search", searchPh: "Title, word, author…", searchRecent: "Recently opened", searchNone: "Nothing found. Try another word.", searchCount: n => `${n} wisdom${n === 1 ? "" : "s"}`, bookIn: n => `In the deck: ${n} wisdom${n === 1 ? "" : "s"} connected to this book`, bookFind: "Find the book", bookAff: "Affiliate link — a purchase supports the deck", bookCoverNote: "Cover: Open Library", refKinds: { book: "book", person: "author", idea: "idea", study: "study" },
+  en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From", fromBook: "From the book", shelfHereBook: "The book behind these wisdoms", refsLabel: "Draws on", shelfTitle: "Bookshelf", shelfSub: "the books this deck stands on", shelfHere: "Books from this article", shelfAll: n => `whole shelf · ${n} →`, shelfMenu: "Bookshelf", aboutMenu: "About the deck: how to use it", searchTitle: "Search", searchPh: "Title, word, author…", searchRecent: "Recently opened", searchNone: "Nothing found. Try another word.", searchCount: n => `${n} wisdom${n === 1 ? "" : "s"}`, bookIn: n => `In the deck: ${n} wisdom${n === 1 ? "" : "s"} connected to this book`, bookFind: "Find the book", bookAff: "Affiliate link — a purchase supports the deck", bookCoverNote: "Cover: Open Library", refKinds: { book: "book", person: "author", idea: "idea", study: "study" },
         share: "Share", linkCopied: "Link copied",
         askBtn: "Ask someone close", askTitle: "Ask someone close", askName: "How should we sign it?", askNamePh: "For example, Dad",
         askOwn: "Answer it yourself first", askOwnPh: "Your answer…", askOwnHint: "They'll see your answer only after they answer. You can skip this.",
@@ -1288,7 +1289,9 @@ function renderNow() {
   if (typeof fillInstall === "function") fillInstall();
   try { renderAnswersRow(); } catch (e) {}
   const libRow = document.getElementById("library-row");
-  if (libRow && typeof BOOKS !== "undefined") libRow.innerHTML = `<span>📚 ${t.shelfMenu} · ${libraryFor(WISDOMS[0]).order.length}</span><span>→</span>`;   // до загрузки синхронизации функция ещё не готова — это нормально
+  if (libRow && typeof BOOKS !== "undefined") libRow.innerHTML = `<span>📚 ${t.shelfMenu} · ${libraryFor(WISDOMS[0]).order.length}</span><span>→</span>`;
+  const aboutRow = document.getElementById("about-row");
+  if (aboutRow) { aboutRow.innerHTML = `<span>✦ ${t.aboutMenu}</span><span>→</span>`; aboutRow.href = (isPreview() ? "welcome.html" : "/welcome") + (lang === "en" ? "?lang=en" : ""); }  /* абсолютный путь: адрес карточки /w/<id> ломает относительную ссылку */   // до загрузки синхронизации функция ещё не готова — это нормально
   document.documentElement.lang = lang;
   document.title = t.title;
   document.getElementById("h1").textContent = t.title;

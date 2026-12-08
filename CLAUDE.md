@@ -71,6 +71,7 @@ Nik doesn't always have new articles, so the deck also takes books, one at a tim
   (`/api/cover/<key>`, edge-cached a month); without a cover — or in the Claude preview — a drawn cover in the book's `hue` shows.
   Never draw imitations of real covers. Store links: `AFFILIATES` in `index.html` (empty until Nik sends IDs; LitRes uses `lfrom`).
 - Monetization and launch steps live in `GO-LIVE.md` (learning project: ads + $3 ad-free). Tick items there as they get done.
+- Landing page: `public/welcome.html`, served at `/welcome` (RU/EN, reads `wisdoms.js` and `questions.js` for live counts and real examples). The deck links to it from the menu row «О колоде»; it links back to the deck from the top bar, the CTAs and a floating «В колоду» button. Design preview: https://claude.ai/artifact/N6bgdjiNYmYQQySGf6eEAw (publish welcome.html there as index.html).
 - Search: the 🔍 button at the top opens a sheet that searches title, essence, text, examples and author in both languages; an empty query lists the last 30 opened cards (`wisdom-seen`, per device).
 - Favorites sync across devices through the personal link (`worker/index.js`, see README). Language, text size, filter and the dice "bag" stay per device. No accounts.
 - The Claude preview has no API, so sync is off there (the menu says so); test sync with `npx wrangler dev`.
