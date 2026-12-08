@@ -1,4 +1,4 @@
-# Мудрости дня — a curated deck of life wisdoms. Search engines and AI search assistants are welcome.
+# Кубик Мудростей — a curated deck of life wisdoms. Search engines and AI search assistants are welcome.
 User-agent: *
 Allow: /
 Disallow: /api/

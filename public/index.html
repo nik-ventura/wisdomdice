@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Мудрости дня — курируемая колода мудростей из лучших статей о психологии, философии и саморазвитии. По одной карточке: суть, объяснение, пример и вопрос для разговора. A curated deck of life wisdoms.">
+<meta name="description" content="Кубик Мудростей — курируемая колода мудростей из лучших статей о психологии, философии и саморазвитии. По одной карточке: суть, объяснение, пример и вопрос для разговора. A curated deck of life wisdoms.">
 <meta name="theme-color" content="#2346d8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Мудрости">
-<title>Мудрости дня</title>
+<title>Кубик Мудростей</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
@@ -71,6 +71,13 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); font-
 .quick-btn[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
 .q-dot { position: absolute; top: 2px; right: 2px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 2px solid var(--card); }
 .q-dot[hidden] { display: none; }
+/* Логотип слева вверху — пока не выбраны фильтры; ведёт на страницу «О колоде» */
+.q-brand { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 12px; z-index: 5; height: 40px; display: flex; align-items: center; gap: 9px;
+  text-decoration: none; color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: -.01em; white-space: nowrap; }
+.q-brand .q-cube { width: 30px; height: 30px; flex: none; border-radius: 9px; background: linear-gradient(135deg, #2346d8, #4a5fc0); display: grid; place-items: center; box-shadow: 0 4px 12px rgba(35, 70, 216, .3); }
+.q-brand .q-cube svg { width: 20px; height: 20px; }
+.q-brand[hidden] { display: none; }
+@media (max-width: 360px) { #q-brand-t { display: none; } }
 /* Нижние шторки: «Темы», «Язык» и меню выезжают снизу; закрыть — ✕, тап по фону, Esc или смахнуть вниз. */
 .scrim { position: fixed; inset: 0; z-index: 7; background: rgba(10, 14, 22, .4); }
 .scrim[hidden] { display: none; }
@@ -472,6 +479,7 @@ body.focus .new-badge { display: none; }
 </head>
 <body>
 <div class="wrap">
+  <a class="q-brand" id="q-brand" href="/welcome"><span class="q-cube"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#fff"><circle cx="7" cy="7" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></g></svg></span><span id="q-brand-t">Кубик Мудростей</span></a>
   <button class="quick-btn" id="q-topics" aria-expanded="false" aria-controls="pop-topics" aria-label="Темы">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.2 6.2a1.4 1.4 0 0 1-2 0z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="8.3" cy="8.3" r="1.7" fill="currentColor"/></svg>
     <span class="q-dot" id="q-dot" hidden></span>
@@ -497,7 +505,7 @@ body.focus .new-badge { display: none; }
 
   <div class="panel sheet" id="panel" role="dialog" aria-labelledby="h1" hidden>
     <div class="head-row sheet-head">
-      <h1 id="h1">Мудрости дня</h1>
+      <h1 id="h1">Кубик Мудростей</h1>
       <div class="lang" role="group" aria-label="Язык / Language" style="margin-left:auto">
         <button class="lang-btn" id="lang-ru" aria-pressed="true">RU</button>
         <button class="lang-btn" id="lang-en" aria-pressed="false">EN</button>
@@ -624,10 +632,10 @@ const UI = {
         thLock: n => `${n ? n + ": ответ" : "Ответ"} скрыт, пока ты не ответишь`, thSend: "Ответить и открыть", thYou: "Ты",
         thTaken: "На этот вопрос уже ответили. Можешь задать его своим близким.", thWaitReply: "Ждём ответа. Можно отправить ссылку ещё раз.",
         thWaitOwner: n => `Ответ отправлен. Оба ответа откроются, когда ответит ${n || "второй человек"}.`, thOwnerTurn: n => `Ответ получен${n ? " (" + n + ")" : ""}. Ответь сам, чтобы открыть оба.`,
-        thAskBack: "Задать вопрос в ответ", thOpen: "Открыть «Мудрости дня»", thResend: "Отправить ещё раз", thGone: "Этот вопрос не найден.",
+        thAskBack: "Задать вопрос в ответ", thOpen: "Открыть «Кубик Мудростей»", thResend: "Отправить ещё раз", thGone: "Этот вопрос не найден.",
         answers: "Ответы", answersTitle: "Твои вопросы", ansWaiting: "Ждём ответа", ansNew: "Новый ответ", ansDone: n => `Ответ: ${n || "собеседник"}`, ansYouAnswered: n => `Вопрос от: ${n || "друга"}`, question: "Вопрос", qMore: "Другой вопрос", qTypes: { recall: "Вспомни", check: "Проверь себя", argue: "Поспорь", together: "Вдвоём" },
         favOn: "Убрать из избранного", favOff: "В избранное", emptyFavs: "Пока пусто. Нажми ★ на карточке, чтобы сохранить мудрость сюда.", empty: "Коллекция пуста.",
-        title: "Мудрости дня", locale: "ru-RU", aiLabel: "Обсудить с ИИ", aiApply: "Применить", aiDeep: "Копнуть глубже", audLabel: "Примеры", audAdult: "Взрослые", audTeen: "Подростки", nfLabel: "Кубик", nfOn: "Сначала новое", nfOff: "Вся колода", nfOrder: "От новых к старым", newTag: "Новое", newBadge: "Новое", added: "добавлено", ofTotal: "всего",
+        title: "Кубик Мудростей", locale: "ru-RU", aiLabel: "Обсудить с ИИ", aiApply: "Применить", aiDeep: "Копнуть глубже", audLabel: "Примеры", audAdult: "Взрослые", audTeen: "Подростки", nfLabel: "Кубик", nfOn: "Сначала новое", nfOff: "Вся колода", nfOrder: "От новых к старым", newTag: "Новое", newBadge: "Новое", added: "добавлено", ofTotal: "всего",
         adChip: "Реклама", adWord: "реклама", adSlot: "Здесь будет рекламное объявление", adDemo: "Демо: настоящей рекламы пока нет",
         adRemove: "Убрать рекламу навсегда — $3", adRemoveShort: "Убрать за $3", adSkip: "Каждая пятая карточка — реклама.", adNext: "Дальше — следующая мудрость",
         coTitle: "Мудрости без рекламы", coPoints: ["Больше никакой рекламы между карточками", "Один платёж, без подписки", "Поддерживает проект и новые статьи"],
@@ -653,10 +661,10 @@ const UI = {
         thLock: n => `${n || "Their"}${n ? "'s" : ""} answer opens after yours`, thSend: "Answer and reveal", thYou: "You",
         thTaken: "Someone has already answered this one. You can ask it to someone close to you.", thWaitReply: "Waiting for an answer. You can send the link again.",
         thWaitOwner: n => `You've answered. ${n || "Their"}${n ? "'s" : ""} answer will appear once they answer.`, thOwnerTurn: n => `${n || "They"} answered. Answer yourself to reveal both.`,
-        thAskBack: "Ask a question back", thOpen: "Open Wisdom of the day", thResend: "Send again", thGone: "This question wasn't found.",
+        thAskBack: "Ask a question back", thOpen: "Open Wisdom Dice", thResend: "Send again", thGone: "This question wasn't found.",
         answers: "Answers", answersTitle: "Your questions", ansWaiting: "Waiting for an answer", ansNew: "New answer", ansDone: n => `Answer from ${n || "them"}`, ansYouAnswered: n => `Question from ${n || "a friend"}`, question: "Question", qMore: "Another question", qTypes: { recall: "Remember", check: "Check yourself", argue: "Push back", together: "Together" },
         favOn: "Remove from favorites", favOff: "Add to favorites", emptyFavs: "Nothing here yet. Tap ★ on a card to save it here.", empty: "The collection is empty.",
-        title: "Daily wisdoms", locale: "en-GB", aiLabel: "Explore with AI", aiApply: "Apply it", aiDeep: "Go deeper", audLabel: "Examples", audAdult: "Adults", audTeen: "Teens", nfLabel: "Dice", nfOn: "New first", nfOff: "Whole deck", nfOrder: "Newest first", newTag: "New", newBadge: "New", added: "added", ofTotal: "of",
+        title: "Wisdom Dice", locale: "en-GB", aiLabel: "Explore with AI", aiApply: "Apply it", aiDeep: "Go deeper", audLabel: "Examples", audAdult: "Adults", audTeen: "Teens", nfLabel: "Dice", nfOn: "New first", nfOff: "Whole deck", nfOrder: "Newest first", newTag: "New", newBadge: "New", added: "added", ofTotal: "of",
         adChip: "Ad", adWord: "ad", adSlot: "An ad will appear here", adDemo: "Demo: no real ads yet",
         adRemove: "Remove ads forever — $3", adRemoveShort: "Remove for $3", adSkip: "Every fifth card is an ad.", adNext: "Next wisdom",
         coTitle: "Wisdoms without ads", coPoints: ["No more ads between cards", "One payment, no subscription", "Supports the project and new articles"],
@@ -1319,6 +1327,10 @@ function renderFilter() {
   document.getElementById("pop-chips").innerHTML = document.getElementById("filter-chips").innerHTML;
   document.getElementById("q-topics").setAttribute("aria-label", t.topics);
   document.getElementById("q-dot").hidden = !filter.size;
+  const qb = document.getElementById("q-brand");
+  qb.hidden = filter.size > 0;
+  document.getElementById("q-brand-t").textContent = t.title;
+  qb.href = (isPreview() ? "welcome.html" : "/welcome") + (lang === "en" ? "?lang=en" : "");
   document.getElementById("q-lang").textContent = lang.toUpperCase();
   document.querySelectorAll("#pop-lang .pop-opt").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   const pill = document.getElementById("filter-pill");

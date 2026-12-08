@@ -1,4 +1,4 @@
-# Мудрости дня — Go-live plan
+# Кубик Мудростей — Go-live plan
 
 Live at https://wisdomdice.com. Right now it's for Nik and his son. The money parts below (ads, the $3 ad-free purchase)
 are a **learning project**: set them up properly once here, so the same playbook works for any future project.

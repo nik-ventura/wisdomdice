@@ -1,4 +1,4 @@
-// Мудрости дня — Cloudflare Worker: serves the static site (public/) and a tiny favorites-sync API.
+// Кубик Мудростей — Cloudflare Worker: serves the static site (public/) and a tiny favorites-sync API.
 //
 //   /api/health          GET → { ok: true }  (the page switches sync on only when this answers)
 //   /api/favs/:key       GET → { favs: [ids], updated: <ms> }
@@ -65,15 +65,15 @@ async function page(request, env, url) {
   const res = await env.ASSETS.fetch(new Request(url.origin + "/"));
   if (!info || !(res.headers.get("content-type") || "").includes("text/html")) return res;
 
-  const en = lang === "en", brand = en ? "Wisdom of the day" : "Мудрости дня";
+  const en = lang === "en", brand = en ? "Wisdom Dice" : "Кубик Мудростей";
   const site = m._site || { count: 0, articles: 0, order: [] };
   const deck = en ? `a curated deck of ${site.count} life wisdoms from ${site.articles} articles`
                   : `курируемая колода из ${site.count} мудростей из ${site.articles} статей`;
   const home = id === "default" && !askLine;
   const title = askLine ? `${askLine.title} · ${brand}` : home ? `${brand} — ${en ? "a curated deck of life wisdoms" : "курируемая колода мудростей"}` : `${info.title} · ${brand}`;
   const description = askLine ? askLine.text : home
-    ? (en ? `Wisdom of the day is ${deck} on psychology, philosophy and personal growth. One card at a time: the essence, why it works, an example and a question to discuss.`
-          : `Мудрости дня — ${deck} о психологии, философии и саморазвитии. По одной карточке: суть, объяснение, пример и вопрос для разговора.`)
+    ? (en ? `Wisdom Dice is ${deck} on psychology, philosophy and personal growth. One card at a time: the essence, why it works, an example and a question to discuss.`
+          : `Кубик Мудростей — ${deck} о психологии, философии и саморазвитии. По одной карточке: суть, объяснение, пример и вопрос для разговора.`)
     : `${info.essence} ${info.why || ""}`.trim().slice(0, 300);
   const path = home ? "/" : `/w/${id}`;
   const pageUrl = askLine ? url.origin + url.pathname : `${url.origin}${path}${en ? "?lang=en" : ""}`;
@@ -111,7 +111,7 @@ const text = s => attr(s).replace(/>/g, "&gt;");
 
 function wisdomHTML(m, id, lang) {
   const w = m[id][lang], src = m[id].src || {}, en = lang === "en", q = (m[id].q || {})[lang] || [];
-  return `<article class="seo"><p>${en ? "Wisdom of the day · a curated deck" : "Мудрости дня · курируемая колода"}</p>
+  return `<article class="seo"><p>${en ? "Wisdom Dice · a curated deck" : "Кубик Мудростей · курируемая колода"}</p>
 <h1>${text(w.title)}</h1><p><strong>${text(w.essence)}</strong></p><p>${text(w.why || "")}</p>
 ${w.example ? `<p>${en ? "Example" : "Пример"}: ${text(w.example)}</p>` : ""}
 ${q.length ? `<h2>${en ? "Questions to think about" : "Вопросы, чтобы подумать"}</h2><ul>${q.map(x => `<li>${text(x)}</li>`).join("")}</ul>` : ""}
@@ -126,15 +126,15 @@ function homeHTML(m, lang, deck) {
   const en = lang === "en", order = (m._site && m._site.order) || [];
   const items = order.filter(id => m[id]).map(id =>
     `<li><a href="/w/${id}${en ? "?lang=en" : ""}">${text(m[id][lang].title)}</a> — ${text(m[id][lang].essence)}</li>`).join("");
-  return `<article class="seo"><h1>${en ? "Wisdom of the day" : "Мудрости дня"}</h1>
-<p>${en ? `Wisdom of the day is ${deck}, chosen and rewritten by hand: one card at a time, with the essence, why it works, an example for adults and for teens, and questions to discuss with someone close.`
-         : `Мудрости дня — ${deck}, отобранных и пересказанных вручную: по одной карточке, с сутью, объяснением, примером для взрослых и подростков и вопросами для разговора с близкими.`}</p>
+  return `<article class="seo"><h1>${en ? "Wisdom Dice" : "Кубик Мудростей"}</h1>
+<p>${en ? `Wisdom Dice is ${deck}, chosen and rewritten by hand: one card at a time, with the essence, why it works, an example for adults and for teens, and questions to discuss with someone close.`
+         : `Кубик Мудростей — ${deck}, отобранных и пересказанных вручную: по одной карточке, с сутью, объяснением, примером для взрослых и подростков и вопросами для разговора с близкими.`}</p>
 <ul>${items}</ul></article>`;
 }
 
 function jsonLd(m, id, lang, home, pageUrl, image, deck, origin) {
   const en = lang === "en";
-  const site = { "@type": "WebSite", "@id": `${origin}/#site`, name: en ? "Wisdom of the day" : "Мудрости дня", alternateName: "Wisdom Dice",
+  const site = { "@type": "WebSite", "@id": `${origin}/#site`, name: en ? "Wisdom Dice" : "Кубик Мудростей", alternateName: en ? "Кубик Мудростей" : "Wisdom Dice",
     url: `${origin}/`, inLanguage: ["ru", "en"], description: en ? `${deck[0].toUpperCase()}${deck.slice(1)}.` : `${deck[0].toUpperCase()}${deck.slice(1)}.` };
   if (home) {
     const order = (m._site && m._site.order) || [];

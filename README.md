@@ -1,4 +1,4 @@
-# Мудрости дня · Daily Wisdoms
+# Кубик Мудростей · Wisdom Dice
 
 A personal collection of wisdoms from articles Nik reads. One wisdom at a time, with the essence, an explanation and a real-life example, in Russian (default) and English. A big dice button gives a random one without repeats until every wisdom has come up.
 

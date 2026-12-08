@@ -1,7 +1,7 @@
-# Мудрости дня — working agreement
+# Кубик Мудростей — working agreement
 
 ## Two outputs, one codebase
-- **Preview in Claude**: the "Мудрости дня" artifact, https://claude.ai/artifact/1rud4aoCfxsRweVdnhgHLS (slug `06f7dfc0-fd5d-4001-8832-3b839729925f`).
+- **Preview in Claude**: the "Кубик Мудростей" artifact (formerly «Мудрости дня»), https://claude.ai/artifact/1rud4aoCfxsRweVdnhgHLS (slug `06f7dfc0-fd5d-4001-8832-3b839729925f`).
   It is published from the files in `public/` (index.html, wisdoms.js, questions.js, bg-zen.jpg, manifest, icons; not `_headers`, `sw.js` or `og/`) with the Artifact tool's
   publish_files, mode `patch`. Same code as the site, nothing to build. localStorage there is separate from the live site.
 - **Live site**: https://wisdomdice.com/ (Cloudflare Worker `wisdomdice`, auto-deploys on push to `main`).

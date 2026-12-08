@@ -26,7 +26,7 @@ DICE = ('<svg viewBox="0 0 512 512" width="56" height="56"><rect width="512" hei
         '<rect x="136" y="136" width="240" height="240" rx="52" fill="none" stroke="#fff" stroke-width="22"/><g fill="#fff">'
         '<circle cx="196" cy="196" r="22"/><circle cx="316" cy="196" r="22"/><circle cx="256" cy="256" r="22"/>'
         '<circle cx="196" cy="316" r="22"/><circle cx="316" cy="316" r="22"/></g></svg>')
-BRAND = {"ru": "Мудрости дня", "en": "Wisdom of the day"}
+BRAND = {"ru": "Кубик Мудростей", "en": "Wisdom Dice"}
 
 
 def load():
@@ -82,15 +82,15 @@ def main():
     meta_path = OUT / "meta.json"
     old = json.loads(meta_path.read_text()) if meta_path.exists() else {}
     meta, jobs = {}, []
-    home = {"ru": ("Мудрости дня", "Курируемая колода мудростей из лучших статей — по одной, со смыслом, примером и вопросом."),
-            "en": ("Wisdom of the day", "A curated deck of wisdoms from great articles — one at a time, with meaning, an example and a question.")}
+    home = {"ru": ("Кубик Мудростей", "Курируемая колода мудростей из лучших статей — по одной, со смыслом, примером и вопросом."),
+            "en": ("Wisdom Dice", "A curated deck of wisdoms from great articles — one at a time, with meaning, an example and a question.")}
     items = [("default", None, home)] + [(w["id"], w, {l: (w[l]["title"], w[l]["essence"]) for l in ("ru", "en")}) for w in data["WISDOMS"]]
     for i, (wid, w, texts) in enumerate(items):
         meta[wid] = {}
         for lang, (title, essence) in texts.items():
             tag = data["TAGS"][w["tags"][0]][lang] if w else ""
             pal = PALETTES[int(hashlib.md5(wid.encode()).hexdigest(), 16) % len(PALETTES)] if w else PALETTES[0]
-            h = hashlib.md5(f"{title}|{essence}|{tag}|{pal}|v2".encode()).hexdigest()[:10]
+            h = hashlib.md5(f"{title}|{essence}|{tag}|{pal}|v3|{BRAND[lang]}".encode()).hexdigest()[:10]
             meta[wid][lang] = {"title": title, "essence": essence, "h": h}
             img = OUT / f"{wid}-{lang}.jpg"
             if old.get(wid, {}).get(lang, {}).get("h") != h or not img.exists():
@@ -149,7 +149,7 @@ def write_seo(data):
 
     n, a = len(data["WISDOMS"]), len(data["SOURCES"])
     lines = [
-        "# Мудрости дня — Wisdom Dice",
+        "# Кубик Мудростей — Wisdom Dice",
         "",
         f"> A curated deck of {n} life wisdoms, distilled by hand from {a} articles on psychology, philosophy and personal growth.",
         "> One card at a time: the essence, why it works, a real-life example (for adults and for teens) and questions to discuss.",
@@ -169,7 +169,7 @@ def write_seo(data):
     (pub / "llms.txt").write_text("\n".join(lines) + "\n")
 
     (pub / "robots.txt").write_text(
-        "# Мудрости дня — a curated deck of life wisdoms. Search engines and AI search assistants are welcome.\n"
+        "# Кубик Мудростей — a curated deck of life wisdoms. Search engines and AI search assistants are welcome.\n"
         "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /a/\n\n"
         f"Sitemap: {SITE}/sitemap.xml\n")
 
