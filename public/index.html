@@ -17,14 +17,16 @@
 <style>
 :root {
   /* Layout: one narrow column of index cards; today's 5 on top, the library below. */
-  --bg: #eef1f4;
-  --card: #ffffff;
-  --ink: #18212b;
-  --muted: #5d6b7a;
-  --line: #d6dde4;
-  --accent: #2346d8;
-  --accent-soft: #e4e9fd;
-  --star: #c98a00;
+  /* Светлая тема = «бумага»; тёмная — ниже */
+  --bg: #efe7d8;
+  --card: #faf5ea;
+  --ink: #2e261b;
+  --muted: #7b6c57;
+  --line: #ddd0b9;
+  --grain: radial-gradient(rgba(91, 70, 48, .045) 1px, transparent 1px);
+  --accent: #5b4630;
+  --accent-soft: #ece1cd;
+  --star: #b4791c;
   --display: "Unbounded", "Arial Black", system-ui, sans-serif;
   --body: "Literata", Georgia, "Times New Roman", serif;
   color-scheme: light;
@@ -32,32 +34,28 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #10151b; --card: #18202a; --ink: #e8edf2; --muted: #93a2b2;
-    --line: #2a3542; --accent: #8aa2ff; --accent-soft: #1f2a4a; --star: #f0b429;
+    --line: #2a3542; --accent: #8aa2ff; --accent-soft: #1f2a4a; --star: #f0b429; --grain: none;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #10151b; --card: #18202a; --ink: #e8edf2; --muted: #93a2b2;
-  --line: #2a3542; --accent: #8aa2ff; --accent-soft: #1f2a4a; --star: #f0b429;
+  --line: #2a3542; --accent: #8aa2ff; --accent-soft: #1f2a4a; --star: #f0b429; --grain: none;
   color-scheme: dark;
 }
 /* Theme chosen with the theme button (data-skin). Without it the page follows the system / host theme. */
 :root:root[data-skin="light"] {
-  --bg: #eef1f4; --card: #ffffff; --ink: #18212b; --muted: #5d6b7a;
-  --line: #d6dde4; --accent: #2346d8; --accent-soft: #e4e9fd; --star: #c98a00;
+  --bg: #efe7d8; --card: #faf5ea; --ink: #2e261b; --muted: #7b6c57;
+  --line: #ddd0b9; --accent: #5b4630; --accent-soft: #ece1cd; --star: #b4791c;
+  --grain: radial-gradient(rgba(91, 70, 48, .045) 1px, transparent 1px);
   color-scheme: light;
 }
 :root:root[data-skin="dark"] {
   --bg: #10151b; --card: #18202a; --ink: #e8edf2; --muted: #93a2b2;
-  --line: #2a3542; --accent: #8aa2ff; --accent-soft: #1f2a4a; --star: #f0b429;
+  --line: #2a3542; --accent: #8aa2ff; --accent-soft: #1f2a4a; --star: #f0b429; --grain: none;
   color-scheme: dark;
 }
-:root:root[data-skin="paper"] {
-  --bg: #efe7d8; --card: #faf5ea; --ink: #2e261b; --muted: #7b6c57;
-  --line: #ddd0b9; --accent: #5b4630; --accent-soft: #ece1cd; --star: #b4791c;
-  color-scheme: light;
-}
-:root[data-skin="paper"] body { background-image: radial-gradient(rgba(91, 70, 48, .045) 1px, transparent 1px); background-size: 4px 4px; }
+body { background-image: var(--grain); background-size: 4px 4px; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; }
@@ -1653,14 +1651,15 @@ function tickSparks() {
 }
 setInterval(spawnSpark, 200);
 
-// ===== Тема: светлая → тёмная → бумага =====
-const THEMES = ["light", "dark", "paper"];
+// ===== Тема: светлая (бумага) ↔ тёмная =====
+const THEMES = ["light", "dark"];   // светлая тема — это «бумага»
 const THEME_ICONS = {
   light: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   dark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
   paper: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5M9 12h6M9 15.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
-let skin = THEMES.includes(store.get("wisdom-skin", "")) ? store.get("wisdom-skin", "") : "";
+const savedSkin = store.get("wisdom-skin", "") === "paper" ? "light" : store.get("wisdom-skin", "");   // старый выбор «бумага» = светлая
+let skin = THEMES.includes(savedSkin) ? savedSkin : "";
 const systemDark = () => window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
 const effectiveTheme = () => skin || (document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && systemDark()) ? "dark" : "light");
 function applyTheme() {

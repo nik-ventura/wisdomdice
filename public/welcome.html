@@ -6,14 +6,17 @@
 <title>Мудрости дня — одна мысль, которая меняет день</title>
 <meta name="description" content="Мудрости дня — курируемая колода мудростей из книг и статей о психологии и философии. Брось кубик утром, проверь мысль на себе вопросом, обсуди с близким.">
 <meta name="theme-color" content="#2346d8">
+<script>try { const k = JSON.parse(localStorage.getItem("wisdom-skin")); if (k) document.documentElement.dataset.skin = k === "paper" ? "light" : k; } catch (e) {}</script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #eef1f4; --card: #fff; --ink: #18212b; --muted: #5d6b7a; --line: #d6dde4;
-  --accent: #2346d8; --accent-soft: #e4e9fd; --star: #c98a00;
+  /* Светлая тема = «бумага», как в колоде */
+  --bg: #efe7d8; --card: #faf5ea; --ink: #2e261b; --muted: #7b6c57; --line: #ddd0b9;
+  --accent: #5b4630; --accent-soft: #ece1cd; --star: #b4791c;
+  --grain: radial-gradient(rgba(91, 70, 48, .045) 1px, transparent 1px);
   --warm: linear-gradient(125deg, #ff5f8a 0%, #ff9a5a 48%, #ffc046 100%);
   --cool: linear-gradient(125deg, #2346d8 0%, #4a5fc0 45%, #c98a00 100%);
   --sea:  linear-gradient(125deg, #138a8a 0%, #3c7ccf 60%, #8aa2ff 100%);
@@ -21,11 +24,12 @@
   --body: "Literata", Georgia, serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #10151b; --card: #18202a; --ink: #e8edf2; --muted: #93a2b2; --line: #2a3542; --accent: #8aa2ff; --accent-soft: #1f2a4a; --star: #f0b429; }
+  :root:not([data-skin="light"]) { --bg: #10151b; --card: #18202a; --ink: #e8edf2; --muted: #93a2b2; --line: #2a3542; --accent: #8aa2ff; --accent-soft: #1f2a4a; --star: #f0b429; --grain: none; }
 }
+:root[data-skin="dark"] { --bg: #10151b; --card: #18202a; --ink: #e8edf2; --muted: #93a2b2; --line: #2a3542; --accent: #8aa2ff; --accent-soft: #1f2a4a; --star: #f0b429; --grain: none; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; overflow-x: clip; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.55; overflow-x: clip; }
+body { margin: 0; background: var(--bg); background-image: var(--grain); background-size: 4px 4px; color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.55; overflow-x: clip; }
 a { color: inherit; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 .disp { font-family: var(--display); letter-spacing: -.01em; }
@@ -34,7 +38,7 @@ a { color: inherit; }
 .top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--bg) 78%, transparent); }
 .top .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 15px; text-decoration: none; }
-.brand .pipbox { width: 30px; height: 30px; border-radius: 9px; background: var(--warm); display: grid; place-items: center; box-shadow: 0 4px 12px rgba(255, 95, 138, .35); }
+.brand .pipbox { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #2346d8, #4a5fc0); display: grid; place-items: center; box-shadow: 0 4px 12px rgba(35, 70, 216, .35); }
 .brand .pipbox svg { width: 20px; height: 20px; }
 .top .sp { flex: 1; }
 .lang { display: flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--card); }
@@ -85,9 +89,7 @@ h2 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4vw, 
 .rstep p { margin: 0; color: var(--muted); font-size: 16px; }
 .rstep .big { position: absolute; right: -6px; top: -18px; font: 800 120px var(--display); color: var(--accent-soft); z-index: 0; letter-spacing: -.05em; }
 .rstep > * { position: relative; z-index: 1; }
-.rstep.m { background: linear-gradient(160deg, #fff6e2, var(--card) 60%); }
-.rstep.e { background: linear-gradient(160deg, #e7ebff, var(--card) 60%); }
-@media (prefers-color-scheme: dark) { .rstep.m { background: linear-gradient(160deg, #2a2416, var(--card) 60%); } .rstep.e { background: linear-gradient(160deg, #1d2540, var(--card) 60%); } }
+.rstep.m { background: linear-gradient(160deg, color-mix(in srgb, #f0b429 16%, var(--card)), var(--card) 60%); } .rstep.e { background: linear-gradient(160deg, color-mix(in srgb, #2346d8 14%, var(--card)), var(--card) 60%); }
 
 /* questions */
 .qbox { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; align-items: stretch; }
@@ -177,9 +179,7 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px
   .qt span { font-size: 13px; line-height: 1.3; display: block; }
   .qstage { min-height: 300px; padding: 26px; }
   section.s { padding: 56px 0; }
-  .top .btn.small { padding: 0 14px; font-size: 11px; height: 36px; }
   .top .lang button { padding: 7px 9px; }
-  .brand span:last-child { display: none; }
 }
 </style>
 </head>
@@ -189,7 +189,6 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px
     <a class="brand" href="./" data-deck><span class="pipbox"><svg viewBox="0 0 24 24"><g fill="#fff"><circle cx="7" cy="7" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></g></svg></span><span data-i="brand">Мудрости дня</span></a>
     <span class="sp"></span>
     <div class="lang" role="group" aria-label="Language"><button data-l="ru" aria-pressed="true">RU</button><button data-l="en" aria-pressed="false">EN</button></div>
-    <a class="btn small" href="./" data-deck><span data-i="open">Открыть колоду</span> →</a>
   </div>
 </header>
 
