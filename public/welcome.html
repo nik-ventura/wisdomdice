@@ -6,7 +6,7 @@
 <title>Мудрости дня — одна мысль, которая меняет день</title>
 <meta name="description" content="Мудрости дня — курируемая колода мудростей из книг и статей о психологии и философии. Брось кубик утром, проверь мысль на себе вопросом, обсуди с близким.">
 <meta name="theme-color" content="#2346d8">
-<script>try { const k = JSON.parse(localStorage.getItem("wisdom-skin")); if (k) document.documentElement.dataset.skin = k === "paper" ? "light" : k; } catch (e) {}</script>
+<script>/* та же тема, что в колоде: выбранная кнопкой, иначе по времени суток (бумага 7:00–20:00) */ let __k = null; try { __k = JSON.parse(localStorage.getItem("wisdom-skin")); } catch (e) {} { const h = new Date().getHours(); document.documentElement.dataset.skin = __k === "dark" ? "dark" : __k ? "light" : (h >= 7 && h < 20 ? "light" : "dark"); }</script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

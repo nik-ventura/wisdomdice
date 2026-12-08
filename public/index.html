@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<script>try { const k = JSON.parse(localStorage.getItem("wisdom-skin")), h = new Date().getHours(); document.documentElement.dataset.skin = k === "dark" ? "dark" : k ? "light" : (h >= 7 && h < 20 ? "light" : "dark"); } catch (e) {}</script>
 <style>
 :root {
   /* Layout: one narrow column of index cards; today's 5 on top, the library below. */
@@ -1667,9 +1668,11 @@ const THEME_ICONS = {
 const savedSkin = store.get("wisdom-skin", "") === "paper" ? "light" : store.get("wisdom-skin", "");   // старый выбор «бумага» = светлая
 let skin = THEMES.includes(savedSkin) ? savedSkin : "";
 const systemDark = () => window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
-const effectiveTheme = () => skin || (document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && systemDark()) ? "dark" : "light");
+// Пока тема не выбрана кнопкой — по времени суток: бумага с 7:00 до 20:00, тёмная вечером и ночью
+const timeTheme = () => { const h = new Date().getHours(); return h >= 7 && h < 20 ? "light" : "dark"; };
+const effectiveTheme = () => skin || timeTheme();
 function applyTheme() {
-  if (skin) document.documentElement.dataset.skin = skin; else delete document.documentElement.dataset.skin;
+  document.documentElement.dataset.skin = effectiveTheme();
   const cur = effectiveTheme(), t = UI[lang], btn = document.getElementById("theme-btn");
   btn.innerHTML = THEME_ICONS[cur];
   btn.setAttribute("aria-label", `${t.themeLabel}: ${t.themeNames[cur]}`);
@@ -1682,7 +1685,7 @@ document.getElementById("theme-btn").onclick = () => {
   store.set("wisdom-skin", skin);
   applyTheme();
 };
-if (window.matchMedia) { try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme); } catch (e) {} }
+setInterval(() => { if (!skin) applyTheme(); }, 60000);   // в 7:00 и 20:00 тема сменится сама
 
 // ===== Синхронизация избранного по личной ссылке =====
 // Ключ создаётся на устройстве при первой ★. Ссылка wisdomdice.com/#k-<ключ> переносит избранное на другое устройство.
