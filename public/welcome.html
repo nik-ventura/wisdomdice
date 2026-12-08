@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мудрости дня — одна мысль, которая меняет день</title>
+<meta name="description" content="Мудрости дня — курируемая колода мудростей из книг и статей о психологии и философии. Брось кубик утром, проверь мысль на себе вопросом, обсуди с близким.">
+<meta name="theme-color" content="#2346d8">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #eef1f4; --card: #fff; --ink: #18212b; --muted: #5d6b7a; --line: #d6dde4;
+  --accent: #2346d8; --accent-soft: #e4e9fd; --star: #c98a00;
+  --warm: linear-gradient(125deg, #ff5f8a 0%, #ff9a5a 48%, #ffc046 100%);
+  --cool: linear-gradient(125deg, #2346d8 0%, #4a5fc0 45%, #c98a00 100%);
+  --sea:  linear-gradient(125deg, #138a8a 0%, #3c7ccf 60%, #8aa2ff 100%);
+  --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --body: "Literata", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #10151b; --card: #18202a; --ink: #e8edf2; --muted: #93a2b2; --line: #2a3542; --accent: #8aa2ff; --accent-soft: #1f2a4a; --star: #f0b429; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.55; overflow-x: clip; }
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.disp { font-family: var(--display); letter-spacing: -.01em; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--bg) 78%, transparent); }
+.top .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 15px; text-decoration: none; }
+.brand .pipbox { width: 30px; height: 30px; border-radius: 9px; background: var(--warm); display: grid; place-items: center; box-shadow: 0 4px 12px rgba(255, 95, 138, .35); }
+.brand .pipbox svg { width: 20px; height: 20px; }
+.top .sp { flex: 1; }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--card); }
+.lang button { border: 0; background: none; color: var(--muted); font: 700 11px var(--display); padding: 8px 11px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 99px; border: 0; cursor: pointer; text-decoration: none;
+  font: 700 15px var(--display); color: #fff; background: var(--warm); box-shadow: 0 10px 28px rgba(255, 95, 138, .35); transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(255, 95, 138, .45); }
+.btn.small { height: 40px; padding: 0 16px; font-size: 12px; box-shadow: none; }
+.btn.ghost { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+
+/* hero */
+.hero { padding: 40px 0 70px; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+.kicker { display: inline-flex; gap: 8px; align-items: center; font: 600 12px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 7px 12px; border-radius: 99px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(38px, 5.6vw, 66px); line-height: 1.02; letter-spacing: -.03em; margin: 18px 0 18px; }
+h1 em { font-style: normal; background: var(--warm); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lede { font-size: 20px; color: var(--muted); max-width: 30em; margin: 0 0 28px; }
+.lede b { color: var(--ink); font-weight: 600; }
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.stats { display: flex; gap: 28px; margin-top: 34px; }
+.stats div { font: 400 14px var(--body); color: var(--muted); }
+.stats b { display: block; font: 800 28px var(--display); color: var(--ink); letter-spacing: -.02em; }
+
+/* deck visual */
+.deck { position: relative; height: 520px; perspective: 1200px; }
+.wcard { position: absolute; inset: 20px 30px 40px 30px; border-radius: 30px; background: var(--card); padding: 14px; box-shadow: 0 30px 60px -20px rgba(24, 33, 43, .35), 0 0 0 1px var(--line);
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1), opacity .4s; }
+.wcard.b1 { transform: rotate(-7deg) translate(-26px, 14px) scale(.96); opacity: .9; }
+.wcard.b2 { transform: rotate(5deg) translate(26px, 8px) scale(.97); opacity: .95; }
+.wcard .head { height: 150px; border-radius: 22px; background: var(--warm); position: relative; padding: 18px; display: flex; gap: 8px; align-items: flex-start; }
+.wcard.cool .head { background: var(--cool); }
+.wcard.sea .head { background: var(--sea); }
+.chip { font: 700 12px var(--display); color: #fff; background: rgba(255, 255, 255, .24); padding: 8px 12px; border-radius: 12px; }
+.wcard .num { position: absolute; right: 0; bottom: -1px; background: var(--card); border-radius: 26px 0 0 0; padding: 10px 14px 2px 22px; font: 800 44px var(--display); letter-spacing: -.04em; line-height: 1; }
+.wcard .num small { font: 500 11px var(--display); color: var(--muted); margin-right: 10px; letter-spacing: .02em; }
+.wcard h3 { font: 800 25px/1.12 var(--display); letter-spacing: -.02em; margin: 22px 8px 12px; }
+.wcard .ess { font-weight: 600; font-size: 17px; margin: 0 8px 12px; }
+.wcard .src { font-size: 13px; color: var(--muted); margin: 0 8px; }
+.wcard .q { margin: 16px 8px 0; padding: 12px 14px; border-radius: 16px; background: var(--accent-soft); font-size: 15px; }
+.wcard .q span { display: block; font: 700 10px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+.die { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); width: 88px; height: 88px; border-radius: 50%; border: 0; cursor: pointer; background: var(--warm);
+  box-shadow: 0 14px 30px rgba(255, 95, 138, .45); display: grid; place-items: center; z-index: 3; }
+.die svg { width: 44px; height: 44px; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+.die.spin svg { transform: rotate(360deg) scale(.9); }
+.die-hint { position: absolute; left: 50%; bottom: -40px; transform: translateX(-50%); font: 600 12px var(--display); color: var(--muted); white-space: nowrap; }
+.roll-out { transform: translateY(-40px) rotate(8deg) scale(.95) !important; opacity: 0 !important; }
+
+/* sections */
+section.s { padding: 80px 0; }
+.eyebrow { font: 700 12px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+h2 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4vw, 46px); line-height: 1.06; letter-spacing: -.03em; margin: 12px 0 16px; max-width: 16em; }
+.sub { color: var(--muted); font-size: 19px; max-width: 34em; margin: 0 0 40px; }
+
+/* ritual */
+.ritual { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.rstep { background: var(--card); border-radius: 26px; padding: 26px; position: relative; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.rstep .t { font: 700 12px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.rstep h4 { font: 800 22px/1.15 var(--display); letter-spacing: -.02em; margin: 14px 0 10px; }
+.rstep p { margin: 0; color: var(--muted); font-size: 16px; }
+.rstep .big { position: absolute; right: -6px; top: -18px; font: 800 120px var(--display); color: var(--accent-soft); z-index: 0; letter-spacing: -.05em; }
+.rstep > * { position: relative; z-index: 1; }
+.rstep.m { background: linear-gradient(160deg, #fff6e2, var(--card) 60%); }
+.rstep.e { background: linear-gradient(160deg, #e7ebff, var(--card) 60%); }
+@media (prefers-color-scheme: dark) { .rstep.m { background: linear-gradient(160deg, #2a2416, var(--card) 60%); } .rstep.e { background: linear-gradient(160deg, #1d2540, var(--card) 60%); } }
+
+/* questions */
+.qbox { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; align-items: stretch; }
+.qtypes { display: flex; flex-direction: column; gap: 10px; }
+.qt { text-align: left; border: 0; cursor: pointer; background: var(--card); border-radius: 20px; padding: 18px 20px; box-shadow: 0 0 0 1px var(--line); color: var(--ink); font: inherit; transition: box-shadow .2s, transform .2s; }
+.qt b { display: block; font: 700 16px var(--display); margin-bottom: 4px; }
+.qt span { color: var(--muted); font-size: 15px; }
+.qt[aria-selected="true"] { box-shadow: 0 0 0 2px var(--accent); transform: translateX(6px); }
+.qstage { border-radius: 30px; background: var(--cool); color: #fff; padding: 34px; display: flex; flex-direction: column; justify-content: space-between; min-height: 360px; position: relative; overflow: hidden; }
+.qstage::after { content: "?"; position: absolute; right: -10px; bottom: -70px; font: 800 300px var(--display); color: rgba(255, 255, 255, .1); }
+.qstage .from { font: 600 13px var(--display); opacity: .85; }
+.qstage .qq { font: 600 clamp(24px, 3vw, 32px)/1.25 var(--body); margin: 20px 0; position: relative; z-index: 1; }
+.qstage .lbl { display: inline-block; font: 700 11px var(--display); letter-spacing: .1em; text-transform: uppercase; background: rgba(255, 255, 255, .22); padding: 7px 11px; border-radius: 10px; }
+.qstage .note { font-size: 14px; opacity: .8; position: relative; z-index: 1; }
+
+/* ask someone */
+.ask { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.phone { background: var(--card); border-radius: 36px; padding: 22px; box-shadow: 0 30px 60px -24px rgba(24, 33, 43, .4), 0 0 0 1px var(--line); max-width: 420px; margin-left: auto; }
+.phone .qline { font: 600 18px/1.35 var(--body); padding: 16px 18px; border-radius: 20px; background: var(--accent-soft); margin-bottom: 18px; }
+.phone .qline small { display: block; font: 700 10px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.bub { border-radius: 20px; padding: 14px 16px; margin: 10px 0; font-size: 16px; position: relative; }
+.bub .who { font: 700 11px var(--display); color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+.bub.me { background: var(--bg); margin-right: 30px; }
+.bub.them { background: var(--bg); margin-left: 30px; }
+.bub .txt { filter: blur(5px); user-select: none; transition: filter .8s; }
+.phone.open .bub .txt { filter: none; }
+.lock { display: flex; align-items: center; gap: 10px; justify-content: center; font: 600 13px var(--display); color: var(--muted); margin-top: 14px; }
+.phone.open .lock { color: #1c9a5c; }
+.steps { list-style: none; padding: 0; margin: 0 0 28px; counter-reset: s; }
+.steps li { counter-increment: s; padding: 14px 0 14px 56px; position: relative; border-bottom: 1px solid var(--line); }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 12px; width: 38px; height: 38px; border-radius: 12px; background: var(--warm); color: #fff; display: grid; place-items: center; font: 800 16px var(--display); }
+.steps b { font-family: var(--display); font-size: 16px; display: block; }
+.steps span { color: var(--muted); font-size: 16px; }
+
+/* shelf */
+.shelf { display: flex; align-items: flex-end; gap: 6px; padding: 0 20px; height: 190px; border-bottom: 16px solid #8a5d35; border-radius: 4px; box-shadow: 0 10px 14px -10px rgba(30, 18, 6, .6); overflow-x: auto; scrollbar-width: none; }
+.spine { flex: none; width: 44px; border-radius: 4px 4px 2px 2px; color: rgba(255, 255, 255, .92); writing-mode: vertical-rl; transform: rotate(180deg); display: flex; align-items: center; justify-content: center; padding: 10px 0;
+  font: 700 10px/1.1 var(--display); letter-spacing: .02em; overflow: hidden; box-shadow: inset 3px 0 0 rgba(255, 255, 255, .15), inset -4px 0 0 rgba(0, 0, 0, .18); }
+.grounded { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; }
+.refs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.refs span { font: 600 13px var(--display); padding: 8px 12px; border-radius: 99px; background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+
+/* feature grid */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.f { background: var(--card); border-radius: 24px; padding: 24px; box-shadow: 0 0 0 1px var(--line); }
+.f .ic { width: 44px; height: 44px; border-radius: 14px; background: var(--accent-soft); display: grid; place-items: center; font-size: 22px; margin-bottom: 14px; }
+.f h4 { font: 700 18px/1.2 var(--display); margin: 0 0 8px; letter-spacing: -.01em; }
+.f p { margin: 0; color: var(--muted); font-size: 16px; }
+.f.wide { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+.ex-toggle { display: inline-flex; background: var(--bg); border-radius: 99px; padding: 4px; margin-bottom: 12px; }
+.ex-toggle button { border: 0; background: none; font: 700 12px var(--display); padding: 8px 14px; border-radius: 99px; color: var(--muted); cursor: pointer; }
+.ex-toggle button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 2px 6px rgba(0, 0, 0, .08); }
+.ex { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 14px 16px; border-radius: 0 16px 16px 0; font-size: 16px; min-height: 110px; }
+.ex small { display: block; font: 700 10px var(--display); letter-spacing: .1em; color: var(--accent); margin-bottom: 4px; }
+
+/* final */
+.final { margin: 40px 0 0; border-radius: 40px; background: var(--warm); color: #fff; padding: 70px 30px; text-align: center; position: relative; overflow: hidden; }
+.final h2 { margin: 0 auto 14px; color: #fff; }
+.final p { font-size: 19px; opacity: .92; max-width: 30em; margin: 0 auto 30px; }
+.final .btn { background: #fff; color: #18212b; box-shadow: 0 14px 30px rgba(0, 0, 0, .18); }
+.final .pips { position: absolute; inset: 0; pointer-events: none; opacity: .18; background-image: radial-gradient(#fff 3px, transparent 4px); background-size: 46px 46px; }
+footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px 20px 60px; }
+
+/* reveal */
+.rv { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .wcard, .die svg { transition: none; } }
+
+@media (max-width: 860px) {
+  body { font-size: 17px; }
+  .hero { padding: 16px 0 60px; }
+  .hero .wrap, .qbox, .ask, .grounded, .f.wide { grid-template-columns: 1fr; }
+  .deck { height: 500px; margin: 0 -6px; }
+  .wcard { inset: 14px 14px 46px 14px; }
+  .ritual, .grid { grid-template-columns: 1fr; }
+  .f.wide { grid-column: auto; }
+  .phone { margin: 0 auto; }
+  .qt[aria-selected="true"] { transform: none; }
+  .qtypes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .qt { padding: 12px 14px; border-radius: 16px; }
+  .qt b { font-size: 14px; }
+  .qt span { font-size: 13px; line-height: 1.3; display: block; }
+  .qstage { min-height: 300px; padding: 26px; }
+  section.s { padding: 56px 0; }
+  .top .btn.small { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="pipbox"><svg viewBox="0 0 24 24"><g fill="#fff"><circle cx="7" cy="7" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></g></svg></span><span data-i="brand">Мудрости дня</span></a>
+    <span class="sp"></span>
+    <div class="lang" role="group" aria-label="Language"><button data-l="ru" aria-pressed="true">RU</button><button data-l="en" aria-pressed="false">EN</button></div>
+    <a class="btn small" href="/" data-i="open">Открыть колоду</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker rv" data-i="kicker">✦ Курируемая колода</span>
+      <h1 class="rv" data-i-html="h1">Одна мысль,<br>которая <em>меняет день</em></h1>
+      <p class="lede rv" data-i-html="lede">Мудрости из книг и статей о психологии, философии и жизни. <b>Брось кубик утром</b> — и проживи день с одной идеей, а не с лентой из сотни.</p>
+      <div class="cta-row rv">
+        <a class="btn" href="/"><span data-i="cta">Бросить кубик</span> →</a>
+        <a class="btn ghost" href="#how" data-i="how">Как это работает</a>
+      </div>
+      <div class="stats rv">
+        <div><b id="st-w">160+</b><span data-i="stW">мудростей</span></div>
+        <div><b id="st-s">20+</b><span data-i="stS">книг и статей</span></div>
+        <div><b id="st-q">400+</b><span data-i="stQ">вопросов к себе</span></div>
+      </div>
+    </div>
+    <div class="deck" id="deck">
+      <article class="wcard b1 cool" aria-hidden="true"></article>
+      <article class="wcard b2 sea" aria-hidden="true"></article>
+      <article class="wcard" id="top-card"></article>
+      <button class="die" id="die" aria-label="Бросить кубик"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2"/><g fill="#fff"><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="8" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></g></svg></button>
+      <span class="die-hint" data-i="tryDie">попробуй — нажми на кубик</span>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="how">
+  <div class="wrap">
+    <div class="eyebrow rv" data-i="whyE">Зачем каждый день</div>
+    <h2 class="rv" data-i="whyH">Минута утром, минута вечером — и мысль становится твоей</h2>
+    <p class="sub rv" data-i="whyS">Прочитать умную мысль легко. Забыть — ещё легче. Колода устроена так, чтобы идея успела поработать в твоей жизни.</p>
+    <div class="ritual">
+      <div class="rstep m rv"><span class="big">1</span><div class="t" data-i="r1t">☀ Утро</div><h4 data-i="r1h">Брось кубик</h4><p data-i="r1p">Одна случайная мудрость из всей колоды. Не сто постов, а одна мысль, с которой можно прожить день.</p></div>
+      <div class="rstep rv"><span class="big">2</span><div class="t" data-i="r2t">◐ День</div><h4 data-i="r2h">Заметь её в жизни</h4><p data-i="r2p">У каждой карточки — пример для взрослых и для подростков. Идея перестаёт быть абстрактной, когда видишь её на работе, дома, в школе.</p></div>
+      <div class="rstep e rv"><span class="big">3</span><div class="t" data-i="r3t">☾ Вечер</div><h4 data-i="r3h">Ответь на вопрос</h4><p data-i="r3p">Короткий вопрос к себе превращает «прочитал» в «понял про себя». Тридцать дней — тридцать проверенных на себе мыслей.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="eyebrow rv" data-i="qE">Вопросы</div>
+    <h2 class="rv" data-i="qH">Не просто прочитать — проверить на себе</h2>
+    <p class="sub rv" data-i="qS">У каждой мудрости есть вопросы четырёх видов. Без правильных ответов: только честный разговор с собой или с кем-то рядом.</p>
+    <div class="qbox">
+      <div class="qtypes" role="tablist" id="qtypes">
+        <button class="qt rv" role="tab" data-t="recall" aria-selected="true"><b data-i="tRecall">Вспомни</b><span data-i="dRecall">когда это уже было с тобой</span></button>
+        <button class="qt rv" role="tab" data-t="check" aria-selected="false"><b data-i="tCheck">Проверь себя</b><span data-i="dCheck">где ты в этой ловушке сейчас</span></button>
+        <button class="qt rv" role="tab" data-t="argue" aria-selected="false"><b data-i="tArgue">Поспорь</b><span data-i="dArgue">когда эта мудрость не работает</span></button>
+        <button class="qt rv" role="tab" data-t="together" aria-selected="false"><b data-i="tTogether">Вдвоём</b><span data-i="dTogether">чтобы обсудить с близким</span></button>
+      </div>
+      <div class="qstage rv" id="qstage" role="tabpanel">
+        <div><span class="lbl" id="q-lbl"></span></div>
+        <div class="qq" id="q-text"></div>
+        <div class="note"><span data-i="qFrom">к мудрости</span> «<span id="q-from"></span>»</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap ask">
+    <div>
+      <div class="eyebrow rv" data-i="aE">Спросить близкого</div>
+      <h2 class="rv" data-i="aH">Вопрос, который хочется задать не в общий чат</h2>
+      <p class="sub rv" data-i="aS">Отправь вопрос одному человеку — другу, партнёру, сыну или маме. Ответы откроются, только когда ответите оба.</p>
+      <ol class="steps rv">
+        <li><b data-i="a1b">Ответь сам</b><span data-i="a1s">или сразу отправь вопрос ссылкой</span></li>
+        <li><b data-i="a2b">Близкий отвечает</b><span data-i="a2s">не видя твоего ответа — без подсказок</span></li>
+        <li><b data-i="a3b">Ответы открываются вдвоём</b><span data-i="a3s">их видите только вы двое. Без аккаунтов</span></li>
+      </ol>
+    </div>
+    <div class="phone rv" id="phone">
+      <div class="qline"><small data-i="tTogether">Вдвоём</small><span data-i="aQ">Расскажите друг другу, чему каждый научился у другого.</span></div>
+      <div class="bub me"><div class="who"><span data-i="aMe">Ты</span><span>✓</span></div><div class="txt" data-i="aMeT">Не спешить с выводами. Ты всегда сначала спрашиваешь, а потом решаешь.</div></div>
+      <div class="bub them"><div class="who"><span data-i="aThem">Сын</span><span>✓</span></div><div class="txt" data-i="aThemT">Доводить дело до конца, даже когда уже скучно.</div></div>
+      <div class="lock" id="lock"><span id="lock-ic">🔒</span><span id="lock-t" data-i="lockT">откроется, когда ответите оба</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap grounded">
+    <div>
+      <div class="eyebrow rv" data-i="gE">Опирается на книги</div>
+      <h2 class="rv" data-i="gH">Не цитаты из ниоткуда</h2>
+      <p class="sub rv" data-i="gS">Каждая мудрость знает, откуда она: из какой книги или статьи, на каких авторов и идеи опирается. Интересно — открываешь книгу на полке под карточкой.</p>
+      <div class="refs rv" id="refs"></div>
+    </div>
+    <div class="shelf rv" id="shelf" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="eyebrow rv" data-i="fE">И ещё</div>
+    <h2 class="rv" data-i="fH">Сделано, чтобы возвращаться</h2>
+    <div class="grid">
+      <div class="f wide rv">
+        <div><div class="ic">👪</div><h4 data-i="f1h">Для всей семьи</h4><p data-i="f1p">Один переключатель — и примеры из работы и семьи сменяются примерами из школы, спорта и дружбы. Тексты чистые: можно читать с детьми.</p></div>
+        <div>
+          <div class="ex-toggle" role="group"><button data-a="a" aria-pressed="true" data-i="exA">Взрослые</button><button data-a="t" aria-pressed="false" data-i="exT">Подростки</button></div>
+          <div class="ex"><small data-i="exL">ПРИМЕР</small><span id="ex-text"></span></div>
+        </div>
+      </div>
+      <div class="f rv"><div class="ic">✦</div><h4 data-i="f2h">Копнуть глубже с ИИ</h4><p data-i="f2p">Кнопка под карточкой открывает Claude, ChatGPT или Gemini с готовым вопросом: как применить эту мысль именно к твоей ситуации.</p></div>
+      <div class="f rv"><div class="ic">★</div><h4 data-i="f3h">Избранное везде</h4><p data-i="f3p">Сохраняй любимые карточки — личная ссылка переносит их на другие устройства. Без регистрации и паролей.</p></div>
+      <div class="f rv"><div class="ic">⌕</div><h4 data-i="f4h">Найти ту самую</h4><p data-i="f4p">Поиск по словам и авторам, а ещё список недавно открытых — если кубик унёс мысль, которую хотелось перечитать.</p></div>
+      <div class="f rv"><div class="ic">📱</div><h4 data-i="f5h">Как приложение</h4><p data-i="f5p">Добавь на главный экран — открывается за секунду, как обычное приложение. Русский и английский.</p></div>
+    </div>
+    <div class="final rv">
+      <div class="pips"></div>
+      <h2 data-i="endH">Какая мысль выпадет тебе сегодня?</h2>
+      <p data-i="endP">Бесплатно. Без регистрации. Одна минута.</p>
+      <a class="btn" href="/"><span data-i="cta">Бросить кубик</span> →</a>
+    </div>
+  </div>
+</section>
+<footer><span data-i="foot">Мудрости дня — курируемая колода мудростей из книг и статей.</span> · <a href="/" data-i="open">Открыть колоду</a></footer>
+
+<script src="wisdoms.js"></script>
+<script src="questions.js"></script>
+<script>
+const T = {
+  ru: {},
+  en: {
+    brand: "Wisdom Dice", open: "Open the deck", kicker: "✦ A curated deck",
+    h1: "One thought<br>that <em>changes your day</em>",
+    lede: "Wisdoms from books and articles on psychology, philosophy and life. <b>Roll the dice in the morning</b> — and live the day with one idea, not a feed of a hundred.",
+    cta: "Roll the dice", how: "How it works", stW: "wisdoms", stS: "books and articles", stQ: "questions for yourself", tryDie: "try it — tap the dice",
+    whyE: "Why every day", whyH: "A minute in the morning, a minute at night — and the thought becomes yours",
+    whyS: "Reading a smart thought is easy. Forgetting it is easier. The deck is built so an idea has time to work in your life.",
+    r1t: "☀ Morning", r1h: "Roll the dice", r1p: "One random wisdom from the whole deck. Not a hundred posts — one thought to live the day with.",
+    r2t: "◐ Day", r2h: "Spot it in your life", r2p: "Every card has an example for adults and one for teens. An idea stops being abstract once you see it at work, at home, at school.",
+    r3t: "☾ Evening", r3h: "Answer a question", r3p: "A short question to yourself turns 'I read it' into 'I get it about me'. Thirty days — thirty thoughts tested on yourself.",
+    qE: "Questions", qH: "Don't just read it — test it on yourself", qS: "Every wisdom comes with questions of four kinds. No right answers: just an honest conversation with yourself or someone close.",
+    tRecall: "Remember", dRecall: "when this already happened to you", tCheck: "Check yourself", dCheck: "where you are in this trap now",
+    tArgue: "Push back", dArgue: "when this wisdom doesn't hold", tTogether: "Together", dTogether: "to talk over with someone close", qFrom: "for the wisdom",
+    aE: "Ask someone close", aH: "A question you'd rather not ask in the group chat",
+    aS: "Send a question to one person — a friend, partner, son or mum. The answers open only when you've both replied.",
+    a1b: "Answer yourself", a1s: "or just send the question as a link", a2b: "They answer", a2s: "without seeing yours — no hints",
+    a3b: "Both answers open together", a3s: "only the two of you see them. No accounts",
+    aQ: "Tell each other what you've each learned from the other.", aMe: "You", aThem: "Son",
+    aMeT: "Not to rush to conclusions. You always ask first and decide after.", aThemT: "To finish what I start, even when it gets boring.",
+    lockT: "opens when you've both answered", lockOpen: "both answered — open",
+    gE: "Grounded in books", gH: "Not quotes from nowhere",
+    gS: "Every wisdom knows where it comes from: which book or article, which authors and ideas it builds on. Curious? Open the book on the shelf under the card.",
+    fE: "And more", fH: "Made to come back to",
+    f1h: "For the whole family", f1p: "One switch, and examples from work and family become examples from school, sport and friendship. The writing is clean: fine to read with kids.",
+    exA: "Adults", exT: "Teens", exL: "EXAMPLE",
+    f2h: "Dig deeper with AI", f2p: "A button under the card opens Claude, ChatGPT or Gemini with a ready question: how to apply this thought to your own situation.",
+    f3h: "Favorites everywhere", f3p: "Save the cards you love — a personal link carries them to your other devices. No sign-up, no passwords.",
+    f4h: "Find that one card", f4p: "Search by words and authors, plus a list of recently opened cards — for when the dice carried off a thought you wanted to reread.",
+    f5h: "Like an app", f5p: "Add it to your home screen — it opens in a second, like any app. Russian and English.",
+    endH: "Which thought will you roll today?", endP: "Free. No sign-up. One minute.", foot: "Wisdom Dice — a curated deck of wisdoms from books and articles."
+  }
+};
+T.ru.lockOpen = "оба ответили — открыто";
+let lang = (new URLSearchParams(location.search).get("lang") || (() => { try { return JSON.parse(localStorage.getItem("wisdom-lang")); } catch (e) { return null; } })() || "ru") === "en" ? "en" : "ru";
+document.querySelectorAll("[data-i],[data-i-html]").forEach(el => { const k = el.dataset.i || el.dataset.iHtml; T.ru[k] = T.ru[k] || (el.dataset.iHtml ? el.innerHTML : el.textContent); });
+const t = k => (T[lang][k] ?? T.ru[k]);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// Real cards from the deck for the hero; the dice cycles through them
+const PICKS = ["kabatzinn-5", "lastman-2", "ownership-3", "psy-13", "laotzu-2", "kabatzinn-4", "dostoevsky-2", "lastman-6"].filter(id => WISDOMS.some(w => w.id === id));
+const GRADS = ["", "cool", "sea"];
+let pick = 0;
+const TYPE_LBL = () => ({ recall: t("tRecall"), check: t("tCheck"), argue: t("tArgue"), together: t("tTogether") });
+function cardFor(id) {
+  const w = WISDOMS.find(x => x.id === id), s = SOURCES[w.source], tag = TAGS[w.tags[0]];
+  const n = WISDOMS.indexOf(w) + 1, q = (QUESTIONS[id] || [])[0];
+  const src = s.kind === "book" ? (lang === "ru" ? `Из книги «${s.titleRu || s.title}»` : `From the book ${s.title}`) : (lang === "ru" ? `Из статьи · ${s.author}` : `From an article · ${s.author}`);
+  return `<div class="head"><span class="chip">${esc(tag[lang])}</span><span class="num"><small>${lang === "ru" ? "мудрость" : "wisdom"}</small>${n}</span></div>
+    <h3>${esc(w[lang].title)}</h3><p class="ess">${esc(w[lang].essence)}</p><p class="src">${esc(src)}</p>
+    ${q ? `<div class="q"><span>${TYPE_LBL()[q.t]}</span>${esc(q[lang])}</div>` : ""}`;
+}
+function drawTop() { const el = document.getElementById("top-card"); el.className = "wcard " + GRADS[pick % 3]; el.innerHTML = cardFor(PICKS[pick]); }
+document.getElementById("die").addEventListener("click", () => {
+  const el = document.getElementById("top-card"), d = document.getElementById("die");
+  d.classList.remove("spin"); void d.offsetWidth; d.classList.add("spin");
+  el.classList.add("roll-out");
+  setTimeout(() => { pick = (pick + 1) % PICKS.length; drawTop(); el.style.transition = "none"; el.style.transform = "translateY(30px) scale(.96)"; el.style.opacity = 0;
+    requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transition = ""; el.style.transform = ""; el.style.opacity = ""; })); }, 320);
+});
+
+// Questions demo: real questions of each type
+const QDEMO = {};
+for (const [id, qs] of Object.entries(QUESTIONS)) for (const q of qs) if (!QDEMO[q.t] && ["lastman-1", "ownership-1", "kabatzinn-12", "psy-13", "kabatzinn-6"].includes(id)) QDEMO[q.t] = { id, q };
+for (const [id, qs] of Object.entries(QUESTIONS)) for (const q of qs) if (!QDEMO[q.t]) QDEMO[q.t] = { id, q };
+let qType = "recall";
+function drawQ() {
+  const d = QDEMO[qType]; if (!d) return;
+  document.getElementById("q-lbl").textContent = TYPE_LBL()[qType];
+  document.getElementById("q-text").textContent = d.q[lang];
+  document.getElementById("q-from").textContent = WISDOMS.find(w => w.id === d.id)[lang].title;
+  document.querySelectorAll(".qt").forEach(b => b.setAttribute("aria-selected", String(b.dataset.t === qType)));
+}
+document.getElementById("qtypes").addEventListener("click", e => { const b = e.target.closest(".qt"); if (b) { qType = b.dataset.t; drawQ(); } });
+
+// Adult / teen example toggle
+let aud = "a";
+function drawEx() { const w = WISDOMS.find(x => x.id === "ownership-3") || WISDOMS[0]; document.getElementById("ex-text").textContent = aud === "a" ? w[lang].example : w[lang].exampleTeen;
+  document.querySelectorAll(".ex-toggle button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.a === aud))); }
+document.querySelector(".ex-toggle").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { aud = b.dataset.a; drawEx(); } });
+
+// Shelf + refs from the real deck
+function drawShelf() {
+  const keys = Object.keys(BOOKS);
+  document.getElementById("shelf").innerHTML = keys.map((k, i) => `<div class="spine" style="height:${150 + (k.length * 9) % 40}px;background:hsl(${BOOKS[k].hue} 42% ${32 + (i % 3) * 6}%)">${esc(BOOKS[k][lang])}</div>`).join("");
+  const seen = new Set(), refs = [];
+  for (const s of Object.values(SOURCES)) for (const r of s.refs || []) if (r.kind !== "book" && !seen.has(r.en)) { seen.add(r.en); refs.push(r); }
+  document.getElementById("refs").innerHTML = refs.slice(0, 12).map(r => `<span>${esc(r[lang])}</span>`).join("");
+}
+
+function apply() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i]").forEach(el => { el.textContent = t(el.dataset.i); });
+  document.querySelectorAll("[data-i-html]").forEach(el => { el.innerHTML = t(el.dataset.iHtml); });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === lang)));
+  document.querySelectorAll('a[href="/"]').forEach(a => a.href = lang === "en" ? "/?lang=en" : "/");
+  const nq = Object.values(QUESTIONS).reduce((n, a) => n + a.length, 0);
+  document.getElementById("st-w").textContent = WISDOMS.length;
+  document.getElementById("st-s").textContent = Object.keys(SOURCES).length;
+  document.getElementById("st-q").textContent = nq;
+  document.getElementById("lock-t").textContent = document.getElementById("phone").classList.contains("open") ? t("lockOpen") : t("lockT");
+  drawTop(); drawQ(); drawEx(); drawShelf();
+}
+document.querySelector(".lang").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lang = b.dataset.l; try { localStorage.setItem("wisdom-lang", JSON.stringify(lang)); } catch (e) {} apply(); });
+apply();
+
+// Reveal on scroll; the "ask" phone unlocks when it comes into view
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in");
+  if (e.target.id === "phone") setTimeout(() => { e.target.classList.add("open"); document.getElementById("lock-ic").textContent = "🔓"; document.getElementById("lock-t").textContent = t("lockOpen"); }, 1400);
+  io.unobserve(e.target);
+}), { threshold: .2 });
+document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+</script>
+</body>
+</html>
