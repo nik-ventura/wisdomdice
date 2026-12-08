@@ -160,7 +160,15 @@ h2 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4vw, 
   background: var(--warm); color: #fff; text-decoration: none; font: 700 14px var(--display); box-shadow: 0 12px 28px rgba(255, 95, 138, .45);
   animation: fd-in .5s .3s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes fd-in { from { transform: translate(-50%, 100px); opacity: 0; } }
-.float-deck svg { width: 28px; height: 28px; }
+.float-deck svg { width: 28px; height: 28px; animation: die-roll 3.2s 1s cubic-bezier(.3, 1.4, .5, 1) infinite; transform-origin: 50% 50%; }
+/* Кубик «бросается» каждые ~3 секунды; кнопка мягко дышит свечением, а по ней пробегает блик */
+@keyframes die-roll { 0%, 62% { transform: rotate(0) scale(1); } 70% { transform: rotate(-200deg) scale(.82) translateY(-3px); } 80% { transform: rotate(-330deg) scale(1.08); } 88%, 100% { transform: rotate(-360deg) scale(1); } }
+.float-deck { overflow: hidden; animation: fd-in .5s .3s cubic-bezier(.2, .8, .2, 1) both, fd-glow 2.4s 1s ease-in-out infinite, fd-pop 3.2s 1s ease-in-out infinite; }
+.float-deck::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent); transform: skewX(-18deg); animation: fd-shine 3.2s 1s ease-in-out infinite; }
+@keyframes fd-glow { 0%, 100% { box-shadow: 0 10px 24px rgba(255, 95, 138, .35), 0 0 0 0 rgba(255, 140, 90, .45); } 50% { box-shadow: 0 14px 34px rgba(255, 95, 138, .55), 0 0 0 10px rgba(255, 140, 90, 0); } }
+@keyframes fd-pop { 0%, 64%, 100% { scale: 1; } 72% { scale: 1.07; } 80% { scale: .97; } 88% { scale: 1.02; } }
+@keyframes fd-shine { 0%, 55% { left: -60%; } 85%, 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .float-deck, .float-deck svg, .float-deck::after { animation: none; } }
 footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px 20px 110px; }
 
 /* reveal */
