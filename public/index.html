@@ -348,7 +348,7 @@ body.focus h2 { font-size: 23px; font-weight: 700; padding-right: 0; }
 /* Золотой блик, который раз в несколько секунд проходит по названию карточки */
 .flare { background: linear-gradient(105deg, var(--ink) 0%, var(--ink) 40%, var(--star) 46%, color-mix(in srgb, var(--star) 45%, #fff) 50%, var(--star) 54%, var(--ink) 60%, var(--ink) 100%);
   background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: flare 6s 1.2s ease-in-out infinite; }
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: flare 6s .3s ease-in-out infinite; }
 @keyframes flare { 0% { background-position: 100% 0; } 45%, 100% { background-position: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .flare { animation: none; -webkit-text-fill-color: currentColor; background: none; } }
 body.focus .card-top { flex-direction: row; align-items: flex-start; gap: 12px; }
