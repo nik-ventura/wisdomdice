@@ -197,6 +197,17 @@ const SOURCES = {
     ],
     added: "2026-12-06"
   },
+  sixmonths: {
+    title: "This Can Change Your Life in 6 Months",
+    author: "Thomas Oppong",
+    url: "https://thomas-oppong.medium.com/this-can-change-your-life-in-6-months-832e1a661d57",
+    refs: [
+      { kind: "person", ru: "Уильям Джеймс", en: "William James" },
+      { kind: "person", ru: "Шарль Ренувье", en: "Charles Renouvier" },
+      { kind: "idea", ru: "Когнитивный диссонанс", en: "Cognitive dissonance" }
+    ],
+    added: "2026-12-09"
+  },
   lastman: {
     title: "Nietzsche Warned Us. This Way of Life is Making People Miserable",
     author: "Thomas Oppong",
@@ -2976,6 +2987,57 @@ const WISDOMS = [
       example: "Been thinking about your own project for ages, but 'it's not the right time'? Give it two evenings a week for the next month. That's a chosen struggle.",
       exampleTeen: "Want to perform at the school concert but scared? Sign up. The nerves will pass; the courage will stay."
     }
+  },
+  {
+    id: "sixmonths-1", source: "sixmonths", tags: ["mindset", "growth"],
+    ru: {
+      title: "Поверь на срок",
+      essence: "Убеждение не обязательно сначала доказывать. Его можно принять как эксперимент со сроком — и судить по результату.",
+      why: "В 28 лет Уильям Джеймс был в тяжёлом кризисе: нелюбимый диплом врача, родительский дом, ощущение тупика. Прочитав философа Ренувье, он решил: до следующего года буду считать, что свобода воли не иллюзия, — и посмотрю, что будет. Дальше были Гарвард, «Принципы психологии» и роль одного из основателей современной психологии. Сила этого шага в том, что он обходит бесконечный спор с собой: «я не такой человек», «у меня не получится» — это тоже убеждения, просто их никто не проверял. Срок делает решение безопасным: ты не клянёшься навсегда, а ставишь опыт. Важно, что вера здесь — не самовнушение, а рабочая гипотеза: ты действуешь так, будто она верна, и честно смотришь на факты в конце.",
+      example: "Уверен, что «не умеешь продавать»? Реши: следующие три месяца я считаю, что умею, — и действую соответственно: звоню, предлагаю, прошу. В конце посмотри на цифры, а не на ощущения.",
+      exampleTeen: "Думаешь, что «не создан для математики»? Попробуй четверть вести себя как человек, у которого получится: решать каждый день по чуть-чуть и задавать вопросы. Оценки в конце скажут больше, чем старая уверенность."
+    },
+    en: {
+      title: "Believe it for a set time",
+      essence: "A belief doesn't have to be proven first. You can adopt it as an experiment with a deadline — and judge it by the results.",
+      why: "At 28, William James was in a deep crisis: a medical degree he didn't want, his parents' house, a sense of a dead end. After reading the philosopher Renouvier, he decided: until next year, I'll assume free will is no illusion — and see what happens. What followed was Harvard, The Principles of Psychology and a place among the founders of modern psychology. The power of this move is that it sidesteps the endless argument with yourself: 'I'm not that kind of person', 'it won't work for me' are beliefs too — nobody ever tested them. The deadline makes the decision safe: you aren't swearing an oath forever, you're running an experiment. The belief here isn't self-hypnosis but a working hypothesis: you act as if it's true and honestly look at the facts at the end.",
+      example: "Sure you're 'bad at selling'? Decide: for the next three months I assume I can — and act accordingly: call, pitch, ask. At the end, look at the numbers, not the feelings.",
+      exampleTeen: "Think you're 'not a maths person'? For one term, act like someone who'll get it: a little practice every day, and ask questions. Your grades at the end will say more than the old belief."
+    }
+  },
+  {
+    id: "sixmonths-2", source: "sixmonths", tags: ["emotions", "habits", "mindset"],
+    ru: {
+      title: "Сначала действие — потом чувство",
+      essence: "Не жди, пока почувствуешь себя готовым. Чувство приходит после того, как начал.",
+      why: "Мы привыкли думать, что сначала нужно захотеть, вдохновиться, почувствовать уверенность — а потом действовать. Уильям Джеймс заметил обратное: мы грустим отчасти потому, что плачем; тело идёт первым, чувство догоняет. Поэтому ждать, когда почувствуешь себя писателем, чтобы начать писать, — значит ждать не того: это чувство появляется у тех, кто уже пишет. Действие нам подчиняется напрямую, а чувство — нет; но, управляя действием, мы косвенно управляем и чувством. Это не значит игнорировать эмоции или заставлять себя силой: речь о маленьком первом шаге, который делаешь, не дожидаясь настроения, — и который часто это настроение создаёт.",
+      example: "Нет настроения на тренировку после работы? Договорись с собой только переодеться и сделать пять минут разминки. Чаще всего желание появится уже на третьей минуте.",
+      exampleTeen: "Не хочется садиться за доклад, «нет вдохновения»? Напиши одно предложение, любое. Вдохновение обычно приходит на втором абзаце, а не до первого."
+    },
+    en: {
+      title: "Action first, feeling follows",
+      essence: "Don't wait to feel ready. The feeling arrives after you've started.",
+      why: "We're used to thinking we first need to want it, get inspired, feel confident — and then act. William James noticed the reverse: we feel sorry partly because we cry; the body goes first and the feeling catches up. So waiting to feel like a writer before you write is waiting for the wrong thing: that feeling shows up in people who already write. Action obeys us directly, feeling doesn't; but by steering the action, we indirectly steer the feeling. It doesn't mean ignoring emotions or forcing yourself: it's about a small first step you take without waiting for the mood — and which often creates the mood.",
+      example: "No mood for a workout after work? Agree with yourself only to change and do five minutes of warm-up. Most often the desire shows up by minute three.",
+      exampleTeen: "Don't feel like starting your report, 'no inspiration'? Write one sentence, any sentence. Inspiration usually comes in the second paragraph, not before the first."
+    }
+  },
+  {
+    id: "sixmonths-3", source: "sixmonths", tags: ["growth", "habits", "self-worth"],
+    ru: {
+      title: "Чувство самозванца — значит, работает",
+      essence: "Когда новое поведение спорит со старым образом себя, становится неуютно. Это не знак остановиться, а знак, что ты меняешься.",
+      why: "Через пару недель новой привычки часто приходит странное чувство: будто притворяешься. Ты уже бегаешь, пишешь или встаёшь рано, а внутренний голос говорит: «это не ты». Психолог Леон Фестингер назвал это когнитивным диссонансом: поведение и образ себя расходятся, и что-то одно должно уступить. Большинство в этот момент сдаётся — и уступает поведение. Но если продолжать, уступит образ: дискомфорт — это и есть перестройка. Тут же подстерегает вторая ловушка — пропуск: «один раз не считается». Джеймс был строг и советовал не делать исключений, пока привычка не укоренится; исследования мягче — один пропуск почти ничего не ломает. Работает оба: не позволяй пропускам копиться и после сбоя возвращайся как можно скорее, пусть даже совсем маленьким повтором.",
+      example: "Месяц ведёшь блог и чувствуешь себя «не настоящим автором»? Это нормально. Продолжай публиковать — через полгода ты будешь человеком, который пишет, без кавычек.",
+      exampleTeen: "Начал ходить в спортзал и кажется, что все видят, что ты новичок? Это пройдёт, если не бросишь. Пропустил тренировку — приди на следующую, даже на полчаса."
+    },
+    en: {
+      title: "Feeling like a fake means it's working",
+      essence: "When new behaviour clashes with your old self-image, it feels uncomfortable. That's not a sign to stop — it's a sign you're changing.",
+      why: "A couple of weeks into a new habit, a strange feeling often arrives: as if you're pretending. You already run, write or get up early, yet an inner voice says 'this isn't you'. The psychologist Leon Festinger called it cognitive dissonance: behaviour and self-image disagree, and one of them has to give. Most people quit at this point — and the behaviour gives way. But if you keep going, the self-image gives way instead: the discomfort is the rebuilding. A second trap waits here too — the missed day: 'just this once doesn't count'. James was strict and advised no exceptions until the habit takes root; research is gentler — a single miss barely breaks anything. Both hold: don't let misses pile up, and after a slip come back as soon as you can, even with a tiny repetition.",
+      example: "A month into your blog and you feel like 'not a real writer'? That's normal. Keep publishing — in six months you'll be someone who writes, no quote marks.",
+      exampleTeen: "Started going to the gym and it feels like everyone can see you're new? That passes if you don't quit. Missed a session? Go to the next one, even for half an hour."
+    }
   }
 ];
 
@@ -3086,7 +3148,8 @@ const RELATED_PAIRS = [
   ["ownership-11", "surrender-1"], ["ownership-12", "rules20-1"], ["ownership-12", "excitement-2"],
   ["ownership-12", "cheatcodes-11"], ["ownership-13", "gita-4"], ["ownership-13", "lead-5"],
   ["ownership-1", "ownership-5"], ["ownership-4", "ownership-9"],
-  ["lastman-1", "quiet-3"], ["lastman-1", "excitement-2"], ["lastman-1", "dostoevsky-3"], ["lastman-2", "happy7-5"], ["lastman-2", "dostoevsky-3"], ["lastman-2", "ownership-4"], ["lastman-3", "happy7-4"], ["lastman-3", "happy7-5"], ["lastman-3", "cheatcodes-3"], ["lastman-4", "nietzsche-2"], ["lastman-4", "quiet-1"], ["lastman-4", "psy-14"], ["lastman-5", "kabatzinn-10"], ["lastman-5", "psy-12"], ["lastman-6", "excitement-2"], ["lastman-6", "ownership-12"], ["lastman-6", "cheatcodes-4"]
+  ["lastman-1", "quiet-3"], ["lastman-1", "excitement-2"], ["lastman-1", "dostoevsky-3"], ["lastman-2", "happy7-5"], ["lastman-2", "dostoevsky-3"], ["lastman-2", "ownership-4"], ["lastman-3", "happy7-4"], ["lastman-3", "happy7-5"], ["lastman-3", "cheatcodes-3"], ["lastman-4", "nietzsche-2"], ["lastman-4", "quiet-1"], ["lastman-4", "psy-14"], ["lastman-5", "kabatzinn-10"], ["lastman-5", "psy-12"], ["lastman-6", "excitement-2"], ["lastman-6", "ownership-12"], ["lastman-6", "cheatcodes-4"],
+  ["sixmonths-1", "psy-14"], ["sixmonths-1", "psy-17"], ["sixmonths-1", "lastman-4"], ["sixmonths-2", "cheatcodes-11"], ["sixmonths-2", "ownership-12"], ["sixmonths-2", "psy-2"], ["sixmonths-3", "psy-20"], ["sixmonths-3", "excitement-3"], ["sixmonths-3", "psy-17"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });

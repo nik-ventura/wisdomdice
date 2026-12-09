@@ -746,5 +746,21 @@ const QUESTIONS = {
     {"t": "check", "ru": "Какую трудность ты сейчас выбрал сам, а какую тебе назначили?", "en": "Which of your struggles did you choose yourself, and which were assigned to you?"},
     {"t": "recall", "ru": "Вспомни вызов, который ты взял сам. Что он в тебе построил?", "en": "Remember a challenge you took on yourself. What did it build in you?"},
     {"t": "argue", "ru": "Не слишком ли много трудностей и так даёт жизнь, чтобы искать новые?", "en": "Doesn't life give enough struggles already without looking for more?"}
+  ],
+  "sixmonths-1": [
+    {"t": "check", "ru": "Какое убеждение о себе ты ни разу по-настоящему не проверял?", "en": "Which belief about yourself have you never really tested?"},
+    {"t": "recall", "ru": "Вспомни, как ты решился попробовать «не своё» — и получилось.", "en": "Remember trying something 'not you' — and it worked."},
+    {"t": "argue", "ru": "Не обман ли это — верить в то, что ещё не доказано?", "en": "Isn't it self-deception to believe what isn't proven yet?"}
+  ],
+  "sixmonths-2": [
+    {"t": "check", "ru": "Чего ты сейчас ждёшь — настроения, уверенности, «готовности»?", "en": "What are you waiting for right now — a mood, confidence, 'readiness'?"},
+    {"t": "recall", "ru": "Вспомни, как желание пришло уже после того, как ты начал.", "en": "Remember the desire arriving only after you'd started."},
+    {"t": "argue", "ru": "Когда всё-таки стоит дождаться чувства, а не действовать?", "en": "When is it worth waiting for the feeling instead of acting?"},
+    {"t": "together", "ru": "Назовите друг другу одно дело, которое каждый начнёт сегодня без настроения.", "en": "Name to each other one thing you'll each start today without the mood."}
+  ],
+  "sixmonths-3": [
+    {"t": "check", "ru": "В какой новой роли ты сейчас чувствуешь себя «не настоящим»?", "en": "In which new role do you feel 'not real' right now?"},
+    {"t": "recall", "ru": "Вспомни, когда «это не я» однажды превратилось в «это я».", "en": "Remember when 'this isn't me' turned into 'this is me'."},
+    {"t": "argue", "ru": "А если неуютно, потому что это правда не твоё?", "en": "What if it feels wrong because it really isn't for you?"}
   ]
 };
