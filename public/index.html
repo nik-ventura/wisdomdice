@@ -453,6 +453,13 @@ body.focus .ad-banner .bfx { display: none; }
 .sup-amt { padding: 16px 0; border-radius: 16px; border: 0; cursor: pointer; font-family: var(--display); font-size: 20px; font-weight: 700; color: #fff;
   background: linear-gradient(135deg, #ff5f8a, #ff9a5a 60%, #ffc046); box-shadow: 0 8px 20px -8px rgba(255, 95, 138, .6); }
 .sup-amt:active { transform: scale(.96); }
+.pay-xp { min-height: 50px; margin: 6px 0 8px; }
+.pay-cardlink { display: block; margin: 4px auto 10px; font-size: 14px; }
+.pay-cardlink[hidden], .pay-card[hidden], .pay-xp[hidden] { display: none; }
+.pay-card { padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); margin: 4px 0 8px; }
+.pay-card .ad-next { width: 100%; margin-top: 12px; }
+.pay-err { min-height: 18px; margin: 2px 0; font-size: 13px; color: #c0392b; }
+.pay-fine { font-size: 12px; }
 .checkout { position: fixed; inset: 0; z-index: 9; display: flex; align-items: flex-end; justify-content: center; background: rgba(10, 14, 22, .45); padding: 12px; }
 .checkout[hidden] { display: none; }
 .co-sheet { position: relative; width: min(420px, 100%); padding: 26px 22px max(20px, env(safe-area-inset-bottom)); border-radius: 22px; background: var(--card); color: var(--ink); box-shadow: 0 -10px 40px rgba(10, 14, 22, .25); display: flex; flex-direction: column; gap: 12px; }
@@ -584,6 +591,10 @@ body.focus .new-badge { display: none; }
     <div class="sheet-head"><span class="sheet-title" id="book-title"></span><button class="sheet-x" aria-label="Закрыть / Close">✕</button></div>
     <div class="ask-body" id="book-body"></div>
   </div>
+  <div class="sheet dyn" id="pay-sheet" role="dialog" aria-labelledby="pay-title" hidden>
+    <div class="sheet-head"><span class="sheet-title" id="pay-title"></span><button class="sheet-x" aria-label="Закрыть / Close">✕</button></div>
+    <div class="ask-body" id="pay-body"></div>
+  </div>
   <div class="sheet dyn" id="search-sheet" role="dialog" aria-labelledby="search-title" hidden>
     <div class="sheet-head"><span class="sheet-title" id="search-title"></span><button class="sheet-x" aria-label="Закрыть / Close">✕</button></div>
     <div class="ask-body">
@@ -660,7 +671,9 @@ const UI = {
         supChip: "Поддержать проект", supWord: "спасибо", supTitle: "Колода бесплатная — и без рекламы",
         supText: "Если «Кубик» помогает тебе думать о важном, поддержи проект любой суммой. Это оплачивает сайт и время на новые книги и статьи.",
         supNext: "Дальше — следующая мудрость", supNote: "Разовый платёж, без подписки и регистрации.", supSoon: "Оплата подключается — скоро можно будет поддержать",
-        supThanks: "Спасибо! ♥", supMenu: "Поддержать проект", hintTapToday: "Нажми на карточку — новая мудрость", hintTapFavs: "Нажми на карточку — следующая", hintSwipe: "Смахни вправо — предыдущая", wisdomWord: "мудрость", themeNames: { light: "светлая", dark: "тёмная", paper: "бумага" }, themeLabel: "Тема",
+        supThanks: "Спасибо! ♥", supMenu: "Поддержать проект", payIntro: "Спасибо, что поддерживаешь колоду. Каждый платёж идёт на сайт и новые книги и статьи.",
+        payWait: "Загружаю Apple Pay / Google Pay…", payCard: "Оплатить картой", payBtn: "Поддержать", payFine: "Безопасная оплата через Stripe. Данные карты мы не видим.",
+        payStuck: "Оплата не прошла, попробуй чуть позже. Деньги не списаны.", payFail: "Что-то пошло не так. Деньги не списаны.", payLoadErr: "Не удалось загрузить форму оплаты. Проверь интернет.", hintTapToday: "Нажми на карточку — новая мудрость", hintTapFavs: "Нажми на карточку — следующая", hintSwipe: "Смахни вправо — предыдущая", wisdomWord: "мудрость", themeNames: { light: "светлая", dark: "тёмная", paper: "бумага" }, themeLabel: "Тема",
         syncLabel: "Моё избранное на всех устройствах",
         syncOff: "Синхронизация работает на wisdomdice.com. Здесь избранное хранится только на этом устройстве.",
         syncNoKey: "Отметь ★ первую мудрость, и здесь появится твоя личная ссылка. С ней избранное откроется на любом устройстве.",
@@ -688,7 +701,9 @@ const UI = {
         supChip: "Support the project", supWord: "thanks", supTitle: "The deck is free — and ad-free",
         supText: "If Wisdom Dice helps you think about what matters, support the project with any amount. It pays for the site and the time for new books and articles.",
         supNext: "Next wisdom", supNote: "One-off payment, no subscription, no sign-up.", supSoon: "Payments are being set up — you'll be able to support soon",
-        supThanks: "Thank you! ♥", supMenu: "Support the project", hintTapToday: "Tap the card for a new wisdom", hintTapFavs: "Tap the card for the next one", hintSwipe: "Swipe right to go back", wisdomWord: "wisdom", themeNames: { light: "light", dark: "dark", paper: "paper" }, themeLabel: "Theme",
+        supThanks: "Thank you! ♥", supMenu: "Support the project", payIntro: "Thank you for supporting the deck. Every payment goes to the site and new books and articles.",
+        payWait: "Loading Apple Pay / Google Pay…", payCard: "Pay with a card", payBtn: "Support", payFine: "Secure payment by Stripe. We never see your card.",
+        payStuck: "The payment didn't go through, try again in a moment. You weren't charged.", payFail: "Something went wrong. You weren't charged.", payLoadErr: "Couldn't load the payment form. Check your connection.", hintTapToday: "Tap the card for a new wisdom", hintTapFavs: "Tap the card for the next one", hintSwipe: "Swipe right to go back", wisdomWord: "wisdom", themeNames: { light: "light", dark: "dark", paper: "paper" }, themeLabel: "Theme",
         syncLabel: "My favorites on every device",
         syncOff: "Sync works on wisdomdice.com. Here, favorites are kept on this device only.",
         syncNoKey: "Star your first wisdom and your personal link appears here. With it, your favorites open on any device.",
@@ -988,14 +1003,98 @@ function adCardHTML(item) {
     </div>
   </article>`;
 }
-// Нажали сумму: открываем оплату; кто нажал — 30 дней не видит просьбу
-function support(amount) {
-  const url = SUPPORT.links[amount], t = UI[lang];
-  if (!url) { toast(t.supSoon); return; }
-  store.set("wisdom-supported", Date.now()); ads.free = true;
-  window.open(url, "_blank", "noopener");
-  toast(t.supThanks);
+// Нажали сумму: на сайте — окно Stripe (Apple Pay / Google Pay, запасной вариант — карта) прямо на странице.
+// Деньги и сумму задаёт Worker (/api/support); в превью Claude оплаты нет. Кто оплатил — 30 дней не видит просьбу.
+const PAY = { cfg: null, stripe: null, busy: false };
+async function payCfg() {
+  if (PAY.cfg !== null) return PAY.cfg;
+  PAY.cfg = false;
+  if (isPreview() || !/^https?:$/.test(location.protocol)) return false;
+  try { const c = await (await fetch("/api/support/config", { cache: "no-store" })).json(); if (c && c.enabled && c.pk) PAY.cfg = c; } catch (e) {}
+  return PAY.cfg;
 }
+function payStripe() {
+  if (PAY.stripe) return Promise.resolve(PAY.stripe);
+  return new Promise((res, rej) => {
+    const go = () => { try { PAY.stripe = window.Stripe(PAY.cfg.pk); res(PAY.stripe); } catch (e) { rej(e); } };
+    if (window.Stripe) return go();
+    const sc = document.createElement("script"); sc.src = "https://js.stripe.com/v3/"; sc.async = true;
+    sc.onload = go; sc.onerror = () => rej(new Error(UI[lang].payLoadErr));
+    document.head.appendChild(sc);
+  });
+}
+function supportThanks() {
+  store.set("wisdom-supported", Date.now()); ads.free = true;
+  closeSheets(); toast(UI[lang].supThanks);
+  if (ads.showing) { ads.showing = null; render(); }
+}
+async function support(amount) {
+  const t = UI[lang], cfg = await payCfg();
+  if (!cfg) {
+    const url = SUPPORT.links[amount];
+    if (!url) { toast(t.supSoon); return; }
+    store.set("wisdom-supported", Date.now()); ads.free = true;
+    window.open(url, "_blank", "noopener"); toast(t.supThanks); return;
+  }
+  const cents = amount * 100, cur = SUPPORT.currency + amount;
+  const dark = document.documentElement.dataset.skin === "dark";
+  const look = { theme: dark ? "night" : "stripe", variables: { colorPrimary: "#ff5f8a", borderRadius: "12px", fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif" } };
+  document.getElementById("pay-title").textContent = t.supMenu + " · " + cur;
+  document.getElementById("pay-body").innerHTML = `<p class="note">${t.payIntro}</p>
+    <div class="pay-wait note">${t.payWait}</div><div id="pay-xp" class="pay-xp"></div>
+    <button type="button" class="rel pay-cardlink" id="pay-cardlink" hidden>${t.payCard}</button>
+    <div id="pay-cardbox" class="pay-card" hidden><div id="pay-card"></div><button class="ad-next" type="button" id="pay-go">${t.payBtn} ${cur}</button></div>
+    <p class="pay-err" aria-live="polite"></p><p class="note pay-fine">${t.payFine}</p>`;
+  showSheet("pay-sheet");
+  const err = m => { const el = document.querySelector(".pay-err"); if (el) el.textContent = m || ""; const w = m && document.querySelector(".pay-wait"); if (w) w.remove(); };
+  let stripe;
+  try { stripe = await payStripe(); } catch (e) { err(e.message); return; }
+  const pay = async elements => {
+    if (PAY.busy) return { error: { message: "" } }; PAY.busy = true; err("");
+    try {
+      const sub = await elements.submit(); if (sub.error) return { error: sub.error };
+      const r = await fetch("/api/support", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ a: amount }) });
+      const d = await r.json().catch(() => ({}));
+      if (!d.clientSecret) return { error: { message: t.payStuck } };
+      const res = await stripe.confirmPayment({ elements, clientSecret: d.clientSecret, confirmParams: { return_url: location.origin + "/?support=" + amount }, redirect: "if_required" });
+      if (!res.error) supportThanks();
+      return res;
+    } catch (e) { return { error: { message: t.payFail } }; }
+    finally { PAY.busy = false; }
+  };
+  const xpEls = stripe.elements({ mode: "payment", amount: cents, currency: cfg.currency, appearance: look });
+  const xp = xpEls.create("expressCheckout", { buttonHeight: 50, buttonType: { applePay: "donate", googlePay: "donate" }, paymentMethods: { link: "never", paypal: "never", amazonPay: "never", klarna: "never" } });
+  const showCard = () => {
+    const box = document.getElementById("pay-cardbox"); if (!box || !box.hidden) return;
+    box.hidden = false; const l = document.getElementById("pay-cardlink"); if (l) l.hidden = true;
+    const cardEls = stripe.elements({ mode: "payment", amount: cents, currency: cfg.currency, appearance: look });
+    const pe = cardEls.create("payment", { layout: "tabs", wallets: { applePay: "never", googlePay: "never" } });
+    pe.on("loaderror", ev => err((ev && ev.error && ev.error.message) || t.payLoadErr));
+    pe.mount("#pay-card");
+    document.getElementById("pay-go").onclick = async () => { const b = document.getElementById("pay-go"); b.disabled = true; const r = await pay(cardEls); if (r.error) { err(r.error.message); b.disabled = false; } };
+  };
+  let settled = false;
+  const noWallet = why => { settled = true; const w = document.querySelector(".pay-wait"); if (w) w.remove(); const x = document.getElementById("pay-xp"); if (x) x.hidden = true; showCard(); if (why) err(why); };
+  xp.on("ready", ({ availablePaymentMethods }) => {
+    settled = true; const w = document.querySelector(".pay-wait"); if (w) w.remove();
+    if (!availablePaymentMethods) noWallet();
+    else { const l = document.getElementById("pay-cardlink"); if (l) { l.hidden = false; l.onclick = showCard; } }
+  });
+  xp.on("loaderror", ev => noWallet(ev && ev.error && ev.error.message));
+  setTimeout(() => { if (!settled && document.getElementById("pay-xp")) noWallet(); }, 7000);   // никогда не оставляем пустое окно
+  xp.on("confirm", async ev => { const r = await pay(xpEls); if (r.error) { ev.paymentFailed({ reason: "fail" }); err(r.error.message); } });
+  xp.mount("#pay-xp");
+}
+// Вернулись после проверки банка (3-D Secure): Stripe приводит обратно с ?support=…&redirect_status=…
+(function payReturn() {
+  try {
+    const q = new URLSearchParams(location.search), a = q.get("support"), st = q.get("redirect_status");
+    if (!a || !st) return;
+    q.delete("support"); q.delete("redirect_status"); q.delete("payment_intent"); q.delete("payment_intent_client_secret");
+    history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
+    setTimeout(() => { if (st === "succeeded") { store.set("wisdom-supported", Date.now()); ads.free = true; toast(UI[lang].supThanks); } else if (st === "failed") toast(UI[lang].payFail); }, 800);
+  } catch (e) {}
+})();
 function openCheckout() {
   const t = UI[lang];
   document.getElementById("co-title").textContent = t.coTitle;

@@ -236,6 +236,37 @@ async function ask(request, env, path) {
   return stub.fetch("https://t/owner", { method: "POST", body: JSON.stringify({ k: b.k, answer }) });
 }
 
+// ===== Поддержать проект (Stripe, тот же аккаунт, что у Clock Out) =====
+// Включается, только когда в Worker заданы секреты STRIPE_SECRET_KEY (restricted key, PaymentIntents: Write)
+// и STRIPE_PUBLISHABLE_KEY — оба вставлены из Stripe, никогда не в чате и не в репозитории.
+// Суммы живут здесь: страница присылает только «3», «5» или «10», цену подменить нельзя.
+const PAY_CENTS = { 3: 300, 5: 500, 10: 1000 }, PAY_CURRENCY = "eur";
+const payOn = env => !!(env.STRIPE_SECRET_KEY && /^pk_(live|test)_/.test(String(env.STRIPE_PUBLISHABLE_KEY || "").trim()));
+const payHits = new Map();   // ip → недавние попытки (чтобы скрипт не долбил Stripe)
+async function createPayment(request, env) {
+  if (!payOn(env)) return bad("payments are not open yet", 503);
+  let body; try { body = await request.json(); } catch { return bad("invalid json"); }
+  const a = body && body.a, amount = PAY_CENTS[a];
+  if (!amount) return bad("bad amount");
+  const ip = request.headers.get("CF-Connecting-IP") || "x", now = Date.now();
+  const recent = (payHits.get(ip) || []).filter(t => now - t < 10 * 60000);
+  if (recent.length >= 12) return bad("too many tries, give it a few minutes", 429);
+  recent.push(now); payHits.set(ip, recent);
+  if (payHits.size > 5000) payHits.clear();
+  const form = new URLSearchParams({
+    amount: String(amount), currency: PAY_CURRENCY, "automatic_payment_methods[enabled]": "true",
+    description: "Wisdom Dice support: €" + a, "metadata[support]": String(a), "metadata[site]": "wisdomdice.com",
+  });
+  let res;
+  try {
+    res = await fetch("https://api.stripe.com/v1/payment_intents", { method: "POST",
+      headers: { Authorization: "Bearer " + String(env.STRIPE_SECRET_KEY).trim(), "Content-Type": "application/x-www-form-urlencoded" }, body: form });
+  } catch (e) { console.log("stripe unreachable", e && e.message); return bad("payment is stuck, try again later", 502); }
+  const d = await res.json().catch(() => ({}));
+  if (!res.ok || !d.client_secret) { console.log("stripe payment_intents failed", res.status, d.error && d.error.message); return bad("payment is stuck, try again later", 502); }
+  return json({ clientSecret: d.client_secret });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -255,6 +286,8 @@ export default {
 
     if (path === "/api/ask" || path.startsWith("/api/ask/")) return ask(request, env, path);
     if (path.startsWith("/api/cover/")) return cover(request, env, url, ctx);
+    if (path === "/api/support/config") return json({ enabled: payOn(env), pk: payOn(env) ? String(env.STRIPE_PUBLISHABLE_KEY).trim() : "", currency: PAY_CURRENCY, amounts: Object.keys(PAY_CENTS).map(Number) });
+    if (path === "/api/support") return request.method === "POST" ? createPayment(request, env) : bad("method", 405);
 
     const m = path.match(/^\/api\/favs\/([^/]+)$/);
     if (!m) return bad("not found", 404);

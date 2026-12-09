@@ -135,6 +135,8 @@ and earns a commission without banners, cookies or a consent popup.
 
 
 ## Donations (replaces ads, 2026-12-09)
-- [ ] Create three payment links (Stripe Payment Links or similar) for €3, €5, €10 — Nik creates them in his own account.
-- [ ] Put the URLs into `SUPPORT.links` in `public/index.html` and ship.
+- [x] Payment sheet built on the same Stripe account as Clock Out (Apple Pay / Google Pay + card), `/api/support` in the Worker.
+- [ ] Nik: Cloudflare → Workers → `wisdomdice` → Settings → Variables and Secrets → add Secret `STRIPE_PUBLISHABLE_KEY` (pk_live_…, copy from Stripe) and Secret `STRIPE_SECRET_KEY` (a restricted key with PaymentIntents: Write — the Clock Out one if Stripe still shows it, or a new one named "wisdomdice").
+- [ ] Nik: Stripe → Settings → Payment method domains → add `wisdomdice.com` (needed for Apple Pay).
+- [ ] After that: open a support card on wisdomdice.com and check the payment sheet appears.
 - The support card shows every 10th card; anyone who taps an amount doesn't see it for 30 days.

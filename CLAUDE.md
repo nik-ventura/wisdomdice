@@ -77,5 +77,9 @@ Nik doesn't always have new articles, so the deck also takes books, one at a tim
 - Favorites sync across devices through the personal link (`worker/index.js`, see README). Language, text size, filter and the dice "bag" stay per device. No accounts.
 - The Claude preview has no API, so sync is off there (the menu says so); test sync with `npx wrangler dev`.
 - If `worker/` or `wrangler.jsonc` changed, run the Worker locally and check `/api/health` and `/api/favs/:key` before shipping.
-- Support card (replaced the ad simulation): every 10th card in random mode (`ADS_EVERY`, `adCardHTML`) asks to support the project with €3 / €5 / €10. Links go in `SUPPORT.links` in `public/index.html` (empty → buttons show «скоро»). Whoever taps an amount doesn't see the card for 30 days (`wisdom-supported`). The menu row «♥ Поддержать проект» opens the card. Favorites mode never shows it.
+- Support card (replaced the ad simulation): every 10th card in random mode (`ADS_EVERY`, `adCardHTML`) asks to support the project with €3 / €5 / €10; the menu row «♥ Поддержать проект» opens it. Favorites mode never shows it.
+  Payments use the same Stripe account as Clock Out: tapping an amount opens a sheet with Apple Pay / Google Pay (Express Checkout) and a card form fallback (`support()` in `index.html`).
+  `POST /api/support` {a: 3|5|10} creates the PaymentIntent (amounts in `PAY_CENTS` in `worker/index.js`, so the page can't change the price); `/api/support/config` says whether it's on.
+  It's on only when the `wisdomdice` Worker has the Cloudflare Secrets `STRIPE_SECRET_KEY` (restricted key, PaymentIntents: Write) and `STRIPE_PUBLISHABLE_KEY` — Nik pastes them himself, never in chat or the repo.
+  Until then: `SUPPORT.links` (payment links) if set, else the buttons say «скоро». Whoever pays doesn't see the card for 30 days (`wisdom-supported`). No payments in the Claude preview.
 - Nik shares the site with his kid: all text stays clean (no swearing or adult themes) even in adult examples.
