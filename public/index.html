@@ -855,6 +855,8 @@ function slideCard(d) {
 function shuffleDeck(oldMain, newMain, dir) {
   const stack = newMain.parentElement;
   oldMain.style.transformOrigin = newMain.style.transformOrigin = "50% 0";   // колода выглядывает сверху, карты уходят в неё и выходят из неё там же
+  const from = swipe.from || "none";   // если карточку тянули пальцем — анимация продолжается с того места
+  oldMain.style.transform = "";
   oldMain.classList.add("leaving");
   oldMain.setAttribute("aria-hidden", "true");
   stack.appendChild(oldMain);
@@ -862,9 +864,9 @@ function shuffleDeck(oldMain, newMain, dir) {
   if (dir >= 0) {
     // вперёд: верхняя карта улетает влево и тает, новая выезжает из колоды и приближается
     oldMain.animate([
-      { transform: "none", opacity: 1, zIndex: 3 },
+      { transform: from, opacity: 1, zIndex: 3 },
       { transform: "translateX(-115%) rotate(-9deg)", opacity: 0, zIndex: 3 }
-    ], { duration: 420, easing: "cubic-bezier(.4,0,.6,1)" }).finished.then(done, done);
+    ], { duration: from === "none" ? 420 : 300, easing: "cubic-bezier(.4,0,.6,1)" }).finished.then(done, done);
     newMain.animate([
       { transform: "translateY(-22px) scale(.91)", opacity: .5, zIndex: 1 },
       { transform: "translateY(-10px) scale(.96)", opacity: .85, zIndex: 1, offset: .4 },
@@ -873,7 +875,7 @@ function shuffleDeck(oldMain, newMain, dir) {
   } else {
     // назад: прошлая карта возвращается слева, текущая уходит обратно в колоду
     oldMain.animate([
-      { transform: "none", opacity: 1, zIndex: 1 },
+      { transform: from, opacity: 1, zIndex: 1 },
       { transform: "translateY(-22px) scale(.91)", opacity: 0, zIndex: 1 }
     ], { duration: 420, easing: "cubic-bezier(.4,0,.6,1)" }).finished.then(done, done);
     newMain.animate([
@@ -1478,22 +1480,46 @@ document.getElementById("dice").onclick = () => {
   window.scrollTo({ top: 0 });
 };
 // Свайп по карточке: влево — следующая, вправо — предыдущая
-const swipe = { x: 0, y: 0, on: false, at: 0 };
+// Карточка едет за пальцем: тянешь влево — она уже уходит влево; отпустил раньше порога — пружинит обратно.
+const swipe = { x: 0, y: 0, on: false, at: 0, el: null, drag: false, from: null };
 const listEl = document.getElementById("list");
+const dragT = dx => `translateX(${dx}px) rotate(${dx * 0.035}deg)`;
+function springBack(el, dx) {
+  el.style.transform = "";
+  if (!reduceMotion() && dx) el.animate([{ transform: dragT(dx) }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(.3,1.4,.5,1)" });
+}
 listEl.addEventListener("pointerdown", e => {
-  if (!(view === "today" || view === "favs") || !e.target.closest(".card-main")) return;
-  swipe.x = e.clientX; swipe.y = e.clientY; swipe.on = true;
+  const el = e.target.closest(".card-main:not(.leaving)");
+  if (!(view === "today" || view === "favs") || !el) return;
+  swipe.x = e.clientX; swipe.y = e.clientY; swipe.on = true; swipe.el = el; swipe.drag = false;
+});
+listEl.addEventListener("pointermove", e => {
+  if (!swipe.on || !swipe.el) return;
+  const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
+  if (!swipe.drag) {
+    if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.2) return;   // ещё не ясно, что это свайп вбок
+    swipe.drag = true; swipe.el.style.transition = "none"; swipe.el.style.willChange = "transform";
+  }
+  swipe.el.style.transform = dragT(dx);
 });
 listEl.addEventListener("pointerup", e => {
   if (!swipe.on) return; swipe.on = false;
+  const el = swipe.el; swipe.el = null;
   const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
   if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
     swipe.at = Date.now();
     hideHint();
+    swipe.from = el && swipe.drag ? dragT(dx) : null;   // улетит с того места, куда её дотянули
     if (dx < 0) goNext(); else goBack();
+    swipe.from = null;
+    if (el && el.isConnected && !el.classList.contains("leaving")) springBack(el, dx);   // листать некуда — возвращаем
+  } else if (el && swipe.drag) {
+    swipe.at = Date.now();
+    springBack(el, dx);
   }
+  if (el) el.style.willChange = "";
 });
-listEl.addEventListener("pointercancel", () => { swipe.on = false; });
+listEl.addEventListener("pointercancel", () => { swipe.on = false; if (swipe.el && swipe.drag) springBack(swipe.el, 0); swipe.el = null; });
 
 document.getElementById("list").addEventListener("click", e => {
   if (e.target.closest("#ad-buy")) { e.stopPropagation(); openCheckout(); }
