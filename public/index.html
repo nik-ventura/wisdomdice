@@ -351,9 +351,6 @@ body.focus .card-main { gap: 0; padding: 10px 10px 28px; border: 3px solid trans
 .card-main[data-edge="6"] { --ea: #20c997; --eb: #4dabf7; --ec: #b197fc; }  /* aurora */
 .card-main[data-edge="7"] { --ea: #ff8fab; --eb: #ffd6a5; --ec: #9bf6ff; }  /* candy */
 @media (prefers-reduced-motion: reduce) { body.focus .card-main { animation: none; } }
-/* Волнистая рамка: SVG-контур вокруг карточки, волна бежит по периметру, цвета палитры медленно вращаются (waveEdge) */
-.wave-edge { position: absolute; left: -12px; top: -12px; pointer-events: none; overflow: visible; z-index: 1; }
-body.focus .card-main.wavy { background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(var(--card), var(--card)) border-box; }
 body.focus .card-refs { gap: 14px; padding: 0; }
 /* Блоки под карточкой — одинаковые «коробки», как у книжной полки (только без дерева): ИИ, похожие, темы и источник */
 body.focus .box { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
@@ -1409,7 +1406,6 @@ function renderNow() {
     const main = list.querySelector(".card-main");
     if (main) {
       main.dataset.edge = String(edgeFor.n);
-      waveEdge(main);
       // кубик и звезда берут цвета рамки текущей карточки
       const cs = getComputedStyle(main), dice = document.getElementById("dock");
       for (const [from, to] of [["--ea", "--da"], ["--eb", "--db"], ["--ec", "--dc"]]) {
@@ -1779,71 +1775,6 @@ document.getElementById("list").addEventListener("click", e => {
   saveFavs();
   render();
 });
-// ===== Волнистая анимированная рамка карточки =====
-// Контур строится по периметру скруглённого прямоугольника: каждая точка сдвинута наружу по синусу,
-// фаза сдвигается со временем — волна «бежит» вокруг карточки. Градиент из цветов палитры рамки вращается.
-const WAVE = { el: null, svg: null, path: null, grad: null, w: 0, h: 0, raf: 0, last: 0, t0: performance.now(), ro: null };
-const WAVE_PAD = 9, WAVE_R = 26, WAVE_AMP = 2.6, WAVE_LEN = 30;
-function waveEdge(main) {
-  if (!main || !(view === "today" || view === "favs")) return;
-  WAVE.el = main;
-  main.classList.add("wavy");
-  let svg = main.querySelector(":scope > .wave-edge");
-  if (!svg) {
-    main.insertAdjacentHTML("afterbegin", `<svg class="wave-edge" aria-hidden="true"><defs><linearGradient id="wg-${Date.now()}" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1"><stop offset="0"/><stop offset=".33"/><stop offset=".66"/><stop offset="1"/></linearGradient></defs><path fill="none" stroke-width="3" stroke-linejoin="round"/></svg>`);
-    svg = main.querySelector(":scope > .wave-edge");
-  }
-  WAVE.svg = svg; WAVE.path = svg.querySelector("path"); WAVE.grad = svg.querySelector("linearGradient");
-  WAVE.path.setAttribute("stroke", `url(#${WAVE.grad.id})`);
-  const cs = getComputedStyle(main), root = getComputedStyle(document.documentElement);
-  const c = [cs.getPropertyValue("--ea").trim() || root.getPropertyValue("--accent").trim(), cs.getPropertyValue("--eb").trim() || root.getPropertyValue("--star").trim(), cs.getPropertyValue("--ec").trim() || root.getPropertyValue("--line").trim()];
-  [c[0], c[1], c[2], c[0]].forEach((col, i) => WAVE.grad.children[i].setAttribute("stop-color", col));
-  if (WAVE.ro) WAVE.ro.disconnect();
-  WAVE.ro = new ResizeObserver(() => waveSize()); WAVE.ro.observe(main);
-  waveSize(); waveDraw(performance.now());
-  if (!WAVE.raf && !reduceMotion()) WAVE.raf = requestAnimationFrame(waveLoop);
-}
-function waveSize() {
-  if (!WAVE.el) return;
-  WAVE.w = WAVE.el.offsetWidth; WAVE.h = WAVE.el.offsetHeight;
-  WAVE.svg.setAttribute("width", WAVE.w + WAVE_PAD * 2); WAVE.svg.setAttribute("height", WAVE.h + WAVE_PAD * 2);
-}
-function waveDraw(now) {
-  const w = WAVE.w - 3, h = WAVE.h - 3, r = WAVE_R, o = WAVE_PAD + 1.5;   // контур по середине прежней рамки (3px)
-  if (w <= 0 || h <= 0) return;
-  const phase = (now - WAVE.t0) / 1000 * 2.2;   // скорость волны
-  const straight = [w - 2 * r, h - 2 * r], arc = Math.PI * r / 2;
-  const per = 2 * straight[0] + 2 * straight[1] + 4 * arc;
-  const n = Math.max(80, Math.round(per / 5)), k = Math.round(per / WAVE_LEN);   // целое число волн — контур замыкается без шва
-  let d = "";
-  for (let i = 0; i <= n; i++) {
-    let sLen = i / n * per, x, y, nx, ny;
-    const seg = [straight[0], arc, straight[1], arc, straight[0], arc, straight[1], arc];
-    let j = 0; while (j < 7 && sLen > seg[j]) { sLen -= seg[j]; j++; }
-    const a = sLen / r;
-    switch (j) {
-      case 0: x = r + sLen; y = 0; nx = 0; ny = -1; break;                                          // верх
-      case 1: x = w - r + Math.sin(a) * r; y = r - Math.cos(a) * r; nx = Math.sin(a); ny = -Math.cos(a); break;
-      case 2: x = w; y = r + sLen; nx = 1; ny = 0; break;                                            // право
-      case 3: x = w - r + Math.cos(a) * r; y = h - r + Math.sin(a) * r; nx = Math.cos(a); ny = Math.sin(a); break;
-      case 4: x = w - r - sLen; y = h; nx = 0; ny = 1; break;                                        // низ
-      case 5: x = r - Math.sin(a) * r; y = h - r + Math.cos(a) * r; nx = -Math.sin(a); ny = Math.cos(a); break;
-      case 6: x = 0; y = h - r - sLen; nx = -1; ny = 0; break;                                       // лево
-      default: x = r - Math.cos(a) * r; y = r - Math.sin(a) * r; nx = -Math.cos(a); ny = -Math.sin(a);
-    }
-    const off = WAVE_AMP * Math.sin(2 * Math.PI * k * i / n - phase);
-    d += (i ? "L" : "M") + (x + o + nx * off).toFixed(1) + " " + (y + o + ny * off).toFixed(1);
-  }
-  WAVE.path.setAttribute("d", d + "Z");
-  WAVE.grad.setAttribute("gradientTransform", `rotate(${(now - WAVE.t0) / 1000 * 45 % 360} .5 .5)`);
-}
-function waveLoop(now) {
-  WAVE.raf = 0;
-  if (!WAVE.el || !WAVE.el.isConnected || WAVE.el.classList.contains("leaving")) { const m = document.querySelector("#list .card-main:not(.leaving).wavy"); if (m) WAVE.el = m; else return; }
-  if (now - WAVE.last > 33) { WAVE.last = now; waveDraw(now); }   // ~30 кадров в секунду хватает
-  WAVE.raf = requestAnimationFrame(waveLoop);
-}
-
 // ===== Искры над кубиком =====
 // Пока кубик просто лежит, из него медленно поднимаются светящиеся искры. На время броска они замирают.
 const sparks = { canvas: null, ctx: null, parts: [], running: false, quietUntil: 0 };
