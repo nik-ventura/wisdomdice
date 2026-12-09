@@ -132,3 +132,9 @@ and earns a commission without banners, cookies or a consent popup.
 4. **Payments**: Stripe account → Apple/Google Pay + domain verification → secret key as a Cloudflare secret →
    Worker creates the payment, webhook confirms it → unlock tied to an anonymous key (no accounts needed).
 5. **Measure, then decide**: one month of numbers before adding more monetization.
+
+
+## Donations (replaces ads, 2026-12-09)
+- [ ] Create three payment links (Stripe Payment Links or similar) for €3, €5, €10 — Nik creates them in his own account.
+- [ ] Put the URLs into `SUPPORT.links` in `public/index.html` and ship.
+- The support card shows every 10th card; anyone who taps an amount doesn't see it for 30 days.
