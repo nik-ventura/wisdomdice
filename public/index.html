@@ -398,6 +398,14 @@ body.focus .banner-actions .share, body.focus .banner-actions .fav { width: 40px
   background: rgba(255, 255, 255, .24); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 body.focus .banner-actions .fav { font-size: 20px; }
 body.focus .banner-actions .fav[aria-pressed="true"] { background: #fff; color: var(--star); }
+/* Маленькие «Сохранить» и «Отправить» сразу под примером — в тот момент, когда мысль примерил на себя */
+.ex-actions { display: flex; gap: 8px; margin-top: -4px; }
+body.focus .ex-actions .ex-btn { display: inline-flex; width: auto; place-items: initial; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line);
+  background: var(--card); color: var(--muted); font-family: var(--display); font-size: 12px; font-weight: 500; line-height: 1; cursor: pointer; }
+body.focus .ex-actions .ex-btn span { font-size: 14px; color: var(--line); }
+body.focus .ex-actions .fav[aria-pressed="true"] { color: var(--ink); border-color: color-mix(in srgb, var(--star) 50%, var(--line)); }
+body.focus .ex-actions .fav[aria-pressed="true"] span { color: var(--star); }
+body:not(.focus) .ex-actions { display: none; }
 .toast { position: fixed; left: 50%; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 100px); z-index: 9; transform: translateX(-50%); padding: 10px 16px; border-radius: 999px;
   background: var(--ink); color: var(--card); font-family: var(--display); font-size: 13px; box-shadow: 0 8px 24px rgba(10, 14, 22, .25); pointer-events: none; }
 body.focus .fav { position: static; margin-top: 0; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 20px; }
@@ -660,7 +668,7 @@ body.focus .new-badge { display: none; }
 <script>
 const UI = {
   ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи", fromBook: "Из книги", shelfHereBook: "Книга этих мудростей", refsLabel: "Опирается на", shelfTitle: "Книжная полка", shelfSub: "книги, на которых стоят мудрости колоды", shelfHere: "Книги из этой статьи", shelfAll: n => `вся полка · ${n} →`, shelfMenu: "Книжная полка", aboutMenu: "О колоде: как ей пользоваться", searchTitle: "Поиск", searchPh: "Название, слово, автор…", searchRecent: "Недавно открытые", searchNone: "Ничего не нашлось. Попробуй другое слово.", searchCount: n => `${n} ${plural(n, "мудрость", "мудрости", "мудростей")}`, bookIn: n => `В колоде: ${n} ${plural(n, "мудрость", "мудрости", "мудростей")}, связанных с этой книгой`, bookFind: "Найти книгу", bookAff: "Партнёрская ссылка — покупка поддерживает колоду", bookCoverNote: "Обложка: Open Library", refKinds: { book: "книга", person: "автор", idea: "идея", study: "исследование" },
-        share: "Поделиться", linkCopied: "Ссылка скопирована",
+        share: "Поделиться", linkCopied: "Ссылка скопирована", exSave: "Сохранить", exSaved: "Сохранено", exSend: "Отправить",
         askBtn: "Спросить близкого", askTitle: "Спросить близкого", askName: "Как тебя подписать?", askNamePh: "Например, Папа",
         askOwn: "Сначала ответь сам", askOwnPh: "Твой ответ…", askOwnHint: "Твой ответ увидят, только когда ответят сами. Можно пропустить.",
         askSend: "Отправить вопрос", askSending: "Отправляю…", askOnlySite: "Отправка работает на wisdomdice.com.", askFail: "Не получилось отправить. Проверь интернет и попробуй ещё раз.",
@@ -690,7 +698,7 @@ const UI = {
         installIos: "В Safari нажми <b>Поделиться</b> <span class=\"ios-share\" aria-hidden=\"true\"></span>, затем <b>«На экран „Домой“»</b>.",
         stats: (w, s, f) => `Курируемая колода: ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
   en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From", fromBook: "From the book", shelfHereBook: "The book behind these wisdoms", refsLabel: "Draws on", shelfTitle: "Bookshelf", shelfSub: "the books this deck stands on", shelfHere: "Books from this article", shelfAll: n => `whole shelf · ${n} →`, shelfMenu: "Bookshelf", aboutMenu: "About the deck: how to use it", searchTitle: "Search", searchPh: "Title, word, author…", searchRecent: "Recently opened", searchNone: "Nothing found. Try another word.", searchCount: n => `${n} wisdom${n === 1 ? "" : "s"}`, bookIn: n => `In the deck: ${n} wisdom${n === 1 ? "" : "s"} connected to this book`, bookFind: "Find the book", bookAff: "Affiliate link — a purchase supports the deck", bookCoverNote: "Cover: Open Library", refKinds: { book: "book", person: "author", idea: "idea", study: "study" },
-        share: "Share", linkCopied: "Link copied",
+        share: "Share", linkCopied: "Link copied", exSave: "Save", exSaved: "Saved", exSend: "Send",
         askBtn: "Ask someone close", askTitle: "Ask someone close", askName: "How should we sign it?", askNamePh: "For example, Dad",
         askOwn: "Answer it yourself first", askOwnPh: "Your answer…", askOwnHint: "They'll see your answer only after they answer. You can skip this.",
         askSend: "Send the question", askSending: "Sending…", askOnlySite: "Sending works on wisdomdice.com.", askFail: "Couldn't send it. Check your connection and try again.",
@@ -1344,6 +1352,10 @@ function cardHTML(item, label) {
     <p class="essence">${esc(w.essence)}</p>
     <p class="why">${esc(w.why)}</p>
     <p class="example"><b>${t.example}</b>${esc(audience === "teen" && w.exampleTeen ? w.exampleTeen : w.example)}</p>
+    <div class="ex-actions">
+      <button class="fav ex-btn" data-id="${item.id}" aria-pressed="${on}"><span aria-hidden="true">★</span>${on ? t.exSaved : t.exSave}</button>
+      <button class="share ex-btn" data-share="${item.id}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>${t.exSend}</button>
+    </div>
     ${questionHTML(item)}
     </div>
     </div>
