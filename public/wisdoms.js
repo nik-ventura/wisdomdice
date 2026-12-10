@@ -197,6 +197,18 @@ const SOURCES = {
     ],
     added: "2026-12-06"
   },
+  undergoing: {
+    title: "This is True Happiness",
+    author: "Thomas Oppong",
+    url: "https://thomas-oppong.medium.com/this-is-true-happiness-8e906677c352",
+    refs: [
+      { kind: "person", ru: "Дэвид Герберт Лоуренс", en: "D. H. Lawrence" },
+      { kind: "person", ru: "Анаис Нин", en: "Anaïs Nin" },
+      { kind: "person", ru: "Эрнест Хемингуэй", en: "Ernest Hemingway" },
+      { kind: "person", ru: "Виктор Франкл", en: "Viktor Frankl" }
+    ],
+    added: "2026-12-10"
+  },
   sixmonths: {
     title: "This Can Change Your Life in 6 Months",
     author: "Thomas Oppong",
@@ -3038,6 +3050,40 @@ const WISDOMS = [
       example: "A month into your blog and you feel like 'not a real writer'? That's normal. Keep publishing — in six months you'll be someone who writes, no quote marks.",
       exampleTeen: "Started going to the gym and it feels like everyone can see you're new? That passes if you don't quit. Missed a session? Go to the next one, even for half an hour."
     }
+  },
+  {
+    id: "undergoing-1", source: "undergoing", tags: ["growth", "mindset", "spirit"],
+    ru: {
+      title: "Не застревай в одном состоянии",
+      essence: "Жизнь — это переход из состояния в состояние. Попытка остановиться в одном, даже хорошем, — тихий способ перестать жить.",
+      why: "Писательница Анаис Нин заметила: люди терпят неудачу, когда выбирают одно состояние и пытаются в нём остаться. Мы хотим заморозить удачный период — работу, где всё понятно, отношения, где спокойно, роль, в которой нас хвалят, — и стоять так всегда. Но жизнь складывается из смены состояний: радость и потеря, подъём и усталость, привязанность и разлука. Пытаясь удержать одно, мы начинаем защищать его от перемен — и перестаём расти, рисковать, пробовать. Это не значит гнаться за переменами ради перемен или не ценить хорошее. Это значит держать хорошее легко и не путать временную остановку с местом, где нужно провести всю жизнь. Счастье Лоуренса — не точка, куда приходят, а движение через эти состояния.",
+      example: "Пять лет на удобной должности, где всё знакомо, и страшно что-то менять? Спроси себя: я здесь, потому что расту, или потому что боюсь выйти из привычного?",
+      exampleTeen: "Привык быть «лучшим в классе по рисованию» и не идёшь в художественную школу, где будешь одним из многих? Может, пора выйти из удобного состояния и снова стать учеником."
+    },
+    en: {
+      title: "Don't get stuck in one state",
+      essence: "Life is a passage from state to state. Trying to stop in one, even a good one, is a quiet way of ceasing to live.",
+      why: "The writer Anaïs Nin observed that people fail when they choose one state and try to remain in it. We want to freeze a good period — a job where everything is clear, a relationship where it's calm, a role we're praised for — and stay there forever. But life is made of changing states: joy and loss, rise and fatigue, closeness and parting. Holding on to one, we start defending it from change — and stop growing, risking, trying. It doesn't mean chasing change for its own sake or not valuing the good. It means holding the good lightly and not mistaking a temporary stop for the place to spend your whole life. Lawrence's happiness isn't a point you arrive at; it's the movement through these states.",
+      example: "Five years in a comfortable role where everything is familiar, and changing anything feels scary? Ask yourself: am I here because I'm growing, or because I'm afraid to leave the familiar?",
+      exampleTeen: "Used to being 'the best at drawing in class', so you avoid the art school where you'd be one of many? Maybe it's time to leave the comfortable state and be a learner again."
+    }
+  },
+  {
+    id: "undergoing-2", source: "undergoing", tags: ["growth", "self-worth", "mindset"],
+    ru: {
+      title: "Посмотри, чем ты гордишься",
+      essence: "Оглянись: больше всего гордишься обычно тем, что было трудно. Это подсказка, что выбирать сейчас.",
+      why: "Если вспомнить, чем ты по-настоящему гордишься, почти никогда это не будут лёгкие времена. Это работа, которая чуть не сломала, отношения, которые потребовали всего, провал, после которого пришлось строить заново. Тогда это ощущалось как боль, но именно это сделало тебя тобой. Хемингуэй писал, что мир ломает каждого, и многие потом становятся крепче в местах излома. Это не значит, что боль хороша сама по себе или что её надо искать: трудность без смысла остаётся просто страданием. Но этот взгляд назад даёт честный компас для решений сейчас: когда выбираешь между лёгким и тем, что потребует тебя целиком, спроси, о чём из этого ты будешь рад рассказать через десять лет.",
+      example: "Выбираешь между спокойным проектом и тем, который пугает, но очень хочется? Представь себя через десять лет и спроси, какой из двух ты захочешь вспоминать.",
+      exampleTeen: "Можно остаться в запасе или попробоваться в основной состав и, может, проиграть место. Вспомни, какие твои победы ты помнишь лучше всего, — лёгкие или трудные?"
+    },
+    en: {
+      title: "Look at what you're proud of",
+      essence: "Look back: what you're proudest of is usually what was hard. That's a hint for what to choose now.",
+      why: "If you recall what you're truly proud of, it's almost never the easy times. It's the job that nearly broke you, the relationship that demanded everything, the failure after which you had to rebuild. Back then it felt like pain, but it's what made you you. Hemingway wrote that the world breaks everyone, and afterwards many are strong at the broken places. It doesn't mean pain is good in itself or that you should seek it: difficulty without meaning is just suffering. But this look back gives an honest compass for choices now: when you're choosing between the easy thing and the one that will take all of you, ask which you'll be glad to tell about in ten years.",
+      example: "Choosing between a calm project and one that scares you but you really want? Picture yourself ten years from now and ask which of the two you'll want to remember.",
+      exampleTeen: "You can stay on the bench or try out for the starting line-up and maybe lose your spot. Think about which of your wins you remember best — the easy ones or the hard ones?"
+    }
   }
 ];
 
@@ -3149,7 +3195,8 @@ const RELATED_PAIRS = [
   ["ownership-12", "cheatcodes-11"], ["ownership-13", "gita-4"], ["ownership-13", "lead-5"],
   ["ownership-1", "ownership-5"], ["ownership-4", "ownership-9"],
   ["lastman-1", "quiet-3"], ["lastman-1", "excitement-2"], ["lastman-1", "dostoevsky-3"], ["lastman-2", "happy7-5"], ["lastman-2", "dostoevsky-3"], ["lastman-2", "ownership-4"], ["lastman-3", "happy7-4"], ["lastman-3", "happy7-5"], ["lastman-3", "cheatcodes-3"], ["lastman-4", "nietzsche-2"], ["lastman-4", "quiet-1"], ["lastman-4", "psy-14"], ["lastman-5", "kabatzinn-10"], ["lastman-5", "psy-12"], ["lastman-6", "excitement-2"], ["lastman-6", "ownership-12"], ["lastman-6", "cheatcodes-4"],
-  ["sixmonths-1", "psy-14"], ["sixmonths-1", "psy-17"], ["sixmonths-1", "lastman-4"], ["sixmonths-2", "cheatcodes-11"], ["sixmonths-2", "ownership-12"], ["sixmonths-2", "psy-2"], ["sixmonths-3", "psy-20"], ["sixmonths-3", "excitement-3"], ["sixmonths-3", "psy-17"]
+  ["sixmonths-1", "psy-14"], ["sixmonths-1", "psy-17"], ["sixmonths-1", "lastman-4"], ["sixmonths-2", "cheatcodes-11"], ["sixmonths-2", "ownership-12"], ["sixmonths-2", "psy-2"], ["sixmonths-3", "psy-20"], ["sixmonths-3", "excitement-3"], ["sixmonths-3", "psy-17"],
+  ["undergoing-1", "buddha-5"], ["undergoing-1", "lastman-4"], ["undergoing-1", "buddha-4"], ["undergoing-2", "dostoevsky-3"], ["undergoing-2", "surrender-3"], ["undergoing-2", "lastman-6"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });

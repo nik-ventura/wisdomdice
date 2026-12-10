@@ -1,6 +1,6 @@
 # Кубик Мудростей — Wisdom Dice
 
-> A curated deck of 165 life wisdoms, distilled by hand from 22 articles on psychology, philosophy and personal growth.
+> A curated deck of 167 life wisdoms, distilled by hand from 23 articles on psychology, philosophy and personal growth.
 > One card at a time: the essence, why it works, a real-life example (for adults and for teens) and questions to discuss.
 > Russian by default, English at ?lang=en. Free, no account. Each wisdom credits and links its source article.
 
@@ -173,6 +173,8 @@
 - [Believe it for a set time](https://wisdomdice.com/w/sixmonths-1?lang=en): A belief doesn't have to be proven first. You can adopt it as an experiment with a deadline — and judge it by the results. (RU: [Поверь на срок](https://wisdomdice.com/w/sixmonths-1))
 - [Action first, feeling follows](https://wisdomdice.com/w/sixmonths-2?lang=en): Don't wait to feel ready. The feeling arrives after you've started. (RU: [Сначала действие — потом чувство](https://wisdomdice.com/w/sixmonths-2))
 - [Feeling like a fake means it's working](https://wisdomdice.com/w/sixmonths-3?lang=en): When new behaviour clashes with your old self-image, it feels uncomfortable. That's not a sign to stop — it's a sign you're changing. (RU: [Чувство самозванца — значит, работает](https://wisdomdice.com/w/sixmonths-3))
+- [Don't get stuck in one state](https://wisdomdice.com/w/undergoing-1?lang=en): Life is a passage from state to state. Trying to stop in one, even a good one, is a quiet way of ceasing to live. (RU: [Не застревай в одном состоянии](https://wisdomdice.com/w/undergoing-1))
+- [Look at what you're proud of](https://wisdomdice.com/w/undergoing-2?lang=en): Look back: what you're proudest of is usually what was hard. That's a hint for what to choose now. (RU: [Посмотри, чем ты гордишься](https://wisdomdice.com/w/undergoing-2))
 
 ## Sources
 
@@ -195,6 +197,7 @@
 - [The Quiet Life Is the Most Underrated Path to Success](https://dariusforoux.medium.com/the-quiet-life-is-the-most-underrated-path-to-success-6ca119163c6b) by Darius Foroux
 - [When you settle into the frequency of abundance, you stop rushing to meet life](https://medium.com/readers-club/when-you-settle-into-the-frequency-of-abundance-you-stop-rushing-to-meet-life-a601c446778b) by Sadhvi Pharasi
 - Wherever You Go, There You Are (book) by Jon Kabat-Zinn
+- [This is True Happiness](https://thomas-oppong.medium.com/this-is-true-happiness-8e906677c352) by Thomas Oppong
 - [This Can Change Your Life in 6 Months](https://thomas-oppong.medium.com/this-can-change-your-life-in-6-months-832e1a661d57) by Thomas Oppong
 - [Nietzsche Warned Us. This Way of Life is Making People Miserable](https://thomas-oppong.medium.com/nietzsche-warned-us-this-way-of-life-is-making-people-miserable-e961876eac92) by Thomas Oppong
 - Extreme Ownership (book) by Jocko Willink, Leif Babin

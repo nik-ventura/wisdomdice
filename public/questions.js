@@ -762,5 +762,16 @@ const QUESTIONS = {
     {"t": "check", "ru": "В какой новой роли ты сейчас чувствуешь себя «не настоящим»?", "en": "In which new role do you feel 'not real' right now?"},
     {"t": "recall", "ru": "Вспомни, когда «это не я» однажды превратилось в «это я».", "en": "Remember when 'this isn't me' turned into 'this is me'."},
     {"t": "argue", "ru": "А если неуютно, потому что это правда не твоё?", "en": "What if it feels wrong because it really isn't for you?"}
+  ],
+  "undergoing-1": [
+    {"t": "check", "ru": "В каком состоянии ты сейчас застрял, потому что там удобно?", "en": "Which state are you stuck in right now because it's comfortable?"},
+    {"t": "recall", "ru": "Вспомни, как ты ушёл из хорошего, но застывшего периода. Что это дало?", "en": "Remember leaving a good but frozen period. What did it give you?"},
+    {"t": "argue", "ru": "Разве плохо хотеть, чтобы хорошее длилось как можно дольше?", "en": "Is it wrong to want the good to last as long as possible?"}
+  ],
+  "undergoing-2": [
+    {"t": "recall", "ru": "Вспомни три вещи, которыми гордишься. Сколько из них далось легко?", "en": "Recall three things you're proud of. How many came easily?"},
+    {"t": "check", "ru": "Какой трудный выбор ты сейчас откладываешь ради лёгкого?", "en": "Which hard choice are you postponing for the easy one?"},
+    {"t": "argue", "ru": "А не превращает ли это страдание в культ?", "en": "Doesn't this turn suffering into a cult?"},
+    {"t": "together", "ru": "Расскажите друг другу о самом трудном, чем каждый гордится.", "en": "Tell each other about the hardest thing you're each proud of."}
   ]
 };
