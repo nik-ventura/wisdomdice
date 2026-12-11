@@ -84,5 +84,5 @@ Nik doesn't always have new articles, so the deck also takes books, one at a tim
   Payments use the same Stripe account as Clock Out: tapping an amount opens a sheet with Apple Pay / Google Pay (Express Checkout) and a card form fallback (`support()` in `index.html`).
   `POST /api/support` {a: 3|5|10} creates the PaymentIntent (amounts in `PAY_CENTS` in `worker/index.js`, so the page can't change the price); `/api/support/config` says whether it's on.
   It's on only when the `wisdomdice` Worker has the Cloudflare Secrets `STRIPE_SECRET_KEY` (restricted key, PaymentIntents: Write) and `STRIPE_PUBLISHABLE_KEY` — Nik pastes them himself, never in chat or the repo.
-  Until then: `SUPPORT.links` (payment links) if set, else the buttons say «скоро». Whoever pays doesn't see the card for 30 days (`wisdom-supported`). No payments in the Claude preview.
+  Until then (no keys and no `SUPPORT.links`) the whole support feature is hidden on the site (♥ button, menu row, the every-10th card; `supportOn` in `index.html`) and appears by itself once `/api/support/config` says enabled. The Claude preview always shows it. Whoever pays doesn't see the card for 30 days (`wisdom-supported`). No payments in the Claude preview.
 - Nik shares the site with his kid: all text stays clean (no swearing or adult themes) even in adult examples.

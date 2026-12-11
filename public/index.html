@@ -515,6 +515,7 @@ body.focus .gad-banner { height: 70px; border-radius: 16px; background-image: li
 .co-later { padding: 10px; border: 0; background: none; color: var(--muted); font-family: var(--body); font-size: 15px; cursor: pointer; }
 .co-note { margin: 0; font-size: 12px; color: var(--muted); text-align: center; }
 @media (prefers-reduced-motion: no-preference) { .checkout:not([hidden]) .co-sheet { animation: sheet-up .3s cubic-bezier(.2,.8,.2,1); } @keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } } }
+.ads-row[hidden], .edge-btn[hidden] { display: none !important; }
 .ads-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 .ads-status { font-size: 13px; color: var(--muted); }
 .new-chip { border: 0; cursor: pointer; background: #fff; color: var(--ea, var(--accent)); text-shadow: none; font-weight: 700; transition: transform .15s; }
@@ -725,7 +726,7 @@ const UI = {
         answers: "Ответы", answersTitle: "Твои вопросы", ansWaiting: "Ждём ответа", ansNew: "Новый ответ", ansDone: n => `Ответ: ${n || "собеседник"}`, ansYouAnswered: n => `Вопрос от: ${n || "друга"}`, question: "Вопрос", qMore: "Другой вопрос", qTypes: { recall: "Вспомни", check: "Проверь себя", argue: "Поспорь", together: "Вдвоём" },
         favOn: "Убрать из избранного", favOff: "В избранное", emptyFavs: "Пока пусто. Нажми ★ на карточке, чтобы сохранить мудрость сюда.", empty: "Коллекция пуста.",
         title: "Кубик Мудростей", locale: "ru-RU", aiLabel: "Обсудить с ИИ", aiApply: "Применить", aiDeep: "Копнуть глубже", audLabel: "Примеры", audAdult: "Взрослые", audTeen: "Подростки", nfLabel: "Кубик", nfOn: "Сначала новое", nfOff: "Вся колода", nfOrder: "От новых к старым", newTag: "Новое", newBadge: "Новое", added: "добавлено", ofTotal: "всего",
-        supChip: "Поддержать проект", supWord: "спасибо", supTitle: "Колода бесплатная — и без рекламы",
+        supChip: "Поддержать проект", supWord: "спасибо", supTitle: "Колода бесплатна для всех",
         supText: "Если «Кубик» помогает тебе думать о важном, поддержи проект любой суммой. Это оплачивает сайт и время на новые книги и статьи.",
         supNext: "Дальше — следующая мудрость", supNote: "Разовый платёж, без подписки и регистрации.", supSoon: "Оплата подключается — скоро можно будет поддержать",
         supThanks: "Спасибо! ♥", supMenu: "Поддержать проект", gadChip: "Реклама", gadNote: "Реклама помогает колоде оставаться бесплатной.", gadPreview: "Здесь на сайте будет реклама Google", payIntro: "Спасибо, что поддерживаешь колоду. Каждый платёж идёт на сайт и новые книги и статьи.",
@@ -755,7 +756,7 @@ const UI = {
         answers: "Answers", answersTitle: "Your questions", ansWaiting: "Waiting for an answer", ansNew: "New answer", ansDone: n => `Answer from ${n || "them"}`, ansYouAnswered: n => `Question from ${n || "a friend"}`, question: "Question", qMore: "Another question", qTypes: { recall: "Remember", check: "Check yourself", argue: "Push back", together: "Together" },
         favOn: "Remove from favorites", favOff: "Add to favorites", emptyFavs: "Nothing here yet. Tap ★ on a card to save it here.", empty: "The collection is empty.",
         title: "Wisdom Dice", locale: "en-GB", aiLabel: "Explore with AI", aiApply: "Apply it", aiDeep: "Go deeper", audLabel: "Examples", audAdult: "Adults", audTeen: "Teens", nfLabel: "Dice", nfOn: "New first", nfOff: "Whole deck", nfOrder: "Newest first", newTag: "New", newBadge: "New", added: "added", ofTotal: "of",
-        supChip: "Support the project", supWord: "thanks", supTitle: "The deck is free — and ad-free",
+        supChip: "Support the project", supWord: "thanks", supTitle: "The deck is free for everyone",
         supText: "If Wisdom Dice helps you think about what matters, support the project with any amount. It pays for the site and the time for new books and articles.",
         supNext: "Next wisdom", supNote: "One-off payment, no subscription, no sign-up.", supSoon: "Payments are being set up — you'll be able to support soon",
         supThanks: "Thank you! ♥", supMenu: "Support the project", gadChip: "Ad", gadNote: "Ads help keep the deck free.", gadPreview: "A Google ad shows here on the site", payIntro: "Thank you for supporting the deck. Every payment goes to the site and new books and articles.",
@@ -1063,6 +1064,14 @@ function gadCardHTML(item) {
 const ads = { count: store.get("wisdom-ad-count", 0), showing: null, free: Date.now() - store.get("wisdom-supported", 0) < 30 * 864e5 };
 // Ссылки на оплату (Stripe Payment Links или похожие). Пока пусто — кнопки показывают «скоро».
 const SUPPORT = { currency: "€", amounts: [3, 5, 10], links: { 3: "", 5: "", 10: "" } };
+// Пока оплата не подключена (нет ключей Stripe в Worker и нет ссылок), «Поддержать» нигде не показываем:
+// ни ♥ внизу, ни строки в меню, ни карточки каждую 10-ю. Как только /api/support/config скажет enabled — всё появится само.
+// В превью Claude оставляем видимым, чтобы проверять дизайн.
+let supportOn = isPreview() || Object.values(SUPPORT.links).some(Boolean);
+function applySupportOn() {
+  document.getElementById("edge-support").hidden = !supportOn;
+  document.querySelector(".ads-row").hidden = !supportOn;
+}
 function adCardHTML(item) {
   const t = UI[lang];
   return `<article class="card">
@@ -1678,7 +1687,7 @@ document.getElementById("dice").onclick = () => {
     gadRolls = 0; store.set("wisdom-gad-rolls", 0); ads.showing = "gad-" + Date.now();
     render(); window.scrollTo({ top: 0 }); return;
   }
-  else if (!fromFavs && !ads.free && ++ads.count >= ADS_EVERY) {
+  else if (!fromFavs && supportOn && !ads.free && ++ads.count >= ADS_EVERY) {
     ads.count = 0; ads.showing = "ad-" + Date.now();      // каждая 5-я карточка — реклама
     store.set("wisdom-ad-count", 0);
     render(); window.scrollTo({ top: 0 }); return;
@@ -1773,6 +1782,8 @@ document.getElementById("deckshare-body").addEventListener("click", async e => {
   try { await navigator.clipboard.writeText(`${t.deckShareText} ${url}`); toast(t.linkCopied); } catch (err) { prompt(t.share, url); }
 });
 document.getElementById("edge-support").onclick = openSupportSheet;
+applySupportOn();
+if (!supportOn) payCfg().then(c => { if (c) { supportOn = true; applySupportOn(); } });
 document.getElementById("edge-share").onclick = openDeckShare;
 
 document.getElementById("fav-dock").onclick = () => {
