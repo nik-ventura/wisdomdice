@@ -454,24 +454,24 @@ body.focus .example { font-size: 15.5px; line-height: 1.55; padding: 14px 16px; 
 .rel { font-family: var(--body); font-size: 15px; text-align: left; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; text-decoration: underline; text-decoration-color: var(--accent-soft); text-underline-offset: 3px; }
 .sparks { position: fixed; inset: 0; pointer-events: none; z-index: 6; }
 /* Ad card (simulation) */
-body.focus .ad-banner { background-image: radial-gradient(circle at 78% 30%, rgba(255, 255, 255, .28), transparent 40%), linear-gradient(135deg, #ff5f8a, #ff9a5a 55%, #ffc046); animation: none; }
-body.focus .ad-banner .bfx { display: none; }
-.ad-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 220px; border-radius: 14px; border: 2px dashed var(--line); background: var(--bg); color: var(--muted); text-align: center; padding: 16px; }
-.ad-slot-size { font-family: var(--display); font-size: 22px; font-weight: 700; color: var(--line); }
-.ad-slot-text { font-size: 15px; color: var(--ink); }
-.ad-slot-note { font-size: 12px; }
+body.focus .pz-banner { background-image: radial-gradient(circle at 78% 30%, rgba(255, 255, 255, .28), transparent 40%), linear-gradient(135deg, #ff5f8a, #ff9a5a 55%, #ffc046); animation: none; }
+body.focus .pz-banner .bfx { display: none; }
+.pz-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 220px; border-radius: 14px; border: 2px dashed var(--line); background: var(--bg); color: var(--muted); text-align: center; padding: 16px; }
+.pz-slot-size { font-family: var(--display); font-size: 22px; font-weight: 700; color: var(--line); }
+.pz-slot-text { font-size: 15px; color: var(--ink); }
+.pz-slot-note { font-size: 12px; }
 /* Рекламная карточка не должна выглядеть пустой: главная кнопка — «Дальше», покупка без рекламы — второстепенная */
-.ad-next { align-self: stretch; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 16px; border-radius: 14px; border: 0;
+.pz-next { align-self: stretch; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 16px; border-radius: 14px; border: 0;
   background: var(--accent); color: #fff; font-family: var(--display); font-size: 15px; font-weight: 600; cursor: pointer; }
-.ad-buy { align-self: stretch; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-family: var(--display); font-size: 14px; font-weight: 500; cursor: pointer; }
-.ad-skip { margin: 0; text-align: center; font-size: 13px; color: var(--muted); }
-.ad-card .card-body { gap: 14px; }
+.pz-buy { align-self: stretch; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-family: var(--display); font-size: 14px; font-weight: 500; cursor: pointer; }
+.pz-skip { margin: 0; text-align: center; font-size: 13px; color: var(--muted); }
+.pz-card .card-body { gap: 14px; }
 body.focus .gad-banner { height: 70px; border-radius: 16px; background-image: linear-gradient(135deg, #8a94a6, #5d6b7a); }
 .gad-box { height: 262px; border-radius: 14px; overflow: hidden; contain: strict; display: flex; align-items: center; justify-content: center;
   border: 1px dashed var(--line); background: var(--bg); }
 .gad-box ins.adsbygoogle { display: inline-block; width: 300px; height: 250px; max-width: 100%; }
 .gad-box.empty { display: none; }
-.ad-card h2 { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.2; }
+.pz-card h2 { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.2; }
 .sup-amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .sup-amt { padding: 16px 0; border-radius: 16px; border: 0; cursor: pointer; font-family: var(--display); font-size: 20px; font-weight: 700; color: #fff;
   background: linear-gradient(135deg, #ff5f8a, #ff9a5a 60%, #ffc046); box-shadow: 0 8px 20px -8px rgba(255, 95, 138, .6); }
@@ -502,7 +502,7 @@ body.focus .gad-banner { height: 70px; border-radius: 16px; background-image: li
 .pay-cardlink { display: block; margin: 4px auto 10px; font-size: 14px; }
 .pay-cardlink[hidden], .pay-card[hidden], .pay-xp[hidden] { display: none; }
 .pay-card { padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); margin: 4px 0 8px; }
-.pay-card .ad-next { width: 100%; margin-top: 12px; }
+.pay-card .pz-next { width: 100%; margin-top: 12px; }
 .pay-err { min-height: 18px; margin: 2px 0; font-size: 13px; color: #c0392b; }
 .pay-fine { font-size: 12px; }
 .checkout { position: fixed; inset: 0; z-index: 9; display: flex; align-items: flex-end; justify-content: center; background: rgba(10, 14, 22, .45); padding: 12px; }
@@ -515,9 +515,9 @@ body.focus .gad-banner { height: 70px; border-radius: 16px; background-image: li
 .co-later { padding: 10px; border: 0; background: none; color: var(--muted); font-family: var(--body); font-size: 15px; cursor: pointer; }
 .co-note { margin: 0; font-size: 12px; color: var(--muted); text-align: center; }
 @media (prefers-reduced-motion: no-preference) { .checkout:not([hidden]) .co-sheet { animation: sheet-up .3s cubic-bezier(.2,.8,.2,1); } @keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } } }
-.ads-row[hidden], .edge-btn[hidden] { display: none !important; }
-.ads-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
-.ads-status { font-size: 13px; color: var(--muted); }
+.sup-row[hidden], .edge-btn[hidden] { display: none !important; }
+.sup-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.sup-status { font-size: 13px; color: var(--muted); }
 .new-chip { border: 0; cursor: pointer; background: #fff; color: var(--ea, var(--accent)); text-shadow: none; font-weight: 700; transition: transform .15s; }
 .new-chip.quiet { background: rgba(255, 255, 255, .24); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .15); }
 .new-chip:active { transform: scale(.94); }
@@ -608,9 +608,9 @@ body.focus .new-badge { display: none; }
       <div class="topics-label" id="topics-label">Темы</div>
       <div class="chips" id="filter-chips"></div>
     </div>
-    <div class="ads-row">
-      <span class="ads-status" id="ads-status"></span>
-      <button class="sync-copy" id="ads-toggle"></button>
+    <div class="sup-row">
+      <span class="sup-status" id="sup-status"></span>
+      <button class="sync-copy" id="sup-toggle"></button>
     </div>
     <div class="sync" id="sync">
       <div class="topics-label" id="sync-label">Моё избранное на всех устройствах</div>
@@ -1043,18 +1043,18 @@ let gadRolls = store.get("wisdom-gad-rolls", 0);
 function gadCardHTML(item) {
   const t = UI[lang];
   const slot = isPreview()
-    ? `<div class="ad-slot"><span class="ad-slot-size">AdSense</span><span class="ad-slot-text">${t.gadPreview}</span></div>`
+    ? `<div class="pz-slot"><span class="pz-slot-size">AdSense</span><span class="pz-slot-text">${t.gadPreview}</span></div>`
     : `<ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="${GAD.client}" data-ad-slot="${GAD.slot}"></ins>`;
   return `<article class="card">
     <div class="stack">
-    <div class="card-main ad-card gad-card">
-    <div class="banner ad-banner gad-banner" aria-hidden="true">
+    <div class="card-main pz-card gad-card">
+    <div class="banner pz-banner gad-banner" aria-hidden="true">
       <span class="banner-chips"><span class="banner-chip">${t.gadChip}</span></span>
     </div>
     <div class="card-body">
       <div class="gad-box">${slot}</div>
-      <p class="ad-skip">${t.gadNote}</p>
-      <button class="ad-next" data-next><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>${t.supNext}</button>
+      <p class="pz-skip">${t.gadNote}</p>
+      <button class="pz-next" data-next><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>${t.supNext}</button>
     </div>
     </div>
     </div>
@@ -1070,14 +1070,14 @@ const SUPPORT = { currency: "€", amounts: [3, 5, 10], links: { 3: "", 5: "", 1
 let supportOn = isPreview() || Object.values(SUPPORT.links).some(Boolean);
 function applySupportOn() {
   document.getElementById("edge-support").hidden = !supportOn;
-  document.querySelector(".ads-row").hidden = !supportOn;
+  document.querySelector(".sup-row").hidden = !supportOn;
 }
 function adCardHTML(item) {
   const t = UI[lang];
   return `<article class="card">
     <div class="stack">
-    <div class="card-main ad-card">
-    <div class="banner ad-banner" aria-hidden="true">
+    <div class="card-main pz-card">
+    <div class="banner pz-banner" aria-hidden="true">
       <span class="banner-chips"><span class="banner-chip">♥ ${t.supChip}</span></span>
       <span class="banner-tab"><small>${t.supWord}</small><b>♥</b></span>
     </div>
@@ -1085,8 +1085,8 @@ function adCardHTML(item) {
       <h2>${t.supTitle}</h2>
       <p class="why">${t.supText}</p>
       <div class="sup-amounts">${SUPPORT.amounts.map(a => `<button class="sup-amt" data-support="${a}">${SUPPORT.currency}${a}</button>`).join("")}</div>
-      <p class="ad-skip">${t.supNote}</p>
-      <button class="ad-next" data-next><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>${t.supNext}</button>
+      <p class="pz-skip">${t.supNote}</p>
+      <button class="pz-next" data-next><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>${t.supNext}</button>
     </div>
     </div>
     </div>
@@ -1132,7 +1132,7 @@ async function support(amount) {
   document.getElementById("pay-body").innerHTML = `<p class="note">${t.payIntro}</p>
     <div class="pay-wait note">${t.payWait}</div><div id="pay-xp" class="pay-xp"></div>
     <button type="button" class="rel pay-cardlink" id="pay-cardlink" hidden>${t.payCard}</button>
-    <div id="pay-cardbox" class="pay-card" hidden><div id="pay-card"></div><button class="ad-next" type="button" id="pay-go">${t.payBtn} ${cur}</button></div>
+    <div id="pay-cardbox" class="pay-card" hidden><div id="pay-card"></div><button class="pz-next" type="button" id="pay-go">${t.payBtn} ${cur}</button></div>
     <p class="pay-err" aria-live="polite"></p><p class="note pay-fine">${t.payFine}</p>`;
   showSheet("pay-sheet");
   const err = m => { const el = document.querySelector(".pay-err"); if (el) el.textContent = m || ""; const w = m && document.querySelector(".pay-wait"); if (w) w.remove(); };
@@ -1201,8 +1201,8 @@ function setAdFree(v) {
 }
 function renderAdsRow() {
   const t = UI[lang];
-  document.getElementById("ads-status").textContent = "♥ " + t.supMenu;
-  document.getElementById("ads-toggle").textContent = SUPPORT.amounts.map(a => SUPPORT.currency + a).join(" · ");
+  document.getElementById("sup-status").textContent = "♥ " + t.supMenu;
+  document.getElementById("sup-toggle").textContent = SUPPORT.amounts.map(a => SUPPORT.currency + a).join(" · ");
 }
 
 // «Обсудить с ИИ»: ссылка открывает Claude или ChatGPT с готовым вопросом в поле ввода.
@@ -1683,7 +1683,8 @@ document.getElementById("dice").onclick = () => {
   const fromFavs = view !== "today";
   view = "today";
   if (ads.showing) { ads.showing = null; }               // карточка с рекламой пропущена — дальше обычная
-  else if (!fromFavs && !isPreview() && Date.now() - store.get("wisdom-gad-pause", 0) > 864e5 && ++gadRolls >= GAD.every) {   // каждая 15-я — карточка с рекламой Google
+  // window.adsbygoogle.loaded — скрипт Google реально загрузился (не заблокирован блокировщиком); иначе карточку не показываем
+  else if (!fromFavs && !isPreview() && window.adsbygoogle && window.adsbygoogle.loaded && Date.now() - store.get("wisdom-gad-pause", 0) > 864e5 && ++gadRolls >= GAD.every) {   // каждая 15-я — карточка с рекламой Google
     gadRolls = 0; store.set("wisdom-gad-rolls", 0); ads.showing = "gad-" + Date.now();
     render(); window.scrollTo({ top: 0 }); return;
   }
@@ -1748,7 +1749,7 @@ document.getElementById("co-pay").onclick = () => { closeCheckout(); setAdFree(t
 document.getElementById("co-later").onclick = closeCheckout;
 document.getElementById("checkout").addEventListener("click", e => { if (e.target.id === "checkout") closeCheckout(); });
 function openSupport() { setMenu(false); ads.showing = "ad-" + Date.now(); view = "today"; slideDir = 1; render(); window.scrollTo({ top: 0 }); }
-document.getElementById("ads-toggle").onclick = openSupport;
+document.getElementById("sup-toggle").onclick = openSupport;
 // ♥ слева и ⤴ справа открывают одинаковые нижние шторки: «Поддержать проект» и «Поделиться колодой» (с картинкой-превью ссылки)
 function openSupportSheet() {
   const t = UI[lang];
