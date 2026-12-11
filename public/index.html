@@ -1711,7 +1711,7 @@ document.getElementById("support-body").addEventListener("click", e => {
 });
 const deckURL = () => (isPreview() ? "https://wisdomdice.com/" : location.origin + "/") + (lang === "en" ? "?lang=en" : "");
 function openDeckShare() {
-  const t = UI[lang], url = deckURL(), img = (isPreview() ? "https://wisdomdice.com" : "") + `/og/default-${lang}.jpg`;
+  const t = UI[lang], url = deckURL(), img = (isPreview() ? "og/" : "/og/") + `default-${lang}.jpg`;   /* в превью картинки лежат рядом */
   const msg = `${t.deckShareText} ${url}`, enc = encodeURIComponent;
   document.getElementById("deckshare-title").textContent = t.deckShareLbl;
   document.getElementById("deckshare-body").innerHTML = `<div class="share-preview">

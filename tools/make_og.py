@@ -75,6 +75,65 @@ while(!fits()&&ts>34){{ts-=2;es=Math.max(22,es-1);t.style.fontSize=ts+'px';e.sty
 </script></body></html>"""
 
 
+def faces_css():
+    return "".join(
+        f"@font-face{{font-family:'{fam}';font-weight:{w};src:url(data:font/woff2;base64,{font64(f'{fam.lower()}-{sub}-{w}-normal.woff2')}) format('woff2');"
+        f"unicode-range:{rng};}}"
+        for fam, weights in (("Unbounded", (500, 700)), ("Literata", (400, 600)))
+        for w in weights
+        for sub, rng in (("latin", "U+0000-00FF,U+2000-206F"), ("cyrillic", "U+0400-04FF"))
+    )
+
+
+HOME_TXT = {
+    "ru": {"tag": "Одна мысль в день — из книг и статей", "chips": ["Брось кубик", "Примерь на себя", "Обсуди с близким"],
+           "count": "{n} мудростей", "cards": ["Будь горой", "Боль со смыслом легче боли без смысла", "Поверь на срок"]},
+    "en": {"tag": "One thought a day — from books and articles", "chips": ["Roll the dice", "Try it on", "Talk it over"],
+           "count": "{n} wisdoms", "cards": ["Be the mountain", "Pain with meaning is easier", "Believe it for a set time"]},
+}
+
+
+def home_page(lang, n):
+    """The picture for the whole deck (link previews of wisdomdice.com, the share drawer): a fanned deck + a big dice."""
+    T = HOME_TXT[lang]
+    grads = ["linear-gradient(125deg,#ff5f8a,#ff9a5a 55%,#ffc046)", "linear-gradient(125deg,#138a8a,#3c7ccf 60%,#8aa2ff)", "linear-gradient(125deg,#2346d8,#4a5fc0 45%,#c98a00)"]
+    cards = "".join(f'<div class="mc mc{i}"><div class="mh" style="background:{grads[i]}"><span class="mn">{[30, 112, 163][i]}</span></div>'
+                    f'<div class="mt">{html.escape(t)}</div><div class="ml"></div><div class="ml s"></div></div>' for i, t in enumerate(T["cards"]))
+    chips = "".join(f'<span class="chip">{html.escape(c)}</span>' for c in T["chips"])
+    pip = '<circle cx="{}" cy="{}" r="9" fill="#fff"/>'
+    pips = "".join(pip.format(x, y) for x, y in ((34, 34), (86, 34), (60, 60), (34, 86), (86, 86)))
+    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><style>{faces_css()}
+*{{box-sizing:border-box;margin:0}}
+body{{width:1200px;height:630px;overflow:hidden;position:relative;font-family:'Literata',serif;color:#fff;
+  background:linear-gradient(125deg,#1f3fd6 0%,#3550e0 45%,#5b4ce0 78%,#7b4fd8 100%)}}
+.pips{{position:absolute;inset:0;opacity:.13;background-image:radial-gradient(#fff 3px,transparent 4px);background-size:46px 46px}}
+.glow{{position:absolute;width:760px;height:760px;right:-160px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,120,.35),transparent 62%)}}
+.left{{position:absolute;left:70px;top:70px;width:560px}}
+.brand{{display:flex;align-items:center;gap:14px;font-family:'Unbounded';font-weight:500;font-size:22px;opacity:.92}}
+.brand i{{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.22);display:grid;place-items:center}}
+h1{{font-family:'Unbounded';font-weight:700;font-size:{70 if lang == "ru" else 78}px;line-height:1.02;letter-spacing:-.02em;margin:34px 0 22px}}
+.tag{{font-weight:600;font-size:31px;line-height:1.3;opacity:.95}}
+.chips{{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}}
+.chip{{font-family:'Unbounded';font-weight:500;font-size:19px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3)}}
+.foot{{position:absolute;left:70px;bottom:54px;display:flex;gap:22px;align-items:center;font-family:'Unbounded';font-weight:500;font-size:20px;opacity:.85}}
+.deck{{position:absolute;right:90px;top:70px;width:360px;height:470px}}
+.mc{{position:absolute;inset:0;background:#faf5ea;border-radius:30px;padding:16px;box-shadow:0 30px 60px rgba(10,14,50,.35)}}
+.mc0{{transform:rotate(-11deg) translate(-40px,20px)}} .mc1{{transform:rotate(6deg) translate(34px,4px)}} .mc2{{transform:rotate(-1deg)}}
+.mh{{height:150px;border-radius:22px;position:relative}}
+.mn{{position:absolute;right:0;bottom:-1px;background:#faf5ea;border-radius:22px 0 0 0;padding:8px 14px 0 18px;font-family:'Unbounded';font-weight:700;font-size:40px;color:#7b6c57}}
+.mt{{font-family:'Unbounded';font-weight:700;font-size:30px;line-height:1.12;color:#2e261b;margin:22px 8px 18px}}
+.ml{{height:12px;border-radius:6px;background:#e7dcc8;margin:10px 8px}} .ml.s{{width:60%}}
+.die{{position:absolute;right:360px;bottom:42px;width:150px;height:150px;border-radius:38px;transform:rotate(-14deg);
+  background:linear-gradient(135deg,#ff5f8a,#ff9a5a 55%,#ffc046);box-shadow:0 24px 50px rgba(10,14,50,.45), inset 0 -8px 0 rgba(0,0,0,.12), inset 0 6px 0 rgba(255,255,255,.25)}}
+.die svg{{position:absolute;inset:15px;width:120px;height:120px}}
+</style></head><body><div class="pips"></div><div class="glow"></div>
+<div class="left"><div class="brand"><i>{DICE}</i><span>wisdomdice.com</span></div>
+<h1>{html.escape(BRAND[lang])}</h1><div class="tag">{html.escape(T["tag"])}</div><div class="chips">{chips}</div></div>
+<div class="foot"><span>{html.escape(T["count"].format(n=n))}</span><span>·</span><span>RU / EN</span></div>
+<div class="deck">{cards}</div><div class="die"><svg viewBox="0 0 120 120">{pips}</svg></div>
+<script>function fit(){{}}</script></body></html>"""
+
+
 def main():
     from playwright.sync_api import sync_playwright
     data = load()
@@ -91,10 +150,11 @@ def main():
             tag = data["TAGS"][w["tags"][0]][lang] if w else ""
             pal = PALETTES[int(hashlib.md5(wid.encode()).hexdigest(), 16) % len(PALETTES)] if w else PALETTES[0]
             h = hashlib.md5(f"{title}|{essence}|{tag}|{pal}|v3|{BRAND[lang]}".encode()).hexdigest()[:10]
+            if not w: h = hashlib.md5(f"home-v1|{lang}|{len(data['WISDOMS'])}".encode()).hexdigest()[:10]
             meta[wid][lang] = {"title": title, "essence": essence, "h": h}
             img = OUT / f"{wid}-{lang}.jpg"
             if old.get(wid, {}).get(lang, {}).get("h") != h or not img.exists():
-                jobs.append((img, page(title, essence, tag, lang, pal)))
+                jobs.append((img, home_page(lang, len(data["WISDOMS"])) if not w else page(title, essence, tag, lang, pal)))
     if jobs:
         with sync_playwright() as p:
             b = p.chromium.launch()
