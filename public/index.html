@@ -478,6 +478,23 @@ body.focus .ad-banner .bfx { display: none; }
 @keyframes sup-pop { 0%, 22%, 100% { transform: none; } 8% { transform: translateY(-7px) scale(1.09); box-shadow: 0 14px 26px -8px rgba(255, 95, 138, .75); } 15% { transform: translateY(1px) scale(.98); } }
 @media (prefers-reduced-motion: reduce) { .sup-amt { animation: none; } }
 .pay-xp { min-height: 50px; margin: 6px 0 8px; }
+/* Шторки ♥ и ⤴ */
+.drawer-hero { height: 96px; border-radius: 20px; display: grid; place-items: center; margin-bottom: 14px; background: linear-gradient(135deg, #ff5f8a, #ff9a5a 55%, #ffc046); }
+.drawer-heart { font-size: 46px; color: #fff; line-height: 1; animation: heart-beat 2.4s ease-in-out infinite; text-shadow: 0 6px 18px rgba(0, 0, 0, .18); }
+.drawer-h { font-family: var(--display); font-size: 20px; line-height: 1.2; margin: 0 0 6px; }
+.drawer-fine { text-align: center; font-size: 12px; margin-top: 10px; }
+#support-body .sup-amounts { margin-top: 14px; }
+.share-preview { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--bg); margin-bottom: 14px; }
+.share-preview img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; background: linear-gradient(135deg, #2346d8, #5b4ce0); }
+.share-preview.noimg img { display: none; }
+.sp-text { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; }
+.sp-text b { font-family: var(--display); font-size: 15px; }
+.sp-text span { font-size: 14px; color: var(--muted); line-height: 1.35; }
+.sp-text small { font-size: 12px; color: var(--muted); opacity: .8; }
+.share-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.share-opt { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px; border-radius: 16px; border: 1px solid var(--line); background: var(--card);
+  color: var(--ink); font: 500 12px var(--display); text-decoration: none; cursor: pointer; }
+.share-opt span { font-size: 20px; line-height: 1; }
 .pay-cardlink { display: block; margin: 4px auto 10px; font-size: 14px; }
 .pay-cardlink[hidden], .pay-card[hidden], .pay-xp[hidden] { display: none; }
 .pay-card { padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); margin: 4px 0 8px; }
@@ -615,6 +632,14 @@ body.focus .new-badge { display: none; }
     <div class="sheet-head"><span class="sheet-title" id="book-title"></span><button class="sheet-x" aria-label="Закрыть / Close">✕</button></div>
     <div class="ask-body" id="book-body"></div>
   </div>
+  <div class="sheet dyn" id="support-sheet" role="dialog" aria-labelledby="support-title" hidden>
+    <div class="sheet-head"><span class="sheet-title" id="support-title"></span><button class="sheet-x" aria-label="Закрыть / Close">✕</button></div>
+    <div class="ask-body" id="support-body"></div>
+  </div>
+  <div class="sheet dyn" id="deckshare-sheet" role="dialog" aria-labelledby="deckshare-title" hidden>
+    <div class="sheet-head"><span class="sheet-title" id="deckshare-title"></span><button class="sheet-x" aria-label="Закрыть / Close">✕</button></div>
+    <div class="ask-body" id="deckshare-body"></div>
+  </div>
   <div class="sheet dyn" id="pay-sheet" role="dialog" aria-labelledby="pay-title" hidden>
     <div class="sheet-head"><span class="sheet-title" id="pay-title"></span><button class="sheet-x" aria-label="Закрыть / Close">✕</button></div>
     <div class="ask-body" id="pay-body"></div>
@@ -680,7 +705,7 @@ body.focus .new-badge { display: none; }
 <script>
 const UI = {
   ru: { today: "Мудрость", favs: "Избранное", all: "Вся коллекция", reroll: "Случайная мудрость", example: "Пример", from: "Из статьи", fromBook: "Из книги", shelfHereBook: "Книга этих мудростей", refsLabel: "Опирается на", shelfTitle: "Книжная полка", shelfSub: "книги, на которых стоят мудрости колоды", shelfHere: "Книги из этой статьи", shelfAll: n => `вся полка · ${n} →`, shelfMenu: "Книжная полка", aboutMenu: "О колоде: как ей пользоваться", searchTitle: "Поиск", searchPh: "Название, слово, автор…", searchRecent: "Недавно открытые", searchNone: "Ничего не нашлось. Попробуй другое слово.", searchCount: n => `${n} ${plural(n, "мудрость", "мудрости", "мудростей")}`, bookIn: n => `В колоде: ${n} ${plural(n, "мудрость", "мудрости", "мудростей")}, связанных с этой книгой`, bookFind: "Найти книгу", bookAff: "Партнёрская ссылка — покупка поддерживает колоду", bookCoverNote: "Обложка: Open Library", refKinds: { book: "книга", person: "автор", idea: "идея", study: "исследование" },
-        share: "Поделиться", linkCopied: "Ссылка скопирована", exSave: "Сохранить", exSaved: "Сохранено", exSend: "Отправить", deckShareText: "Кубик Мудростей — одна мысль в день из книг и статей. Брось кубик:", deckShareLbl: "Поделиться колодой",
+        share: "Поделиться", linkCopied: "Ссылка скопирована", exSave: "Сохранить", exSaved: "Сохранено", exSend: "Отправить", deckShareText: "Кубик Мудростей — одна мысль в день из книг и статей. Брось кубик:", deckShareLbl: "Поделиться колодой", deckShareMore: "Ещё…", deckShareCopy: "Ссылка",
         askBtn: "Спросить близкого", askTitle: "Спросить близкого", askName: "Как тебя подписать?", askNamePh: "Например, Папа",
         askOwn: "Сначала ответь сам", askOwnPh: "Твой ответ…", askOwnHint: "Твой ответ увидят, только когда ответят сами. Можно пропустить.",
         askSend: "Отправить вопрос", askSending: "Отправляю…", askOnlySite: "Отправка работает на wisdomdice.com.", askFail: "Не получилось отправить. Проверь интернет и попробуй ещё раз.",
@@ -710,7 +735,7 @@ const UI = {
         installIos: "В Safari нажми <b>Поделиться</b> <span class=\"ios-share\" aria-hidden=\"true\"></span>, затем <b>«На экран „Домой“»</b>.",
         stats: (w, s, f) => `Курируемая колода: ${w} ${plural(w, "мудрость", "мудрости", "мудростей")} из ${s} ${plural(s, "статьи", "статей", "статей")} · в избранном ${f}` },
   en: { today: "Wisdom", favs: "Favorites", all: "All wisdoms", reroll: "Random wisdom", example: "Example", from: "From", fromBook: "From the book", shelfHereBook: "The book behind these wisdoms", refsLabel: "Draws on", shelfTitle: "Bookshelf", shelfSub: "the books this deck stands on", shelfHere: "Books from this article", shelfAll: n => `whole shelf · ${n} →`, shelfMenu: "Bookshelf", aboutMenu: "About the deck: how to use it", searchTitle: "Search", searchPh: "Title, word, author…", searchRecent: "Recently opened", searchNone: "Nothing found. Try another word.", searchCount: n => `${n} wisdom${n === 1 ? "" : "s"}`, bookIn: n => `In the deck: ${n} wisdom${n === 1 ? "" : "s"} connected to this book`, bookFind: "Find the book", bookAff: "Affiliate link — a purchase supports the deck", bookCoverNote: "Cover: Open Library", refKinds: { book: "book", person: "author", idea: "idea", study: "study" },
-        share: "Share", linkCopied: "Link copied", exSave: "Save", exSaved: "Saved", exSend: "Send", deckShareText: "Wisdom Dice — one thought a day from books and articles. Roll the dice:", deckShareLbl: "Share the deck",
+        share: "Share", linkCopied: "Link copied", exSave: "Save", exSaved: "Saved", exSend: "Send", deckShareText: "Wisdom Dice — one thought a day from books and articles. Roll the dice:", deckShareLbl: "Share the deck", deckShareMore: "More…", deckShareCopy: "Copy link",
         askBtn: "Ask someone close", askTitle: "Ask someone close", askName: "How should we sign it?", askNamePh: "For example, Dad",
         askOwn: "Answer it yourself first", askOwnPh: "Your answer…", askOwnHint: "They'll see your answer only after they answer. You can skip this.",
         askSend: "Send the question", askSending: "Sending…", askOnlySite: "Sending works on wisdomdice.com.", askFail: "Couldn't send it. Check your connection and try again.",
@@ -1670,13 +1695,45 @@ document.getElementById("co-later").onclick = closeCheckout;
 document.getElementById("checkout").addEventListener("click", e => { if (e.target.id === "checkout") closeCheckout(); });
 function openSupport() { setMenu(false); ads.showing = "ad-" + Date.now(); view = "today"; slideDir = 1; render(); window.scrollTo({ top: 0 }); }
 document.getElementById("ads-toggle").onclick = openSupport;
-document.getElementById("edge-support").onclick = openSupport;
-// Поделиться всей колодой (не одной карточкой): ссылка на главную, на языке интерфейса
-document.getElementById("edge-share").onclick = async () => {
-  const t = UI[lang], url = (isPreview() ? "https://wisdomdice.com/" : location.origin + "/") + (lang === "en" ? "?lang=en" : "");
-  if (navigator.share) { try { await navigator.share({ title: t.title, text: t.deckShareText, url }); return; } catch (err) { if (err && err.name === "AbortError") return; } }
+// ♥ слева и ⤴ справа открывают одинаковые нижние шторки: «Поддержать проект» и «Поделиться колодой» (с картинкой-превью ссылки)
+function openSupportSheet() {
+  const t = UI[lang];
+  document.getElementById("support-title").textContent = t.supMenu;
+  document.getElementById("support-body").innerHTML = `<div class="drawer-hero sup-hero"><span class="drawer-heart" aria-hidden="true">♥</span></div>
+    <h3 class="drawer-h">${t.supTitle}</h3><p class="note">${t.supText}</p>
+    <div class="sup-amounts">${SUPPORT.amounts.map(a => `<button class="sup-amt" data-support="${a}">${SUPPORT.currency}${a}</button>`).join("")}</div>
+    <p class="note drawer-fine">${t.supNote}</p>`;
+  showSheet("support-sheet");
+}
+document.getElementById("support-body").addEventListener("click", e => {
+  const b = e.target.closest("[data-support]"); if (!b) return;
+  closeSheets(); setTimeout(() => support(+b.dataset.support), 250);
+});
+const deckURL = () => (isPreview() ? "https://wisdomdice.com/" : location.origin + "/") + (lang === "en" ? "?lang=en" : "");
+function openDeckShare() {
+  const t = UI[lang], url = deckURL(), img = (isPreview() ? "https://wisdomdice.com" : "") + `/og/default-${lang}.jpg`;
+  const msg = `${t.deckShareText} ${url}`, enc = encodeURIComponent;
+  document.getElementById("deckshare-title").textContent = t.deckShareLbl;
+  document.getElementById("deckshare-body").innerHTML = `<div class="share-preview">
+      <img src="${img}" alt="" loading="lazy" onerror="this.closest('.share-preview').classList.add('noimg')">
+      <div class="sp-text"><b>${t.title}</b><span>${t.deckShareText.replace(t.title + " — ", "").replace(/[:：]\s*$/, "")}</span><small>${url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</small></div>
+    </div>
+    <div class="share-row">
+      <button class="share-opt" data-dshare="native"><span>⤴</span>${t.deckShareMore}</button>
+      <button class="share-opt" data-dshare="copy"><span>🔗</span>${t.deckShareCopy}</button>
+      <a class="share-opt" href="https://t.me/share/url?url=${enc(url)}&text=${enc(t.deckShareText)}" target="_blank" rel="noopener"><span>✈</span>Telegram</a>
+      <a class="share-opt" href="https://wa.me/?text=${enc(msg)}" target="_blank" rel="noopener"><span>💬</span>WhatsApp</a>
+    </div>`;
+  showSheet("deckshare-sheet");
+}
+document.getElementById("deckshare-body").addEventListener("click", async e => {
+  const b = e.target.closest("[data-dshare]"); if (!b) return;
+  const t = UI[lang], url = deckURL();
+  if (b.dataset.dshare === "native" && navigator.share) { try { await navigator.share({ title: t.title, text: t.deckShareText, url }); } catch (err) {} return; }
   try { await navigator.clipboard.writeText(`${t.deckShareText} ${url}`); toast(t.linkCopied); } catch (err) { prompt(t.share, url); }
-};
+});
+document.getElementById("edge-support").onclick = openSupportSheet;
+document.getElementById("edge-share").onclick = openDeckShare;
 
 document.getElementById("fav-dock").onclick = () => {
   hideHint(); hintShownFor = null;
