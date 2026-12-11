@@ -467,7 +467,10 @@ body.focus .ad-banner .bfx { display: none; }
 .ad-skip { margin: 0; text-align: center; font-size: 13px; color: var(--muted); }
 .ad-card .card-body { gap: 14px; }
 body.focus .gad-banner { height: 70px; border-radius: 16px; background-image: linear-gradient(135deg, #8a94a6, #5d6b7a); }
-.gad-box { min-height: 250px; border-radius: 14px; overflow: hidden; border: 1px dashed var(--line); background: var(--bg); }
+.gad-box { height: 262px; border-radius: 14px; overflow: hidden; contain: strict; display: flex; align-items: center; justify-content: center;
+  border: 1px dashed var(--line); background: var(--bg); }
+.gad-box ins.adsbygoogle { display: inline-block; width: 300px; height: 250px; max-width: 100%; }
+.gad-box.empty { display: none; }
 .ad-card h2 { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.2; }
 .sup-amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .sup-amt { padding: 16px 0; border-radius: 16px; border: 0; cursor: pointer; font-family: var(--display); font-size: 20px; font-weight: 700; color: #fff;
@@ -1040,7 +1043,7 @@ function gadCardHTML(item) {
   const t = UI[lang];
   const slot = isPreview()
     ? `<div class="ad-slot"><span class="ad-slot-size">AdSense</span><span class="ad-slot-text">${t.gadPreview}</span></div>`
-    : `<ins class="adsbygoogle" style="display:block" data-ad-client="${GAD.client}" data-ad-slot="${GAD.slot}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+    : `<ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="${GAD.client}" data-ad-slot="${GAD.slot}"></ins>`;
   return `<article class="card">
     <div class="stack">
     <div class="card-main ad-card gad-card">
@@ -1480,7 +1483,16 @@ function renderNow() {
     }
     // карточка Google: просим AdSense заполнить только что вставленный блок
     const ins = list.querySelector(".gad-card ins.adsbygoogle:not([data-adsbygoogle-status])");
-    if (ins) { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {} }
+    if (ins) {
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+      // Google не дал объявление (сайт ещё на проверке, нет рекламы) — прячем пустую рамку и на сутки перестаём показывать карточку
+      setTimeout(() => {
+        if (!ins.isConnected) return;
+        const filled = ins.dataset.adStatus === "filled" || (ins.dataset.adStatus !== "unfilled" && ins.querySelector("iframe"));
+        if (!filled) { ins.closest(".gad-box")?.classList.add("empty"); store.set("wisdom-gad-pause", Date.now()); }
+        else store.set("wisdom-gad-pause", 0);
+      }, 3500);
+    }
     const main = list.querySelector(".card-main");
     if (main) {
       main.dataset.edge = String(edgeFor.n);
@@ -1662,7 +1674,7 @@ document.getElementById("dice").onclick = () => {
   const fromFavs = view !== "today";
   view = "today";
   if (ads.showing) { ads.showing = null; }               // карточка с рекламой пропущена — дальше обычная
-  else if (!fromFavs && !isPreview() && ++gadRolls >= GAD.every) {   // каждая 15-я — карточка с рекламой Google
+  else if (!fromFavs && !isPreview() && Date.now() - store.get("wisdom-gad-pause", 0) > 864e5 && ++gadRolls >= GAD.every) {   // каждая 15-я — карточка с рекламой Google
     gadRolls = 0; store.set("wisdom-gad-rolls", 0); ads.showing = "gad-" + Date.now();
     render(); window.scrollTo({ top: 0 }); return;
   }
