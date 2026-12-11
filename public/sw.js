@@ -1,8 +1,8 @@
 // Service worker «Кубика Мудростей»: нужен, чтобы браузер предлагал установить приложение,
 // и чтобы оно открывалось без сети. Стратегия — «сначала сеть»: новые мудрости приходят сразу,
 // а кэш используется, только если сети нет. API синхронизации не кэшируем.
-const CACHE = "wisdoms-v2";
-const SHELL = ["/", "/wisdoms.js", "/questions.js", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon-180.png"];
+const CACHE = "wisdoms-v3";
+const SHELL = ["/", "/wisdoms.js", "/questions.js", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon-180.png", "/cube.png", "/favicon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

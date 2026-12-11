@@ -7,7 +7,7 @@
 <meta name="description" content="Кубик Мудростей — курируемая колода мудростей из книг и статей о психологии и философии. Брось кубик утром, проверь мысль на себе вопросом, обсуди с близким.">
 <meta name="theme-color" content="#2346d8">
 <script>/* та же тема, что в колоде: выбранная кнопкой, иначе по времени суток (бумага 7:00–20:00) */ let __k = null; try { __k = JSON.parse(localStorage.getItem("wisdom-skin")); } catch (e) {} { const h = new Date().getHours(); document.documentElement.dataset.skin = __k === "dark" ? "dark" : __k ? "light" : (h >= 7 && h < 20 ? "light" : "dark"); }</script>
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
@@ -38,8 +38,8 @@ a { color: inherit; }
 .top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--bg) 78%, transparent); }
 .top .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 15px; text-decoration: none; }
-.brand .pipbox { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #2346d8, #4a5fc0); display: grid; place-items: center; box-shadow: 0 4px 12px rgba(35, 70, 216, .35); }
-.brand .pipbox svg { width: 20px; height: 20px; }
+.brand .pipbox { width: 34px; height: 34px; display: grid; place-items: center; }
+.brand .pipbox img { width: 34px; height: 34px; filter: drop-shadow(0 3px 6px rgba(150, 90, 10, .35)); }
 .top .sp { flex: 1; }
 .lang { display: flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--card); }
 .lang button { border: 0; background: none; color: var(--muted); font: 700 11px var(--display); padding: 8px 11px; cursor: pointer; }
@@ -56,6 +56,9 @@ a { color: inherit; }
 .hero-card { border-radius: 40px; background: linear-gradient(125deg, #1f3fd6 0%, #3550e0 45%, #5b4ce0 78%, #7b4fd8 100%); color: #fff; padding: 64px 30px 56px; text-align: center; position: relative; overflow: hidden; }
 .hero-card > * { position: relative; }
 .hero-card .pips { position: absolute; inset: 0; pointer-events: none; opacity: .18; background-image: radial-gradient(#fff 3px, transparent 4px); background-size: 46px 46px; }
+.hero-cube { display: block; width: 128px; height: 128px; margin: -18px auto 14px; filter: drop-shadow(0 18px 28px rgba(10, 14, 60, .45)); animation: cube-bob 4s ease-in-out infinite; }
+@keyframes cube-bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-8px) rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .hero-cube { animation: none; } }
 .hero-card .kicker { color: #fff; background: rgba(255, 255, 255, .22); }
 .hero-card h1 { margin: 20px auto 18px; max-width: 12em; }
 .hero-card h1 { color: #fff; background: linear-gradient(105deg, #fff 0%, #fff 40%, #ffd36b 46%, #fff4c9 50%, #ffd36b 54%, #fff 60%, #fff 100%);
@@ -208,7 +211,7 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./" data-deck><span class="pipbox"><svg viewBox="0 0 24 24"><g fill="#fff"><circle cx="7" cy="7" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></g></svg></span><span data-i="brand">Кубик Мудростей</span></a>
+    <a class="brand" href="./" data-deck><span class="pipbox"><img src="cube.png" alt="" width="34" height="34"></span><span data-i="brand">Кубик Мудростей</span></a>
     <span class="sp"></span>
     <div class="lang" role="group" aria-label="Language"><button data-l="ru" aria-pressed="true">RU</button><button data-l="en" aria-pressed="false">EN</button></div>
   </div>
@@ -218,6 +221,7 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px
   <div class="wrap">
     <div class="hero-card">
       <div class="pips"></div>
+      <img class="hero-cube" src="cube.png" alt="" width="128" height="128">
       <span class="kicker rv" data-i="kicker">✦ Курируемая колода</span>
       <h1 class="rv" data-i-html="h1">Одна мысль,<br>которая <em>меняет день</em></h1>
       <p class="lede rv" data-i-html="lede">Мудрости из книг и статей о психологии, философии и жизни. <b>Брось кубик утром</b> — и проживи день с одной идеей, а не с лентой из сотни.</p>

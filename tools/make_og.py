@@ -22,10 +22,9 @@ PALETTES = [
     ("#1f9d6b", "#a3d65c", "#2bb3a3"), ("#6b3fd4", "#d946ef", "#f5b83d"), ("#e4572e", "#f2a541", "#b8336a"),
     ("#20c997", "#4dabf7", "#b197fc"), ("#ff8fab", "#ffd6a5", "#9bf6ff"),
 ]
-DICE = ('<svg viewBox="0 0 512 512" width="56" height="56"><rect width="512" height="512" rx="112" fill="#2346d8"/>'
-        '<rect x="136" y="136" width="240" height="240" rx="52" fill="none" stroke="#fff" stroke-width="22"/><g fill="#fff">'
-        '<circle cx="196" cy="196" r="22"/><circle cx="316" cy="196" r="22"/><circle cx="256" cy="256" r="22"/>'
-        '<circle cx="196" cy="316" r="22"/><circle cx="316" cy="316" r="22"/></g></svg>')
+# Бренд — золотой кубик (tools/cube-512.png, тот же, что public/cube.png)
+CUBE64 = base64.b64encode((pathlib.Path(__file__).resolve().parent / "cube-512.png").read_bytes()).decode()
+DICE = f'<img src="data:image/png;base64,{CUBE64}" width="56" height="56" style="filter:drop-shadow(0 4px 8px rgba(150,90,10,.35))">'
 BRAND = {"ru": "Кубик Мудростей", "en": "Wisdom Dice"}
 
 
@@ -110,7 +109,7 @@ body{{width:1200px;height:630px;overflow:hidden;position:relative;font-family:'L
 .glow{{position:absolute;width:760px;height:760px;right:-160px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,120,.35),transparent 62%)}}
 .left{{position:absolute;left:70px;top:70px;width:560px}}
 .brand{{display:flex;align-items:center;gap:14px;font-family:'Unbounded';font-weight:500;font-size:22px;opacity:.92}}
-.brand i{{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.22);display:grid;place-items:center}}
+.brand i{{width:48px;height:48px;display:grid;place-items:center}} .brand i img{{width:48px;height:48px}}
 h1{{font-family:'Unbounded';font-weight:700;font-size:{70 if lang == "ru" else 78}px;line-height:1.02;letter-spacing:-.02em;margin:34px 0 22px}}
 .tag{{font-weight:600;font-size:31px;line-height:1.3;opacity:.95}}
 .chips{{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}}
@@ -123,14 +122,12 @@ h1{{font-family:'Unbounded';font-weight:700;font-size:{70 if lang == "ru" else 7
 .mn{{position:absolute;right:0;bottom:-1px;background:#faf5ea;border-radius:22px 0 0 0;padding:8px 14px 0 18px;font-family:'Unbounded';font-weight:700;font-size:40px;color:#7b6c57}}
 .mt{{font-family:'Unbounded';font-weight:700;font-size:30px;line-height:1.12;color:#2e261b;margin:22px 8px 18px}}
 .ml{{height:12px;border-radius:6px;background:#e7dcc8;margin:10px 8px}} .ml.s{{width:60%}}
-.die{{position:absolute;right:360px;bottom:42px;width:150px;height:150px;border-radius:38px;transform:rotate(-14deg);
-  background:linear-gradient(135deg,#ff5f8a,#ff9a5a 55%,#ffc046);box-shadow:0 24px 50px rgba(10,14,50,.45), inset 0 -8px 0 rgba(0,0,0,.12), inset 0 6px 0 rgba(255,255,255,.25)}}
-.die svg{{position:absolute;inset:15px;width:120px;height:120px}}
+.die{{position:absolute;right:330px;bottom:26px;width:210px;height:210px;transform:rotate(-8deg);filter:drop-shadow(0 26px 40px rgba(10,14,50,.5))}}
 </style></head><body><div class="pips"></div><div class="glow"></div>
 <div class="left"><div class="brand"><i>{DICE}</i><span>wisdomdice.com</span></div>
 <h1>{html.escape(BRAND[lang])}</h1><div class="tag">{html.escape(T["tag"])}</div><div class="chips">{chips}</div></div>
 <div class="foot"><span>{html.escape(T["count"].format(n=n))}</span><span>·</span><span>RU / EN</span></div>
-<div class="deck">{cards}</div><div class="die"><svg viewBox="0 0 120 120">{pips}</svg></div>
+<div class="deck">{cards}</div><img class="die" src="data:image/png;base64,{CUBE64}">
 <script>function fit(){{}}</script></body></html>"""
 
 
@@ -149,8 +146,8 @@ def main():
         for lang, (title, essence) in texts.items():
             tag = data["TAGS"][w["tags"][0]][lang] if w else ""
             pal = PALETTES[int(hashlib.md5(wid.encode()).hexdigest(), 16) % len(PALETTES)] if w else PALETTES[0]
-            h = hashlib.md5(f"{title}|{essence}|{tag}|{pal}|v3|{BRAND[lang]}".encode()).hexdigest()[:10]
-            if not w: h = hashlib.md5(f"home-v1|{lang}|{len(data['WISDOMS'])}".encode()).hexdigest()[:10]
+            h = hashlib.md5(f"{title}|{essence}|{tag}|{pal}|v4|{BRAND[lang]}".encode()).hexdigest()[:10]
+            if not w: h = hashlib.md5(f"home-v2|{lang}|{len(data['WISDOMS'])}".encode()).hexdigest()[:10]
             meta[wid][lang] = {"title": title, "essence": essence, "h": h}
             img = OUT / f"{wid}-{lang}.jpg"
             if old.get(wid, {}).get(lang, {}).get("h") != h or not img.exists():

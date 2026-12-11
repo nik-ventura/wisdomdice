@@ -6,7 +6,7 @@
 <meta name="description" content="Кубик Мудростей — курируемая колода мудростей из лучших статей о психологии, философии и саморазвитии. По одной карточке: суть, объяснение, пример и вопрос для разговора. A curated deck of life wisdoms.">
 <meta name="theme-color" content="#2346d8">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Мудрости">
@@ -75,8 +75,8 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); font-
 .q-brand { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 12px; z-index: 5; height: 40px; display: flex; align-items: center; gap: 9px;
   text-decoration: none; color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: -.01em; }
 #q-brand-t { max-width: calc(100vw - 260px); line-height: 1.1; }
-.q-brand .q-cube { width: 30px; height: 30px; flex: none; border-radius: 9px; background: linear-gradient(135deg, #2346d8, #4a5fc0); display: grid; place-items: center; box-shadow: 0 4px 12px rgba(35, 70, 216, .3); }
-.q-brand .q-cube svg { width: 20px; height: 20px; }
+.q-brand .q-cube { width: 34px; height: 34px; flex: none; display: grid; place-items: center; }
+.q-brand .q-cube img { width: 34px; height: 34px; filter: drop-shadow(0 3px 6px rgba(150, 90, 10, .35)); }
 .q-brand[hidden] { display: none; }
 @media (max-width: 360px) { #q-brand-t { display: none; } }
 /* Нижние шторки: «Темы», «Язык» и меню выезжают снизу; закрыть — ✕, тап по фону, Esc или смахнуть вниз. */
@@ -547,7 +547,7 @@ body.focus .new-badge { display: none; }
 <body>
 <div class="top-fade" aria-hidden="true"></div>
 <div class="wrap">
-  <a class="q-brand" id="q-brand" href="/welcome"><span class="q-cube"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#fff"><circle cx="7" cy="7" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></g></svg></span><span id="q-brand-t">Кубик Мудростей</span></a>
+  <a class="q-brand" id="q-brand" href="/welcome"><span class="q-cube"><img src="cube.png" alt="" width="34" height="34"></span><span id="q-brand-t">Кубик Мудростей</span></a>
   <button class="quick-btn" id="q-topics" aria-expanded="false" aria-controls="pop-topics" aria-label="Темы">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.2 6.2a1.4 1.4 0 0 1-2 0z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="8.3" cy="8.3" r="1.7" fill="currentColor"/></svg>
     <span class="q-dot" id="q-dot" hidden></span>
