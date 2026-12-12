@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кубик Мудростей — новые мудрости на одобрение</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe7d8;--card:#faf5ea;--ink:#2f2a24;--soft:#7a6f60;--line:#ddd2bf;--yes:#3f7d58;--no:#a4553f;--acc:#5b4bc4}
+*{box-sizing:border-box}button,input{font-family:Manrope,system-ui,sans-serif}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 120px}
+h1{font:600 26px/1.2 Lora,serif;margin:6px 0 6px}.lead{color:var(--soft);margin:0 0 18px}
+.book{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin:0 0 18px}
+.book h2{font:600 19px/1.3 Lora,serif;margin:0}.book .sub{color:var(--soft);font-size:13.5px;margin:4px 0 2px}
+.btags{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);background:#ece8fb;border-radius:99px;padding:2px 10px;margin:6px 0 4px}
+.bact{display:flex;gap:8px;margin:10px 0 4px;flex-wrap:wrap}.bact button{font:600 12.5px Manrope;border:1px solid var(--line);background:transparent;border-radius:99px;padding:5px 12px;color:var(--soft);cursor:pointer}
+.idea{border-top:1px solid var(--line);padding:14px 0 12px}
+.idea h3{font:600 16.5px/1.35 Lora,serif;margin:0 0 4px}.idea p{margin:0 0 6px}
+.meta{font-size:12.5px;color:var(--soft)}.ov{font-size:12.5px;background:#f3e6c9;border-radius:10px;padding:6px 10px;margin:6px 0}
+.ov b{color:#8a5a12}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.vote{font:700 13.5px Manrope;border:1.5px solid var(--line);background:#fff8;border-radius:12px;padding:7px 14px;cursor:pointer;color:var(--ink)}
+.vote.y[aria-pressed=true]{background:var(--yes);border-color:var(--yes);color:#fff}
+.vote.n[aria-pressed=true]{background:var(--no);border-color:var(--no);color:#fff}
+.idea.is-yes{box-shadow:inset 3px 0 0 var(--yes);padding-left:10px}.idea.is-no{opacity:.55;box-shadow:inset 3px 0 0 var(--no);padding-left:10px}
+.note{flex:1;min-width:150px;font:14px Manrope;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#fffb;color:var(--ink)}
+.skips{font-size:13px;color:var(--soft);margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}.skips ul{margin:4px 0 0;padding-left:18px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:26px 16px max(14px,env(safe-area-inset-bottom))}
+.bar .in{max-width:720px;margin:0 auto;display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px #0001}
+.count{flex:1;font-size:13.5px}.count b{font-size:15px}
+.copy{font:700 14px Manrope;border:0;border-radius:12px;padding:10px 16px;color:#fff;background:linear-gradient(120deg,#5b4bc4,#c2459a);cursor:pointer}
+.note-top{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:18px;color:var(--soft)}
+</style></head><body><div class="wrap">
+<h1>Новые мудрости — на одобрение</h1>
+<p class="lead">5 книг под пробелы в колоде: деньги, общение, семья, время, гнев и трудные люди. Отметь ✓ или ✕, при желании оставь заметку. Внизу — кнопка, которая копирует решения, чтобы вставить их в чат.</p>
+<div class="note-top">Здесь только идея: заголовок и суть одной строкой. После одобрения я напишу полные карточки (почему, примеры для взрослых и подростков, вопросы, английский) и покажу их тут же перед добавлением. Идеи — из общего знания книг; если пришлёшь текст книги, сверю по нему. Жёлтые плашки — пересечения с тем, что уже есть.</div>
+<div id="books"></div></div>
+<div class="bar"><div class="in"><div class="count" id="count"></div><button class="copy" id="copy">Скопировать решения</button></div></div>
+<script>

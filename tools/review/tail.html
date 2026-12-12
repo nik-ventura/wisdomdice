@@ -1,0 +1,28 @@
+const KEY="wisdom-review-v1";let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(){
+ document.getElementById("books").innerHTML=REVIEW.map(b=>`<section class="book"><h2>${esc(b.title)}</h2><div class="sub">${esc(b.sub)}</div><span class="btags">${esc(b.tags)}</span>
+ <div class="bact"><button data-all="${b.key}" data-v="y">✓ Всё из этой книги</button><button data-all="${b.key}" data-v="">Сбросить</button></div>
+ ${b.ideas.map(([id,t,e,tags,ov])=>{const s=st[id]||{};return `<div class="idea ${s.v==="y"?"is-yes":s.v==="n"?"is-no":""}" data-id="${id}">
+  <h3>${esc(t)}</h3><p>${esc(e)}</p><div class="meta">Темы: ${esc(tags)} · ${id}</div>
+  ${ov?`<div class="ov"><b>Пересечение:</b> ${esc(ov)}</div>`:""}
+  <div class="row"><button class="vote y" data-v="y" aria-pressed="${s.v==="y"}">✓ Берём</button><button class="vote n" data-v="n" aria-pressed="${s.v==="n"}">✕ Нет</button>
+  <input class="note" placeholder="Заметка (необязательно)" value="${esc(s.note||"")}"></div></div>`}).join("")}
+ ${b.skips.length?`<div class="skips">Планирую пропустить:<ul>${b.skips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}</section>`).join("");
+ count();}
+function count(){const all=REVIEW.flatMap(b=>b.ideas.map(i=>i[0]));const y=all.filter(i=>st[i]?.v==="y").length,n=all.filter(i=>st[i]?.v==="n").length;
+ document.getElementById("count").innerHTML=`<b>✓ ${y}</b> · ✕ ${n} · не решено ${all.length-y-n} из ${all.length}`;}
+document.addEventListener("click",ev=>{const a=ev.target.closest("[data-all]");
+ if(a){const b=REVIEW.find(x=>x.key===a.dataset.all);b.ideas.forEach(([id])=>{st[id]={...(st[id]||{}),v:a.dataset.v||undefined}});save();render();return}
+ const v=ev.target.closest(".vote");if(v){const id=v.closest(".idea").dataset.id;const cur=st[id]||{};cur.v=cur.v===v.dataset.v?undefined:v.dataset.v;st[id]=cur;save();render()}});
+document.addEventListener("input",ev=>{if(ev.target.classList.contains("note")){const id=ev.target.closest(".idea").dataset.id;st[id]={...(st[id]||{}),note:ev.target.value};save()}});
+document.getElementById("copy").onclick=async()=>{const L=[];
+ for(const b of REVIEW){const y=b.ideas.filter(i=>st[i[0]]?.v==="y").map(i=>i[0]),n=b.ideas.filter(i=>st[i[0]]?.v==="n").map(i=>i[0]),u=b.ideas.filter(i=>!st[i[0]]?.v).map(i=>i[0]);
+  L.push(`${b.title}: ✓ ${y.join(", ")||"—"} | ✕ ${n.join(", ")||"—"}${u.length?` | не решено ${u.join(", ")}`:""}`);
+  for(const i of b.ideas){const no=(st[i[0]]?.note||"").trim();if(no)L.push(`  ${i[0]} «${i[1]}»: ${no}`)}}
+ const txt="Решения по новым мудростям:\n"+L.join("\n");
+ try{await navigator.clipboard.writeText(txt);document.getElementById("copy").textContent="Скопировано ✓"}catch(e){prompt("Скопируй:",txt)}
+ setTimeout(()=>document.getElementById("copy").textContent="Скопировать решения",2000)};
+render();
+</script></body></html>

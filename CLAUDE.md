@@ -14,6 +14,7 @@
 Nik sends article links (often Medium, he has a subscription); Claude turns them into wisdoms and ships them.
 
 ## Adding a book
+- Review page for new wisdoms: https://claude.ai/artifact/DQgtaaoRpoBzmiveHd2iHZ (slug `647c5a70-943b-495d-a1af-408aaa34b1ac`), built from `tools/review/` (`cat head.html data.js tail.html > index.html`, edit `data.js`). Nik marks ✓/✕ per idea and pastes the copied decisions into chat. Proposed ideas go there first, then the full drafted cards, before anything is added to the deck.
 Nik doesn't always have new articles, so the deck also takes books, one at a time.
 - First propose the book's key ideas in chat (title + one line each, overlaps with existing wisdoms marked, planned skips with reasons). Write nothing until Nik approves.
 - Work from the book's text when Nik attaches it; otherwise say plainly the ideas come from general knowledge of the book. Paraphrase only, no long quotes.
