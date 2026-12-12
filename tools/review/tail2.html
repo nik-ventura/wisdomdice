@@ -1,0 +1,22 @@
+const KEY="wisdom-review-v2";let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let lang="ru",teen=false;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(){document.getElementById("cards").innerHTML=CARDS.map(b=>`<h2 class="bookh">${esc(b.title)}</h2><div class="bact"><button data-all="${b.key}" data-v="y">✓ Все карточки книги</button><button data-all="${b.key}" data-v="">Сбросить</button></div>`+b.cards.map(c=>{const s=st[c.id]||{},t=c[lang];
+ return `<div class="wc ${s.v==="y"?"is-yes":s.v==="n"?"is-no":""}" data-id="${c.id}"><div class="chips">${c.tags.map(x=>`<span class="chip">${TAGRU[x]||x}</span>`).join("")}<span class="chip id">${c.id}</span></div>
+ <h3>${esc(t.title)}</h3><p class="ess">${esc(t.essence)}</p><p class="why">${esc(t.why)}</p>
+ <div class="ex"><b>${teen?(lang==="ru"?"Пример · подростки":"Example · teens"):(lang==="ru"?"Пример · взрослые":"Example · adults")}</b>${esc(teen?t.exampleTeen:t.example)}</div>
+ <ul class="qs">${c.q.map(q=>`<li><i>${QT[q.t]}</i>${esc(q[lang])}</li>`).join("")}</ul>
+ <div class="rel">Похожие: ${c.related.join(", ")}</div>
+ <div class="row"><button class="vote y" data-v="y" aria-pressed="${s.v==="y"}">✓ Добавить</button><button class="vote n" data-v="n" aria-pressed="${s.v==="n"}">✕ Нет</button><input class="note" placeholder="Что поправить?" value="${esc(s.note||"")}"></div></div>`}).join("")).join("");count()}
+function count(){const all=CARDS.flatMap(b=>b.cards.map(c=>c.id)),y=all.filter(i=>st[i]?.v==="y").length,n=all.filter(i=>st[i]?.v==="n").length;document.getElementById("count").innerHTML=`<b>✓ ${y}</b> · ✕ ${n} · не решено ${all.length-y-n} из ${all.length}`}
+document.addEventListener("click",ev=>{const l=ev.target.closest("[data-lang]");if(l){lang=l.dataset.lang;document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b===l));render();return}
+ const tb=ev.target.closest("[data-teen]");if(tb){teen=!teen;tb.setAttribute("aria-pressed",teen);render();return}
+ const a=ev.target.closest("[data-all]");if(a){CARDS.find(b=>b.key===a.dataset.all).cards.forEach(c=>{st[c.id]={...(st[c.id]||{}),v:a.dataset.v||undefined}});save();render();return}
+ const v=ev.target.closest(".vote");if(v){const id=v.closest(".wc").dataset.id,cur=st[id]||{};cur.v=cur.v===v.dataset.v?undefined:v.dataset.v;st[id]=cur;save();render()}});
+document.addEventListener("input",ev=>{if(ev.target.classList.contains("note")){const id=ev.target.closest(".wc").dataset.id;st[id]={...(st[id]||{}),note:ev.target.value};save()}});
+document.getElementById("copy").onclick=async()=>{const L=[];for(const b of CARDS){const y=b.cards.filter(c=>st[c.id]?.v==="y").map(c=>c.id),n=b.cards.filter(c=>st[c.id]?.v==="n").map(c=>c.id),u=b.cards.filter(c=>!st[c.id]?.v).map(c=>c.id);
+ L.push(`${b.title}: ✓ ${y.join(", ")||"—"} | ✕ ${n.join(", ")||"—"}${u.length?` | не решено ${u.join(", ")}`:""}`);for(const c of b.cards){const no=(st[c.id]?.note||"").trim();if(no)L.push(`  ${c.id} «${c.ru.title}»: ${no}`)}}
+ const txt="Решения по карточкам:\n"+L.join("\n");try{await navigator.clipboard.writeText(txt);document.getElementById("copy").textContent="Скопировано ✓"}catch(e){}
+ setTimeout(()=>document.getElementById("copy").textContent="Скопировать решения",2000)};
+render();
+</script></body></html>
