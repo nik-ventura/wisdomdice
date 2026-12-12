@@ -264,7 +264,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "placethem-1", source: "placethem", tags: ["relationships","love","boundaries","mindset"],
+    id: "placethem-1", source: "placethem", tags: ["relationships","love","boundaries"],
     ru: {
       title: "Пусть показывают, кто они",
       essence: "Верь поступкам людей, а не своему представлению о них.",
@@ -315,7 +315,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "placethem-4", source: "placethem", tags: ["relationships","boundaries","mindset","work"],
+    id: "placethem-4", source: "placethem", tags: ["relationships","boundaries","work"],
     ru: {
       title: "Управляй реакцией, а не людьми",
       essence: "Других не изменить. В твоей власти только твой ответ.",
@@ -332,7 +332,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "placethem-5", source: "placethem", tags: ["self-worth","mindset","relationships"],
+    id: "placethem-5", source: "placethem", tags: ["self-worth","relationships","communication"],
     ru: {
       title: "Тишина не значит ненависть",
       essence: "Долгий ответ — это чаще занятость, чем отношение к тебе.",
@@ -349,7 +349,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "cheatcodes-2", source: "cheatcodes", tags: ["productivity", "habits", "growth"],
+    id: "cheatcodes-2", source: "cheatcodes", tags: ["productivity","habits"],
     ru: {
       title: "Минимальный зачётный день",
       essence: "Поставь планку победы так низко, чтобы взять её даже в плохой день.",
@@ -366,7 +366,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "cheatcodes-3", source: "cheatcodes", tags: ["focus", "habits", "mindset"],
+    id: "cheatcodes-3", source: "cheatcodes", tags: ["focus","habits"],
     ru: {
       title: "Убери дешёвый дофамин",
       essence: "Получай удовольствие от того, что приближает к целям, а не от ленты.",
@@ -383,7 +383,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "cheatcodes-4", source: "cheatcodes", tags: ["growth", "focus", "habits"],
+    id: "cheatcodes-4", source: "cheatcodes", tags: ["growth","focus","habits"],
     ru: {
       title: "Создавай больше, чем потребляешь",
       essence: "Потребляй с целью, а не чтобы убить скуку.",
@@ -400,7 +400,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "cheatcodes-5", source: "cheatcodes", tags: ["work", "growth"],
+    id: "cheatcodes-5", source: "cheatcodes", tags: ["work","money"],
     ru: {
       title: "Следуй любопытству, а не моде на деньги",
       essence: "Искренний интерес — лучший фундамент для карьеры, чем то, что сейчас приносит деньги.",
@@ -417,7 +417,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "cheatcodes-6", source: "cheatcodes", tags: ["mindset", "health", "relationships"],
+    id: "cheatcodes-6", source: "cheatcodes", tags: ["health","relationships"],
     ru: {
       title: "Фильтруй то, что впускаешь",
       essence: "Ты то, что потребляешь: еда, контент и люди.",
@@ -434,7 +434,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "cheatcodes-7", source: "cheatcodes", tags: ["growth", "work", "habits"],
+    id: "cheatcodes-7", source: "cheatcodes", tags: ["growth","work","habits"],
     ru: {
       title: "Правило ста",
       essence: "Сделай что-то 100 раз, прежде чем судить или бросать.",
@@ -451,7 +451,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "cheatcodes-8", source: "cheatcodes", tags: ["productivity", "energy"],
+    id: "cheatcodes-8", source: "cheatcodes", tags: ["productivity","energy"],
     ru: {
       title: "Закрывай открытые петли",
       essence: "Если дело занимает пару минут, сделай его сразу.",
@@ -485,7 +485,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "cheatcodes-10", source: "cheatcodes", tags: ["health", "energy"],
+    id: "cheatcodes-10", source: "cheatcodes", tags: ["health","energy"],
     ru: {
       title: "Ходи пешком",
       essence: "Тело — часть тебя, двигай его каждый день.",
@@ -502,7 +502,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "cheatcodes-11", source: "cheatcodes", tags: ["growth", "mindset"],
+    id: "cheatcodes-11", source: "cheatcodes", tags: ["growth"],
     ru: {
       title: "Будь человеком действия",
       essence: "Меньше сомнений, больше дела.",
@@ -519,7 +519,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "cheatcodes-12", source: "cheatcodes", tags: ["growth", "mindset"],
+    id: "cheatcodes-12", source: "cheatcodes", tags: ["time"],
     ru: {
       title: "Живи уже сейчас так, как хочешь жить потом",
       essence: "Сегодняшние привычки и есть твоё будущее.",
@@ -536,7 +536,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "rules20-1", source: "rules20", tags: ["focus", "energy", "habits"],
+    id: "rules20-1", source: "rules20", tags: ["focus","energy","habits"],
     ru: {
       title: "Утро без чужих задач",
       essence: "Первые 30–60 минут дня — твои: без почты, сообщений и чужих решений.",
@@ -553,7 +553,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "rules20-3", source: "rules20", tags: ["productivity", "work"],
+    id: "rules20-3", source: "rules20", tags: ["productivity","work"],
     ru: {
       title: "Несколько главных целей на неделю",
       essence: "В начале недели выбери три цели для работы и три для жизни — и меряй неделю ими.",
@@ -570,7 +570,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "rules20-4", source: "rules20", tags: ["productivity", "work"],
+    id: "rules20-4", source: "rules20", tags: ["productivity","work","time"],
     ru: {
       title: "Распоряжайся временем как финдиректор",
       essence: "Время — бюджет. Каждый отрезок должен работать на дело, восстановление или отношения.",
@@ -587,7 +587,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "rules20-5", source: "rules20", tags: ["productivity", "focus", "self-worth"],
+    id: "rules20-5", source: "rules20", tags: ["productivity","focus","self-worth"],
     ru: {
       title: "Три победы в день — и записывай их",
       essence: "Планируй день вокруг трёх результатов, а не пятнадцати задач. И записывай, что получилось.",
@@ -604,7 +604,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "rules20-6", source: "rules20", tags: ["productivity", "habits"],
+    id: "rules20-6", source: "rules20", tags: ["productivity","habits"],
     ru: {
       title: "10 минут на сброс",
       essence: "Закончи рабочий день: убери стол и оставь записку себе на завтра.",
@@ -621,7 +621,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "rules20-7", source: "rules20", tags: ["health", "energy", "relationships"],
+    id: "rules20-7", source: "rules20", tags: ["health","energy","relationships"],
     ru: {
       title: "Вечер без телефона",
       essence: "Последний час перед сном — без ленты, а телефон ночует не в спальне.",
@@ -638,7 +638,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "rules20-9", source: "rules20", tags: ["focus", "productivity"],
+    id: "rules20-9", source: "rules20", tags: ["focus","productivity"],
     ru: {
       title: "Режим без уведомлений",
       essence: "Береги внимание, как самый ценный актив: пусть оно не прыгает за каждым сигналом.",
@@ -655,7 +655,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "rules20-10", source: "rules20", tags: ["growth", "productivity", "relationships"],
+    id: "rules20-10", source: "rules20", tags: ["productivity","relationships"],
     ru: {
       title: "Еженедельный разбор с напарником",
       essence: "Полчаса в неделю с тем, кому доверяешь: что сработало, где застрял, что дальше.",
@@ -672,7 +672,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "rules20-13", source: "rules20", tags: ["work", "productivity", "leadership"],
+    id: "rules20-13", source: "rules20", tags: ["work","productivity","leadership","communication"],
     ru: {
       title: "Береги чужое время и внимание",
       essence: "У встречи должна быть цель, ты должен прийти собранным, а между встречами нужен воздух.",
@@ -689,7 +689,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "rules20-17", source: "rules20", tags: ["health", "energy"],
+    id: "rules20-17", source: "rules20", tags: ["health","energy"],
     ru: {
       title: "Активное восстановление",
       essence: "Не просто отдыхай, а восстанавливайся.",
@@ -706,7 +706,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "rules20-18", source: "rules20", tags: ["habits", "productivity", "focus"],
+    id: "rules20-18", source: "rules20", tags: ["habits","productivity","focus"],
     ru: {
       title: "Решай заранее то, что не важно",
       essence: "Каждое решение тратит силы. Мелкие выбери один раз — и не возвращайся к ним.",
@@ -723,7 +723,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "gita-1", source: "gita", tags: ["spirit", "mindset", "work", "focus"],
+    id: "gita-1", source: "gita", tags: ["spirit","work","focus"],
     ru: {
       title: "Делай дело, отпусти результат",
       essence: "В твоей власти действие, а не его плоды.",
@@ -740,7 +740,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "gita-2", source: "gita", tags: ["spirit", "mindset", "focus"],
+    id: "gita-2", source: "gita", tags: ["spirit","focus"],
     ru: {
       title: "Управляй умом, или он управляет тобой",
       essence: "Ты не пассажир своих мыслей, а тот, кто их замечает.",
@@ -757,7 +757,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "gita-3", source: "gita", tags: ["spirit", "growth", "work", "self-worth"],
+    id: "gita-3", source: "gita", tags: ["spirit","work","self-worth"],
     ru: {
       title: "Играй свою позицию",
       essence: "Лучше несовершенно жить своим путём, чем безупречно чужим.",
@@ -774,7 +774,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "gita-4", source: "gita", tags: ["spirit", "mindset", "self-worth"],
+    id: "gita-4", source: "gita", tags: ["spirit","self-worth"],
     ru: {
       title: "Найди свою середину",
       essence: "Не взлетай от успеха и не ломайся от неудачи.",
@@ -791,7 +791,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "gita-5", source: "gita", tags: ["spirit", "self-worth", "mindset"],
+    id: "gita-5", source: "gita", tags: ["spirit","self-worth"],
     ru: {
       title: "В тебе есть то, что нельзя разрушить",
       essence: "Ты больше любой своей роли.",
@@ -808,7 +808,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "gita-6", source: "gita", tags: ["spirit", "growth", "relationships"],
+    id: "gita-6", source: "gita", tags: ["spirit","relationships"],
     ru: {
       title: "Знание тоже бывает ловушкой",
       essence: "Мудрость, которая не меняет жизнь и ставит тебя выше других, бесполезна.",
@@ -825,7 +825,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "gita-7", source: "gita", tags: ["spirit", "habits", "mindset", "relationships"],
+    id: "gita-7", source: "gita", tags: ["spirit","habits","relationships"],
     ru: {
       title: "Охраняй три врата",
       essence: "Вожделение, гнев и жадность за один день разрушают месяцы работы.",
@@ -842,7 +842,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-1", source: "psy20", tags: ["mindset", "emotions"],
+    id: "psy-1", source: "psy20", tags: ["mindset","emotions"],
     ru: {
       title: "Мозг создан не для счастья",
       essence: "Он создан для выживания. Пойми, как он устроен, и обнови настройки.",
@@ -859,7 +859,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-2", source: "psy20", tags: ["emotions", "mindset"],
+    id: "psy-2", source: "psy20", tags: ["emotions"],
     ru: {
       title: "Назови — и приручишь",
       essence: "Говори «я чувствую тревогу», а не «я тревожный».",
@@ -876,7 +876,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-3", source: "psy20", tags: ["emotions", "health"],
+    id: "psy-3", source: "psy20", tags: ["emotions","health"],
     ru: {
       title: "Травма живёт в теле",
       essence: "Нельзя просто «додумать» себя до здоровья. Тело тоже помнит.",
@@ -893,7 +893,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-4", source: "psy20", tags: ["mindset", "emotions"],
+    id: "psy-4", source: "psy20", tags: ["mindset","emotions"],
     ru: {
       title: "Мысли — не факты",
       essence: "Не верь всему, что думаешь.",
@@ -910,7 +910,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-5", source: "psy20", tags: ["relationships", "love", "growth"],
+    id: "psy-5", source: "psy20", tags: ["relationships","love","family"],
     ru: {
       title: "Что не исцелишь, то повторишь",
       essence: "Непрожитые сценарии повторяются, пока ты их не заметишь.",
@@ -927,7 +927,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-6", source: "psy20", tags: ["love", "relationships"],
+    id: "psy-6", source: "psy20", tags: ["love","relationships"],
     ru: {
       title: "Надёжные отношения перестраивают мозг",
       essence: "Безопасность лечит, а близость меняет всё.",
@@ -944,7 +944,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-7", source: "psy20", tags: ["self-worth", "emotions"],
+    id: "psy-7", source: "psy20", tags: ["self-worth","emotions"],
     ru: {
       title: "Самосострадание сильнее самокритики",
       essence: "Обращайся с собой так, как с человеком, которым дорожишь.",
@@ -961,7 +961,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-8", source: "psy20", tags: ["emotions", "mindset"],
+    id: "psy-8", source: "psy20", tags: ["emotions"],
     ru: {
       title: "Тревога — не опасность, а подготовка",
       essence: "Это тело готовится к действию. Не бойся сигнала, используй его.",
@@ -978,7 +978,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-9", source: "psy20", tags: ["self-worth", "growth"],
+    id: "psy-9", source: "psy20", tags: ["self-worth","growth"],
     ru: {
       title: "Ненавистью к себе не вырастешь",
       essence: "Перемены из стыда не держатся. Перемены из любви остаются.",
@@ -995,7 +995,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-10", source: "psy20", tags: ["relationships", "emotions", "work", "leadership"],
+    id: "psy-10", source: "psy20", tags: ["relationships","emotions","work","leadership","communication"],
     ru: {
       title: "Люди отражают твоё состояние",
       essence: "Твоё спокойствие успокаивает других, а твой хаос заражает их.",
@@ -1012,7 +1012,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-11", source: "psy20", tags: ["growth", "relationships", "habits"],
+    id: "psy-11", source: "psy20", tags: ["relationships","habits","family"],
     ru: {
       title: "Детство пишет взрослые привычки",
       essence: "Мы повторяем то, что казалось нормой, даже если было больно.",
@@ -1029,7 +1029,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-12", source: "psy20", tags: ["focus", "mindset"],
+    id: "psy-12", source: "psy20", tags: ["focus","mindset"],
     ru: {
       title: "Внимание управляет жизнью",
       essence: "Куда идёт фокус, туда идёт и жизнь.",
@@ -1046,7 +1046,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-13", source: "psy20", tags: ["relationships", "mindset"],
+    id: "psy-13", source: "psy20", tags: ["relationships","mindset"],
     ru: {
       title: "Любое поведение логично в своём контексте",
       essence: "Прежде чем осуждать, спроси: какая боль за этим стоит?",
@@ -1063,7 +1063,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-14", source: "psy20", tags: ["growth", "mindset"],
+    id: "psy-14", source: "psy20", tags: ["growth"],
     ru: {
       title: "Личность не высечена в камне",
       essence: "Ты не «плох в чём-то» — ты просто ещё этому не учился.",
@@ -1080,7 +1080,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-15", source: "psy20", tags: ["growth", "emotions", "work"],
+    id: "psy-15", source: "psy20", tags: ["emotions","work"],
     ru: {
       title: "Мозг учится через эмоции, а не логику",
       essence: "Хочешь, чтобы запомнилось, — сделай это эмоциональным.",
@@ -1097,7 +1097,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-16", source: "psy20", tags: ["health", "energy"],
+    id: "psy-16", source: "psy20", tags: ["health","energy"],
     ru: {
       title: "Отдых — не награда",
       essence: "Отдых — часть процесса, а не приз в конце.",
@@ -1114,7 +1114,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-17", source: "psy20", tags: ["habits", "mindset", "growth"],
+    id: "psy-17", source: "psy20", tags: ["habits"],
     ru: {
       title: "Повторение перепрошивает реальность",
       essence: "Мозг верит тому, что слышит чаще всего.",
@@ -1131,7 +1131,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-18", source: "psy20", tags: ["boundaries", "relationships", "love"],
+    id: "psy-18", source: "psy20", tags: ["boundaries","relationships","love"],
     ru: {
       title: "Границы — мосты, а не стены",
       essence: "Границы берегут отношения, а не разрушают их.",
@@ -1148,7 +1148,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-19", source: "psy20", tags: ["relationships", "mindset"],
+    id: "psy-19", source: "psy20", tags: ["relationships","communication"],
     ru: {
       title: "Любопытство лечит лучше осуждения",
       essence: "Спрашивай «почему», а не только «что».",
@@ -1165,7 +1165,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "psy-20", source: "psy20", tags: ["self-worth", "growth"],
+    id: "psy-20", source: "psy20", tags: ["self-worth","growth"],
     ru: {
       title: "Ты не сломан, ты в процессе",
       essence: "Ты не отстаёшь. Ты учишься быть собой.",
@@ -1182,7 +1182,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "nietzsche-1", source: "nietzsche", tags: ["mindset", "growth"],
+    id: "nietzsche-1", source: "nietzsche", tags: ["mindset"],
     ru: {
       title: "Нет единственного правильного пути",
       essence: "Привычное — не значит правильное, популярное — не значит верное.",
@@ -1199,7 +1199,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "nietzsche-2", source: "nietzsche", tags: ["growth", "habits", "work"],
+    id: "nietzsche-2", source: "nietzsche", tags: ["growth","habits","work"],
     ru: {
       title: "Жизнь — это эксперимент",
       essence: "Предназначение не находят — его строят, решение за решением.",
@@ -1216,7 +1216,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "nietzsche-3", source: "nietzsche", tags: ["mindset", "self-worth"],
+    id: "nietzsche-3", source: "nietzsche", tags: ["mindset","self-worth"],
     ru: {
       title: "Не «правильно ли», а «подходит ли мне»",
       essence: "Большинство решений — это вопрос подходящего, а не правильного.",
@@ -1233,7 +1233,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "nietzsche-4", source: "nietzsche", tags: ["growth", "mindset", "self-worth"],
+    id: "nietzsche-4", source: "nietzsche", tags: ["self-worth"],
     ru: {
       title: "Свой мост строишь только ты",
       essence: "Свобода выбирать свой путь — это и полная ответственность за него.",
@@ -1250,7 +1250,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "nietzsche-5", source: "nietzsche", tags: ["mindset", "emotions", "growth"],
+    id: "nietzsche-5", source: "nietzsche", tags: ["emotions"],
     ru: {
       title: "Слушай внутреннее «это не моё»",
       essence: "Хуже всего — дойти до конца дороги и понять, что шёл по чужой.",
@@ -1267,7 +1267,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "unfair-1", source: "unfair", tags: ["relationships", "self-worth", "mindset", "leadership"],
+    id: "unfair-1", source: "unfair", tags: ["relationships","self-worth","leadership","communication"],
     ru: {
       title: "Радикальная честность",
       essence: "Говори правду — это редкость, и она многое меняет.",
@@ -1284,7 +1284,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "unfair-2", source: "unfair", tags: ["mindset", "work", "productivity"],
+    id: "unfair-2", source: "unfair", tags: ["mindset","work","productivity"],
     ru: {
       title: "Думай наоборот",
       essence: "Вместо «как добиться цели» спроси «что точно всё испортит?».",
@@ -1301,7 +1301,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "unfair-3", source: "unfair", tags: ["mindset", "habits"],
+    id: "unfair-3", source: "unfair", tags: ["habits"],
     ru: {
       title: "Дневник удачи",
       essence: "Удачу начинаешь видеть, когда записываешь её.",
@@ -1318,7 +1318,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "unfair-4", source: "unfair", tags: ["work", "growth"],
+    id: "unfair-4", source: "unfair", tags: ["work","growth"],
     ru: {
       title: "Превосходи ожидания",
       essence: "Спроси: что от меня ждут и как сделать неожиданно лучше?",
@@ -1335,7 +1335,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "unfair-5", source: "unfair", tags: ["focus", "boundaries", "productivity"],
+    id: "unfair-5", source: "unfair", tags: ["focus","boundaries","productivity"],
     ru: {
       title: "Смело говори «нет»",
       essence: "Каждое «нет» — это громкое «да» тому, что важно.",
@@ -1352,7 +1352,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "unfair-6", source: "unfair", tags: ["focus", "productivity"],
+    id: "unfair-6", source: "unfair", tags: ["focus","productivity"],
     ru: {
       title: "Предельный фокус",
       essence: "Настоящий фокус — делать одно дело за раз и получать от этого удовольствие.",
@@ -1369,7 +1369,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "unfair-7", source: "unfair", tags: ["work", "relationships", "growth", "leadership"],
+    id: "unfair-7", source: "unfair", tags: ["work","relationships","leadership","communication"],
     ru: {
       title: "Научись убеждать",
       essence: "Мало сделать что-то ценное — нужно, чтобы об этом узнали.",
@@ -1386,7 +1386,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "unfair-8", source: "unfair", tags: ["mindset", "emotions", "growth"],
+    id: "unfair-8", source: "unfair", tags: ["mindset","emotions"],
     ru: {
       title: "Ищи решение в каждой проблеме",
       essence: "Умение быстро подниматься после неудачи — один из самых недооценённых навыков.",
@@ -1403,7 +1403,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "unfair-9", source: "unfair", tags: ["growth", "work", "habits"],
+    id: "unfair-9", source: "unfair", tags: ["growth","work","habits"],
     ru: {
       title: "Скрещивай идеи",
       essence: "Новое часто рождается на стыке двух идей, которые раньше не встречались.",
@@ -1420,7 +1420,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "excitement-1", source: "excitement", tags: ["growth", "energy"],
+    id: "excitement-1", source: "excitement", tags: ["energy","money"],
     ru: {
       title: "Бюджет на приключения",
       essence: "Откладывай немного каждый месяц именно на то, чего ещё никогда не делал.",
@@ -1437,7 +1437,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "excitement-2", source: "excitement", tags: ["growth", "habits", "self-worth"],
+    id: "excitement-2", source: "excitement", tags: ["growth","habits","self-worth"],
     ru: {
       title: "Одно трудное дело в день",
       essence: "Небольшой ежедневный выход из зоны комфорта даёт непропорционально большую награду.",
@@ -1454,7 +1454,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "excitement-3", source: "excitement", tags: ["habits", "growth"],
+    id: "excitement-3", source: "excitement", tags: ["habits","growth"],
     ru: {
       title: "Вызов на 30 дней",
       essence: "Выбери одно дело, которое точно сделает жизнь лучше, и делай его 30 дней подряд.",
@@ -1471,7 +1471,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "excitement-4", source: "excitement", tags: ["relationships", "love", "energy"],
+    id: "excitement-4", source: "excitement", tags: ["relationships","love","energy"],
     ru: {
       title: "Неожиданная доброта раз в неделю",
       essence: "Скуке часто способствует то, что мы делаем жизнь только про себя.",
@@ -1488,7 +1488,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "excitement-5", source: "excitement", tags: ["growth", "focus"],
+    id: "excitement-5", source: "excitement", tags: ["focus"],
     ru: {
       title: "Стань мастером в маленьком",
       essence: "Выбери то, о чём давно мечтал, и стань в этом по-настоящему хорош — хоть по 10 минут в день.",
@@ -1505,7 +1505,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "excitement-6", source: "excitement", tags: ["habits", "energy", "health"],
+    id: "excitement-6", source: "excitement", tags: ["habits","energy","health"],
     ru: {
       title: "Замени, а не просто брось",
       essence: "Вместо того чтобы просто бороться с привычкой, которая крадёт силы, поставь на её место яркую противоположность.",
@@ -1522,7 +1522,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "excitement-7", source: "excitement", tags: ["relationships", "love", "growth"],
+    id: "excitement-7", source: "excitement", tags: ["relationships","love","family"],
     ru: {
       title: "Заведи того, о ком заботиться",
       essence: "Иногда не хватает именно ответственности за кого-то живого.",
@@ -1539,7 +1539,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "excitement-8", source: "excitement", tags: ["habits", "productivity", "growth"],
+    id: "excitement-8", source: "excitement", tags: ["habits","productivity"],
     ru: {
       title: "Твои 3–5 главных привычек",
       essence: "Найди несколько ежедневных привычек, которые двигают тебя вперёд сильнее всего, и следи за ними.",
@@ -1556,7 +1556,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "hill-1", source: "hill", tags: ["growth", "work", "focus"],
+    id: "hill-1", source: "hill", tags: ["growth","work","focus"],
     ru: {
       title: "Желание начинается с конкретной цели",
       essence: "«Хочу больше денег» ничего не запускает. «10 000 € за три месяца фриланса» — запускает.",
@@ -1573,7 +1573,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "hill-2", source: "hill", tags: ["self-worth", "mindset", "growth"],
+    id: "hill-2", source: "hill", tags: ["self-worth"],
     ru: {
       title: "Вера в свои силы",
       essence: "Кто верит, что справится, чаще начинает, легче переживает неудачи и пробует снова.",
@@ -1590,7 +1590,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "hill-3", source: "hill", tags: ["productivity", "habits", "mindset"],
+    id: "hill-3", source: "hill", tags: ["productivity","habits"],
     ru: {
       title: "Представь и запланируй «если — то»",
       essence: "Яркая картинка успеха плюс точный план «когда и что сделаю» превращают мечту в действие.",
@@ -1607,7 +1607,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "hill-4", source: "hill", tags: ["work", "growth", "focus"],
+    id: "hill-4", source: "hill", tags: ["work","focus"],
     ru: {
       title: "Глубокое знание сильнее общего",
       essence: "Платят не за то, что ты знаешь понемногу обо всём, а за суждение в своей области.",
@@ -1624,7 +1624,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "hill-5", source: "hill", tags: ["growth", "mindset", "habits"],
+    id: "hill-5", source: "hill", tags: ["growth","habits"],
     ru: {
       title: "Упорство — это не повторение, а настройка",
       essence: "Упорство — значит продолжать, но каждый раз меняя что-то по итогам неудачи.",
@@ -1641,7 +1641,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "hill-6", source: "hill", tags: ["relationships", "growth", "work", "leadership"],
+    id: "hill-6", source: "hill", tags: ["relationships","work","leadership"],
     ru: {
       title: "Найди свой «мастермайнд»",
       essence: "Успех — дело коллективное: окружи себя целеустремлёнными людьми, которые помогают друг другу.",
@@ -1658,7 +1658,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "hill-7", source: "hill", tags: ["mindset", "productivity", "work", "leadership"],
+    id: "hill-7", source: "hill", tags: ["productivity","work","leadership"],
     ru: {
       title: "Решай быстро и твёрдо",
       essence: "Нерешительность — это тоже решение, только обычно худшее.",
@@ -1675,7 +1675,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "hill-8", source: "hill", tags: ["mindset", "focus", "energy"],
+    id: "hill-8", source: "hill", tags: ["mindset","focus","energy"],
     ru: {
       title: "Дай задаче отлежаться",
       essence: "Хорошо поработав над проблемой, отойди: мозг продолжит решать её сам.",
@@ -1692,7 +1692,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "hill-9", source: "hill", tags: ["emotions", "energy", "habits"],
+    id: "hill-9", source: "hill", tags: ["emotions","energy","habits"],
     ru: {
       title: "Направляй сильные эмоции в дело",
       essence: "Злость, досаду и азарт можно не подавлять, а превращать в топливо.",
@@ -1709,7 +1709,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "hill-10", source: "hill", tags: ["mindset", "emotions", "growth"],
+    id: "hill-10", source: "hill", tags: ["emotions"],
     ru: {
       title: "Страх — главный саботажник",
       essence: "Чаще всего нас останавливает не трудность цели, а страх провала, бедности или критики.",
@@ -1726,7 +1726,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "happy7-1", source: "happy7", tags: ["emotions", "mindset", "habits"],
+    id: "happy7-1", source: "happy7", tags: ["emotions","habits"],
     ru: {
       title: "Благодарность — в деталях",
       essence: "Каждый вечер запиши три конкретные вещи, за которые благодарен.",
@@ -1743,7 +1743,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "happy7-2", source: "happy7", tags: ["relationships", "energy", "boundaries"],
+    id: "happy7-2", source: "happy7", tags: ["relationships","energy","boundaries"],
     ru: {
       title: "Легче или тяжелее?",
       essence: "После встречи с человеком спроси себя: мне стало легче или тяжелее?",
@@ -1760,7 +1760,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "happy7-3", source: "happy7", tags: ["health", "energy", "self-worth"],
+    id: "happy7-3", source: "happy7", tags: ["health","energy","self-worth"],
     ru: {
       title: "Дружи с телом, а не воюй",
       essence: "Спрашивай не «как себя исправить?», а «как сегодня позаботиться о теле?».",
@@ -1777,7 +1777,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "happy7-4", source: "happy7", tags: ["mindset", "emotions", "focus"],
+    id: "happy7-4", source: "happy7", tags: ["emotions","focus","time"],
     ru: {
       title: "Хватит жить в «когда-нибудь»",
       essence: "«Буду счастлив, когда…» никогда не кончается: после каждого «когда» появляется новое.",
@@ -1794,7 +1794,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "happy7-5", source: "happy7", tags: ["spirit", "relationships", "growth"],
+    id: "happy7-5", source: "happy7", tags: ["spirit","relationships"],
     ru: {
       title: "Ищи смысл, а не только удовольствие",
       essence: "Самые счастливые люди гонятся не за счастьем, а за смыслом.",
@@ -1811,7 +1811,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "happy7-6", source: "happy7", tags: ["habits", "emotions", "energy"],
+    id: "happy7-6", source: "happy7", tags: ["habits","emotions","energy"],
     ru: {
       title: "Маленькие ритуалы радости",
       essence: "Заведи один ежедневный ритуал радости и защищай его, даже если это 10 минут.",
@@ -1828,7 +1828,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "surrender-1", source: "surrender", tags: ["mindset", "spirit", "growth"],
+    id: "surrender-1", source: "surrender", tags: ["spirit"],
     ru: {
       title: "Не нужно знать весь путь",
       essence: "Двигайся без гарантий: иди туда, что даёт силы, и отступай от того, что их забирает.",
@@ -1845,7 +1845,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "surrender-2", source: "surrender", tags: ["self-worth", "relationships", "growth"],
+    id: "surrender-2", source: "surrender", tags: ["self-worth","relationships"],
     ru: {
       title: "Быть настоящим, а не идеальным",
       essence: "Погоня за идеальной версией себя может стать формой самоотвержения.",
@@ -1862,7 +1862,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "surrender-3", source: "surrender", tags: ["self-worth", "mindset", "emotions"],
+    id: "surrender-3", source: "surrender", tags: ["self-worth","emotions"],
     ru: {
       title: "Не нужно страдать, чтобы заслужить хорошее",
       essence: "Хорошее не обязано доставаться через боль: перестань романтизировать борьбу.",
@@ -1879,7 +1879,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "surrender-4", source: "surrender", tags: ["relationships", "love", "emotions"],
+    id: "surrender-4", source: "surrender", tags: ["relationships","love","emotions"],
     ru: {
       title: "Не обязательно тащить всё одному",
       essence: "Те, кто тебя любит, хотят помогать. Позволь им.",
@@ -1896,7 +1896,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "surrender-5", source: "surrender", tags: ["mindset", "self-worth", "growth"],
+    id: "surrender-5", source: "surrender", tags: ["self-worth","time"],
     ru: {
       title: "Нет гонки, есть ритм",
       essence: "«Я отстаю» имеет смысл только в гонке. А у жизни нет общей дистанции, есть твой ритм.",
@@ -1913,7 +1913,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "surrender-6", source: "surrender", tags: ["relationships", "love", "boundaries"],
+    id: "surrender-6", source: "surrender", tags: ["relationships","love","boundaries"],
     ru: {
       title: "Непостоянство — не загадка",
       essence: "Не путай непостоянство с загадочностью, а холодность — с глубиной.",
@@ -1930,7 +1930,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "surrender-7", source: "surrender", tags: ["mindset", "emotions", "growth"],
+    id: "surrender-7", source: "surrender", tags: ["mindset","emotions"],
     ru: {
       title: "Это или что-то лучше",
       essence: "Когда что-то не случилось, это не отказ, а перенаправление.",
@@ -1947,7 +1947,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "buddha-1", source: "buddha", tags: ["mindset", "emotions", "focus"],
+    id: "buddha-1", source: "buddha", tags: ["mindset","emotions","focus"],
     ru: {
       title: "Ум ведёт, жизнь едет следом",
       essence: "Ты живёшь не саму жизнь, а то, как твой ум её прочитал.",
@@ -1964,7 +1964,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "buddha-2", source: "buddha", tags: ["growth", "habits", "mindset"],
+    id: "buddha-2", source: "buddha", tags: ["habits"],
     ru: {
       title: "Книга о плавании не держит на воде",
       essence: "Учитель только указывает путь. Пройти его можешь только ты.",
@@ -1981,7 +1981,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "buddha-3", source: "buddha", tags: ["emotions", "mindset", "spirit"],
+    id: "buddha-3", source: "buddha", tags: ["emotions","spirit"],
     ru: {
       title: "Не ты держишь обиду — она держит тебя",
       essence: "Жадное желание, злость, самообман и жажда управляют нами, пока мы их не видим.",
@@ -1998,7 +1998,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "buddha-4", source: "buddha", tags: ["mindset", "emotions", "spirit"],
+    id: "buddha-4", source: "buddha", tags: ["emotions","spirit"],
     ru: {
       title: "Всё проходит — и плохое тоже",
       essence: "Всё меняется: худшее время закончилось, и лучшее тоже. Отпусти и радуйся, пока оно здесь.",
@@ -2015,7 +2015,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "buddha-5", source: "buddha", tags: ["focus", "mindset", "spirit"],
+    id: "buddha-5", source: "buddha", tags: ["focus","spirit"],
     ru: {
       title: "Не держись даже за настоящее",
       essence: "Отпусти прошлое, будущее — и даже попытку удержать хороший момент.",
@@ -2032,7 +2032,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "dostoevsky-1", source: "dostoevsky", tags: ["mindset", "focus", "spirit"],
+    id: "dostoevsky-1", source: "dostoevsky", tags: ["focus","spirit","time"],
     ru: {
       title: "Зал ожидания — это и есть жизнь",
       essence: "Репетиции не будет: то время, которое ты пережидаешь, и есть твоя жизнь.",
@@ -2049,7 +2049,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "dostoevsky-2", source: "dostoevsky", tags: ["mindset", "growth", "focus"],
+    id: "dostoevsky-2", source: "dostoevsky", tags: ["focus"],
     ru: {
       title: "Сначала действие, потом понимание",
       essence: "Слишком много думать — болезнь: ясность приходит после шага, а не до него.",
@@ -2066,7 +2066,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "dostoevsky-3", source: "dostoevsky", tags: ["emotions", "growth", "spirit"],
+    id: "dostoevsky-3", source: "dostoevsky", tags: ["emotions","growth","spirit"],
     ru: {
       title: "Боль будит",
       essence: "Страдание — не противоположность хорошей жизни, а цена осознанной.",
@@ -2083,7 +2083,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "dostoevsky-4", source: "dostoevsky", tags: ["boundaries", "mindset", "growth"],
+    id: "dostoevsky-4", source: "dostoevsky", tags: ["boundaries"],
     ru: {
       title: "Свобода — это ноша. Не отдавай её",
       essence: "Если не понесёшь свою свободу думать сам, её с радостью понесёт кто-то другой.",
@@ -2100,7 +2100,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "dostoevsky-5", source: "dostoevsky", tags: ["self-worth", "growth", "mindset"],
+    id: "dostoevsky-5", source: "dostoevsky", tags: ["self-worth","mindset"],
     ru: {
       title: "Главное — не лги себе",
       essence: "Хочешь победить мир — начни с себя. И прежде всего перестань себе врать.",
@@ -2117,7 +2117,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "laotzu-1", source: "laotzu", tags: ["emotions", "mindset", "focus"],
+    id: "laotzu-1", source: "laotzu", tags: ["emotions","focus"],
     ru: {
       title: "Дай мути осесть",
       essence: "Чем сильнее пытаешься прояснить взбаламученную воду, тем мутнее она становится.",
@@ -2134,7 +2134,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "laotzu-2", source: "laotzu", tags: ["work", "mindset", "energy", "leadership"],
+    id: "laotzu-2", source: "laotzu", tags: ["work","energy","leadership"],
     ru: {
       title: "Трудиться, а не воевать с реальностью",
       essence: "Упорная работа бывает нужна. Борьба с тем, как всё устроено, почти всегда пустая трата сил.",
@@ -2151,7 +2151,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "laotzu-3", source: "laotzu", tags: ["mindset", "self-worth", "spirit"],
+    id: "laotzu-3", source: "laotzu", tags: ["mindset","self-worth","spirit"],
     ru: {
       title: "Каждое лишнее желание — крючок",
       essence: "Хоти меньше — и станешь удивительно свободным.",
@@ -2168,7 +2168,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "laotzu-4", source: "laotzu", tags: ["focus", "energy", "habits"],
+    id: "laotzu-4", source: "laotzu", tags: ["focus","energy","habits"],
     ru: {
       title: "Не заполняй каждую паузу",
       essence: "Уму нужна тишина, чтобы прояснеть. Убери лишнее, чтобы осталось место главному.",
@@ -2185,7 +2185,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "oneskill-1", source: "oneskill", tags: ["growth", "habits", "work"],
+    id: "oneskill-1", source: "oneskill", tags: ["growth","habits","work"],
     ru: {
       title: "Найди свой рычаг",
       essence: "Одно умение или одна привычка, которые ты повторяешь каждый день, могут сдвинуть всю жизнь.",
@@ -2202,7 +2202,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "oneskill-2", source: "oneskill", tags: ["habits", "self-worth", "growth"],
+    id: "oneskill-2", source: "oneskill", tags: ["habits","self-worth"],
     ru: {
       title: "Сначала реши, кто ты",
       essence: "Не умение рождает новую личность, а решение «я такой человек» рождает действия.",
@@ -2219,7 +2219,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "lead-1", source: "lead", tags: ["boundaries", "self-worth", "relationships"],
+    id: "lead-1", source: "lead", tags: ["boundaries","self-worth","relationships"],
     ru: {
       title: "«Мне всё равно» стоит дороже, чем кажется",
       essence: "Вечное согласие выглядит как вежливость, а на деле отнимает силы, время и уважение к себе — и раздражает других.",
@@ -2236,7 +2236,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "lead-2", source: "lead", tags: ["leadership", "mindset", "relationships", "self-worth"],
+    id: "lead-2", source: "lead", tags: ["leadership","relationships","self-worth"],
     ru: {
       title: "Направление, а не напор",
       essence: "Притягивает не громкость и не власть, а человек, который знает, куда идёт, говорит об этом просто и остаётся спокойным, согласны с ним или нет.",
@@ -2253,7 +2253,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "lead-3", source: "lead", tags: ["leadership", "relationships", "productivity", "mindset"],
+    id: "lead-3", source: "lead", tags: ["leadership","relationships","productivity","communication"],
     ru: {
       title: "Предлагай план, а не вопрос",
       essence: "«Чем займёмся?» добавляет человеку ещё одно решение. «Я иду туда в два — пойдёшь?» снимает его.",
@@ -2270,7 +2270,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "lead-4", source: "lead", tags: ["relationships", "emotions", "love"],
+    id: "lead-4", source: "lead", tags: ["relationships","emotions","love","communication"],
     ru: {
       title: "Тебя не видно насквозь",
       essence: "Тебе кажется, что твои чувства очевидны. Другим они не видны — говори прямо, ясность — это доброта.",
@@ -2287,7 +2287,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "lead-5", source: "lead", tags: ["emotions", "relationships", "boundaries", "leadership"],
+    id: "lead-5", source: "lead", tags: ["emotions","relationships","boundaries","leadership"],
     ru: {
       title: "Не становись второй бурей",
       essence: "Когда другой на взводе, задай себе два вопроса: это моё — чинить? это правда обо мне? Чаще всего — нет и нет.",
@@ -2304,7 +2304,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "lead-6", source: "lead", tags: ["self-worth", "love", "growth"],
+    id: "lead-6", source: "lead", tags: ["self-worth","love"],
     ru: {
       title: "Жизнь, которая не вращается вокруг одного человека",
       essence: "Хотеть кого-то и нуждаться в ком-то — разные вещи. Разницу чувствуют все.",
@@ -2321,7 +2321,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "lead-7", source: "lead", tags: ["boundaries", "self-worth", "relationships"],
+    id: "lead-7", source: "lead", tags: ["boundaries","self-worth","relationships"],
     ru: {
       title: "Умей уйти",
       essence: "Тот, кто может пережить потерю, — единственный, кому можно доверить остаться.",
@@ -2338,7 +2338,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "lead-8", source: "lead", tags: ["self-worth", "growth", "mindset", "leadership"],
+    id: "lead-8", source: "lead", tags: ["self-worth","leadership"],
     ru: {
       title: "Характер, а не тактика",
       essence: "Если делать всё правильно, но ради одобрения, — не сработает. Качества, которые ценят больше всего, не нуждаются в чужой любви.",
@@ -2355,7 +2355,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "quiet-1", source: "quiet", tags: ["mindset", "growth", "self-worth"],
+    id: "quiet-1", source: "quiet", tags: ["mindset","self-worth"],
     ru: {
       title: "Чужая мечта в твоей голове",
       essence: "Многое из того, чего ты «должен» хотеть, ты впитал раньше, чем смог выбрать.",
@@ -2372,7 +2372,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "quiet-2", source: "quiet", tags: ["growth", "mindset", "emotions"],
+    id: "quiet-2", source: "quiet", tags: ["growth","emotions"],
     ru: {
       title: "Попробуй то, о чём мечтаешь",
       essence: "Непроверенное желание не умирает: оно годами шепчет, что ты что-то упускаешь.",
@@ -2389,7 +2389,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "quiet-3", source: "quiet", tags: ["mindset", "energy", "spirit"],
+    id: "quiet-3", source: "quiet", tags: ["energy","spirit","time"],
     ru: {
       title: "Жизнь, от которой не нужен отпуск",
       essence: "Правильная жизнь — та, от собственной недели которой не хочется сбежать.",
@@ -2406,7 +2406,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "quiet-4", source: "quiet", tags: ["growth", "mindset", "work"],
+    id: "quiet-4", source: "quiet", tags: ["work"],
     ru: {
       title: "Довольство и амбиции — не враги",
       essence: "Можно любить свою нынешнюю неделю и при этом строить большое десятилетие.",
@@ -2423,7 +2423,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "abundance-1", source: "abundance", tags: ["mindset", "focus", "productivity"],
+    id: "abundance-1", source: "abundance", tags: ["mindset","focus","productivity","time"],
     ru: {
       title: "Спешка — симптом нехватки",
       essence: "Когда кажется, что всего мало, ум сужается в туннель: реагируешь быстро, а выбираешь плохо.",
@@ -2440,7 +2440,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "abundance-2", source: "abundance", tags: ["emotions", "mindset", "energy"],
+    id: "abundance-2", source: "abundance", tags: ["emotions","energy"],
     ru: {
       title: "Ты не отстаёшь — ты просто не паникуешь",
       essence: "Спокойствие кажется ленью, потому что мы привыкли путать напряжение с важностью.",
@@ -2457,7 +2457,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "abundance-3", source: "abundance", tags: ["mindset", "work", "growth"],
+    id: "abundance-3", source: "abundance", tags: ["work"],
     ru: {
       title: "Нехватка хватает, уверенность ждёт",
       essence: "Когда веришь, что придёт хорошее, можешь позволить себе подождать именно его.",
@@ -2474,7 +2474,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "kabatzinn-1", source: "kabatzinn", tags: ["mindset", "growth"],
+    id: "kabatzinn-1", source: "kabatzinn", tags: ["growth"],
     ru: {
       title: "Куда бы ты ни шёл — ты уже там",
       essence: "Сменить место легко. Но ум, который ты везёшь с собой, едет вместе с тобой.",
@@ -2491,7 +2491,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "kabatzinn-2", source: "kabatzinn", tags: ["focus", "energy", "habits"],
+    id: "kabatzinn-2", source: "kabatzinn", tags: ["focus","energy","habits"],
     ru: {
       title: "Остановись на минуту",
       essence: "Посреди спешки можно просто остановиться — на несколько вдохов, ничего не исправляя.",
@@ -2508,7 +2508,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "kabatzinn-3", source: "kabatzinn", tags: ["mindset", "emotions"],
+    id: "kabatzinn-3", source: "kabatzinn", tags: ["mindset","emotions"],
     ru: {
       title: "Волны не остановить, но можно научиться сёрфингу",
       essence: "Жизнь всегда будет приносить волны. Выбор не в том, будут ли они, а в том, как ты на них стоишь.",
@@ -2525,7 +2525,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "kabatzinn-4", source: "kabatzinn", tags: ["emotions", "mindset"],
+    id: "kabatzinn-4", source: "kabatzinn", tags: ["emotions","mindset"],
     ru: {
       title: "Обезьянья ловушка",
       essence: "Иногда держит не ловушка, а то, что ты не можешь разжать руку.",
@@ -2542,7 +2542,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "kabatzinn-5", source: "kabatzinn", tags: ["emotions", "self-worth"],
+    id: "kabatzinn-5", source: "kabatzinn", tags: ["emotions","self-worth"],
     ru: {
       title: "Будь горой",
       essence: "Погода на горе меняется каждый час. Гора остаётся горой.",
@@ -2559,7 +2559,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "kabatzinn-6", source: "kabatzinn", tags: ["focus", "relationships"],
+    id: "kabatzinn-6", source: "kabatzinn", tags: ["focus","relationships"],
     ru: {
       title: "Ум новичка",
       essence: "Смотри на знакомое так, будто видишь его впервые.",
@@ -2576,7 +2576,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "kabatzinn-7", source: "kabatzinn", tags: ["mindset", "emotions"],
+    id: "kabatzinn-7", source: "kabatzinn", tags: ["mindset","emotions"],
     ru: {
       title: "Поймай себя на оценке",
       essence: "Ум всё время делит мир на «нравится» и «не нравится». Просто заметить это — уже свобода.",
@@ -2593,7 +2593,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "kabatzinn-8", source: "kabatzinn", tags: ["growth", "mindset"],
+    id: "kabatzinn-8", source: "kabatzinn", tags: ["time"],
     ru: {
       title: "Всему своё время",
       essence: "Многое раскрывается только в своём темпе, и спешка это ломает.",
@@ -2610,7 +2610,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "kabatzinn-9", source: "kabatzinn", tags: ["relationships", "self-worth", "spirit"],
+    id: "kabatzinn-9", source: "kabatzinn", tags: ["relationships","self-worth","spirit"],
     ru: {
       title: "Щедрость начинается внутри",
       essence: "Дари внимание, тепло и силы — и начни с того, чтобы дать их себе.",
@@ -2627,7 +2627,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "kabatzinn-10", source: "kabatzinn", tags: ["focus", "energy"],
+    id: "kabatzinn-10", source: "kabatzinn", tags: ["focus","energy","money"],
     ru: {
       title: "Добровольная простота",
       essence: "Выбери делать меньше — чтобы в том, что делаешь, быть целиком.",
@@ -2644,7 +2644,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "kabatzinn-11", source: "kabatzinn", tags: ["spirit", "mindset"],
+    id: "kabatzinn-11", source: "kabatzinn", tags: ["spirit","time"],
     ru: {
       title: "Никуда не нужно приходить",
       essence: "Осознанность — не способ стать кем-то получше, а способ быть там, где ты уже есть.",
@@ -2661,7 +2661,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "kabatzinn-12", source: "kabatzinn", tags: ["relationships", "growth"],
+    id: "kabatzinn-12", source: "kabatzinn", tags: ["relationships","family"],
     ru: {
       title: "Близкие — твои учителя",
       essence: "Те, с кем ты живёшь каждый день, лучше всех показывают тебе тебя.",
@@ -2678,7 +2678,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "ownership-1", source: "ownership", tags: ["leadership", "mindset", "growth"],
+    id: "ownership-1", source: "ownership", tags: ["leadership"],
     ru: {
       title: "Экстремальная ответственность",
       essence: "Всё, что происходит в твоей зоне, — твоё. Даже чужие ошибки.",
@@ -2695,7 +2695,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "ownership-2", source: "ownership", tags: ["leadership", "relationships"],
+    id: "ownership-2", source: "ownership", tags: ["leadership","relationships"],
     ru: {
       title: "Нет плохих команд, есть плохие лидеры",
       essence: "Одна и та же команда проигрывает или побеждает в зависимости от того, кто её ведёт.",
@@ -2712,7 +2712,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "ownership-3", source: "ownership", tags: ["leadership", "boundaries"],
+    id: "ownership-3", source: "ownership", tags: ["leadership","boundaries"],
     ru: {
       title: "Что ты терпишь, то и становится нормой",
       essence: "Важно не то, что ты говоришь о стандартах, а то, что ты позволяешь.",
@@ -2729,7 +2729,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "ownership-4", source: "ownership", tags: ["leadership", "work", "mindset"],
+    id: "ownership-4", source: "ownership", tags: ["leadership","work"],
     ru: {
       title: "Поверь в «зачем»",
       essence: "Нельзя повести людей туда, во что не веришь сам. Не понимаешь зачем — спрашивай, пока не поймёшь.",
@@ -2746,7 +2746,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "ownership-5", source: "ownership", tags: ["leadership", "self-worth", "growth"],
+    id: "ownership-5", source: "ownership", tags: ["leadership","self-worth"],
     ru: {
       title: "Проверь своё эго",
       essence: "Гордость мешает признать ошибку и учиться. Это тихий враг ответственности.",
@@ -2763,7 +2763,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "ownership-6", source: "ownership", tags: ["leadership", "relationships", "work"],
+    id: "ownership-6", source: "ownership", tags: ["leadership","relationships","work"],
     ru: {
       title: "Прикрой и двигайся",
       essence: "Побеждает команда, а не «моя часть готова, остальное не моё».",
@@ -2780,7 +2780,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "ownership-7", source: "ownership", tags: ["leadership", "work", "focus"],
+    id: "ownership-7", source: "ownership", tags: ["leadership","work","focus"],
     ru: {
       title: "Проще",
       essence: "Если люди не могут пересказать план своими словами, он развалится.",
@@ -2797,7 +2797,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "ownership-8", source: "ownership", tags: ["focus", "productivity", "emotions"],
+    id: "ownership-8", source: "ownership", tags: ["focus","productivity","emotions"],
     ru: {
       title: "Определи главное и сделай",
       essence: "Когда горит всё сразу, отступи на шаг, выбери одно самое важное, сделай его — и бери следующее.",
@@ -2814,7 +2814,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "ownership-9", source: "ownership", tags: ["leadership", "work", "relationships"],
+    id: "ownership-9", source: "ownership", tags: ["leadership","work","relationships","communication"],
     ru: {
       title: "Объясни замысел, а не только задачу",
       essence: "Когда люди понимают «зачем», они принимают хорошие решения без тебя.",
@@ -2831,7 +2831,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "ownership-10", source: "ownership", tags: ["leadership", "relationships", "work"],
+    id: "ownership-10", source: "ownership", tags: ["leadership","relationships","work","communication"],
     ru: {
       title: "Веди не только вниз, но и вверх",
       essence: "Если начальник, тренер или родитель тебя не поддерживает, часть этого — на тебе: объясни лучше.",
@@ -2848,7 +2848,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "ownership-11", source: "ownership", tags: ["leadership", "mindset"],
+    id: "ownership-11", source: "ownership", tags: ["leadership","mindset"],
     ru: {
       title: "Решай без полной картины",
       essence: "Ста процентов информации не будет никогда. Решай, смотри и поправляй курс.",
@@ -2865,7 +2865,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "ownership-12", source: "ownership", tags: ["habits", "productivity", "self-worth"],
+    id: "ownership-12", source: "ownership", tags: ["habits","productivity","self-worth"],
     ru: {
       title: "Дисциплина — это свобода",
       essence: "Ранний подъём, режим и трудное дело первым — именно это покупает тебе свободное время и выбор.",
@@ -2882,7 +2882,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "ownership-13", source: "ownership", tags: ["leadership", "mindset", "relationships"],
+    id: "ownership-13", source: "ownership", tags: ["leadership","relationships"],
     ru: {
       title: "Держи равновесие противоположностей",
       essence: "Уверенный, но не самоуверенный. Твёрдый, но не жёсткий. Лидер, который умеет и следовать.",
@@ -2899,7 +2899,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "lastman-1", source: "lastman", tags: ["mindset", "growth"],
+    id: "lastman-1", source: "lastman", tags: ["mindset"],
     ru: {
       title: "Комфорт — плохая главная цель",
       essence: "Можно построить очень удобную жизнь и потерять к ней аппетит.",
@@ -2916,7 +2916,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "lastman-2", source: "lastman", tags: ["mindset", "spirit", "emotions"],
+    id: "lastman-2", source: "lastman", tags: ["spirit","emotions"],
     ru: {
       title: "Боль со смыслом легче боли без смысла",
       essence: "У кого есть «зачем», тот вынесет почти любое «как».",
@@ -2933,7 +2933,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "lastman-3", source: "lastman", tags: ["spirit", "mindset"],
+    id: "lastman-3", source: "lastman", tags: ["spirit"],
     ru: {
       title: "Счастье — побочный продукт",
       essence: "За счастьем нельзя гнаться. Его можно только заработать — делом, борьбой, любовью.",
@@ -2950,7 +2950,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "lastman-4", source: "lastman", tags: ["growth", "self-worth"],
+    id: "lastman-4", source: "lastman", tags: ["growth","self-worth"],
     ru: {
       title: "Перерастай себя",
       essence: "Стать собой — не найти себя однажды, а всё время вырастать из того, кем ты был.",
@@ -2967,7 +2967,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "lastman-5", source: "lastman", tags: ["focus", "spirit", "mindset"],
+    id: "lastman-5", source: "lastman", tags: ["focus","spirit"],
     ru: {
       title: "Собери себя в одно целое",
       essence: "Жизнь, разбросанная по десятку дел и ролей, распадается на части. Нужна одна нить, которая их связывает.",
@@ -2984,7 +2984,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "lastman-6", source: "lastman", tags: ["growth", "mindset", "habits"],
+    id: "lastman-6", source: "lastman", tags: ["growth","habits"],
     ru: {
       title: "Выбирай свои трудности сам",
       essence: "Не выберешь вызов сам — жизнь назначит его тебе: стрессом, скукой и сожалением.",
@@ -3001,7 +3001,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "sixmonths-1", source: "sixmonths", tags: ["mindset", "growth"],
+    id: "sixmonths-1", source: "sixmonths", tags: ["mindset"],
     ru: {
       title: "Поверь на срок",
       essence: "Убеждение не обязательно сначала доказывать. Его можно принять как эксперимент со сроком — и судить по результату.",
@@ -3018,7 +3018,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "sixmonths-2", source: "sixmonths", tags: ["emotions", "habits", "mindset"],
+    id: "sixmonths-2", source: "sixmonths", tags: ["emotions","habits"],
     ru: {
       title: "Сначала действие — потом чувство",
       essence: "Не жди, пока почувствуешь себя готовым. Чувство приходит после того, как начал.",
@@ -3035,7 +3035,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "sixmonths-3", source: "sixmonths", tags: ["growth", "habits", "self-worth"],
+    id: "sixmonths-3", source: "sixmonths", tags: ["growth","habits","self-worth"],
     ru: {
       title: "Чувство самозванца — значит, работает",
       essence: "Когда новое поведение спорит со старым образом себя, становится неуютно. Это не знак остановиться, а знак, что ты меняешься.",
@@ -3052,7 +3052,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "undergoing-1", source: "undergoing", tags: ["growth", "mindset", "spirit"],
+    id: "undergoing-1", source: "undergoing", tags: ["growth","spirit"],
     ru: {
       title: "Не застревай в одном состоянии",
       essence: "Жизнь — это переход из состояния в состояние. Попытка остановиться в одном, даже хорошем, — тихий способ перестать жить.",
@@ -3069,7 +3069,7 @@ const WISDOMS = [
     }
   },
   {
-    id: "undergoing-2", source: "undergoing", tags: ["growth", "self-worth", "mindset"],
+    id: "undergoing-2", source: "undergoing", tags: ["self-worth"],
     ru: {
       title: "Посмотри, чем ты гордишься",
       essence: "Оглянись: больше всего гордишься обычно тем, что было трудно. Это подсказка, что выбирать сейчас.",
@@ -3217,7 +3217,11 @@ const TAGS = {
   habits:        { ru: "Привычки",      en: "Habits" },
   growth:        { ru: "Рост",          en: "Growth" },
   spirit:        { ru: "Духовность",    en: "Spirituality" },
-  emotions:      { ru: "Эмоции",        en: "Emotions" }
+  emotions:      { ru: "Эмоции",        en: "Emotions" },
+  communication: { ru: "Общение",       en: "Communication" },
+  time:          { ru: "Время",         en: "Time" },
+  family:        { ru: "Семья",         en: "Family" },
+  money:         { ru: "Деньги",        en: "Money" }
 };
 
 // Merged or removed wisdoms: old id → new id ("" = removed). Old links /w/<id> and saved favorites follow it.
