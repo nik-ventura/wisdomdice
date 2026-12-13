@@ -22,7 +22,9 @@ const BOOKS = {
   "platonic": { ru: "Platonic. Как заводить и сохранять друзей", en: "Platonic", authorRu: "Мариса Франко", authorEn: "Marisa G. Franco", q: "Platonic Marisa Franco", hue: 185 },
   "seven-principles": { ru: "Семь принципов счастливого брака", en: "The Seven Principles for Making Marriage Work", authorRu: "Джон Готтман, Нэн Сильвер", authorEn: "John Gottman, Nan Silver", q: "Seven Principles for Making Marriage Work Gottman", isbn: ["9780553447712"], hue: 0 },
   "hold-me-tight": { ru: "Обними меня крепче", en: "Hold Me Tight", authorRu: "Сью Джонсон", authorEn: "Sue Johnson", q: "Hold Me Tight Sue Johnson", isbn: ["9780316113007"], hue: 340 },
-  "all-about-love": { ru: "Всё о любви", en: "All About Love", authorRu: "Белл Хукс", authorEn: "Bell Hooks", q: "All About Love bell hooks", isbn: ["9780060959470"], hue: 300 }
+  "all-about-love": { ru: "Всё о любви", en: "All About Love", authorRu: "Белл Хукс", authorEn: "Bell Hooks", q: "All About Love bell hooks", isbn: ["9780060959470"], hue: 300 },
+  "friends-dunbar": { ru: "Друзья", en: "Friends: Understanding the Power of our Most Important Relationships", authorRu: "Робин Данбар", authorEn: "Robin Dunbar", q: "Friends Robin Dunbar", isbn: ["9780349143576"], hue: 45 },
+  "plays-well": { ru: "Ладить с людьми", en: "Plays Well with Others", authorRu: "Эрик Баркер", authorEn: "Eric Barker", q: "Plays Well with Others Eric Barker", hue: 265 }
 };
 
 const SOURCES = {
@@ -350,6 +352,28 @@ const SOURCES = {
       { kind: "person", ru: "Белл Хукс", en: "bell hooks" },
       { kind: "person", ru: "Скотт Пек", en: "M. Scott Peck" },
       { kind: "person", ru: "Эрих Фромм", en: "Erich Fromm" }
+    ],
+    added: "2026-12-13"
+  },
+  dunbar: {
+    kind: "book", book: "friends-dunbar",
+    title: "Friends", titleRu: "Друзья",
+    author: "Robin Dunbar", authorRu: "Робин Данбар",
+    refs: [
+      { kind: "book", ru: "«Друзья»", en: "Friends", book: "friends-dunbar" },
+      { kind: "person", ru: "Робин Данбар", en: "Robin Dunbar" },
+      { kind: "idea", ru: "Число Данбара", en: "Dunbar's number" }
+    ],
+    added: "2026-12-13"
+  },
+  barker: {
+    kind: "book", book: "plays-well",
+    title: "Plays Well with Others", titleRu: "Ладить с людьми",
+    author: "Eric Barker", authorRu: "Эрик Баркер",
+    refs: [
+      { kind: "book", ru: "«Ладить с людьми»", en: "Plays Well with Others", book: "plays-well" },
+      { kind: "person", ru: "Джон Качиоппо", en: "John Cacioppo" },
+      { kind: "person", ru: "Артур Арон", en: "Arthur Aron" }
     ],
     added: "2026-12-13"
   }
@@ -4316,6 +4340,261 @@ const WISDOMS = [
       example: "After a hard divorce you keep everyone at arm's length and tell no one about yourself. Start small: share with one friend what's genuinely hard for you.",
       exampleTeen: "You were once laughed at for saying what you like, and now you keep everything to yourself. Find one person you can take that risk with again."
     }
+  },
+  {
+    id: "dunbar-1", source: "dunbar", tags: ["friendship","time","focus"],
+    ru: {
+      title: "Круги близости: 5, 15, 50, 150",
+      essence: "Самых близких у человека около пяти, хороших друзей — около пятнадцати. Это предел, а не недостаток.",
+      why: "Данбар много лет изучал, со сколькими людьми мы способны поддерживать настоящие отношения, и увидел повторяющиеся круги. В самом близком — около пяти человек, к которым идёшь в беде. Дальше около пятнадцати хороших друзей, около пятидесяти приятелей и около ста пятидесяти тех, кого ты знаешь по-настоящему. Это не правило, а предел нашего времени и внимания: у кого-то круги чуть больше, у кого-то меньше. Знать это полезно по двум причинам. Не нужно стыдиться, что лучших друзей «всего несколько», — так у всех. И стоит честно решить, кто в твоём ближнем круге, потому что места там мало.",
+      example: "Тебе кажется, что у тебя «мало друзей», потому что по-настоящему близких всего четверо. Это нормальный размер ближнего круга — береги именно их.",
+      exampleTeen: "У популярного одноклассника сотни подписчиков, а у тебя три настоящих друга. По-настоящему близких у него тоже вряд ли больше пяти."
+    },
+    en: {
+      title: "Circles of closeness: 5, 15, 50, 150",
+      essence: "Most people have about five closest people and about fifteen good friends. That's a limit, not a shortcoming.",
+      why: "Dunbar spent years studying how many people we can keep real relationships with, and found repeating circles. The innermost holds about five people you'd turn to in a crisis. Then come about fifteen good friends, about fifty friends you see less, and about a hundred and fifty people you genuinely know. This isn't a rule but a limit of our time and attention: some people's circles are a bit bigger, some smaller. Knowing this helps in two ways. There's no need to feel ashamed that you have 'only a few' best friends — everyone does. And it's worth deciding honestly who's in your inner circle, because there's little room there.",
+      example: "You feel you have 'few friends' because only four are truly close. That's a normal inner circle — look after those four.",
+      exampleTeen: "A popular classmate has hundreds of followers, and you have three real friends. They probably don't have more than five truly close people either."
+    }
+  },
+  {
+    id: "dunbar-2", source: "dunbar", tags: ["friendship","time","habits"],
+    ru: {
+      title: "Дружба гаснет без встреч",
+      essence: "Если не видеться, близость тихо сползает во внешний круг за несколько месяцев.",
+      why: "Данбар заметил, что дружба похожа на костёр: без новых дров она гаснет. Если с близким другом долго не видеться и не говорить, за несколько месяцев — год он незаметно перемещается во внешний круг, даже если никто ни на кого не обиделся. Переписка замедляет этот процесс, но полностью не заменяет живых встреч, особенно с общим смехом и делами. С родственниками это происходит медленнее, с друзьями — быстрее. Поэтому важная дружба требует не только тёплых чувств, но и регулярного «топлива» — встреч, звонков, общих событий.",
+      example: "Лучший друг переехал в другой город, и за год вы созвонились дважды. Договоритесь о видеозвонке раз в две недели и о встрече хотя бы раз в год.",
+      exampleTeen: "Друг из старой школы стал как будто чужим. Это не значит, что вы поссорились — просто давно не виделись. Позови его в выходные."
+    },
+    en: {
+      title: "Friendship fades without meeting",
+      essence: "Without contact, closeness quietly slips to an outer circle within months.",
+      why: "Dunbar noticed that friendship is like a fire: without new wood it goes out. If you don't see or talk to a close friend for a long time, within a few months to a year they quietly move to an outer circle, even if nobody fell out. Messaging slows this down but doesn't fully replace meeting in person, especially with shared laughter and activities. With relatives it happens more slowly, with friends faster. So an important friendship needs not just warm feelings but regular 'fuel' — meetings, calls, shared events.",
+      example: "Your best friend moved to another city, and in a year you've spoken twice. Agree on a video call every two weeks and a visit at least once a year.",
+      exampleTeen: "A friend from your old school feels like a stranger now. You didn't fall out — you just haven't seen each other. Invite them over this weekend."
+    }
+  },
+  {
+    id: "dunbar-3", source: "dunbar", tags: ["friendship","time","focus"],
+    ru: {
+      title: "Время — валюта дружбы",
+      essence: "Как ты делишь своё время, так и решается, кто тебе близок.",
+      why: "У каждого из нас ограниченное время на общение, и Данбар показывает, что мы распределяем его очень неравномерно: около половины уходит на самый ближний круг из пяти человек. Это не случайность, а сама механика близости — чем больше времени вместе, тем ближе человек. Отсюда простой вывод: «уделять внимание всем поровну» означает не быть близким ни с кем. Если кто-то для тебя важен, это должно быть видно по календарю, а не только по чувствам. И наоборот: посмотри, на кого уходит твоё время, — это и есть твои настоящие приоритеты.",
+      example: "Ты отвечаешь на сотню сообщений в рабочих чатах, а лучшему другу не звонил месяц. Перенеси полчаса с чатов на звонок — это и есть выбор, кто тебе близок.",
+      exampleTeen: "Ты часами переписываешься с малознакомыми людьми в игре, а с лучшим другом видишься редко. Подумай, на кого ты хочешь тратить своё время."
+    },
+    en: {
+      title: "Time is the currency of friendship",
+      essence: "How you divide your time decides who is close to you.",
+      why: "Each of us has limited time for socialising, and Dunbar shows we divide it very unevenly: about half goes to the innermost circle of five. That's not chance but the very mechanics of closeness — the more time together, the closer the person. A simple conclusion follows: 'giving everyone equal attention' means being close to no one. If someone matters to you, it should show in your calendar, not just your feelings. And the other way round: look at who gets your time — those are your real priorities.",
+      example: "You answer a hundred messages in work chats but haven't called your best friend in a month. Move half an hour from the chats to a call — that's choosing who's close to you.",
+      exampleTeen: "You spend hours chatting with near-strangers in a game but rarely see your best friend. Think about who you want to spend your time on."
+    }
+  },
+  {
+    id: "dunbar-4", source: "dunbar", tags: ["friendship","health","energy"],
+    ru: {
+      title: "Смех, песни и общий стол сближают",
+      essence: "Общий смех, музыка и еда запускают химию привязанности быстрее разговоров.",
+      why: "Исследования Данбара показали неожиданную вещь: людей сближают не только разговоры, но и совместные телесные действия — смеяться всей компанией, петь, танцевать, есть за одним столом. Во время них в мозге вырабатываются эндорфины, те же вещества, что отвечают за чувство тепла и привязанности. Поэтому хор, команда, общий ужин или вечер с шутками сплачивают людей быстрее, чем часы обсуждений. Это хорошая новость для тех, кому трудно говорить о чувствах: дружить можно и через общее дело и смех. Компания, которая вместе смеётся, держится вместе.",
+      example: "Коллектив разобщён, и тимбилдинг-презентации не помогают. Устройте общий ужин или вечер настольных игр — смех сделает больше, чем слайды.",
+      exampleTeen: "Хочешь сдружиться с новым классом? Позови ребят петь караоке или играть в смешную игру — вместе смеяться проще, чем знакомиться разговорами."
+    },
+    en: {
+      title: "Laughter, song and a shared table bring people together",
+      essence: "Shared laughter, music and food trigger the chemistry of bonding faster than talk.",
+      why: "Dunbar's research showed something surprising: people bond not only through conversation but through shared physical activities — laughing as a group, singing, dancing, eating at one table. During them the brain releases endorphins, the same chemicals behind feelings of warmth and attachment. That's why a choir, a team, a shared dinner or an evening of jokes unites people faster than hours of discussion. It's good news for those who find it hard to talk about feelings: you can build friendships through shared activities and laughter too. A group that laughs together stays together.",
+      example: "Your team feels disconnected and team-building presentations don't help. Arrange a shared dinner or a board-game night — laughter will do more than slides.",
+      exampleTeen: "Want to bond with a new class? Invite people to karaoke or a silly game — laughing together is easier than getting to know each other by talking."
+    }
+  },
+  {
+    id: "dunbar-5", source: "dunbar", tags: ["friendship","health"],
+    ru: {
+      title: "Друзья — это здоровье",
+      essence: "Близкие связи влияют на здоровье и продолжительность жизни сильнее многих привычных советов.",
+      why: "Данбар приводит большие обзоры исследований: число и качество близких отношений предсказывает здоровье и продолжительность жизни не хуже, а иногда и лучше, чем диета, спорт или отказ от вредных привычек. Одинокие люди чаще болеют и медленнее восстанавливаются, а у тех, кому есть на кого опереться, стресс проходит легче. Это не значит, что можно забыть о сне и движении. Но это значит, что встреча с другом — не роскошь и не «трата времени», а такая же забота о себе, как пробежка. Дружбу стоит ставить в расписание так же серьёзно.",
+      example: "Ты отменяешь встречи с друзьями, чтобы успеть в спортзал. Иногда лучше наоборот — или совместите: позовите друга на пробежку.",
+      exampleTeen: "Перед экзаменами ты перестал видеться с друзьями «ради учёбы». Час с друзьями на выходных снимет стресс и поможет учиться лучше."
+    },
+    en: {
+      title: "Friends are health",
+      essence: "Close relationships affect health and lifespan more than much familiar advice.",
+      why: "Dunbar cites large research reviews: the number and quality of close relationships predict health and lifespan as well as — sometimes better than — diet, exercise or giving up bad habits. Lonely people get ill more often and recover more slowly, while those with someone to lean on handle stress more easily. This doesn't mean you can forget about sleep and movement. But it does mean that meeting a friend isn't a luxury or 'a waste of time' — it's as much self-care as a run. Friendship deserves a place in your schedule just as seriously.",
+      example: "You cancel plans with friends to make it to the gym. Sometimes it should be the other way round — or combine them: invite a friend for a run.",
+      exampleTeen: "Before exams you stopped seeing friends 'to study'. An hour with friends at the weekend will ease the stress and help you study better."
+    }
+  },
+  {
+    id: "dunbar-6", source: "dunbar", tags: ["friendship","relationships"],
+    ru: {
+      title: "Мы дружим с похожими",
+      essence: "Дружбу скрепляет сходство: откуда ты, что любишь, как шутишь и во что веришь.",
+      why: "Данбар описывает «семь столпов дружбы» — то, что чаще всего объединяет друзей: язык, место, где вырос, образование, увлечения, взгляды на мир, чувство юмора и вкусы в музыке. Чем больше совпадений, тем легче и крепче связь, потому что с похожими людьми меньше нужно объяснять. Это полезно знать, когда ищешь друзей: начинай с общих интересов и мест. Но есть и ловушка: если дружить только с похожими, мир сужается. Самые интересные дружбы иногда рождаются вопреки различиям — когда одно-два сильных совпадения перевешивают всё остальное.",
+      example: "Ты переехал в новую страну и не можешь найти друзей. Начни с того, что тебе близко: клуб по твоему хобби, земляки, люди с похожим чувством юмора.",
+      exampleTeen: "Ты дружишь только с теми, кто играет в те же игры. Попробуй пообщаться с кем-то из другой компании — может, у вас совпадёт чувство юмора."
+    },
+    en: {
+      title: "We befriend people like us",
+      essence: "Friendship is held together by similarity: where you're from, what you love, how you joke, what you believe.",
+      why: "Dunbar describes the 'seven pillars of friendship' — what most often unites friends: language, where you grew up, education, interests, worldview, sense of humour and taste in music. The more of these you share, the easier and stronger the bond, because with similar people there's less to explain. That's useful to know when you're looking for friends: start with shared interests and places. But there's a trap: if you only befriend people like you, your world shrinks. Some of the most interesting friendships form despite differences — when one or two strong matches outweigh everything else.",
+      example: "You've moved to a new country and can't make friends. Start with what's close to you: a club for your hobby, people from your home country, people with your sense of humour.",
+      exampleTeen: "You only hang out with people who play the same games. Try talking to someone from a different group — your sense of humour might match."
+    }
+  },
+  {
+    id: "dunbar-7", source: "dunbar", tags: ["friendship","love","boundaries"],
+    ru: {
+      title: "Влюбился — не теряй друзей",
+      essence: "Новая любовь обычно вытесняет пару близких друзей. Заметь это — и сохрани их.",
+      why: "Данбар обнаружил закономерность: когда человек влюбляется, его ближний круг не растёт — новый человек занимает место, и в среднем двое близких друзей отодвигаются дальше. Причина простая: время ограничено, а влюблённость забирает его почти целиком. Сначала это кажется естественным и даже правильным. Но если отношения закончатся или в них будет трудный период, окажется, что опереться больше не на кого. Поэтому стоит сознательно беречь хотя бы пару дружб, даже когда всё внимание тянет к одному человеку, — и не обижаться на друга, который сейчас влюблён, а напомнить о себе.",
+      example: "С начала отношений ты полгода не видел лучшего друга. Позвони ему и договорись о регулярной встрече — вдвоём, без пары.",
+      exampleTeen: "Лучшая подруга начала встречаться с кем-то и почти пропала. Не обижайся молча — скажи, что скучаешь, и предложи встречаться хотя бы раз в неделю."
+    },
+    en: {
+      title: "In love? Don't lose your friends",
+      essence: "New love usually pushes out a couple of close friends. Notice it — and keep them.",
+      why: "Dunbar found a pattern: when someone falls in love, their inner circle doesn't grow — the new person takes a place, and on average two close friends get pushed further out. The reason is simple: time is limited, and being in love takes almost all of it. At first this seems natural, even right. But if the relationship ends or hits a hard patch, there's no one left to lean on. So it's worth deliberately protecting at least a couple of friendships, even when all your attention is pulled to one person — and not to take offence at a friend who's in love, but to remind them you're there.",
+      example: "Since the relationship began, you haven't seen your best friend for six months. Call him and set up a regular meet-up — just the two of you.",
+      exampleTeen: "Your best friend started going out with someone and has almost disappeared. Don't sulk silently — tell her you miss her and suggest meeting at least once a week."
+    }
+  },
+  {
+    id: "dunbar-8", source: "dunbar", tags: ["family","friendship"],
+    ru: {
+      title: "Семья прощает больше",
+      essence: "Родственные связи переживают паузы и ссоры, а дружба без ухода рвётся.",
+      why: "Данбар называет это «семейной надбавкой»: с родственниками мы обычно остаёмся связаны, даже если долго не общались или сильно поссорились. Семья тянет друг к другу, помогает без расчёта и легче прощает. Дружба устроена иначе: её держит только взаимное желание и вложенное время, поэтому без ухода она быстро слабеет. Из этого следуют два вывода. Друзьям нужно больше осознанного внимания, чем кажется. А семья — это ресурс, который не стоит принимать как должное: её прощение не бесконечно, и тепло там тоже требует заботы.",
+      example: "Ты легко пропадаешь на месяцы и для друзей, и для родителей. С родителями связь переживёт паузу, а друзья могут отдалиться — пиши им первым.",
+      exampleTeen: "С братом вы ругаетесь и тут же миритесь, а с другом после одной ссоры уже неделю не говорите. Дружбе нужно больше бережности — сделай шаг первым."
+    },
+    en: {
+      title: "Family forgives more",
+      essence: "Family ties survive gaps and fights; friendships without care fall apart.",
+      why: "Dunbar calls it the 'kinship premium': we usually stay connected to relatives even after a long silence or a big fight. Family pulls together, helps without keeping score and forgives more easily. Friendship works differently: it's held only by mutual wish and invested time, so without care it weakens quickly. Two conclusions follow. Friends need more deliberate attention than it seems. And family is a resource not to be taken for granted: its forgiveness isn't endless, and warmth there needs looking after too.",
+      example: "You easily disappear for months, from friends and parents alike. Your bond with your parents will survive the gap, but friends may drift — reach out to them first.",
+      exampleTeen: "You and your brother fight and make up straight away, but after one fight with a friend you haven't spoken for a week. Friendship needs more care — make the first move."
+    }
+  },
+  {
+    id: "barker-1", source: "barker", tags: ["relationships","mindset"],
+    ru: {
+      title: "Людей читать сложнее, чем кажется",
+      essence: "Первое впечатление часто ошибочно — суди по поступкам в разных ситуациях.",
+      why: "Нам кажется, что мы хорошо разбираемся в людях с первого взгляда: по лицу, голосу, манере держаться. Баркер собирает исследования, которые показывают обратное — в распознавании лжи и характера люди угадывают лишь чуть лучше, чем подбрасывая монетку. Первое впечатление цепляется за мелочи и стереотипы, а потом мы годами подгоняем факты под него. Надёжнее смотреть на то, как человек ведёт себя в разных ситуациях: когда ему неудобно, когда никто не видит, когда он что-то теряет. Характер виден не в разговоре, а в повторяющихся поступках.",
+      example: "Новый коллега показался тебе высокомерным на первой встрече, и ты избегаешь его. Дай ему пару недель — возможно, он просто волновался.",
+      exampleTeen: "Новенький в классе кажется странным, потому что мало говорит. Не спеши с выводами — посмотри, какой он, когда команде нужна помощь."
+    },
+    en: {
+      title: "People are harder to read than you think",
+      essence: "First impressions are often wrong — judge by actions across different situations.",
+      why: "We feel we can read people at first glance: by their face, voice, the way they carry themselves. Barker gathers research showing the opposite — at spotting lies and character, people do only slightly better than a coin toss. A first impression latches onto details and stereotypes, and then for years we bend the facts to fit it. It's more reliable to watch how someone behaves in different situations: when it's inconvenient for them, when nobody's watching, when they stand to lose something. Character shows not in a conversation but in repeated actions.",
+      example: "A new colleague seemed arrogant at the first meeting, and you've been avoiding him. Give him a couple of weeks — maybe he was just nervous.",
+      exampleTeen: "The new kid in class seems weird because he barely talks. Don't rush to judge — see what he's like when the team needs help."
+    }
+  },
+  {
+    id: "barker-2", source: "barker", tags: ["friendship","relationships"],
+    ru: {
+      title: "Друг познаётся в затратах",
+      essence: "Дружба видна по тому, что человек отдаёт, когда это неудобно. Слова дешёвые, время — нет.",
+      why: "Сказать «я всегда за тебя» ничего не стоит, поэтому слова мало говорят о дружбе. Баркер обращает внимание на то, что действительно трудно подделать: время, силы и неудобство. Друг приезжает помочь с переездом в выходной, сидит с тобой в больнице, остаётся, когда тебе плохо и с тобой невесело. Это «дорогие сигналы» — они доказывают ценность человека для другого лучше любых обещаний. Работает это в обе стороны: хочешь, чтобы друг знал, что он тебе важен, — отдай ему то, что тебе дорого стоит, а не то, что легко.",
+      example: "Ты не уверен, кто из знакомых — настоящий друг. Вспомни, кто был рядом, когда тебе было трудно и неудобно, — ответ обычно в этом.",
+      exampleTeen: "Многие пишут тебе «ты лучший», но в больницу после травмы пришёл только один друг. Вот он и есть настоящий — цени его."
+    },
+    en: {
+      title: "A friend is known by what it costs them",
+      essence: "Friendship shows in what someone gives when it's inconvenient. Words are cheap; time isn't.",
+      why: "Saying 'I've always got your back' costs nothing, so words tell us little about friendship. Barker points to what's genuinely hard to fake: time, effort and inconvenience. A friend comes to help you move on their day off, sits with you at the hospital, stays when you're down and not much fun. These are 'costly signals' — they prove your value to someone better than any promise. It works both ways: if you want a friend to know they matter, give them something that costs you, not something easy.",
+      example: "You're not sure which of your acquaintances is a real friend. Think about who was there when it was hard and inconvenient — that's usually the answer.",
+      exampleTeen: "Lots of people message you 'you're the best', but only one friend came to the hospital after your injury. That's the real one — value him."
+    }
+  },
+  {
+    id: "barker-3", source: "barker", tags: ["emotions","friendship","health"],
+    ru: {
+      title: "Одиночество — сигнал, как голод",
+      essence: "Одиночество — не приговор и не слабость, а сигнал, что пора к людям.",
+      why: "Баркер опирается на исследования психолога Джона Качиоппо: одиночество работает как голод или жажда — это сигнал тела, что нам не хватает чего-то жизненно важного, в данном случае людей. Стыдиться его не нужно, им нужно воспользоваться. Но есть ловушка: в одиночестве мозг переходит в режим защиты и начинает видеть угрозу там, где её нет. Мы чаще замечаем холодность, хуже думаем о людях и сами ведём себя настороженно — и от этого становимся ещё более одинокими. Поэтому, чувствуя одиночество, полезно помнить, что твоя подозрительность может быть его голосом, а не правдой.",
+      example: "После переезда ты чувствуешь себя одиноко и замечаешь, что все кажутся тебе холодными. Это может быть голос одиночества. Сделай шаг навстречу хотя бы одному человеку.",
+      exampleTeen: "Ты давно ни с кем не общался после уроков и уверен, что никто не хочет с тобой дружить. Это одиночество искажает картину — попробуй заговорить с соседом по парте."
+    },
+    en: {
+      title: "Loneliness is a signal, like hunger",
+      essence: "Loneliness isn't a verdict or a weakness — it's a signal to go towards people.",
+      why: "Barker draws on research by psychologist John Cacioppo: loneliness works like hunger or thirst — it's the body's signal that we're missing something vital, in this case people. There's no need to be ashamed of it; it's something to act on. But there's a trap: when lonely, the brain switches into defence mode and starts seeing threats that aren't there. We notice coldness more, think worse of people and act guarded ourselves — which makes us even lonelier. So when you feel lonely, it helps to remember your suspicion may be loneliness talking, not the truth.",
+      example: "After moving you feel lonely and notice everyone seems cold. That may be loneliness talking. Take a step towards at least one person.",
+      exampleTeen: "You haven't hung out with anyone after school for ages and you're sure nobody wants to be your friend. Loneliness is distorting the picture — try talking to the kid next to you."
+    }
+  },
+  {
+    id: "barker-4", source: "barker", tags: ["love","relationships","mindset"],
+    ru: {
+      title: "Хорошие иллюзии в любви",
+      essence: "Пары, которые видят друг друга чуть лучше, чем есть, счастливее — и часто дорастают до этого образа.",
+      why: "Нас учат смотреть на близких трезво и без розовых очков. Но исследования психолога Сандры Мюррей, которые приводит Баркер, показывают неожиданное: в счастливых парах люди видят партнёра немного лучше, чем он сам себя видит, — добрее, умнее, надёжнее. И со временем человек начинает соответствовать этому образу: когда в тебя верят, хочется оправдать доверие. Речь не о том, чтобы закрывать глаза на жестокость или ложь. Речь о щедрости взгляда: замечать в человеке лучшее и толковать сомнительное в его пользу. Это работает и в дружбе, и в семье.",
+      example: "Муж забыл про важную для тебя дату. Можно решить «ему всё равно», а можно — «он сейчас перегружен». Второе толкование чаще правдиво и сохраняет тепло.",
+      exampleTeen: "Друг не пришёл на твой матч. Прежде чем решить, что он тебя не ценит, подумай о хорошем объяснении и просто спроси."
+    },
+    en: {
+      title: "Good illusions in love",
+      essence: "Couples who see each other a little better than they are, are happier — and often grow into that image.",
+      why: "We're taught to see loved ones realistically, without rose-tinted glasses. But research by psychologist Sandra Murray, which Barker cites, shows something unexpected: in happy couples, people see their partner slightly better than the partner sees themselves — kinder, smarter, more reliable. And over time the person starts living up to that image: when someone believes in you, you want to justify it. This isn't about ignoring cruelty or lies. It's about generosity of view: noticing the best in someone and giving them the benefit of the doubt. It works in friendship and family too.",
+      example: "Your husband forgot a date that matters to you. You could decide 'he doesn't care', or 'he's overloaded right now'. The second reading is more often true and keeps things warm.",
+      exampleTeen: "A friend didn't come to your match. Before deciding he doesn't value you, think of a kind explanation and simply ask."
+    }
+  },
+  {
+    id: "barker-5", source: "barker", tags: ["love","habits","energy"],
+    ru: {
+      title: "Новое вместе держит любовь живой",
+      essence: "Страсть угасает от рутины. Делайте вместе новое — это возвращает чувство начала.",
+      why: "Почти во всех отношениях яркость первых месяцев со временем тускнеет — это нормально, мозг привыкает. Психолог Артур Арон, на которого ссылается Баркер, показал, что вернуть часть этого чувства помогают новые и немного волнующие занятия вместе: незнакомое место, новое хобби, небольшое приключение. В начале отношений партнёр расширял твой мир, и мозг связывает это расширение с ним. Когда вы снова вместе пробуете новое, связь оживает. Ужин в том же ресторане — приятно, но поход в горы или урок танцев сблизит сильнее. Это работает и в дружбе, и с детьми.",
+      example: "Каждая пятница у вас — кино дома. Раз в месяц замените её чем-то новым для обоих: скалодром, мастер-класс, поездка в незнакомый город.",
+      exampleTeen: "С лучшим другом вы всегда играете в одно и то же. Попробуйте вместе что-то новое — поход, новую секцию, свой фильм на телефон."
+    },
+    en: {
+      title: "Doing new things together keeps love alive",
+      essence: "Passion fades with routine. Doing something new together brings back the early feeling.",
+      why: "In almost every relationship the brightness of the first months fades over time — that's normal, the brain gets used to it. Psychologist Arthur Aron, whom Barker cites, showed that new and slightly exciting activities together help bring some of that feeling back: an unfamiliar place, a new hobby, a small adventure. Early in a relationship your partner expanded your world, and the brain links that expansion with them. When you try something new together again, the connection comes alive. Dinner at the same restaurant is nice, but a hike or a dance class will bring you closer. It works in friendship and with children too.",
+      example: "Every Friday you watch a film at home. Once a month, swap it for something new to you both: a climbing wall, a workshop, a trip to an unfamiliar town.",
+      exampleTeen: "You and your best friend always play the same thing. Try something new together — a hike, a new club, making your own film on a phone."
+    }
+  },
+  {
+    id: "barker-6", source: "barker", tags: ["communication","relationships","friendship"],
+    ru: {
+      title: "Хороший слушатель — редкость",
+      essence: "Большинство людей в разговоре ждут своей очереди говорить. Умение слушать сближает быстрее остроумия.",
+      why: "Нам кажется, что понравиться можно интересными историями и шутками. Но люди лучше всего запоминают тех, с кем им самим было интересно говорить. Беда в том, что большинство в разговоре не слушает, а готовит свой ответ, ждёт паузы или переводит тему на себя. Настоящее слушание — задавать уточняющие вопросы, возвращаться к тому, что человек сказал раньше, не перебивать и не спешить с советом. Это редкий навык, поэтому он так ценится: рядом с хорошим слушателем человек чувствует себя важным. А это и есть начало дружбы.",
+      example: "На встрече с новыми людьми ты стараешься блеснуть рассказами. Попробуй наоборот: задай три вопроса и запомни ответы — тебя запомнят лучше.",
+      exampleTeen: "Друг рассказывает про свою игру, а ты ждёшь, чтобы рассказать про свою. Задай ему вопрос о том, что он сказал, — ему будет приятно."
+    },
+    en: {
+      title: "A good listener is rare",
+      essence: "Most people in a conversation are just waiting their turn. Real listening brings people closer faster than wit.",
+      why: "We think we win people over with interesting stories and jokes. But people remember best those they found it interesting to talk to themselves. The trouble is that most of us don't listen in conversation: we prepare our reply, wait for a pause or steer the topic back to ourselves. Real listening means asking follow-up questions, coming back to something the person said earlier, not interrupting and not rushing to advise. It's a rare skill, which is why it's valued: next to a good listener, a person feels important. And that's how friendship starts.",
+      example: "Meeting new people, you try to impress them with stories. Try the opposite: ask three questions and remember the answers — they'll remember you better.",
+      exampleTeen: "A friend is telling you about his game and you're waiting to talk about yours. Ask him a question about what he said — he'll appreciate it."
+    }
+  },
+  {
+    id: "barker-7", source: "barker", tags: ["relationships","friendship","spirit"],
+    ru: {
+      title: "Человеку нужно своё племя",
+      essence: "Кроме близких людей, нам нужна принадлежность к группе: команда, клуб, общее дело.",
+      why: "Мы много говорим о паре и близких друзьях, но Баркер напоминает, что человек миллионы лет жил племенами, и потребность принадлежать к группе в нас никуда не делась. Команда, хор, клуб, волонтёры, соседское сообщество дают то, чего не дают отдельные отношения: чувство «я — часть чего-то большего», общую цель и роль, в которой ты нужен. Исследования показывают, что люди, включённые в такие группы, легче переживают трудности и реже чувствуют пустоту. Если жизнь кажется одинокой даже при хороших друзьях, возможно, не хватает именно своего племени.",
+      example: "У тебя хорошая семья и пара друзей, но всё равно не хватает чего-то. Присоединись к группе с общим делом — забег, волонтёрство, любительский хор.",
+      exampleTeen: "Ты дружишь с двумя ребятами, но чувствуешь себя одиноко. Попробуй команду, кружок или школьный проект — там появляется чувство «мы»."
+    },
+    en: {
+      title: "Everyone needs a tribe",
+      essence: "Beyond close people, we need to belong to a group: a team, a club, a shared cause.",
+      why: "We talk a lot about partners and close friends, but Barker reminds us that humans lived in tribes for millions of years, and the need to belong to a group hasn't gone anywhere. A team, a choir, a club, volunteers or a neighbourhood community give something individual relationships can't: the sense that 'I'm part of something bigger', a shared goal and a role in which you're needed. Research shows people who belong to such groups cope with hardship better and feel empty less often. If life feels lonely even with good friends, what's missing may be a tribe of your own.",
+      example: "You have a good family and a couple of friends, but something's still missing. Join a group with a shared purpose — a running club, volunteering, an amateur choir.",
+      exampleTeen: "You're friends with two kids but still feel lonely. Try a team, a club or a school project — that's where the feeling of 'us' comes from."
+    }
   }
 ];
 
@@ -4430,7 +4709,8 @@ const RELATED_PAIRS = [
   ["sixmonths-1", "psy-14"], ["sixmonths-1", "psy-17"], ["sixmonths-1", "lastman-4"], ["sixmonths-2", "cheatcodes-11"], ["sixmonths-2", "ownership-12"], ["sixmonths-2", "psy-2"], ["sixmonths-3", "psy-20"], ["sixmonths-3", "excitement-3"], ["sixmonths-3", "psy-17"],
   ["undergoing-1", "buddha-5"], ["undergoing-1", "lastman-4"], ["undergoing-1", "buddha-4"], ["undergoing-2", "dostoevsky-3"], ["undergoing-2", "surrender-3"], ["undergoing-2", "lastman-6"],
   ["aurelius-1", "lead-5"], ["aurelius-1", "buddha-3"], ["aurelius-2", "dostoevsky-1"], ["aurelius-2", "happy7-4"], ["aurelius-3", "unfair-8"], ["aurelius-3", "lastman-6"], ["aurelius-4", "buddha-4"], ["aurelius-4", "kabatzinn-3"], ["aurelius-5", "placethem-5"], ["aurelius-5", "psy-4"], ["aurelius-6", "psy-8"], ["aurelius-6", "buddha-4"], ["aurelius-7", "excitement-4"], ["aurelius-7", "kabatzinn-9"], ["aurelius-8", "placethem-4"], ["aurelius-8", "gita-1"], ["housel-1", "laotzu-3"], ["housel-1", "abundance-3"], ["housel-2", "kabatzinn-10"], ["housel-2", "housel-6"], ["housel-3", "housel-1"], ["housel-3", "weeks-2"], ["housel-4", "ownership-11"], ["housel-4", "hill-3"], ["housel-5", "cheatcodes-7"], ["housel-5", "psy-17"], ["housel-6", "placethem-5"], ["housel-6", "quiet-1"], ["housel-7", "unfair-3"], ["housel-7", "hill-7"], ["housel-8", "hill-5"], ["housel-8", "excitement-6"], ["nvc-1", "kabatzinn-7"], ["nvc-1", "faber-2"], ["nvc-2", "psy-2"], ["nvc-2", "nvc-3"], ["nvc-3", "nvc-2"], ["nvc-3", "psy-2"], ["nvc-4", "unfair-5"], ["nvc-4", "lead-3"], ["nvc-5", "psy-19"], ["nvc-5", "kabatzinn-6"], ["nvc-6", "hill-9"], ["nvc-6", "lead-5"], ["nvc-7", "ownership-1"], ["nvc-7", "nietzsche-3"], ["weeks-1", "aurelius-2"], ["weeks-1", "cheatcodes-12"], ["weeks-2", "unfair-5"], ["weeks-2", "unfair-6"], ["weeks-3", "rules20-4"], ["weeks-3", "abundance-1"], ["weeks-4", "happy7-6"], ["weeks-4", "excitement-1"], ["weeks-5", "kabatzinn-12"], ["weeks-5", "excitement-7"], ["weeks-6", "aurelius-4"], ["weeks-6", "surrender-5"], ["faber-1", "nvc-5"], ["faber-1", "psy-2"], ["faber-2", "nvc-1"], ["faber-2", "ownership-9"], ["faber-3", "ownership-6"], ["faber-3", "nvc-4"], ["faber-4", "psy-11"], ["faber-4", "oneskill-2"], ["faber-5", "rules20-5"], ["faber-5", "psy-7"], ["faber-6", "nvc-4"], ["faber-6", "lead-3"],
-  ["franco-1", "cheatcodes-11"], ["franco-1", "weeks-5"], ["franco-2", "placethem-5"], ["franco-2", "housel-6"], ["franco-3", "franco-2"], ["franco-3", "psy-4"], ["franco-4", "surrender-2"], ["franco-4", "hooks-6"], ["franco-5", "aurelius-7"], ["franco-5", "excitement-4"], ["franco-6", "faber-5"], ["franco-6", "gottman-2"], ["franco-7", "weeks-5"], ["franco-7", "franco-1"], ["franco-8", "nvc-2"], ["franco-8", "gottman-3"], ["franco-9", "psy-6"], ["franco-9", "psy-5"], ["gottman-1", "nvc-1"], ["gottman-1", "gottman-2"], ["gottman-2", "franco-6"], ["gottman-2", "faber-5"], ["gottman-3", "nvc-1"], ["gottman-3", "nvc-2"], ["gottman-4", "nvc-5"], ["gottman-4", "kabatzinn-6"], ["gottman-5", "unfair-3"], ["gottman-5", "happy7-1"], ["gottman-6", "gottman-4"], ["gottman-6", "nvc-5"], ["gottman-7", "nvc-4"], ["gottman-7", "ownership-13"], ["gottman-8", "gottman-7"], ["gottman-8", "aurelius-8"], ["gottman-9", "lead-5"], ["gottman-9", "laotzu-1"], ["gottman-10", "gottman-9"], ["gottman-10", "johnson-6"], ["johnson-1", "nvc-3"], ["johnson-1", "psy-6"], ["johnson-2", "johnson-1"], ["johnson-2", "gottman-8"], ["johnson-3", "nvc-6"], ["johnson-3", "hill-9"], ["johnson-4", "surrender-4"], ["johnson-4", "psy-6"], ["johnson-5", "gottman-4"], ["johnson-5", "nvc-5"], ["johnson-6", "gottman-10"], ["johnson-6", "nvc-5"], ["hooks-1", "gottman-4"], ["hooks-1", "franco-5"], ["hooks-2", "lead-7"], ["hooks-2", "ownership-3"], ["hooks-3", "unfair-1"], ["hooks-3", "dostoevsky-5"], ["hooks-4", "psy-7"], ["hooks-4", "lead-6"], ["hooks-5", "lead-6"], ["hooks-5", "franco-1"], ["hooks-6", "franco-4"], ["hooks-6", "surrender-2"]
+  ["franco-1", "cheatcodes-11"], ["franco-1", "weeks-5"], ["franco-2", "placethem-5"], ["franco-2", "housel-6"], ["franco-3", "franco-2"], ["franco-3", "psy-4"], ["franco-4", "surrender-2"], ["franco-4", "hooks-6"], ["franco-5", "aurelius-7"], ["franco-5", "excitement-4"], ["franco-6", "faber-5"], ["franco-6", "gottman-2"], ["franco-7", "weeks-5"], ["franco-7", "franco-1"], ["franco-8", "nvc-2"], ["franco-8", "gottman-3"], ["franco-9", "psy-6"], ["franco-9", "psy-5"], ["gottman-1", "nvc-1"], ["gottman-1", "gottman-2"], ["gottman-2", "franco-6"], ["gottman-2", "faber-5"], ["gottman-3", "nvc-1"], ["gottman-3", "nvc-2"], ["gottman-4", "nvc-5"], ["gottman-4", "kabatzinn-6"], ["gottman-5", "unfair-3"], ["gottman-5", "happy7-1"], ["gottman-6", "gottman-4"], ["gottman-6", "nvc-5"], ["gottman-7", "nvc-4"], ["gottman-7", "ownership-13"], ["gottman-8", "gottman-7"], ["gottman-8", "aurelius-8"], ["gottman-9", "lead-5"], ["gottman-9", "laotzu-1"], ["gottman-10", "gottman-9"], ["gottman-10", "johnson-6"], ["johnson-1", "nvc-3"], ["johnson-1", "psy-6"], ["johnson-2", "johnson-1"], ["johnson-2", "gottman-8"], ["johnson-3", "nvc-6"], ["johnson-3", "hill-9"], ["johnson-4", "surrender-4"], ["johnson-4", "psy-6"], ["johnson-5", "gottman-4"], ["johnson-5", "nvc-5"], ["johnson-6", "gottman-10"], ["johnson-6", "nvc-5"], ["hooks-1", "gottman-4"], ["hooks-1", "franco-5"], ["hooks-2", "lead-7"], ["hooks-2", "ownership-3"], ["hooks-3", "unfair-1"], ["hooks-3", "dostoevsky-5"], ["hooks-4", "psy-7"], ["hooks-4", "lead-6"], ["hooks-5", "lead-6"], ["hooks-5", "franco-1"], ["hooks-6", "franco-4"], ["hooks-6", "surrender-2"],
+  ["dunbar-1", "weeks-2"], ["dunbar-1", "dunbar-3"], ["dunbar-2", "franco-7"], ["dunbar-2", "weeks-5"], ["dunbar-3", "dunbar-1"], ["dunbar-3", "weeks-2"], ["dunbar-4", "happy7-6"], ["dunbar-4", "weeks-4"], ["dunbar-5", "psy-6"], ["dunbar-5", "johnson-4"], ["dunbar-6", "franco-3"], ["dunbar-6", "barker-2"], ["dunbar-7", "hooks-5"], ["dunbar-7", "dunbar-2"], ["dunbar-8", "weeks-5"], ["dunbar-8", "faber-3"], ["barker-1", "aurelius-5"], ["barker-1", "housel-7"], ["barker-2", "franco-5"], ["barker-2", "dunbar-3"], ["barker-3", "dunbar-5"], ["barker-3", "franco-3"], ["barker-4", "gottman-2"], ["barker-4", "faber-4"], ["barker-5", "excitement-1"], ["barker-5", "gottman-5"], ["barker-6", "nvc-5"], ["barker-6", "gottman-6"], ["barker-7", "hooks-5"], ["barker-7", "dunbar-4"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });

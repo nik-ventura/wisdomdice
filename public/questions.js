@@ -1103,5 +1103,80 @@ const QUESTIONS = {
     {"t": "check", "ru": "От кого ты закрылся, чтобы больше не было больно?", "en": "Who have you closed yourself off from so it won't hurt again?"},
     {"t": "recall", "ru": "Вспомни риск открыться, который того стоил.", "en": "Remember a risk to open up that was worth it."},
     {"t": "argue", "ru": "Когда осторожность в любви — мудрость, а не страх?", "en": "When is caution in love wisdom rather than fear?"}
+  ],
+  "dunbar-1": [
+    {"t": "check", "ru": "Кто сейчас в твоём ближнем круге из пяти?", "en": "Who's in your inner circle of five right now?"},
+    {"t": "recall", "ru": "Вспомни, кто был в твоём ближнем круге пять лет назад.", "en": "Remember who was in your inner circle five years ago."},
+    {"t": "argue", "ru": "Можно ли дружить по-настоящему с большим числом людей?", "en": "Can you truly be close friends with many more people?"}
+  ],
+  "dunbar-2": [
+    {"t": "recall", "ru": "Вспомни дружбу, которая угасла без всякой ссоры.", "en": "Remember a friendship that faded without any fight."},
+    {"t": "check", "ru": "Какая важная дружба сейчас остывает без встреч?", "en": "Which important friendship is cooling for lack of contact?"},
+    {"t": "argue", "ru": "Бывает ли дружба, которой не нужны встречи?", "en": "Is there friendship that doesn't need meeting up?"}
+  ],
+  "dunbar-3": [
+    {"t": "check", "ru": "На кого на самом деле уходит твоё время на этой неделе?", "en": "Who really got your time this week?"},
+    {"t": "together", "ru": "Посчитайте, сколько времени вы провели вдвоём за месяц.", "en": "Work out how much time you spent together this month."},
+    {"t": "argue", "ru": "Можно ли быть близкими, проводя вместе очень мало времени?", "en": "Can you be close while spending very little time together?"}
+  ],
+  "dunbar-4": [
+    {"t": "recall", "ru": "Вспомни, с кем ты сдружился через общий смех или дело.", "en": "Remember someone you bonded with through laughter or a shared activity."},
+    {"t": "check", "ru": "Когда ты в последний раз смеялся до слёз в компании?", "en": "When did you last laugh until you cried with friends?"},
+    {"t": "together", "ru": "Придумайте, что вы будете делать вместе — петь, готовить, играть.", "en": "Plan something to do together — singing, cooking, playing."}
+  ],
+  "dunbar-5": [
+    {"t": "check", "ru": "Что ты ставишь выше встреч с друзьями — и стоит ли оно того?", "en": "What do you put above seeing friends — and is it worth it?"},
+    {"t": "recall", "ru": "Вспомни, как встреча с другом помогла тебе в тяжёлое время.", "en": "Remember a friend helping you through a hard time just by meeting."},
+    {"t": "argue", "ru": "Можно ли быть здоровым и счастливым почти без друзей?", "en": "Can you be healthy and happy with almost no friends?"}
+  ],
+  "dunbar-6": [
+    {"t": "check", "ru": "Что общего у тебя с самыми близкими друзьями?", "en": "What do you share with your closest friends?"},
+    {"t": "recall", "ru": "Вспомни дружбу с человеком, совсем не похожим на тебя.", "en": "Remember a friendship with someone very unlike you."},
+    {"t": "argue", "ru": "Не делает ли дружба только с похожими людей узколобыми?", "en": "Doesn't befriending only similar people make us narrow-minded?"}
+  ],
+  "dunbar-7": [
+    {"t": "recall", "ru": "Вспомни друга, которого ты потерял, когда был влюблён.", "en": "Remember a friend you lost touch with while you were in love."},
+    {"t": "check", "ru": "Какую дружбу ты сейчас отодвинул ради чего-то одного?", "en": "Which friendship have you pushed aside for one thing right now?"},
+    {"t": "argue", "ru": "Нормально ли, что в начале любви друзья отходят на второй план?", "en": "Is it normal for friends to take a back seat early in love?"}
+  ],
+  "dunbar-8": [
+    {"t": "check", "ru": "Чьё прощение — родных или друзей — ты принимаешь как должное?", "en": "Whose forgiveness — family's or friends' — do you take for granted?"},
+    {"t": "recall", "ru": "Вспомни, как семья поддержала тебя после долгой паузы.", "en": "Remember family supporting you after a long silence."},
+    {"t": "argue", "ru": "Бывает ли дружба крепче семьи?", "en": "Can a friendship be stronger than family?"}
+  ],
+  "barker-1": [
+    {"t": "recall", "ru": "Вспомни человека, первое впечатление о котором оказалось неверным.", "en": "Remember someone your first impression got completely wrong."},
+    {"t": "check", "ru": "О ком ты до сих пор судишь по первой встрече?", "en": "Who are you still judging by your first meeting?"},
+    {"t": "argue", "ru": "Бывает ли, что первое впечатление — самое верное?", "en": "Is the first impression sometimes the most accurate one?"}
+  ],
+  "barker-2": [
+    {"t": "recall", "ru": "Вспомни, кто был рядом, когда это было ему неудобно.", "en": "Remember who was there for you when it was inconvenient for them."},
+    {"t": "check", "ru": "Для кого ты в последний раз сделал что-то по-настоящему неудобное?", "en": "When did you last do something truly inconvenient for a friend?"},
+    {"t": "argue", "ru": "Не превращается ли такая проверка в подсчёт, кто кому должен?", "en": "Doesn't this test turn into counting who owes whom?"}
+  ],
+  "barker-3": [
+    {"t": "recall", "ru": "Вспомни время, когда тебе было одиноко. Как ты тогда видел людей?", "en": "Remember a lonely time. How did you see people then?"},
+    {"t": "check", "ru": "Кого ты сейчас подозреваешь в холодности — может, зря?", "en": "Who do you suspect of being cold right now — maybe wrongly?"},
+    {"t": "together", "ru": "Расскажите друг другу, когда вам бывает одиноко.", "en": "Tell each other when you feel lonely."}
+  ],
+  "barker-4": [
+    {"t": "check", "ru": "Чьи поступки ты обычно толкуешь не в пользу человека?", "en": "Whose actions do you usually read in the worst light?"},
+    {"t": "recall", "ru": "Вспомни, как чья-то вера в тебя помогла стать лучше.", "en": "Remember someone's belief in you helping you become better."},
+    {"t": "argue", "ru": "Где граница между щедрым взглядом и самообманом?", "en": "Where's the line between a generous view and self-deception?"}
+  ],
+  "barker-5": [
+    {"t": "check", "ru": "Когда вы с близким в последний раз пробовали что-то новое вместе?", "en": "When did you and someone close last try something new together?"},
+    {"t": "recall", "ru": "Вспомни приключение, после которого вы стали ближе.", "en": "Remember an adventure that brought you closer."},
+    {"t": "together", "ru": "Составьте список из трёх новых дел, которые попробуете вместе.", "en": "Make a list of three new things you'll try together."}
+  ],
+  "barker-6": [
+    {"t": "check", "ru": "В последнем разговоре ты больше слушал или ждал своей очереди?", "en": "In your last conversation, were you listening or waiting your turn?"},
+    {"t": "recall", "ru": "Вспомни человека, рядом с которым ты чувствуешь, что тебя слышат.", "en": "Remember someone who makes you feel truly heard."},
+    {"t": "together", "ru": "Поговорите 10 минут, где один только спрашивает, а другой рассказывает.", "en": "Talk for 10 minutes where one only asks and the other only tells."}
+  ],
+  "barker-7": [
+    {"t": "check", "ru": "К какой группе ты по-настоящему принадлежишь сейчас?", "en": "What group do you truly belong to right now?"},
+    {"t": "recall", "ru": "Вспомни, когда ты чувствовал себя частью чего-то большего.", "en": "Remember feeling part of something bigger."},
+    {"t": "argue", "ru": "Может ли «племя» мешать человеку думать своей головой?", "en": "Can a 'tribe' stop a person from thinking for themselves?"}
   ]
 };

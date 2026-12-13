@@ -1,6 +1,6 @@
 # Кубик Мудростей — Wisdom Dice
 
-> A curated deck of 233 life wisdoms, distilled by hand from 32 articles on psychology, philosophy and personal growth.
+> A curated deck of 248 life wisdoms, distilled by hand from 34 articles on psychology, philosophy and personal growth.
 > One card at a time: the essence, why it works, a real-life example (for adults and for teens) and questions to discuss.
 > Russian by default, English at ?lang=en. Free, no account. Each wisdom credits and links its source article.
 
@@ -241,6 +241,21 @@
 - [Loving yourself isn't selfish](https://wisdomdice.com/w/hooks-4?lang=en): Someone who cares for themselves can love others without demanding they fill an emptiness. (RU: [Любить себя — не эгоизм](https://wisdomdice.com/w/hooks-4))
 - [Love is bigger than a couple](https://wisdomdice.com/w/hooks-5?lang=en): Love lives in friendship, family and community — don't stake everything on one person. (RU: [Любовь шире пары](https://wisdomdice.com/w/hooks-5))
 - [To love is to take a risk](https://wisdomdice.com/w/hooks-6?lang=en): Fear of being vulnerable keeps people at a distance. Love takes courage. (RU: [Любить — значит рисковать](https://wisdomdice.com/w/hooks-6))
+- [Circles of closeness: 5, 15, 50, 150](https://wisdomdice.com/w/dunbar-1?lang=en): Most people have about five closest people and about fifteen good friends. That's a limit, not a shortcoming. (RU: [Круги близости: 5, 15, 50, 150](https://wisdomdice.com/w/dunbar-1))
+- [Friendship fades without meeting](https://wisdomdice.com/w/dunbar-2?lang=en): Without contact, closeness quietly slips to an outer circle within months. (RU: [Дружба гаснет без встреч](https://wisdomdice.com/w/dunbar-2))
+- [Time is the currency of friendship](https://wisdomdice.com/w/dunbar-3?lang=en): How you divide your time decides who is close to you. (RU: [Время — валюта дружбы](https://wisdomdice.com/w/dunbar-3))
+- [Laughter, song and a shared table bring people together](https://wisdomdice.com/w/dunbar-4?lang=en): Shared laughter, music and food trigger the chemistry of bonding faster than talk. (RU: [Смех, песни и общий стол сближают](https://wisdomdice.com/w/dunbar-4))
+- [Friends are health](https://wisdomdice.com/w/dunbar-5?lang=en): Close relationships affect health and lifespan more than much familiar advice. (RU: [Друзья — это здоровье](https://wisdomdice.com/w/dunbar-5))
+- [We befriend people like us](https://wisdomdice.com/w/dunbar-6?lang=en): Friendship is held together by similarity: where you're from, what you love, how you joke, what you believe. (RU: [Мы дружим с похожими](https://wisdomdice.com/w/dunbar-6))
+- [In love? Don't lose your friends](https://wisdomdice.com/w/dunbar-7?lang=en): New love usually pushes out a couple of close friends. Notice it — and keep them. (RU: [Влюбился — не теряй друзей](https://wisdomdice.com/w/dunbar-7))
+- [Family forgives more](https://wisdomdice.com/w/dunbar-8?lang=en): Family ties survive gaps and fights; friendships without care fall apart. (RU: [Семья прощает больше](https://wisdomdice.com/w/dunbar-8))
+- [People are harder to read than you think](https://wisdomdice.com/w/barker-1?lang=en): First impressions are often wrong — judge by actions across different situations. (RU: [Людей читать сложнее, чем кажется](https://wisdomdice.com/w/barker-1))
+- [A friend is known by what it costs them](https://wisdomdice.com/w/barker-2?lang=en): Friendship shows in what someone gives when it's inconvenient. Words are cheap; time isn't. (RU: [Друг познаётся в затратах](https://wisdomdice.com/w/barker-2))
+- [Loneliness is a signal, like hunger](https://wisdomdice.com/w/barker-3?lang=en): Loneliness isn't a verdict or a weakness — it's a signal to go towards people. (RU: [Одиночество — сигнал, как голод](https://wisdomdice.com/w/barker-3))
+- [Good illusions in love](https://wisdomdice.com/w/barker-4?lang=en): Couples who see each other a little better than they are, are happier — and often grow into that image. (RU: [Хорошие иллюзии в любви](https://wisdomdice.com/w/barker-4))
+- [Doing new things together keeps love alive](https://wisdomdice.com/w/barker-5?lang=en): Passion fades with routine. Doing something new together brings back the early feeling. (RU: [Новое вместе держит любовь живой](https://wisdomdice.com/w/barker-5))
+- [A good listener is rare](https://wisdomdice.com/w/barker-6?lang=en): Most people in a conversation are just waiting their turn. Real listening brings people closer faster than wit. (RU: [Хороший слушатель — редкость](https://wisdomdice.com/w/barker-6))
+- [Everyone needs a tribe](https://wisdomdice.com/w/barker-7?lang=en): Beyond close people, we need to belong to a group: a team, a club, a shared cause. (RU: [Человеку нужно своё племя](https://wisdomdice.com/w/barker-7))
 
 ## Sources
 
@@ -276,3 +291,5 @@
 - The Seven Principles for Making Marriage Work (book) by John Gottman, Nan Silver
 - Hold Me Tight (book) by Sue Johnson
 - All About Love (book) by Bell Hooks
+- Friends (book) by Robin Dunbar
+- Plays Well with Others (book) by Eric Barker
