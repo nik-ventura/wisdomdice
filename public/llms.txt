@@ -1,6 +1,6 @@
 # Кубик Мудростей — Wisdom Dice
 
-> A curated deck of 167 life wisdoms, distilled by hand from 23 articles on psychology, philosophy and personal growth.
+> A curated deck of 202 life wisdoms, distilled by hand from 28 articles on psychology, philosophy and personal growth.
 > One card at a time: the essence, why it works, a real-life example (for adults and for teens) and questions to discuss.
 > Russian by default, English at ?lang=en. Free, no account. Each wisdom credits and links its source article.
 
@@ -175,6 +175,41 @@
 - [Feeling like a fake means it's working](https://wisdomdice.com/w/sixmonths-3?lang=en): When new behaviour clashes with your old self-image, it feels uncomfortable. That's not a sign to stop — it's a sign you're changing. (RU: [Чувство самозванца — значит, работает](https://wisdomdice.com/w/sixmonths-3))
 - [Don't get stuck in one state](https://wisdomdice.com/w/undergoing-1?lang=en): Life is a passage from state to state. Trying to stop in one, even a good one, is a quiet way of ceasing to live. (RU: [Не застревай в одном состоянии](https://wisdomdice.com/w/undergoing-1))
 - [Look at what you're proud of](https://wisdomdice.com/w/undergoing-2?lang=en): Look back: what you're proudest of is usually what was hard. That's a hint for what to choose now. (RU: [Посмотри, чем ты гордишься](https://wisdomdice.com/w/undergoing-2))
+- [The best revenge is not to become like them](https://wisdomdice.com/w/aurelius-1?lang=en): When someone hurts you, the real win is not paying them back in kind. (RU: [Лучшая месть — не стать таким же](https://wisdomdice.com/w/aurelius-1))
+- [Remember that life is finite](https://wisdomdice.com/w/aurelius-2?lang=en): Thinking about the end doesn't frighten — it helps you drop what doesn't matter. (RU: [Помни, что жизнь конечна](https://wisdomdice.com/w/aurelius-2))
+- [The obstacle becomes the way](https://wisdomdice.com/w/aurelius-3?lang=en): What stands in the way of the work can become the work. (RU: [Препятствие становится дорогой](https://wisdomdice.com/w/aurelius-3))
+- [The view from above](https://wisdomdice.com/w/aurelius-4?lang=en): Look at a problem from high up — and it shrinks to its real size. (RU: [Взгляд сверху](https://wisdomdice.com/w/aurelius-4))
+- [Don't guess what others are thinking](https://wisdomdice.com/w/aurelius-5?lang=en): Time spent guessing other people's thoughts is taken from your own work. (RU: [Не гадай, что думают другие](https://wisdomdice.com/w/aurelius-5))
+- [Pain is either bearable or it passes](https://wisdomdice.com/w/aurelius-6?lang=en): Most hardships can be borne, and what's unbearable doesn't last long. (RU: [Боль либо терпима, либо проходит](https://wisdomdice.com/w/aurelius-6))
+- [We're made to help each other](https://wisdomdice.com/w/aurelius-7?lang=en): People work together like the hands and feet of one body. (RU: [Мы созданы помогать друг другу](https://wisdomdice.com/w/aurelius-7))
+- [Split it into 'mine' and 'not mine'](https://wisdomdice.com/w/aurelius-8?lang=en): Sort your worries into two lists, then spend your energy only on the first. (RU: [Раздели на «моё» и «не моё»](https://wisdomdice.com/w/aurelius-8))
+- [Know your 'enough'](https://wisdomdice.com/w/housel-1?lang=en): The danger isn't having little — it's not knowing when you have enough. (RU: [Знай своё «достаточно»](https://wisdomdice.com/w/housel-1))
+- [Wealth is what you don't see](https://wisdomdice.com/w/housel-2?lang=en): Wealth isn't the things you bought — it's the money you didn't spend. (RU: [Богатство — то, чего не видно](https://wisdomdice.com/w/housel-2))
+- [Money's biggest dividend is freedom](https://wisdomdice.com/w/housel-3?lang=en): The best thing money buys is the right to decide what to do with your time. (RU: [Главный дивиденд денег — свобода](https://wisdomdice.com/w/housel-3))
+- [Leave room for error](https://wisdomdice.com/w/housel-4?lang=en): Plan so you can survive it when things go wrong. (RU: [Оставь запас на ошибку](https://wisdomdice.com/w/housel-4))
+- [Don't interrupt compounding](https://wisdomdice.com/w/housel-5?lang=en): Big results come not from bursts but from long patience. (RU: [Не прерывай сложный процент](https://wisdomdice.com/w/housel-5))
+- [People admire you less than you think](https://wisdomdice.com/w/housel-6?lang=en): People look at the expensive thing and picture themselves — not you. (RU: [Тобой восхищаются меньше, чем ты думаешь](https://wisdomdice.com/w/housel-6))
+- [Luck and risk are two sides of one coin](https://wisdomdice.com/w/housel-7?lang=en): Don't judge a decision by its outcome alone. (RU: [Удача и риск — две стороны одного](https://wisdomdice.com/w/housel-7))
+- [Reasonable beats perfect](https://wisdomdice.com/w/housel-8?lang=en): A plan you can live with beats a perfect one you'll abandon. (RU: [Разумно лучше, чем идеально](https://wisdomdice.com/w/housel-8))
+- [Observe without judging](https://wisdomdice.com/w/nvc-1?lang=en): Say what happened, not what kind of person they are — then you'll be heard. (RU: [Наблюдай, не оценивая](https://wisdomdice.com/w/nvc-1))
+- [A feeling isn't an accusation](https://wisdomdice.com/w/nvc-2?lang=en): 'I feel like you don't value me' is a thought about them, not a feeling. (RU: [Чувство — не обвинение](https://wisdomdice.com/w/nvc-2))
+- [Behind every feeling is a need](https://wisdomdice.com/w/nvc-3?lang=en): Anger, hurt and worry point to what you're missing. (RU: [За каждым чувством — потребность](https://wisdomdice.com/w/nvc-3))
+- [A request, not a demand](https://wisdomdice.com/w/nvc-4?lang=en): A real request leaves room for 'no'. (RU: [Просьба, а не требование](https://wisdomdice.com/w/nvc-4))
+- [Listen, don't fix](https://wisdomdice.com/w/nvc-5?lang=en): When someone is hurting, they usually need to be heard, not advised. (RU: [Слушай, а не чини](https://wisdomdice.com/w/nvc-5))
+- [Anger is a signal, not a verdict](https://wisdomdice.com/w/nvc-6?lang=en): Behind anger sits the thought 'they should have' — find the need underneath. (RU: [Злость — сигнал, а не приговор](https://wisdomdice.com/w/nvc-6))
+- [Not 'I have to' but 'I choose to'](https://wisdomdice.com/w/nvc-7?lang=en): Swap 'have to' for 'choose to, because…' — and see where your will is. (RU: [Не «я должен», а «я выбираю»](https://wisdomdice.com/w/nvc-7))
+- [About four thousand weeks](https://wisdomdice.com/w/weeks-1?lang=en): A life lasts roughly 4,000 weeks — choose what to spend them on. (RU: [Около четырёх тысяч недель](https://wisdomdice.com/w/weeks-1))
+- [You can't do it all — choose what to miss](https://wisdomdice.com/w/weeks-2?lang=en): Freedom starts when you deliberately decide what will stay undone. (RU: [Всё успеть нельзя — выбери, что упустить](https://wisdomdice.com/w/weeks-2))
+- [The efficiency trap](https://wisdomdice.com/w/weeks-3?lang=en): The faster you clear your tasks, the more of them arrive. (RU: [Ловушка эффективности](https://wisdomdice.com/w/weeks-3))
+- [Do something just because](https://wisdomdice.com/w/weeks-4?lang=en): An activity that leads nowhere isn't wasted time — it's a rest from the endless 'what for'. (RU: [Делай что-то просто так](https://wisdomdice.com/w/weeks-4))
+- [Time is precious when it's shared](https://wisdomdice.com/w/weeks-5?lang=en): A free hour is worth most when it lines up with the people you love. (RU: [Время ценно, когда оно общее](https://wisdomdice.com/w/weeks-5))
+- [You don't have to leave a mark](https://wisdomdice.com/w/weeks-6?lang=en): You don't need to do something great for your life to be worth it. (RU: [Не обязательно оставить след](https://wisdomdice.com/w/weeks-6))
+- [Acknowledge the feeling first](https://wisdomdice.com/w/faber-1?lang=en): Before solving the problem, show you see what they're feeling. (RU: [Сначала признай чувство](https://wisdomdice.com/w/faber-1))
+- [Describe and inform, don't order](https://wisdomdice.com/w/faber-2?lang=en): Say what you see and why it matters — they'll work out what to do. (RU: [Опиши и объясни, а не командуй](https://wisdomdice.com/w/faber-2))
+- [Solve it together instead of punishing](https://wisdomdice.com/w/faber-3?lang=en): People who help make a decision have more reason to keep it. (RU: [Решайте вместе, а не наказывай](https://wisdomdice.com/w/faber-3))
+- [Labels become roles](https://wisdomdice.com/w/faber-4?lang=en): Call someone 'lazy' or 'the clever one' — and they'll start playing the part. (RU: [Ярлыки становятся ролями](https://wisdomdice.com/w/faber-4))
+- [Praise by describing, not rating](https://wisdomdice.com/w/faber-5?lang=en): Describe what you see — and they'll draw the conclusion about themselves. (RU: [Хвали описанием, а не оценкой](https://wisdomdice.com/w/faber-5))
+- [Offer a choice instead of an order](https://wisdomdice.com/w/faber-6?lang=en): A choice preserves dignity and lowers resistance. (RU: [Дай выбор вместо приказа](https://wisdomdice.com/w/faber-6))
 
 ## Sources
 
@@ -201,3 +236,8 @@
 - [This Can Change Your Life in 6 Months](https://thomas-oppong.medium.com/this-can-change-your-life-in-6-months-832e1a661d57) by Thomas Oppong
 - [Nietzsche Warned Us. This Way of Life is Making People Miserable](https://thomas-oppong.medium.com/nietzsche-warned-us-this-way-of-life-is-making-people-miserable-e961876eac92) by Thomas Oppong
 - Extreme Ownership (book) by Jocko Willink, Leif Babin
+- Meditations (book) by Marcus Aurelius
+- The Psychology of Money (book) by Morgan Housel
+- Nonviolent Communication (book) by Marshall B. Rosenberg
+- Four Thousand Weeks (book) by Oliver Burkeman
+- How to Talk So Kids Will Listen & Listen So Kids Will Talk (book) by Adele Faber, Elaine Mazlish

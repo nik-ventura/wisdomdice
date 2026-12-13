@@ -773,5 +773,180 @@ const QUESTIONS = {
     {"t": "check", "ru": "Какой трудный выбор ты сейчас откладываешь ради лёгкого?", "en": "Which hard choice are you postponing for the easy one?"},
     {"t": "argue", "ru": "А не превращает ли это страдание в культ?", "en": "Doesn't this turn suffering into a cult?"},
     {"t": "together", "ru": "Расскажите друг другу о самом трудном, чем каждый гордится.", "en": "Tell each other about the hardest thing you're each proud of."}
+  ],
+  "aurelius-1": [
+    {"t": "recall", "ru": "Вспомни, когда ты ответил тем же — и потом жалел.", "en": "Remember a time you paid someone back in kind — and regretted it."},
+    {"t": "argue", "ru": "Когда не ответить — уже не сила, а позволение собой пользоваться?", "en": "When does not hitting back stop being strength and start being a doormat?"},
+    {"t": "together", "ru": "Обсудите, как вы обычно отвечаете друг другу, когда обиделись.", "en": "Talk about how you each usually respond when the other has hurt you."}
+  ],
+  "aurelius-2": [
+    {"t": "check", "ru": "На что ты тратишь время так, будто его бесконечно много?", "en": "What are you spending time on as if you had endless amounts of it?"},
+    {"t": "recall", "ru": "Вспомни момент, когда понял, что что-то важное уже не повторится.", "en": "Remember a moment you realised something important wouldn't happen again."},
+    {"t": "argue", "ru": "Может ли мысль о конечности жизни мешать, а не помогать?", "en": "Can thinking about life being finite get in the way instead of helping?"}
+  ],
+  "aurelius-3": [
+    {"t": "check", "ru": "Какая помеха сейчас может оказаться твоим упражнением?", "en": "Which obstacle in your life right now could be your exercise?"},
+    {"t": "recall", "ru": "Вспомни трудность, которая в итоге чему-то тебя научила.", "en": "Remember a difficulty that ended up teaching you something."},
+    {"t": "argue", "ru": "Бывают ли препятствия, в которых нечему учиться — их просто надо убрать?", "en": "Are there obstacles with nothing to learn — ones you should just remove?"}
+  ],
+  "aurelius-4": [
+    {"t": "check", "ru": "Какая твоя проблема сейчас кажется больше, чем есть?", "en": "Which of your problems looks bigger right now than it really is?"},
+    {"t": "recall", "ru": "Вспомни беду, которая через год оказалась мелочью.", "en": "Remember a disaster that turned out to be minor a year later."},
+    {"t": "argue", "ru": "Когда взгляд сверху становится способом не решать проблему?", "en": "When does the view from above become a way to avoid solving the problem?"}
+  ],
+  "aurelius-5": [
+    {"t": "check", "ru": "Чьи мысли о тебе ты сейчас пытаешься угадать?", "en": "Whose thoughts about you are you trying to guess right now?"},
+    {"t": "recall", "ru": "Вспомни, когда ты долго гадал — а всё оказалось проще.", "en": "Remember guessing for ages — and it turned out to be simpler."},
+    {"t": "together", "ru": "Договоритесь, как прямо спрашивать друг друга, вместо догадок.", "en": "Agree on how you'll ask each other directly instead of guessing."}
+  ],
+  "aurelius-6": [
+    {"t": "recall", "ru": "Вспомни трудность, которую ты думал не выдержать — и выдержал.", "en": "Remember a hardship you thought you couldn't take — and did."},
+    {"t": "check", "ru": "Что сейчас тяжелее: сама трудность или страх перед ней?", "en": "What's heavier right now: the hardship itself or your fear of it?"},
+    {"t": "argue", "ru": "Когда «потерпеть» — ошибка, и надо срочно что-то менять?", "en": "When is 'just bear it' a mistake, and you need to change something now?"}
+  ],
+  "aurelius-7": [
+    {"t": "recall", "ru": "Вспомни, кто помог тебе, ничего не ожидая взамен.", "en": "Remember someone who helped you expecting nothing back."},
+    {"t": "check", "ru": "Где ты помогаешь только тогда, когда это заметят?", "en": "Where do you help only when someone will notice?"},
+    {"t": "argue", "ru": "Где граница между помощью и тем, что тобой пользуются?", "en": "Where's the line between helping and being taken advantage of?"}
+  ],
+  "aurelius-8": [
+    {"t": "check", "ru": "Что из твоих тревог сейчас вообще не в твоём списке?", "en": "Which of your worries right now isn't on your list at all?"},
+    {"t": "recall", "ru": "Вспомни, как отпустило, когда ты занялся тем, что зависит от тебя.", "en": "Remember the relief when you turned to what was up to you."},
+    {"t": "together", "ru": "Разделите одну общую тревогу на «наше» и «не наше».", "en": "Split one shared worry into 'ours' and 'not ours'."}
+  ],
+  "housel-1": [
+    {"t": "check", "ru": "В чём у тебя уже «достаточно», но ты продолжаешь гнаться?", "en": "Where do you already have 'enough' but keep chasing more?"},
+    {"t": "argue", "ru": "Когда «мне достаточно» — это мудрость, а когда — страх пробовать?", "en": "When is 'I have enough' wisdom, and when is it fear of trying?"},
+    {"t": "together", "ru": "Обсудите, что для вас значит «нам хватает».", "en": "Talk about what 'we have enough' means for you two."}
+  ],
+  "housel-2": [
+    {"t": "check", "ru": "Что ты покупаешь, чтобы это видели другие?", "en": "What do you buy so that others will see it?"},
+    {"t": "recall", "ru": "Вспомни, как отложенные деньги однажды тебя выручили.", "en": "Remember a time saved money got you out of a fix."},
+    {"t": "argue", "ru": "Когда тратить на видимое — нормально и даже правильно?", "en": "When is spending on things people see fine, even right?"}
+  ],
+  "housel-3": [
+    {"t": "check", "ru": "Где ты сейчас «обязан», потому что нет запаса?", "en": "Where are you 'stuck' right now because you have no reserve?"},
+    {"t": "together", "ru": "Обсудите, на какую свободу вы бы копили вместе.", "en": "Talk about what kind of freedom you'd save for together."},
+    {"t": "argue", "ru": "Может ли погоня за свободой лишить свободы сегодня?", "en": "Can chasing future freedom cost you freedom today?"}
+  ],
+  "housel-4": [
+    {"t": "check", "ru": "Где у тебя сейчас нет никакого запаса — ни денег, ни времени?", "en": "Where do you have no margin at all right now — no money, no time?"},
+    {"t": "recall", "ru": "Вспомни, как запас однажды спас ситуацию — или как его не хватило.", "en": "Remember when a margin saved the day — or when you didn't have one."},
+    {"t": "argue", "ru": "Когда запас превращается в оправдание никогда не рисковать?", "en": "When does a safety margin become an excuse to never take a risk?"}
+  ],
+  "housel-5": [
+    {"t": "check", "ru": "Что ты бросаешь как раз тогда, когда оно начинает расти?", "en": "What do you tend to quit just as it starts to grow?"},
+    {"t": "recall", "ru": "Вспомни, что у тебя выросло из маленьких, но долгих усилий.", "en": "Remember something that grew from small but long efforts."},
+    {"t": "argue", "ru": "Когда пора бросить, а не ждать, что «вот-вот попрёт»?", "en": "When is it time to quit instead of waiting for it to take off?"}
+  ],
+  "housel-6": [
+    {"t": "check", "ru": "Что ты хочешь купить ради того, как это будет выглядеть?", "en": "What do you want to buy for how it will look to others?"},
+    {"t": "recall", "ru": "Вспомни человека, которого ты уважаешь. Дело было в его вещах?", "en": "Think of someone you respect. Was it about their things?"},
+    {"t": "argue", "ru": "Бывает ли, что вещи правда влияют на то, как к тебе относятся?", "en": "Do things sometimes really change how people treat you?"}
+  ],
+  "housel-7": [
+    {"t": "check", "ru": "Какой свой успех ты целиком приписываешь себе?", "en": "Which of your successes do you credit entirely to yourself?"},
+    {"t": "recall", "ru": "Вспомни хорошее решение, которое закончилось плохо.", "en": "Remember a good decision that ended badly."},
+    {"t": "together", "ru": "Разберите вместе один чужой успех: где умение, а где удача?", "en": "Pick apart someone's success together: where's the skill, where's the luck?"}
+  ],
+  "housel-8": [
+    {"t": "check", "ru": "Какой твой «идеальный» план постоянно срывается?", "en": "Which of your 'perfect' plans keeps falling apart?"},
+    {"t": "recall", "ru": "Вспомни правило, которое ты держишь годами. Почему оно прижилось?", "en": "Remember a rule you've kept for years. Why did it stick?"},
+    {"t": "argue", "ru": "Когда «разумно» — это просто оправдание лени?", "en": "When is 'reasonable' just an excuse for being lazy?"}
+  ],
+  "nvc-1": [
+    {"t": "check", "ru": "Кому ты недавно сказал «всегда» или «никогда»?", "en": "Who did you recently say 'always' or 'never' to?"},
+    {"t": "recall", "ru": "Вспомни, как тебя назвали ярлыком. Что тебе захотелось сделать?", "en": "Remember being labelled. What did you feel like doing?"},
+    {"t": "together", "ru": "Переделайте одну вашу частую претензию из оценки в факт.", "en": "Turn one of your usual complaints from a judgement into a fact."}
+  ],
+  "nvc-2": [
+    {"t": "check", "ru": "Какое «я чувствую, что ты…» ты недавно говорил?", "en": "What 'I feel like you…' have you said recently?"},
+    {"t": "recall", "ru": "Вспомни, как разговор смягчился, когда кто-то просто назвал свою боль.", "en": "Remember a talk softening when someone simply named their hurt."},
+    {"t": "argue", "ru": "Бывает ли, что назвать чувство — недостаточно, и нужно назвать поступок?", "en": "Is naming the feeling sometimes not enough, and you need to name the act?"}
+  ],
+  "nvc-3": [
+    {"t": "check", "ru": "Какое чувство у тебя повторяется — и какая потребность за ним?", "en": "Which feeling keeps coming back — and what need is behind it?"},
+    {"t": "recall", "ru": "Вспомни ссору, которая на деле была о другом.", "en": "Remember an argument that was really about something else."},
+    {"t": "together", "ru": "Назовите друг другу по одной потребности, о которой не говорили.", "en": "Each name one need you haven't talked about."}
+  ],
+  "nvc-4": [
+    {"t": "check", "ru": "Какую твою «просьбу» на деле нельзя отклонить?", "en": "Which of your 'requests' can't actually be refused?"},
+    {"t": "recall", "ru": "Вспомни, как легко было согласиться, когда можно было отказать.", "en": "Remember how easy it was to say yes when you were free to say no."},
+    {"t": "argue", "ru": "Бывают ли ситуации, где нужно именно требовать?", "en": "Are there situations where you really should demand?"}
+  ],
+  "nvc-5": [
+    {"t": "check", "ru": "Кому ты недавно дал совет, когда нужно было выслушать?", "en": "Who did you recently advise when you should have listened?"},
+    {"t": "recall", "ru": "Вспомни, когда тебя просто выслушали — и стало легче.", "en": "Remember when someone just listened — and it helped."},
+    {"t": "together", "ru": "Договоритесь о фразе, по которой понятно: «мне нужно просто выговориться».", "en": "Agree on a phrase that means 'I just need to vent'."}
+  ],
+  "nvc-6": [
+    {"t": "recall", "ru": "Вспомни свою последнюю вспышку злости. Какое «должен» за ней стояло?", "en": "Remember your last flash of anger. What 'should' was behind it?"},
+    {"t": "check", "ru": "На кого ты злишься чаще всего — и чего тебе не хватает рядом с ним?", "en": "Who do you get angry with most — and what are you missing with them?"},
+    {"t": "argue", "ru": "Бывает ли злость, которую не нужно разбирать, а нужно просто выразить?", "en": "Is there anger that shouldn't be analysed — just expressed?"}
+  ],
+  "nvc-7": [
+    {"t": "check", "ru": "Какое твоё «я должен» на самом деле никто не требует?", "en": "Which of your 'have to's does nobody actually require?"},
+    {"t": "recall", "ru": "Вспомни дело, которое стало легче, когда ты понял, зачем его выбираешь.", "en": "Remember a task that got easier once you knew why you chose it."},
+    {"t": "argue", "ru": "Бывают ли вещи, которые правда «надо», без всякого выбора?", "en": "Are there things you truly 'have to' do, with no choice at all?"}
+  ],
+  "weeks-1": [
+    {"t": "check", "ru": "Что ты откладываешь до «свободного периода», которого не будет?", "en": "What are you putting off for a 'free period' that won't come?"},
+    {"t": "recall", "ru": "Вспомни год, который пролетел, а ты так и не сделал задуманное.", "en": "Remember a year that flew by without the thing you planned."},
+    {"t": "argue", "ru": "Может ли счёт недель сделать жизнь тревожнее, а не яснее?", "en": "Can counting weeks make life more anxious instead of clearer?"}
+  ],
+  "weeks-2": [
+    {"t": "check", "ru": "Что ты сейчас тянешь, хотя честнее было бы отпустить?", "en": "What are you dragging along that it'd be more honest to drop?"},
+    {"t": "together", "ru": "Выберите вместе, что вы в этом году сознательно не будете делать.", "en": "Choose together what you deliberately won't do this year."},
+    {"t": "argue", "ru": "Как понять, что упускаешь не лишнее, а то, о чём пожалеешь?", "en": "How do you know you're missing the extra, not something you'll regret?"}
+  ],
+  "weeks-3": [
+    {"t": "check", "ru": "Где твоя скорость привела к тому, что тебе дают ещё больше?", "en": "Where has your speed led to being given even more?"},
+    {"t": "recall", "ru": "Вспомни, как ты «разгрёб всё» — и что было на следующий день.", "en": "Remember 'clearing everything' — and what happened the next day."},
+    {"t": "argue", "ru": "Когда быть быстрым и эффективным — правда стоит того?", "en": "When is being fast and efficient genuinely worth it?"}
+  ],
+  "weeks-4": [
+    {"t": "check", "ru": "Есть ли у тебя занятие, которое ты делаешь без всякой пользы?", "en": "Do you have anything you do with no use at all?"},
+    {"t": "recall", "ru": "Вспомни, что ты любил делать просто так, пока не начал «стараться».", "en": "Remember something you loved doing just because, before you started 'trying'."},
+    {"t": "together", "ru": "Придумайте занятие, которое вы будете делать вместе просто для радости.", "en": "Come up with something to do together purely for fun."}
+  ],
+  "weeks-5": [
+    {"t": "check", "ru": "С кем у тебя совсем не совпадает свободное время?", "en": "Whose free time never lines up with yours?"},
+    {"t": "recall", "ru": "Вспомни общую традицию, которую ты особенно любишь.", "en": "Remember a shared tradition you especially love."},
+    {"t": "together", "ru": "Придумайте один общий ритуал, который будете беречь.", "en": "Come up with one shared ritual you'll protect."}
+  ],
+  "weeks-6": [
+    {"t": "check", "ru": "Какая невозможная планка мешает тебе радоваться своей жизни?", "en": "What impossible bar stops you enjoying your own life?"},
+    {"t": "recall", "ru": "Вспомни обычного человека, который сильно повлиял на твою жизнь.", "en": "Remember an ordinary person who shaped your life a lot."},
+    {"t": "argue", "ru": "Не делает ли эта мысль людей менее амбициозными, чем стоило бы?", "en": "Doesn't this idea make people less ambitious than they should be?"}
+  ],
+  "faber-1": [
+    {"t": "recall", "ru": "Вспомни, когда тебе сказали «да ерунда», а тебе было правда плохо.", "en": "Remember being told 'it's nothing' when you really felt bad."},
+    {"t": "check", "ru": "Чьи чувства ты обычно спешишь «исправить»?", "en": "Whose feelings do you usually rush to 'fix'?"},
+    {"t": "argue", "ru": "Когда признание чувства только раздувает истерику?", "en": "When does acknowledging a feeling just fuel a tantrum?"}
+  ],
+  "faber-2": [
+    {"t": "check", "ru": "Какую фразу-приказ ты повторяешь дома чаще всего?", "en": "Which order do you repeat most often at home?"},
+    {"t": "together", "ru": "Переделайте один частый упрёк в описание и объяснение.", "en": "Turn one common reproach into a description and a reason."},
+    {"t": "argue", "ru": "Когда нужно просто прямо сказать «сделай», без объяснений?", "en": "When should you just say 'do it', without explaining?"}
+  ],
+  "faber-3": [
+    {"t": "recall", "ru": "Вспомни наказание, которое ничему тебя не научило.", "en": "Remember a punishment that taught you nothing."},
+    {"t": "together", "ru": "Выберите одну повторяющуюся ссору и придумайте решение вместе.", "en": "Pick one recurring fight and come up with a solution together."},
+    {"t": "argue", "ru": "Бывают ли проступки, где обсуждение не подходит?", "en": "Are there wrongdoings where talking it through doesn't fit?"}
+  ],
+  "faber-4": [
+    {"t": "check", "ru": "Какой ярлык ты носишь с детства — и подходит ли он сейчас?", "en": "What label have you carried since childhood — does it still fit?"},
+    {"t": "recall", "ru": "Вспомни, как кто-то увидел в тебе то, чего не видели другие.", "en": "Remember someone seeing something in you others didn't."},
+    {"t": "together", "ru": "Назовите друг другу роль в семье, из которой хочется выйти.", "en": "Name a family role you'd each like to step out of."}
+  ],
+  "faber-5": [
+    {"t": "recall", "ru": "Вспомни похвалу, которую ты помнишь до сих пор. Что в ней было?", "en": "Remember praise you still remember. What was in it?"},
+    {"t": "check", "ru": "Кого ты хвалишь одним «молодец», не говоря за что?", "en": "Who do you praise with just 'well done', without saying what for?"},
+    {"t": "together", "ru": "Похвалите друг друга за одно конкретное дело этой недели.", "en": "Praise each other for one specific thing from this week."}
+  ],
+  "faber-6": [
+    {"t": "check", "ru": "Где ты ставишь ультиматум, хотя мог бы дать выбор?", "en": "Where do you give an ultimatum when you could offer a choice?"},
+    {"t": "recall", "ru": "Вспомни, как тебе дали выбор — и спорить расхотелось.", "en": "Remember being given a choice — and losing the urge to argue."},
+    {"t": "argue", "ru": "Когда выбор — это манипуляция, а не уважение?", "en": "When is offering a choice manipulation rather than respect?"}
   ]
 };

@@ -13,7 +13,12 @@ const BOOKS = {
   "gulag-archipelago": { ru: "Архипелаг ГУЛАГ", en: "The Gulag Archipelago", authorRu: "Александр Солженицын", authorEn: "Aleksandr Solzhenitsyn", q: "The Gulag Archipelago Solzhenitsyn", hue: 220 },
   "wherever-you-go": { ru: "Куда бы ты ни шёл — ты уже там", en: "Wherever You Go, There You Are", authorRu: "Джон Кабат-Зинн", authorEn: "Jon Kabat-Zinn", q: "Wherever You Go There You Are Jon Kabat Zinn", isbn: ["9781401307783", "1401307787", "0786860707", "9780786860708"], hue: 190 },
   "extreme-ownership": { ru: "Экстремальная воля", en: "Extreme Ownership", authorRu: "Джоко Виллинк, Лейф Бабин", authorEn: "Jocko Willink, Leif Babin", q: "Extreme Ownership Willink Babin", isbn: ["9781250067050", "9781250183866", "9785041132590"], hue: 12 },
-  "scarcity":        { ru: "Дефицит", en: "Scarcity", authorRu: "Сендхил Муллайнатан, Эльдар Шафир", authorEn: "Sendhil Mullainathan, Eldar Shafir", q: "Scarcity Mullainathan Shafir", hue: 270 }
+  "scarcity":        { ru: "Дефицит", en: "Scarcity", authorRu: "Сендхил Муллайнатан, Эльдар Шафир", authorEn: "Sendhil Mullainathan, Eldar Shafir", q: "Scarcity Mullainathan Shafir", hue: 270 },
+  "meditations": { ru: "Размышления", en: "Meditations", authorRu: "Марк Аврелий", authorEn: "Marcus Aurelius", q: "Meditations Marcus Aurelius", isbn: ["9780812968255"], hue: 35 },
+  "psychology-of-money": { ru: "Психология денег", en: "The Psychology of Money", authorRu: "Морган Хаусел", authorEn: "Morgan Housel", q: "The Psychology of Money Morgan Housel", isbn: ["9780857197689"], hue: 150 },
+  "nonviolent-communication": { ru: "Ненасильственное общение", en: "Nonviolent Communication", authorRu: "Маршалл Розенберг", authorEn: "Marshall B. Rosenberg", q: "Nonviolent Communication Rosenberg", isbn: ["9781892005281"], hue: 200 },
+  "four-thousand-weeks": { ru: "Четыре тысячи недель", en: "Four Thousand Weeks", authorRu: "Оливер Буркеман", authorEn: "Oliver Burkeman", q: "Four Thousand Weeks Burkeman", isbn: ["9780374159122"], hue: 320 },
+  "how-to-talk-kids": { ru: "Как говорить, чтобы дети слушали, и как слушать, чтобы дети говорили", en: "How to Talk So Kids Will Listen & Listen So Kids Will Talk", authorRu: "Адель Фабер, Элейн Мазлиш", authorEn: "Adele Faber, Elaine Mazlish", q: "How to Talk So Kids Will Listen Faber Mazlish", isbn: ["9781451663884"], hue: 95 }
 };
 
 const SOURCES = {
@@ -242,6 +247,62 @@ const SOURCES = {
       { kind: "idea", ru: "Лидерство", en: "Leadership" }
     ],
     added: "2026-12-06"
+  },
+  aurelius: {
+    kind: "book", book: "meditations",
+    title: "Meditations", titleRu: "Размышления",
+    author: "Marcus Aurelius", authorRu: "Марк Аврелий",
+    refs: [
+      { kind: "book", ru: "«Размышления»", en: "Meditations", book: "meditations" },
+      { kind: "person", ru: "Марк Аврелий", en: "Marcus Aurelius" },
+      { kind: "idea", ru: "Стоицизм", en: "Stoicism" },
+      { kind: "idea", ru: "Memento mori", en: "Memento mori" }
+    ],
+    added: "2026-12-13"
+  },
+  housel: {
+    kind: "book", book: "psychology-of-money",
+    title: "The Psychology of Money", titleRu: "Психология денег",
+    author: "Morgan Housel", authorRu: "Морган Хаусел",
+    refs: [
+      { kind: "book", ru: "«Психология денег»", en: "The Psychology of Money", book: "psychology-of-money" },
+      { kind: "person", ru: "Морган Хаусел", en: "Morgan Housel" },
+      { kind: "idea", ru: "Сложный процент", en: "Compound interest" }
+    ],
+    added: "2026-12-13"
+  },
+  nvc: {
+    kind: "book", book: "nonviolent-communication",
+    title: "Nonviolent Communication", titleRu: "Ненасильственное общение",
+    author: "Marshall B. Rosenberg", authorRu: "Маршалл Розенберг",
+    refs: [
+      { kind: "book", ru: "«Ненасильственное общение»", en: "Nonviolent Communication", book: "nonviolent-communication" },
+      { kind: "person", ru: "Маршалл Розенберг", en: "Marshall Rosenberg" },
+      { kind: "idea", ru: "Ненасильственное общение", en: "Nonviolent communication" }
+    ],
+    added: "2026-12-13"
+  },
+  weeks: {
+    kind: "book", book: "four-thousand-weeks",
+    title: "Four Thousand Weeks", titleRu: "Четыре тысячи недель",
+    author: "Oliver Burkeman", authorRu: "Оливер Буркеман",
+    refs: [
+      { kind: "book", ru: "«Четыре тысячи недель»", en: "Four Thousand Weeks", book: "four-thousand-weeks" },
+      { kind: "person", ru: "Оливер Буркеман", en: "Oliver Burkeman" },
+      { kind: "person", ru: "Сенека", en: "Seneca" }
+    ],
+    added: "2026-12-13"
+  },
+  faber: {
+    kind: "book", book: "how-to-talk-kids",
+    title: "How to Talk So Kids Will Listen & Listen So Kids Will Talk", titleRu: "Как говорить, чтобы дети слушали, и как слушать, чтобы дети говорили",
+    author: "Adele Faber, Elaine Mazlish", authorRu: "Адель Фабер, Элейн Мазлиш",
+    refs: [
+      { kind: "book", ru: "«Как говорить, чтобы дети слушали, и как слушать, чтобы дети говорили»", en: "How to Talk So Kids Will Listen & Listen So Kids Will Talk", book: "how-to-talk-kids" },
+      { kind: "person", ru: "Адель Фабер", en: "Adele Faber" },
+      { kind: "person", ru: "Хаим Джинотт", en: "Haim Ginott" }
+    ],
+    added: "2026-12-13"
   }
 };
 
@@ -3084,6 +3145,601 @@ const WISDOMS = [
       example: "Choosing between a calm project and one that scares you but you really want? Picture yourself ten years from now and ask which of the two you'll want to remember.",
       exampleTeen: "You can stay on the bench or try out for the starting line-up and maybe lose your spot. Think about which of your wins you remember best — the easy ones or the hard ones?"
     }
+  },
+  {
+    id: "aurelius-1", source: "aurelius", tags: ["emotions","communication","self-worth"],
+    ru: {
+      title: "Лучшая месть — не стать таким же",
+      essence: "Когда тебя задели, главная победа — не ответить тем же.",
+      why: "Обида толкает отплатить той же монетой: съязвить, унизить, ударить словом побольнее. В этот момент кажется, что ты восстанавливаешь справедливость, а на деле ты позволяешь обидчику решать, каким тебе быть. Если ты ответил грубостью на грубость, у него стало на одного единомышленника больше. Это не значит молчать и терпеть: можно твёрдо сказать «так со мной нельзя» и уйти. Разница в том, что ты действуешь по своим правилам, а не по его.",
+      example: "Коллега на встрече язвительно прошёлся по твоей работе. Вместо ответной колкости спокойно скажи: «По сути замечания согласен, а тон давай оставим» — и вернись к делу.",
+      exampleTeen: "Одноклассник выложил обидный мем про тебя. Самый сильный ход — не делать мем в ответ, а сказать ему лично, что это не смешно, и не опускаться до его уровня."
+    },
+    en: {
+      title: "The best revenge is not to become like them",
+      essence: "When someone hurts you, the real win is not paying them back in kind.",
+      why: "Hurt pushes you to hit back the same way: a sharper jab, a bigger put-down. In that moment it feels like justice, but really you're letting the other person decide who you'll be. Answer rudeness with rudeness and there are now two rude people instead of one. This doesn't mean staying silent and taking it: you can say firmly 'you can't talk to me like that' and walk away. The difference is that you act by your own rules, not theirs.",
+      example: "A colleague makes a snide remark about your work in a meeting. Instead of a jab back, say calmly: 'I agree with the point, let's drop the tone' — and get back to the task.",
+      exampleTeen: "A classmate posts a mean meme about you. The strongest move isn't a meme back — it's telling them in person it isn't funny and refusing to sink to their level."
+    }
+  },
+  {
+    id: "aurelius-2", source: "aurelius", tags: ["time","spirit","focus"],
+    ru: {
+      title: "Помни, что жизнь конечна",
+      essence: "Мысль о конце жизни не пугает, а помогает отбросить лишнее.",
+      why: "Мы живём так, будто впереди бесконечно много времени, поэтому откладываем важное и тратим дни на обиды, споры и мелочи. Стоики советовали регулярно вспоминать, что жизнь может закончиться в любой момент. Это не про страх и не про мрачность: такая мысль работает как фильтр. Рядом с ней пустой спор теряет вес, а невысказанное «спасибо» или «прости» становится срочным. Вопрос не «сколько мне осталось», а «стоит ли то, чем я занят, моей жизни».",
+      example: "Ты неделю не разговариваешь с братом из-за глупой ссоры. Спроси себя: если бы это был последний месяц, ты бы так его провёл? Позвони сегодня.",
+      exampleTeen: "Ты весь вечер листаешь ленту, хотя давно собирался позвать друга погулять. Время с людьми не копится на потом — напиши ему сейчас."
+    },
+    en: {
+      title: "Remember that life is finite",
+      essence: "Thinking about the end doesn't frighten — it helps you drop what doesn't matter.",
+      why: "We live as if we had endless time, so we put off what matters and spend our days on grudges, arguments and trivia. The Stoics advised reminding yourself regularly that life could end at any moment. This isn't about fear or gloom: the thought works as a filter. Next to it, a pointless argument loses its weight, and an unsaid 'thank you' or 'sorry' becomes urgent. The question isn't 'how long do I have' but 'is what I'm doing worth my life'.",
+      example: "You haven't spoken to your brother for a week over a silly fight. Ask yourself: if this were the last month, would you spend it like this? Call today.",
+      exampleTeen: "You've spent the whole evening scrolling, though you've been meaning to ask a friend to hang out. Time with people doesn't save up for later — text them now."
+    }
+  },
+  {
+    id: "aurelius-3", source: "aurelius", tags: ["mindset","growth","emotions"],
+    ru: {
+      title: "Препятствие становится дорогой",
+      essence: "То, что мешает делу, само может стать делом.",
+      why: "Обычно мы видим помеху как стену: пока её нет, можно жить, а с ней — нельзя. Марк Аврелий предлагал другой взгляд: каждое препятствие — это материал для какой-то добродетели. Грубый человек — повод потренировать терпение, провал — смелость начать заново, нехватка денег — смекалку. Это не то же самое, что искать обходной путь: иногда обхода нет, и тогда сама трудность становится упражнением. Ты не можешь выбрать препятствие, но можешь выбрать, чему оно тебя научит.",
+      example: "Проект урезали вдвое по бюджету. Вместо того чтобы считать дни до краха, спроси: что здесь можно сделать проще и лучше, чем было задумано?",
+      exampleTeen: "Ты сломал руку перед сезоном. Пока нельзя играть, можно смотреть записи игр и учиться читать поле — вернёшься умнее."
+    },
+    en: {
+      title: "The obstacle becomes the way",
+      essence: "What stands in the way of the work can become the work.",
+      why: "We usually see an obstacle as a wall: without it life works, with it it doesn't. Marcus Aurelius offered another view: every obstacle is material for some virtue. A rude person is a chance to practise patience, a failure is a chance for the courage to start again, a lack of money a chance for ingenuity. This isn't the same as looking for a way around: sometimes there's no way around, and then the difficulty itself becomes the exercise. You can't choose the obstacle, but you can choose what it teaches you.",
+      example: "Your project's budget got cut in half. Instead of counting down to failure, ask: what here can be done simpler and better than planned?",
+      exampleTeen: "You broke your arm before the season. While you can't play, watch game footage and learn to read the field — you'll come back smarter."
+    }
+  },
+  {
+    id: "aurelius-4", source: "aurelius", tags: ["mindset","emotions","spirit"],
+    ru: {
+      title: "Взгляд сверху",
+      essence: "Посмотри на проблему с высоты — и она примет настоящий размер.",
+      why: "Когда мы внутри проблемы, она занимает всё поле зрения и кажется огромной. Стоики предлагали упражнение: мысленно подняться выше — над комнатой, городом, страной, а потом посмотреть сквозь годы. С высоты видно, сколько людей прямо сейчас переживают похожее и сколько похожих бурь уже прошло. Это не обесценивает чувства: проблема реальна, но перестаёт быть всем миром. С этого расстояния проще понять, что действительно важно, а что раздуто волнением.",
+      example: "Ты не спишь из-за неудачной презентации. Представь, как этот день выглядит из следующего года: скорее всего, ты едва его вспомнишь.",
+      exampleTeen: "Ты весь день переживаешь, что неловко ответил у доски. Подумай, сколько таких моментов было у всего класса за год — кто их помнит?"
+    },
+    en: {
+      title: "The view from above",
+      essence: "Look at a problem from high up — and it shrinks to its real size.",
+      why: "When we're inside a problem, it fills our whole view and seems enormous. The Stoics suggested an exercise: rise in your mind above the room, the city, the country, and then look across the years. From up there you see how many people are going through something similar right now and how many such storms have already passed. This doesn't dismiss your feelings: the problem is real, but it stops being the whole world. From that distance it's easier to tell what truly matters and what worry has blown up.",
+      example: "You can't sleep after a presentation went badly. Picture this day from a year from now: you'll most likely barely remember it.",
+      exampleTeen: "You've worried all day about an awkward answer in front of the class. Think how many moments like that the whole class has had this year — who remembers them?"
+    }
+  },
+  {
+    id: "aurelius-5", source: "aurelius", tags: ["focus","relationships","mindset"],
+    ru: {
+      title: "Не гадай, что думают другие",
+      essence: "Время на догадки о чужих мыслях отнято у твоего дела.",
+      why: "«Что он имел в виду?», «Она на меня обиделась?», «Что про меня подумали?» — такие вопросы могут крутиться часами. Проблема в том, что ответа у тебя нет: ты достраиваешь чужие мысли из своих страхов. Марк Аврелий советовал не тратить на это жизнь, кроме случаев, когда от этого зависит общее дело. Если важно знать — спроси прямо. Если не важно — вернись к тому, что зависит от тебя.",
+      example: "Начальник коротко ответил «ок» на твоё письмо, и ты полдня гадаешь, недоволен ли он. Либо спроси одной фразой, либо займись следующей задачей.",
+      exampleTeen: "Друг не ответил смайликом на твоё сообщение, и ты уже придумал, что он злится. Спроси его лично или просто подожди — скорее всего, он занят."
+    },
+    en: {
+      title: "Don't guess what others are thinking",
+      essence: "Time spent guessing other people's thoughts is taken from your own work.",
+      why: "'What did they mean?', 'Are they upset with me?', 'What do they think of me?' — questions like these can spin for hours. The trouble is you don't have the answer: you're filling in other people's thoughts from your own fears. Marcus Aurelius advised not spending your life on it, except where the common work depends on it. If it matters to know, ask directly. If it doesn't, get back to what's yours to do.",
+      example: "Your boss replied 'ok' to your email, and you've spent half the day wondering if they're unhappy. Either ask in one sentence or move on to the next task.",
+      exampleTeen: "A friend didn't react to your message, and you've already decided they're angry. Ask them in person or just wait — they're most likely busy."
+    }
+  },
+  {
+    id: "aurelius-6", source: "aurelius", tags: ["emotions","health","mindset"],
+    ru: {
+      title: "Боль либо терпима, либо проходит",
+      essence: "Большинство трудностей можно вынести, а невыносимое не длится долго.",
+      why: "В тяжёлый момент к самой боли добавляется страх: «я этого не выдержу», «это никогда не кончится». Этот страх часто тяжелее, чем сама боль. Марк Аврелий, который много болел, напоминал себе: если боль можно терпеть — значит, я её вытерплю; если нельзя — значит, она скоро закончится. Мысль помогает перестать бороться с тем, что уже происходит, и прожить трудный отрезок шаг за шагом. Это не про то, чтобы терпеть то, что можно исправить, — к врачу и за помощью идти нужно.",
+      example: "Тяжёлая неделя: дедлайн, болеет ребёнок, ты не высыпаешься. Не думай про всю неделю — проживи сегодняшний вечер, потом следующее утро.",
+      exampleTeen: "Последний круг на тренировке, ноги горят. Не думай «я не добегу» — добеги до следующего столба, потом до следующего."
+    },
+    en: {
+      title: "Pain is either bearable or it passes",
+      essence: "Most hardships can be borne, and what's unbearable doesn't last long.",
+      why: "In a hard moment, fear piles on top of the pain itself: 'I can't take this', 'this will never end'. That fear is often heavier than the pain. Marcus Aurelius, who was often ill, reminded himself: if the pain can be borne, I'll bear it; if it can't, it will soon be over. The thought helps you stop fighting what's already happening and get through the hard stretch step by step. It's not about putting up with what can be fixed — you should still see a doctor and ask for help.",
+      example: "A tough week: a deadline, a sick child, not enough sleep. Don't think about the whole week — get through this evening, then tomorrow morning.",
+      exampleTeen: "Last lap at practice and your legs are burning. Don't think 'I won't make it' — run to the next post, then the next."
+    }
+  },
+  {
+    id: "aurelius-7", source: "aurelius", tags: ["relationships","spirit","work"],
+    ru: {
+      title: "Мы созданы помогать друг другу",
+      essence: "Люди работают вместе, как руки и ноги одного тела.",
+      why: "Легко видеть в других помеху или соперников. Марк Аврелий смотрел иначе: люди устроены для совместной работы, как руки, ноги и глаза одного тела, и мешать друг другу — против нашей природы. Из этого следует простая вещь: помогать — естественно, а не подвиг, за который ждут благодарности. Хороший поступок ценен сам по себе, как виноградная лоза ценна тем, что приносит виноград, а не аплодисменты. Чем меньше ты ждёшь отдачи, тем легче помогать.",
+      example: "Новый сотрудник путается в системе, а у тебя дедлайн. Десять минут объяснения — не жертва, а часть общей работы, на которой держится и твой результат.",
+      exampleTeen: "Соседу по парте не даётся тема, которую ты понял. Объясни ему — не ради «спасибо», а потому что команда сильна, когда тянут все."
+    },
+    en: {
+      title: "We're made to help each other",
+      essence: "People work together like the hands and feet of one body.",
+      why: "It's easy to see others as obstacles or rivals. Marcus Aurelius saw it differently: people are built to work together, like the hands, feet and eyes of one body, and working against each other goes against our nature. A simple thing follows: helping is natural, not a heroic act that deserves thanks. A good deed is worth something in itself, the way a vine is valued for its grapes, not for applause. The less you expect in return, the easier it is to help.",
+      example: "A new colleague is lost in the system and you're on a deadline. Ten minutes of explaining isn't a sacrifice — it's part of the shared work your own results rest on.",
+      exampleTeen: "The kid next to you can't get a topic you understand. Explain it — not for a 'thanks', but because a team is strong when everyone pulls."
+    }
+  },
+  {
+    id: "aurelius-8", source: "aurelius", tags: ["emotions","focus","mindset"],
+    ru: {
+      title: "Раздели на «моё» и «не моё»",
+      essence: "Сначала раздели тревогу на два списка, потом трать силы только на первый.",
+      why: "Тревога смешивает всё в один клубок: погоду, чужие решения, свои ошибки, будущее. Стоики предлагали простой метод — разобрать клубок на два списка. В первом то, что зависит от тебя: твои мысли, решения, поступки, усилия. Во втором всё остальное: чужое мнение, результат, обстоятельства. Силы и внимание идут только на первый список, а второй ты отпускаешь — не потому что безразлично, а потому что там твои усилия ничего не меняют. Часто после такого разбора тревога становится меньше и понятнее.",
+      example: "Перед собеседованием ты боишься, что выберут другого. Это не твой список. Твой — подготовить три истории о своей работе и выспаться.",
+      exampleTeen: "Перед матчем ты переживаешь, что соперники сильнее. Их силу не изменить. Твой список — разминка, план на игру и то, как ты поддержишь команду."
+    },
+    en: {
+      title: "Split it into 'mine' and 'not mine'",
+      essence: "Sort your worries into two lists, then spend your energy only on the first.",
+      why: "Worry tangles everything into one knot: the weather, other people's decisions, your own mistakes, the future. The Stoics offered a simple method — untangle the knot into two lists. The first holds what depends on you: your thoughts, decisions, actions, effort. The second holds everything else: other people's opinions, the outcome, circumstances. Your energy and attention go only to the first list, and you let go of the second — not because you don't care, but because your effort changes nothing there. After sorting like this, worry often gets smaller and clearer.",
+      example: "Before an interview you're afraid they'll pick someone else. That's not your list. Yours is preparing three stories about your work and getting a good night's sleep.",
+      exampleTeen: "Before a match you worry the other team is stronger. You can't change that. Your list is the warm-up, the game plan and how you'll back up your team."
+    }
+  },
+  {
+    id: "housel-1", source: "housel", tags: ["money","mindset","spirit"],
+    ru: {
+      title: "Знай своё «достаточно»",
+      essence: "Опасно не то, что мало, а то, что не знаешь, когда хватит.",
+      why: "Сколько бы ни было, всегда найдётся тот, у кого больше, и планка «нормально» уезжает вверх с каждым шагом. Без своего «достаточно» гонка не кончается: ради «ещё» люди рискуют тем, что у них уже есть, — здоровьем, временем, отношениями, репутацией. «Достаточно» — это не отказ от амбиций, а знание, ради чего ты стараешься и где остановиться. Это одна из самых трудных финансовых привычек, потому что её не видно со стороны.",
+      example: "Тебе предлагают повышение с удвоенной зарплатой и работой по выходным. Сначала ответь себе: чего не хватает сейчас? Если ничего важного — цена может быть слишком высокой.",
+      exampleTeen: "У тебя нормальный телефон, но у друга вышла новая модель. Спроси себя: тебе правда чего-то не хватает или просто хочется не отставать?"
+    },
+    en: {
+      title: "Know your 'enough'",
+      essence: "The danger isn't having little — it's not knowing when you have enough.",
+      why: "However much you have, someone always has more, and the bar for 'normal' moves up with every step. Without your own 'enough' the race never ends: for the sake of 'more' people risk what they already have — health, time, relationships, reputation. 'Enough' isn't giving up ambition; it's knowing what you're working for and where to stop. It's one of the hardest money habits because nobody can see it from outside.",
+      example: "You're offered a promotion with double the pay and weekend work. First answer this: what's missing right now? If nothing important, the price may be too high.",
+      exampleTeen: "Your phone works fine, but a friend just got the new model. Ask yourself: are you actually missing something, or do you just not want to fall behind?"
+    }
+  },
+  {
+    id: "housel-2", source: "housel", tags: ["money","habits"],
+    ru: {
+      title: "Богатство — то, чего не видно",
+      essence: "Богатство — не купленные вещи, а деньги, которые ты не потратил.",
+      why: "Мы судим о достатке по тому, что видно: машина, вещи, отпуск. Но то, что видно, — это уже потраченные деньги. Настоящее богатство — запас, который лежит и даёт свободу: его не видно ни соседям, ни в соцсетях. Поэтому легко перепутать «выглядеть богатым» и «быть богатым»: первое часто съедает второе. Каждый раз, когда ты не покупаешь то, что можно было бы показать, ты строишь то, что показать нельзя, но что работает на тебя.",
+      example: "Получил премию. Можно обновить машину, а можно отложить и полгода спать спокойно, зная, что есть подушка. Второе никто не увидит — но почувствуешь ты.",
+      exampleTeen: "Тебе подарили деньги на день рождения. Вместо модных кроссовок можно отложить на камеру, о которой давно мечтаешь. Сейчас этого не видно — потом будет видно, что ты снимаешь."
+    },
+    en: {
+      title: "Wealth is what you don't see",
+      essence: "Wealth isn't the things you bought — it's the money you didn't spend.",
+      why: "We judge how well off someone is by what we can see: the car, the stuff, the holidays. But what's visible is money already spent. Real wealth is the reserve that sits there and gives you freedom: neither the neighbours nor social media can see it. That's why it's easy to confuse looking rich with being rich — the first often eats the second. Every time you don't buy something you could show off, you build something you can't show that works for you.",
+      example: "You got a bonus. You could upgrade the car, or you could save it and sleep easy for six months knowing there's a cushion. Nobody will see the second — but you'll feel it.",
+      exampleTeen: "You got birthday money. Instead of trendy trainers you could save for the camera you've wanted for ages. Nobody sees it now — later they'll see what you film."
+    }
+  },
+  {
+    id: "housel-3", source: "housel", tags: ["money","time","boundaries"],
+    ru: {
+      title: "Главный дивиденд денег — свобода",
+      essence: "Лучшее, что дают деньги, — право самому решать, что делать со своим временем.",
+      why: "Деньги легко воспринимать как способ купить больше вещей. Но самое ценное, что они дают, — контроль над временем: возможность уйти с плохой работы, взять паузу, подождать хорошего предложения, побыть с семьёй, когда это нужно. Исследования счастья раз за разом показывают, что чувство «я распоряжаюсь своей жизнью» сильнее связано с благополучием, чем доход сам по себе. Поэтому даже небольшой запас ценен: он превращает «я обязан» в «я выбираю».",
+      example: "У тебя три месячные зарплаты в запасе. Это значит, что при токсичном начальнике ты можешь уйти и спокойно искать новое место, а не терпеть годами.",
+      exampleTeen: "Ты копишь с подработки. Когда друзья позовут в поездку, тебе не придётся выпрашивать у родителей — ты сможешь решить сам."
+    },
+    en: {
+      title: "Money's biggest dividend is freedom",
+      essence: "The best thing money buys is the right to decide what to do with your time.",
+      why: "It's easy to see money as a way to buy more things. But the most valuable thing it gives is control over your time: the ability to leave a bad job, take a break, wait for a good offer, be with your family when it matters. Happiness research keeps finding that the feeling 'I'm in charge of my life' is more closely tied to wellbeing than income itself. That's why even a small reserve is valuable: it turns 'I have to' into 'I choose to'.",
+      example: "You have three months' pay saved. That means if your boss is toxic, you can leave and look for a new job calmly instead of putting up with it for years.",
+      exampleTeen: "You're saving from a part-time job. When friends invite you on a trip, you won't have to beg your parents — you can decide yourself."
+    }
+  },
+  {
+    id: "housel-4", source: "housel", tags: ["money","habits","mindset"],
+    ru: {
+      title: "Оставь запас на ошибку",
+      essence: "Планируй так, чтобы пережить, если что-то пойдёт не так.",
+      why: "Мы строим планы на лучший сценарий: зарплата будет расти, здоровье не подведёт, сроки сдвинутся не сильно. Но жизнь регулярно подкидывает то, чего никто не ждал. Запас прочности — деньги в резерве, лишнее время в графике, план Б — выглядит как недополученная выгода, пока всё хорошо. Зато когда случается непредвиденное, именно он отделяет неприятность от катастрофы. Главное правило — не попасть в положение, из которого нельзя выбраться, чтобы остаться в игре и дождаться хорошего.",
+      example: "Ремонт по смете стоит миллион. Держи в уме полтора и закладывай месяц сверху: почти любой ремонт так и заканчивается.",
+      exampleTeen: "Доклад сдавать в пятницу. Планируй закончить в среду — тогда заболевший принтер или внезапная тренировка ничего не сломают."
+    },
+    en: {
+      title: "Leave room for error",
+      essence: "Plan so you can survive it when things go wrong.",
+      why: "We plan for the best case: pay will rise, health will hold, deadlines won't slip much. But life regularly throws things nobody expected. A margin of safety — money in reserve, slack in the schedule, a plan B — looks like a missed opportunity while things are fine. But when the unexpected happens, it's what separates a setback from a disaster. The main rule is never to end up in a position you can't get out of, so you stay in the game long enough for good things to happen.",
+      example: "The renovation is quoted at ten thousand. Budget fifteen and add a month: almost every renovation ends up like that.",
+      exampleTeen: "The project's due Friday. Plan to finish Wednesday — then a broken printer or a surprise practice won't wreck it."
+    }
+  },
+  {
+    id: "housel-5", source: "housel", tags: ["money","habits","time"],
+    ru: {
+      title: "Не прерывай сложный процент",
+      essence: "Большие результаты дают не рывки, а долгое терпение.",
+      why: "Сложный процент — это когда рост идёт не от вложенного, а от уже выросшего: сначала прибавка едва заметна, а потом начинает ускоряться. Так растут не только деньги, но и знания, навыки, репутация, дружба. Главная ошибка — прервать процесс, пока он ещё не заметен, и начать заново с нуля. Поэтому важнее не стартовать идеально, а не бросать: тот, кто стабильно делает средне, но долго, часто обгоняет того, кто делает блестяще, но рывками.",
+      example: "Ты откладываешь небольшую сумму каждый месяц и думаешь, что это бессмысленно. Посчитай, что будет через 20 лет, — и не трогай без крайней нужды.",
+      exampleTeen: "Ты учишь английский по 15 минут в день, и кажется, что ничего не меняется. Через год ты вдруг начнёшь понимать фильмы без субтитров — если не бросишь."
+    },
+    en: {
+      title: "Don't interrupt compounding",
+      essence: "Big results come not from bursts but from long patience.",
+      why: "Compounding is when growth comes not from what you put in but from what has already grown: at first the gains are barely visible, then they start to speed up. It's not just money that grows this way, but knowledge, skills, reputation and friendships too. The main mistake is to stop while the process is still invisible and start again from zero. So it matters less to start perfectly than not to quit: someone who does an average job steadily for years often overtakes someone brilliant who works in bursts.",
+      example: "You set aside a small sum every month and it feels pointless. Work out what it'll be in 20 years — and don't touch it unless you really have to.",
+      exampleTeen: "You practise English 15 minutes a day and nothing seems to change. In a year you'll suddenly understand films without subtitles — if you don't quit."
+    }
+  },
+  {
+    id: "housel-6", source: "housel", tags: ["money","self-worth"],
+    ru: {
+      title: "Тобой восхищаются меньше, чем ты думаешь",
+      essence: "Люди смотрят на дорогую вещь и представляют себя — а не тебя.",
+      why: "Покупая что-то заметное, мы часто тайно рассчитываем на уважение и восхищение. Но когда человек видит красивую машину, он почти не думает о водителе — он думает «вот бы мне такую». Вещь работает как зеркало для чужих желаний, а не как прожектор на тебя. Уважение приходит от доброты, надёжности и того, как ты ведёшь себя с людьми, а не от того, что у тебя есть. Поняв это, легче тратить на то, что нужно тебе, а не на впечатление.",
+      example: "Ты подумываешь о дорогих часах «для статуса» на переговорах. Партнёры заметят, что ты подготовлен и держишь слово, а не марку на руке.",
+      exampleTeen: "Ты хочешь брендовую толстовку, чтобы тебя больше уважали в классе. Уважают того, с кем весело и на кого можно положиться, а не того, у кого логотип."
+    },
+    en: {
+      title: "People admire you less than you think",
+      essence: "People look at the expensive thing and picture themselves — not you.",
+      why: "When we buy something eye-catching, we often secretly hope for respect and admiration. But when someone sees a beautiful car, they hardly think about the driver — they think 'I wish I had that'. The thing works as a mirror for other people's wishes, not a spotlight on you. Respect comes from kindness, reliability and how you treat people, not from what you own. Once you see this, it's easier to spend on what you need rather than on an impression.",
+      example: "You're thinking of an expensive watch 'for status' in negotiations. Partners will notice that you're prepared and keep your word, not the brand on your wrist.",
+      exampleTeen: "You want a designer hoodie so people respect you more at school. People respect someone who's fun and dependable, not someone with a logo."
+    }
+  },
+  {
+    id: "housel-7", source: "housel", tags: ["mindset","money","work"],
+    ru: {
+      title: "Удача и риск — две стороны одного",
+      essence: "Не суди о решении только по результату.",
+      why: "Когда у кого-то всё получилось, мы видим в этом мастерство, а когда провалилось — глупость. Но в любом результате есть доля случая: хорошее решение может закончиться плохо, а рискованное — повезти. Если учиться у отдельных историй, легко скопировать чужую удачу или испугаться чужого невезения. Полезнее смотреть на закономерности: что обычно работает у многих людей на длинной дистанции. А к своим успехам относиться скромнее, а к провалам — мягче.",
+      example: "Знакомый вложил всё в одну акцию и разбогател. Это не значит, что так стоит делать тебе: ты видишь одного выигравшего, а не сотню проигравших.",
+      exampleTeen: "Друг не готовился и написал контрольную на пятёрку. Это удача, а не стратегия: в следующий раз может не повезти."
+    },
+    en: {
+      title: "Luck and risk are two sides of one coin",
+      essence: "Don't judge a decision by its outcome alone.",
+      why: "When things work out for someone, we see skill; when they fail, we see stupidity. But every outcome has an element of chance: a good decision can end badly, and a risky one can get lucky. If you learn from individual stories, it's easy to copy someone's luck or be frightened by someone's bad luck. It's more useful to look at patterns: what usually works for many people over the long run. And to be more modest about your successes and gentler about your failures.",
+      example: "An acquaintance put everything into one stock and got rich. That doesn't mean you should: you're seeing one winner, not the hundred who lost.",
+      exampleTeen: "A friend didn't study and aced the test. That's luck, not a strategy: next time it may not hold."
+    }
+  },
+  {
+    id: "housel-8", source: "housel", tags: ["money","habits","emotions"],
+    ru: {
+      title: "Разумно лучше, чем идеально",
+      essence: "Лучше план, с которым ты сможешь жить, чем идеальный, который бросишь.",
+      why: "На бумаге всегда есть самое правильное решение: максимальная выгода, строгий бюджет, идеальный режим. Но мы не таблицы — нам бывает страшно, скучно, хочется радоваться жизни. Идеальный план, который противоречит твоему характеру, ты рано или поздно бросишь, а разумный — выдержишь годами. Поэтому хороший план учитывает не только цифры, но и то, сможешь ли ты спать спокойно и не возненавидеть его через месяц. Долгосрочность важнее идеальности.",
+      example: "Ты составил бюджет без единой траты на удовольствия — и сорвался через три недели. Заложи небольшую сумму на радости, и бюджет проживёт годами.",
+      exampleTeen: "План заниматься по 3 часа в день каждый день разваливается за неделю. 40 минут, но стабильно, дадут больше."
+    },
+    en: {
+      title: "Reasonable beats perfect",
+      essence: "A plan you can live with beats a perfect one you'll abandon.",
+      why: "On paper there's always a 'right' answer: maximum return, a strict budget, a flawless routine. But we're not spreadsheets — we get scared, bored, and want to enjoy life. A perfect plan that fights your nature will be abandoned sooner or later, while a reasonable one can last for years. So a good plan accounts not only for the numbers but for whether you can sleep at night and won't hate it in a month. Staying power matters more than perfection.",
+      example: "You wrote a budget with zero spending on fun — and broke it in three weeks. Set aside a small amount for treats and the budget will last for years.",
+      exampleTeen: "A plan to study 3 hours every single day falls apart in a week. 40 minutes, but steady, gets you further."
+    }
+  },
+  {
+    id: "nvc-1", source: "nvc", tags: ["communication","relationships"],
+    ru: {
+      title: "Наблюдай, не оценивая",
+      essence: "Скажи, что произошло, а не какой человек — тогда тебя услышат.",
+      why: "«Ты вечно опаздываешь», «ты эгоист», «ты меня никогда не слушаешь» — это не факты, а оценки. Услышав оценку, человек начинает защищаться, и разговор превращается в спор о том, кто он такой. Наблюдение звучит иначе: «ты пришёл в восемь, а договаривались в семь». С фактом трудно спорить, и его можно обсудить. Слова «всегда» и «никогда» — почти верный признак, что наблюдение превратилось в приговор.",
+      example: "Вместо «ты совсем не помогаешь по дому» скажи: «Эту неделю посуду мыл только я». Это можно обсудить, а не оправдываться.",
+      exampleTeen: "Вместо «ты всегда меня кидаешь» скажи другу: «Ты дважды отменил встречу в последний момент». Так проще договориться, а не поругаться."
+    },
+    en: {
+      title: "Observe without judging",
+      essence: "Say what happened, not what kind of person they are — then you'll be heard.",
+      why: "'You're always late', 'you're selfish', 'you never listen to me' — these aren't facts but judgements. When someone hears a judgement, they start defending themselves, and the conversation turns into an argument about who they are. An observation sounds different: 'you arrived at eight, and we agreed on seven'. A fact is hard to argue with, and it can be discussed. The words 'always' and 'never' are almost a sure sign an observation has turned into a verdict.",
+      example: "Instead of 'you never help around the house', say: 'This week I was the only one who did the dishes.' That can be discussed rather than defended against.",
+      exampleTeen: "Instead of 'you always bail on me', tell your friend: 'You cancelled twice at the last minute.' It's easier to sort out than to fight about."
+    }
+  },
+  {
+    id: "nvc-2", source: "nvc", tags: ["communication","emotions"],
+    ru: {
+      title: "Чувство — не обвинение",
+      essence: "«Я чувствую, что ты меня не ценишь» — это мысль о другом, а не чувство.",
+      why: "Мы часто прячем обвинение в форму чувства: «я чувствую, что ты меня игнорируешь», «я чувствую себя преданным». В этих словах больше о том, что сделал другой, чем о том, что происходит внутри. Чувство звучит проще и честнее: «мне обидно», «я растерян», «мне одиноко». Когда ты называешь своё чувство, а не чужую вину, человеку легче услышать тебя без обороны. А тебе самому становится яснее, что ты на самом деле переживаешь.",
+      example: "Вместо «я чувствую, что ты меня не замечаешь» скажи партнёру: «Мне одиноко по вечерам, когда мы сидим в телефонах».",
+      exampleTeen: "Вместо «я чувствую, что ты меня бросил» скажи другу: «Мне было обидно, когда вы пошли в кино без меня»."
+    },
+    en: {
+      title: "A feeling isn't an accusation",
+      essence: "'I feel like you don't value me' is a thought about them, not a feeling.",
+      why: "We often hide an accusation inside the shape of a feeling: 'I feel like you ignore me', 'I feel betrayed'. These words say more about what the other person did than about what's going on inside you. A feeling sounds simpler and more honest: 'I'm hurt', 'I'm confused', 'I feel lonely'. When you name your feeling instead of their fault, it's easier for them to hear you without getting defensive. And it becomes clearer to you what you're actually going through.",
+      example: "Instead of 'I feel like you don't notice me', tell your partner: 'I feel lonely in the evenings when we're both on our phones.'",
+      exampleTeen: "Instead of 'I feel like you ditched me', tell your friend: 'I was hurt when you all went to the cinema without me.'"
+    }
+  },
+  {
+    id: "nvc-3", source: "nvc", tags: ["emotions","communication","self-worth"],
+    ru: {
+      title: "За каждым чувством — потребность",
+      essence: "Злость, обида и тревога подсказывают, чего тебе не хватает.",
+      why: "Чувства — не случайная погода, а сигналы. Обида часто говорит о потребности в уважении, тревога — в ясности или безопасности, раздражение — в отдыхе или помощи. Пока мы спорим о том, кто виноват, потребность остаётся без ответа, и чувство возвращается снова и снова. Если найти её и назвать, разговор меняется: вместо «ты меня бесишь» звучит «мне нужен час тишины после работы». С потребностью уже можно что-то сделать — и тебе, и другому.",
+      example: "Ты злишься на семью каждый вечер. Возможно, дело не в них, а в том, что тебе нужно 20 минут побыть одному после дороги. Скажи об этом.",
+      exampleTeen: "Тебя бесит младший брат, когда ты делаешь уроки. Может, тебе просто нужно тихое место. Попроси договориться о времени, когда тебя не трогают."
+    },
+    en: {
+      title: "Behind every feeling is a need",
+      essence: "Anger, hurt and worry point to what you're missing.",
+      why: "Feelings aren't random weather but signals. Hurt often speaks of a need for respect, worry of a need for clarity or safety, irritation of a need for rest or help. While we argue about who's to blame, the need goes unmet and the feeling keeps coming back. If you find it and name it, the conversation changes: instead of 'you're driving me crazy' it becomes 'I need an hour of quiet after work'. A need is something both you and the other person can actually do something about.",
+      example: "You snap at your family every evening. Maybe it's not them — maybe you need 20 minutes alone after the commute. Say so.",
+      exampleTeen: "Your little brother drives you mad while you do homework. Maybe you just need a quiet spot. Ask to agree on a time when you're left alone."
+    }
+  },
+  {
+    id: "nvc-4", source: "nvc", tags: ["communication","boundaries","relationships"],
+    ru: {
+      title: "Просьба, а не требование",
+      essence: "Настоящая просьба оставляет место для «нет».",
+      why: "Слова могут звучать вежливо — «можешь, пожалуйста…» — но если за отказ последуют обида, давление или наказание, это требование. Люди это чувствуют и сопротивляются, даже если выполняют. Настоящая просьба конкретна («в субботу до обеда», а не «помогай больше») и готова услышать «нет», чтобы вместе искать другой вариант. Как ни странно, именно возможность отказаться делает людей охотнее соглашаться. А на своё «нет» у другого тоже есть причина, которую стоит услышать.",
+      example: "Вместо «ты должен забирать детей хотя бы иногда» спроси: «Сможешь забирать их по средам? Если нет — давай подумаем, какой день подойдёт».",
+      exampleTeen: "Вместо «дай списать, ты же друг» спроси: «Объяснишь мне эту задачу после уроков?» — и прими, если сегодня он не может."
+    },
+    en: {
+      title: "A request, not a demand",
+      essence: "A real request leaves room for 'no'.",
+      why: "Words can sound polite — 'could you please…' — but if a refusal brings sulking, pressure or punishment, it was a demand. People sense this and resist, even if they comply. A real request is specific ('Saturday before lunch', not 'help more') and ready to hear 'no' so you can look for another option together. Oddly, the freedom to refuse is exactly what makes people more willing to agree. And the other person's 'no' has a reason behind it too, worth hearing.",
+      example: "Instead of 'you should pick up the kids at least sometimes', ask: 'Could you pick them up on Wednesdays? If not, let's figure out which day works.'",
+      exampleTeen: "Instead of 'let me copy, you're my friend', ask: 'Could you explain this problem after class?' — and accept it if they can't today."
+    }
+  },
+  {
+    id: "nvc-5", source: "nvc", tags: ["communication","relationships","love"],
+    ru: {
+      title: "Слушай, а не чини",
+      essence: "Когда человеку плохо, ему чаще нужно быть услышанным, а не получить совет.",
+      why: "Когда близкий делится бедой, хочется сразу помочь: дать совет, утешить, рассказать похожую историю про себя. Но всё это уводит разговор от его переживания к нашей реакции. Человеку важнее почувствовать, что его поняли: «звучит так, будто ты очень устал и тебя никто не поддержал». Часто после этого он сам находит решение, а если нет — спросит совета. Простой вопрос «тебе сейчас нужен совет или просто выговориться?» снимает много недоразумений.",
+      example: "Партнёр жалуется на начальника. Вместо пяти советов скажи: «Похоже, ты чувствуешь, что тебя не ценят» — и дай договорить.",
+      exampleTeen: "Друг расстроен, что его не взяли в команду. Не говори сразу «да забей» — спроси, что он чувствует, и просто побудь рядом."
+    },
+    en: {
+      title: "Listen, don't fix",
+      essence: "When someone is hurting, they usually need to be heard, not advised.",
+      why: "When someone close shares a problem, we want to help straight away: give advice, comfort them, tell a similar story about ourselves. But all of this pulls the conversation away from their experience towards our reaction. What matters more to them is feeling understood: 'it sounds like you're exhausted and nobody backed you up'. Often they find the answer themselves after that, and if not, they'll ask for advice. The simple question 'do you want advice, or just to vent?' clears up a lot of misunderstandings.",
+      example: "Your partner is complaining about their boss. Instead of five tips, say: 'It sounds like you feel unappreciated' — and let them finish.",
+      exampleTeen: "Your friend is upset they didn't make the team. Don't jump to 'forget it' — ask how they feel and just be there."
+    }
+  },
+  {
+    id: "nvc-6", source: "nvc", tags: ["emotions","communication"],
+    ru: {
+      title: "Злость — сигнал, а не приговор",
+      essence: "За злостью стоит мысль «он должен был» — найди потребность под ней.",
+      why: "Злость кажется реакцией на чужой поступок, но её разжигает наша мысль о нём: «он должен был позвонить», «так нельзя поступать». Пока мы держимся за эти «должен», злость растёт и ищет виноватого. Если остановиться и спросить себя, чего мне на самом деле не хватает, под злостью обычно найдётся понятная потребность: в уважении, надёжности, отдыхе. Злость не надо подавлять — она полезный сигнал. Но выражать лучше то, что под ней, а не её саму.",
+      example: "Ты в ярости, что коллега сорвал срок. Под злостью — потребность в надёжности. Скажи: «Мне важно знать о задержке заранее, чтобы перестроить план».",
+      exampleTeen: "Ты злишься на маму, что она зашла в комнату без стука. Под этим — потребность в личном пространстве. Попроси стучать, вместо того чтобы хлопать дверью."
+    },
+    en: {
+      title: "Anger is a signal, not a verdict",
+      essence: "Behind anger sits the thought 'they should have' — find the need underneath.",
+      why: "Anger feels like a reaction to what someone did, but it's fuelled by our thoughts about it: 'they should have called', 'you don't do that'. While we cling to those 'shoulds', anger grows and looks for someone to blame. If you stop and ask what you're actually missing, under the anger there's usually an understandable need: for respect, reliability, rest. Anger shouldn't be suppressed — it's a useful signal. But it's better to express what's under it than the anger itself.",
+      example: "You're furious a colleague missed a deadline. Under the anger is a need for reliability. Say: 'I need to hear about delays early so I can rework the plan.'",
+      exampleTeen: "You're angry your mum came into your room without knocking. Under that is a need for privacy. Ask her to knock instead of slamming the door."
+    }
+  },
+  {
+    id: "nvc-7", source: "nvc", tags: ["mindset","self-worth","boundaries"],
+    ru: {
+      title: "Не «я должен», а «я выбираю»",
+      essence: "Замени «должен» на «выбираю, потому что…» — и увидишь, где твоя воля.",
+      why: "Мы говорим «я должен» о десятках вещей: работать допоздна, ехать к родственникам, отвечать на сообщения. От этих слов дела кажутся навязанными, и мы делаем их с раздражением. Попробуй сказать иначе: «я выбираю это, потому что…». Иногда найдётся причина, которая тебе важна, — и дело станет твоим, а не повинностью. А иногда причины не найдётся, и станет ясно, что это можно перестать делать. В обоих случаях ты возвращаешь себе выбор.",
+      example: "«Я должен ехать к тёще в воскресенье» → «Я выбираю поехать, потому что мне важно, чтобы дети знали бабушку». Поездка та же, а ощущение другое.",
+      exampleTeen: "«Я должен ходить на музыку» → «Я выбираю ходить, потому что хочу играть с друзьями в группе». А если причины нет — поговори с родителями честно."
+    },
+    en: {
+      title: "Not 'I have to' but 'I choose to'",
+      essence: "Swap 'have to' for 'choose to, because…' — and see where your will is.",
+      why: "We say 'I have to' about dozens of things: work late, visit relatives, answer messages. Those words make tasks feel imposed, so we do them resentfully. Try saying it differently: 'I choose to do this because…'. Sometimes you'll find a reason that matters to you, and the task becomes yours rather than a duty. Sometimes you won't, and it becomes clear you could stop doing it. Either way, you take the choice back.",
+      example: "'I have to visit my in-laws on Sunday' becomes 'I choose to go because I want the kids to know their grandma.' Same trip, different feeling.",
+      exampleTeen: "'I have to go to music lessons' becomes 'I choose to go because I want to play in a band with friends.' And if there's no reason — talk to your parents honestly."
+    }
+  },
+  {
+    id: "weeks-1", source: "weeks", tags: ["time","focus"],
+    ru: {
+      title: "Около четырёх тысяч недель",
+      essence: "Жизнь длится примерно 4000 недель — выбирай, на что их тратить.",
+      why: "Если дожить до восьмидесяти, это около четырёх тысяч недель. Число звучит пугающе мало, но в нём нет повода для паники — есть повод для честности. Мы ведём себя так, будто время бесконечно и когда-нибудь появится «свободный период» для главного. Его не будет: главное делается из тех же обычных недель, что и всё остальное. Посчитать, сколько недель уже прожито, — способ спросить себя, на что уходят оставшиеся.",
+      example: "Ты пять лет собираешься научиться играть на гитаре «когда будет время». Это 260 недель. Начни с двадцати минут в эту субботу.",
+      exampleTeen: "До конца школы осталось, например, 150 недель. Спроси себя: что ты хочешь успеть за них — кроме оценок?"
+    },
+    en: {
+      title: "About four thousand weeks",
+      essence: "A life lasts roughly 4,000 weeks — choose what to spend them on.",
+      why: "If you live to eighty, that's about four thousand weeks. The number sounds frighteningly small, but it's not a reason to panic — it's a reason to be honest. We act as though time were endless and a 'free period' for the important things will turn up someday. It won't: the important things are made of the same ordinary weeks as everything else. Counting the weeks you've already lived is a way to ask what the rest are going to.",
+      example: "You've been meaning to learn guitar 'when there's time' for five years. That's 260 weeks. Start with twenty minutes this Saturday.",
+      exampleTeen: "There might be about 150 weeks left until you finish school. Ask yourself: what do you want to do with them — besides grades?"
+    }
+  },
+  {
+    id: "weeks-2", source: "weeks", tags: ["time","focus","boundaries"],
+    ru: {
+      title: "Всё успеть нельзя — выбери, что упустить",
+      essence: "Свобода начинается, когда сознательно решаешь, что останется несделанным.",
+      why: "Мы надеемся, что при правильной системе успеем всё: работу, семью, спорт, книги, друзей, хобби. Но желаний всегда больше, чем часов, и эта арифметика не меняется. Пока мы отрицаем её, мы мечемся и чувствуем вину за всё несделанное сразу. Буркеман предлагает обратное: признать, что часть важного точно останется за бортом, и выбрать это самому. Тогда несделанное перестаёт быть провалом и становится ценой выбора, который ты сделал осознанно.",
+      example: "В этом году ты выбираешь семью и новую работу. Значит, марафон и второй язык подождут — и это не лень, а решение.",
+      exampleTeen: "Нельзя одновременно играть в трёх секциях, хорошо учиться и высыпаться. Выбери, что сейчас главное, а что честно отложишь."
+    },
+    en: {
+      title: "You can't do it all — choose what to miss",
+      essence: "Freedom starts when you deliberately decide what will stay undone.",
+      why: "We hope that with the right system we'll fit everything in: work, family, sport, books, friends, hobbies. But there are always more wishes than hours, and that arithmetic never changes. While we deny it, we rush around and feel guilty about everything undone at once. Burkeman suggests the opposite: accept that some important things will definitely be left out, and choose them yourself. Then what's undone stops being a failure and becomes the price of a choice you made on purpose.",
+      example: "This year you're choosing your family and a new job. So the marathon and the second language will wait — that's not laziness, it's a decision.",
+      exampleTeen: "You can't do three clubs, get top grades and sleep enough all at once. Pick what matters most now and what you'll honestly put aside."
+    }
+  },
+  {
+    id: "weeks-3", source: "weeks", tags: ["time","productivity","work"],
+    ru: {
+      title: "Ловушка эффективности",
+      essence: "Чем быстрее разгребаешь дела, тем больше их приходит.",
+      why: "Кажется, что если работать быстрее, то освободится время на жизнь. Но выходит наоборот: тот, кто быстро отвечает на письма, получает больше писем, а тот, кто всё успевает, получает больше поручений. Скорость не опустошает очередь — она её привлекает. Поэтому выход не в том, чтобы разгрести всё до конца, а в том, чтобы решить, что важно, и делать это первым, пока очередь ещё полна. Пустого ящика «входящие» не будет никогда — и это нормально.",
+      example: "Ты стал отвечать на рабочие сообщения за минуту, и тебе стали писать втрое чаще. Отвечай два раза в день — а лучшие часы отдай главной задаче.",
+      exampleTeen: "Ты быстрее всех делаешь групповые проекты, и теперь на тебя скидывают всю работу. Помогать хорошо, но сначала договорись, кто что делает."
+    },
+    en: {
+      title: "The efficiency trap",
+      essence: "The faster you clear your tasks, the more of them arrive.",
+      why: "It seems that if you work faster, you'll free up time for life. But the opposite happens: whoever answers emails quickly gets more emails, and whoever gets everything done gets more assignments. Speed doesn't empty the queue — it attracts more. So the way out isn't clearing everything, but deciding what matters and doing that first while the queue is still full. The inbox will never be empty — and that's fine.",
+      example: "You started replying to work messages within a minute, and now you get three times as many. Reply twice a day — and give your best hours to the main task.",
+      exampleTeen: "You're the fastest in group projects, and now everyone dumps the work on you. Helping is good, but first agree who does what."
+    }
+  },
+  {
+    id: "weeks-4", source: "weeks", tags: ["time","energy","self-worth"],
+    ru: {
+      title: "Делай что-то просто так",
+      essence: "Занятие, которое ни к чему не ведёт, — не трата времени, а отдых от вечного «зачем».",
+      why: "Мы привыкли оценивать всё по пользе: бег — для здоровья, книги — для развития, хобби — чтобы когда-нибудь превратить в доход. Из-за этого даже отдых становится ещё одной задачей, а настоящее «сейчас» всё время приносится в жертву будущему. Буркеман советует завести занятие, которое ценно само по себе, даже если ты в нём посредственен: рисовать кривые картинки, петь, собирать модели. Это одно из немногих мест, где жизнь проживается, а не готовится.",
+      example: "Ты бросил рисование, потому что «всё равно не художник». Возьми карандаш на полчаса в воскресенье — без цели стать лучше.",
+      exampleTeen: "Ты играешь на гитаре и переживаешь, что не станешь музыкантом. Не обязательно: играй, потому что тебе нравится, а не ради сцены."
+    },
+    en: {
+      title: "Do something just because",
+      essence: "An activity that leads nowhere isn't wasted time — it's a rest from the endless 'what for'.",
+      why: "We're used to judging everything by its use: running for health, books for self-improvement, hobbies we might turn into income someday. Because of that, even rest becomes another task, and the present keeps being sacrificed for the future. Burkeman advises having an activity that's valuable in itself, even if you're mediocre at it: drawing wonky pictures, singing, building models. It's one of the few places where life is lived rather than prepared for.",
+      example: "You gave up drawing because you're 'not an artist anyway'. Pick up a pencil for half an hour on Sunday — with no goal of getting better.",
+      exampleTeen: "You play guitar and worry you'll never be a musician. You don't have to be: play because you enjoy it, not for the stage."
+    }
+  },
+  {
+    id: "weeks-5", source: "weeks", tags: ["time","relationships","family"],
+    ru: {
+      title: "Время ценно, когда оно общее",
+      essence: "Свободный час дорог, когда он совпадает со временем близких.",
+      why: "Гибкий график кажется идеалом: работай когда хочешь, отдыхай когда хочешь. Но у такой свободы есть цена: если у всех разное время, вместе почти не получается. Радость от ужина с семьёй, игры с друзьями или общего праздника возникает именно потому, что люди оказываются в одном времени. Поэтому общие ритуалы — воскресный завтрак, вечер игр, ежегодная поездка — стоят того, чтобы ради них чем-то жертвовать. Время, проведённое вместе, ценнее времени, проведённого как хочется.",
+      example: "Все в семье едят в разное время и в телефонах. Заведите один общий ужин в неделю — без гаджетов и без переноса.",
+      exampleTeen: "Друзья договариваются встретиться «когда-нибудь», и это никогда не случается. Предложи постоянный день — например, футбол каждую пятницу."
+    },
+    en: {
+      title: "Time is precious when it's shared",
+      essence: "A free hour is worth most when it lines up with the people you love.",
+      why: "A flexible schedule seems ideal: work when you like, rest when you like. But that freedom has a price: if everyone's time is different, being together hardly happens. The joy of a family dinner, a game with friends or a shared celebration comes precisely from people being in the same time. That's why shared rituals — Sunday breakfast, a games night, a yearly trip — are worth giving things up for. Time spent together is worth more than time spent exactly as you please.",
+      example: "Everyone in the family eats at different times, on their phones. Set up one shared dinner a week — no gadgets, no rescheduling.",
+      exampleTeen: "Your friends keep saying 'let's meet sometime', and it never happens. Suggest a fixed day — like football every Friday."
+    }
+  },
+  {
+    id: "weeks-6", source: "weeks", tags: ["time","spirit","self-worth"],
+    ru: {
+      title: "Не обязательно оставить след",
+      essence: "Тебе не нужно сделать что-то великое, чтобы жизнь была стоящей.",
+      why: "Многих давит ощущение, что жизнь удалась, только если ты изменил мир, прославился или оставил что-то после себя. По сравнению с этой планкой обычная жизнь кажется недостаточной. Но во вселенной, которой миллиарды лет, никакая человеческая жизнь не будет «значительной» в таком масштабе — и в этом облегчение. Планку можно опустить с невозможной на реальную: хорошо воспитать ребёнка, быть надёжным другом, делать работу честно. Это не мелко — это и есть стоящая жизнь.",
+      example: "Тебя мучает, что в сорок лет ты «так ничего и не достиг». Перечисли, кому ты помог и кого поддержал. Это и есть твой след.",
+      exampleTeen: "Кажется, что все вокруг уже знают своё призвание, а ты нет. Не нужно сейчас найти великое дело — достаточно делать хорошо то, что перед тобой."
+    },
+    en: {
+      title: "You don't have to leave a mark",
+      essence: "You don't need to do something great for your life to be worth it.",
+      why: "Many people are weighed down by the sense that life only counts if you change the world, become famous or leave something behind. Next to that bar, an ordinary life feels not enough. But in a universe billions of years old, no human life will be 'significant' on that scale — and that's a relief. You can lower the bar from impossible to real: raise a child well, be a reliable friend, do honest work. That isn't small — that is a life worth living.",
+      example: "It torments you that at forty you 'haven't achieved anything'. List the people you've helped and supported. That's your mark.",
+      exampleTeen: "It seems everyone around you already knows their calling, and you don't. You don't need to find a great purpose now — it's enough to do well what's in front of you."
+    }
+  },
+  {
+    id: "faber-1", source: "faber", tags: ["family","communication","emotions"],
+    ru: {
+      title: "Сначала признай чувство",
+      essence: "Прежде чем решать проблему, покажи, что видишь, что человек чувствует.",
+      why: "Когда кто-то расстроен, мы спешим его переубедить: «да ничего страшного», «не из-за чего плакать», «сам виноват». Человек слышит в этом, что его чувство неправильное, и расстраивается ещё сильнее или закрывается. Если сначала просто назвать то, что видишь («ты очень разочарован»), напряжение падает: его поняли, бороться больше не за что. Признать чувство не значит согласиться с поведением — можно понимать злость и всё равно не разрешать драться. Сначала чувство, потом решение.",
+      example: "Сын рыдает, что не поедет к другу. Вместо «прекрати, это ерунда» скажи: «Ты так ждал этой поездки, обидно, правда?» — а потом ищите вместе другой день.",
+      exampleTeen: "Младшая сестра ревёт из-за сломанной игрушки. Не говори «подумаешь» — скажи «жалко, да, она была любимая», и увидишь, как она быстрее успокоится."
+    },
+    en: {
+      title: "Acknowledge the feeling first",
+      essence: "Before solving the problem, show you see what they're feeling.",
+      why: "When someone is upset, we rush to talk them out of it: 'it's no big deal', 'nothing to cry about', 'your own fault'. They hear that their feeling is wrong, and they get more upset or shut down. If you first simply name what you see ('you're really disappointed'), the tension drops: they've been understood, there's nothing left to fight for. Acknowledging a feeling doesn't mean approving of the behaviour — you can understand anger and still not allow hitting. Feeling first, solution second.",
+      example: "Your son is sobbing because he can't go to his friend's. Instead of 'stop it, it's nothing', say: 'You were really looking forward to it — that's disappointing, isn't it?' Then find another day together.",
+      exampleTeen: "Your little sister is wailing over a broken toy. Don't say 'so what' — say 'that's a shame, it was your favourite', and watch her calm down faster."
+    }
+  },
+  {
+    id: "faber-2", source: "faber", tags: ["family","communication"],
+    ru: {
+      title: "Опиши и объясни, а не командуй",
+      essence: "Скажи, что видишь и почему это важно, — человек сам поймёт, что делать.",
+      why: "Приказы и упрёки («сколько раз повторять!», «немедленно убери!») вызывают сопротивление, даже когда мы правы. Работает другой ход: описать ситуацию и дать информацию. «Мокрое полотенце на кровати — матрас отсыреет» оставляет человеку возможность самому сделать правильный шаг и не потерять лицо. Так ты обращаешься к его уму, а не к страху. Иногда хватает одного слова-напоминания вместо лекции: «Полотенце!» звучит легче, чем десять фраз.",
+      example: "Вместо «опять бросил куртку, сколько можно!» скажи: «Куртка на полу — по ней будут ходить». Скорее всего, её поднимут без спора.",
+      exampleTeen: "Вместо «ты опять взял мою зарядку!» скажи брату: «Зарядки нет на месте, а у меня телефон садится». Так проще договориться, чем поругаться."
+    },
+    en: {
+      title: "Describe and inform, don't order",
+      essence: "Say what you see and why it matters — they'll work out what to do.",
+      why: "Orders and reproaches ('how many times do I have to say it!', 'tidy up right now!') trigger resistance even when we're right. Another move works better: describe the situation and give information. 'The wet towel is on the bed — the mattress will get damp' leaves the other person room to take the right step themselves without losing face. You're appealing to their good sense, not their fear. Sometimes a single word does the job instead of a lecture: 'Towel!' lands lighter than ten sentences.",
+      example: "Instead of 'you dropped your coat again, honestly!' say: 'The coat's on the floor — people will walk on it.' It'll most likely be picked up without a fight.",
+      exampleTeen: "Instead of 'you took my charger again!' tell your brother: 'The charger's gone and my phone's dying.' It's easier to sort out than to fight about."
+    }
+  },
+  {
+    id: "faber-3", source: "faber", tags: ["family","relationships","communication"],
+    ru: {
+      title: "Решайте вместе, а не наказывай",
+      essence: "У того, кто участвует в решении, больше причин его выполнять.",
+      why: "Наказание кажется логичным ответом на проступок, но учит оно чаще другому: обидеться, затаиться и в следующий раз не попасться. Ответственность так не растёт. Фабер и Мазлиш предлагают решать проблему вместе: выслушать чувства и потребности обеих сторон, вместе придумать варианты, выбрать тот, что устроит всех, и договориться, как проверить. Так человек учится исправлять ошибки, а не прятать их. А решение, которое он предложил сам, он гораздо охотнее выполняет.",
+      example: "Дочь третий раз возвращается позже договорённого. Вместо запрета на месяц сядьте и обсудите: почему так выходит и какое правило будет работать для обоих.",
+      exampleTeen: "Вы с братом ссоритесь из-за приставки каждый вечер. Вместо того чтобы жаловаться родителям, сядьте и вместе составьте расписание."
+    },
+    en: {
+      title: "Solve it together instead of punishing",
+      essence: "People who help make a decision have more reason to keep it.",
+      why: "Punishment seems a logical answer to wrongdoing, but more often it teaches something else: to resent, to lie low and not get caught next time. Responsibility doesn't grow that way. Faber and Mazlish suggest solving the problem together: hear out both sides' feelings and needs, brainstorm options together, pick one that works for everyone and agree how to check it. That way people learn to fix their mistakes instead of hiding them. And a solution they suggested themselves is one they're much more willing to stick to.",
+      example: "Your daughter has come home later than agreed for the third time. Instead of a month's grounding, sit down and talk: why does it keep happening, and what rule would work for both of you?",
+      exampleTeen: "You and your brother fight over the console every evening. Instead of complaining to your parents, sit down and draw up a schedule together."
+    }
+  },
+  {
+    id: "faber-4", source: "faber", tags: ["family","self-worth","communication"],
+    ru: {
+      title: "Ярлыки становятся ролями",
+      essence: "Назови человека «ленивым» или «умником» — и он начнёт играть эту роль.",
+      why: "«Он у нас растяпа», «она — умница», «ты вечно всё портишь» — ярлыки кажутся простым описанием. Но человек, которого так называют годами, начинает в это верить и вести себя соответственно. Даже хорошие ярлыки давят: «умнице» страшно ошибиться, «спортсмену» — признаться, что ему нравится рисовать. Помогает говорить о поступке, а не о характере, и показывать человеку себя с другой стороны: «помнишь, как ты сам всё собрал к походу?» Роли не высечены в камне — их можно переписать.",
+      example: "Сына в семье зовут «неряхой». Поймай момент, когда он аккуратно что-то сделал, и скажи об этом вслух при всех.",
+      exampleTeen: "В классе тебя записали в «шутники», и ты чувствуешь, что серьёзно говорить нельзя. Попробуй с одним другом — ярлык не обязан быть навсегда."
+    },
+    en: {
+      title: "Labels become roles",
+      essence: "Call someone 'lazy' or 'the clever one' — and they'll start playing the part.",
+      why: "'He's our scatterbrain', 'she's the smart one', 'you always ruin everything' — labels seem like simple descriptions. But someone called that for years starts to believe it and act accordingly. Even good labels weigh on people: 'the smart one' is afraid to make mistakes, 'the sporty one' afraid to admit they love drawing. It helps to talk about the action, not the character, and to show the person another side of themselves: 'remember when you packed for the trip all on your own?' Roles aren't set in stone — they can be rewritten.",
+      example: "Your son is 'the messy one' in the family. Catch a moment when he does something neatly and say so out loud in front of everyone.",
+      exampleTeen: "At school you've been cast as 'the joker', and it feels like you can't be serious. Try with one friend — a label doesn't have to be forever."
+    }
+  },
+  {
+    id: "faber-5", source: "faber", tags: ["family","communication","self-worth"],
+    ru: {
+      title: "Хвали описанием, а не оценкой",
+      essence: "Опиши, что видишь, — и человек сам сделает вывод о себе.",
+      why: "«Молодец!», «гений!», «лучший!» звучат приятно, но мало что дают: непонятно, за что именно, и легко не поверить. Иногда такая похвала даже давит — а вдруг в следующий раз не получится? Описательная похвала работает иначе: «ты дописал сочинение, хотя тема была скучная» или «ты собрал всю команду вовремя». Человек слышит конкретное усилие и сам делает вывод: «я умею доводить дело до конца». Такой вывод держится гораздо крепче, чем чужое «молодец».",
+      example: "Вместо «отличная работа» скажи коллеге: «Ты разложил отчёт так, что я нашёл нужное за минуту». Он поймёт, что именно ценно.",
+      exampleTeen: "Вместо «круто играешь» скажи другу: «Ты отдал два паса, хотя мог бить сам». Ему будет приятнее — и он поймёт, что ты правда смотрел."
+    },
+    en: {
+      title: "Praise by describing, not rating",
+      essence: "Describe what you see — and they'll draw the conclusion about themselves.",
+      why: "'Well done!', 'genius!', 'the best!' sound nice but do little: it's unclear what exactly earned it, and easy not to believe. Sometimes such praise even adds pressure — what if next time it doesn't work out? Descriptive praise works differently: 'you finished the essay even though the topic was boring' or 'you got the whole team there on time'. The person hears a specific effort and draws the conclusion themselves: 'I can see things through'. That conclusion holds far more firmly than someone else's 'well done'.",
+      example: "Instead of 'great job', tell a colleague: 'You laid out the report so clearly I found what I needed in a minute.' They'll know exactly what was valuable.",
+      exampleTeen: "Instead of 'you played well', tell a friend: 'You passed twice when you could have shot yourself.' They'll be more pleased — and know you were really watching."
+    }
+  },
+  {
+    id: "faber-6", source: "faber", tags: ["family","communication","boundaries"],
+    ru: {
+      title: "Дай выбор вместо приказа",
+      essence: "Выбор сохраняет достоинство и снижает сопротивление.",
+      why: "Приказ оставляет два пути: подчиниться или сопротивляться, и многие выбирают второе просто чтобы не чувствовать себя под контролем. Выбор внутри рамок меняет картину: «сначала душ или сначала уроки?», «синюю куртку или красную?». Главное всё равно произойдёт, но у человека остаётся ощущение, что он сам решает. Это работает не только с детьми: взрослые тоже охотнее соглашаются, когда им предлагают варианты, а не ультиматум. Важно только, чтобы все варианты были для тебя приемлемы.",
+      example: "Вместо «иди спать немедленно» спроси: «Почитаем одну главу или две, а потом свет?» Сон тот же, а спора меньше.",
+      exampleTeen: "Друзья никак не решат, что делать. Вместо «идём в кино, и всё» предложи: «кино или боулинг?» — решат быстрее и без обид."
+    },
+    en: {
+      title: "Offer a choice instead of an order",
+      essence: "A choice preserves dignity and lowers resistance.",
+      why: "An order leaves two paths: obey or resist, and many choose the second just to avoid feeling controlled. A choice within limits changes the picture: 'shower first or homework first?', 'the blue jacket or the red one?'. The important thing still happens, but the person keeps the sense that they're deciding. This works not only with children: adults also agree more readily when offered options rather than an ultimatum. The only rule is that every option has to be acceptable to you.",
+      example: "Instead of 'go to bed right now', ask: 'One chapter or two, then lights out?' Same bedtime, less arguing.",
+      exampleTeen: "Your friends can't decide what to do. Instead of 'we're going to the cinema, end of story', offer: 'cinema or bowling?' — they'll decide faster and nobody sulks."
+    }
   }
 ];
 
@@ -3196,7 +3852,8 @@ const RELATED_PAIRS = [
   ["ownership-1", "ownership-5"], ["ownership-4", "ownership-9"],
   ["lastman-1", "quiet-3"], ["lastman-1", "excitement-2"], ["lastman-1", "dostoevsky-3"], ["lastman-2", "happy7-5"], ["lastman-2", "dostoevsky-3"], ["lastman-2", "ownership-4"], ["lastman-3", "happy7-4"], ["lastman-3", "happy7-5"], ["lastman-3", "cheatcodes-3"], ["lastman-4", "nietzsche-2"], ["lastman-4", "quiet-1"], ["lastman-4", "psy-14"], ["lastman-5", "kabatzinn-10"], ["lastman-5", "psy-12"], ["lastman-6", "excitement-2"], ["lastman-6", "ownership-12"], ["lastman-6", "cheatcodes-4"],
   ["sixmonths-1", "psy-14"], ["sixmonths-1", "psy-17"], ["sixmonths-1", "lastman-4"], ["sixmonths-2", "cheatcodes-11"], ["sixmonths-2", "ownership-12"], ["sixmonths-2", "psy-2"], ["sixmonths-3", "psy-20"], ["sixmonths-3", "excitement-3"], ["sixmonths-3", "psy-17"],
-  ["undergoing-1", "buddha-5"], ["undergoing-1", "lastman-4"], ["undergoing-1", "buddha-4"], ["undergoing-2", "dostoevsky-3"], ["undergoing-2", "surrender-3"], ["undergoing-2", "lastman-6"]
+  ["undergoing-1", "buddha-5"], ["undergoing-1", "lastman-4"], ["undergoing-1", "buddha-4"], ["undergoing-2", "dostoevsky-3"], ["undergoing-2", "surrender-3"], ["undergoing-2", "lastman-6"],
+  ["aurelius-1", "lead-5"], ["aurelius-1", "buddha-3"], ["aurelius-2", "dostoevsky-1"], ["aurelius-2", "happy7-4"], ["aurelius-3", "unfair-8"], ["aurelius-3", "lastman-6"], ["aurelius-4", "buddha-4"], ["aurelius-4", "kabatzinn-3"], ["aurelius-5", "placethem-5"], ["aurelius-5", "psy-4"], ["aurelius-6", "psy-8"], ["aurelius-6", "buddha-4"], ["aurelius-7", "excitement-4"], ["aurelius-7", "kabatzinn-9"], ["aurelius-8", "placethem-4"], ["aurelius-8", "gita-1"], ["housel-1", "laotzu-3"], ["housel-1", "abundance-3"], ["housel-2", "kabatzinn-10"], ["housel-2", "housel-6"], ["housel-3", "housel-1"], ["housel-3", "weeks-2"], ["housel-4", "ownership-11"], ["housel-4", "hill-3"], ["housel-5", "cheatcodes-7"], ["housel-5", "psy-17"], ["housel-6", "placethem-5"], ["housel-6", "quiet-1"], ["housel-7", "unfair-3"], ["housel-7", "hill-7"], ["housel-8", "hill-5"], ["housel-8", "excitement-6"], ["nvc-1", "kabatzinn-7"], ["nvc-1", "faber-2"], ["nvc-2", "psy-2"], ["nvc-2", "nvc-3"], ["nvc-3", "nvc-2"], ["nvc-3", "psy-2"], ["nvc-4", "unfair-5"], ["nvc-4", "lead-3"], ["nvc-5", "psy-19"], ["nvc-5", "kabatzinn-6"], ["nvc-6", "hill-9"], ["nvc-6", "lead-5"], ["nvc-7", "ownership-1"], ["nvc-7", "nietzsche-3"], ["weeks-1", "aurelius-2"], ["weeks-1", "cheatcodes-12"], ["weeks-2", "unfair-5"], ["weeks-2", "unfair-6"], ["weeks-3", "rules20-4"], ["weeks-3", "abundance-1"], ["weeks-4", "happy7-6"], ["weeks-4", "excitement-1"], ["weeks-5", "kabatzinn-12"], ["weeks-5", "excitement-7"], ["weeks-6", "aurelius-4"], ["weeks-6", "surrender-5"], ["faber-1", "nvc-5"], ["faber-1", "psy-2"], ["faber-2", "nvc-1"], ["faber-2", "ownership-9"], ["faber-3", "ownership-6"], ["faber-3", "nvc-4"], ["faber-4", "psy-11"], ["faber-4", "oneskill-2"], ["faber-5", "rules20-5"], ["faber-5", "psy-7"], ["faber-6", "nvc-4"], ["faber-6", "lead-3"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });
