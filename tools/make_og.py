@@ -86,9 +86,9 @@ def faces_css():
 
 HOME_TXT = {
     "ru": {"tag": "Одна мысль в день — из книг и статей", "chips": ["Брось кубик", "Примерь на себя", "Обсуди с близким"],
-           "count": "{n} мудростей", "cards": ["Будь горой", "Боль со смыслом легче боли без смысла", "Поверь на срок"]},
+           "count": "{n} мудростей", "cards": ["Мысли — не факты", "Всё проходит — и плохое тоже", "Ты нравишься людям больше, чем думаешь"]},
     "en": {"tag": "One thought a day — from books and articles", "chips": ["Roll the dice", "Try it on", "Talk it over"],
-           "count": "{n} wisdoms", "cards": ["Be the mountain", "Pain with meaning is easier", "Believe it for a set time"]},
+           "count": "{n} wisdoms", "cards": ["Thoughts aren't facts", "This too shall pass", "People like you more than you think"]},
 }
 
 
@@ -147,7 +147,7 @@ def main():
             tag = data["TAGS"][w["tags"][0]][lang] if w else ""
             pal = PALETTES[int(hashlib.md5(wid.encode()).hexdigest(), 16) % len(PALETTES)] if w else PALETTES[0]
             h = hashlib.md5(f"{title}|{essence}|{tag}|{pal}|v4|{BRAND[lang]}".encode()).hexdigest()[:10]
-            if not w: h = hashlib.md5(f"home-v2|{lang}|{len(data['WISDOMS'])}".encode()).hexdigest()[:10]
+            if not w: h = hashlib.md5(f"home-v3|{lang}|{len(data['WISDOMS'])}".encode()).hexdigest()[:10]
             meta[wid][lang] = {"title": title, "essence": essence, "h": h}
             img = OUT / f"{wid}-{lang}.jpg"
             if old.get(wid, {}).get(lang, {}).get("h") != h or not img.exists():
