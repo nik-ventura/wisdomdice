@@ -1,6 +1,6 @@
 # Кубик Мудростей — Wisdom Dice
 
-> A curated deck of 202 life wisdoms, distilled by hand from 28 articles on psychology, philosophy and personal growth.
+> A curated deck of 233 life wisdoms, distilled by hand from 32 articles on psychology, philosophy and personal growth.
 > One card at a time: the essence, why it works, a real-life example (for adults and for teens) and questions to discuss.
 > Russian by default, English at ?lang=en. Free, no account. Each wisdom credits and links its source article.
 
@@ -210,6 +210,37 @@
 - [Labels become roles](https://wisdomdice.com/w/faber-4?lang=en): Call someone 'lazy' or 'the clever one' — and they'll start playing the part. (RU: [Ярлыки становятся ролями](https://wisdomdice.com/w/faber-4))
 - [Praise by describing, not rating](https://wisdomdice.com/w/faber-5?lang=en): Describe what you see — and they'll draw the conclusion about themselves. (RU: [Хвали описанием, а не оценкой](https://wisdomdice.com/w/faber-5))
 - [Offer a choice instead of an order](https://wisdomdice.com/w/faber-6?lang=en): A choice preserves dignity and lowers resistance. (RU: [Дай выбор вместо приказа](https://wisdomdice.com/w/faber-6))
+- [Friendship doesn't just happen](https://wisdomdice.com/w/franco-1?lang=en): Adults don't get friends 'naturally' — someone has to reach out first. (RU: [Дружба не случается сама](https://wisdomdice.com/w/franco-1))
+- [People like you more than you think](https://wisdomdice.com/w/franco-2?lang=en): After a conversation we almost always underestimate how much the other person liked us. (RU: [Ты нравишься людям больше, чем думаешь](https://wisdomdice.com/w/franco-2))
+- [Expect to be accepted](https://wisdomdice.com/w/franco-3?lang=en): Expecting rejection makes you colder — and the rejection comes true. (RU: [Жди, что тебя примут](https://wisdomdice.com/w/franco-3))
+- [Open up step by step](https://wisdomdice.com/w/franco-4?lang=en): Friendship grows when both people share a little more of themselves, step by step. (RU: [Открывайся постепенно](https://wisdomdice.com/w/franco-4))
+- [Friendship runs on generosity](https://wisdomdice.com/w/franco-5?lang=en): Time, help and attention to small things aren't a duty — they're what friendship is made of. (RU: [Дружба держится на щедрости](https://wisdomdice.com/w/franco-5))
+- [Tell your friend you value them](https://wisdomdice.com/w/franco-6?lang=en): We greatly underestimate how much people want to hear warm words. (RU: [Скажи другу, что ценишь его](https://wisdomdice.com/w/franco-6))
+- [Friendship grows from repetition](https://wisdomdice.com/w/franco-7?lang=en): Closeness grows from meeting regularly in the same place. (RU: [Дружба рождается из повторения](https://wisdomdice.com/w/franco-7))
+- [Conflict isn't the end of a friendship](https://wisdomdice.com/w/franco-8?lang=en): Saying that something hurt you shows the friendship matters to you. (RU: [Конфликт — не конец дружбы](https://wisdomdice.com/w/franco-8))
+- [Your anxiety decides for you](https://wisdomdice.com/w/franco-9?lang=en): Notice your friendship style — and act securely, not out of habit. (RU: [Твоя тревога решает за тебя](https://wisdomdice.com/w/franco-9))
+- [The four destroyers](https://wisdomdice.com/w/gottman-1?lang=en): Criticism, contempt, defensiveness and stonewalling wreck any relationship. (RU: [Четыре разрушителя](https://wisdomdice.com/w/gottman-1))
+- [Admiration is the antidote to contempt](https://wisdomdice.com/w/gottman-2?lang=en): The habit of noticing the good in someone close protects against mockery and condescension. (RU: [Восхищение — противоядие от презрения](https://wisdomdice.com/w/gottman-2))
+- [How you start is how you finish](https://wisdomdice.com/w/gottman-3?lang=en): A conversation that opens with blame almost always ends in a fight. (RU: [Как начнёшь — так и закончишь](https://wisdomdice.com/w/gottman-3))
+- [Respond to small bids](https://wisdomdice.com/w/gottman-4?lang=en): Relationships are built from little 'look!'s and how we answer them. (RU: [Отвечай на маленькие заявки](https://wisdomdice.com/w/gottman-4))
+- [Five good for every bad](https://wisdomdice.com/w/gottman-5?lang=en): In strong relationships, every hard moment is balanced by about five warm ones. (RU: [Пять хороших на одно плохое](https://wisdomdice.com/w/gottman-5))
+- [Know their world](https://wisdomdice.com/w/gottman-6?lang=en): What are they living with now, what do they fear, what do they dream of? That 'map' carries you through hard times. (RU: [Знай мир близкого](https://wisdomdice.com/w/gottman-6))
+- [Let yourself be persuaded](https://wisdomdice.com/w/gottman-7?lang=en): Relationships are stronger when both are willing to take in the other's view, not just wait for concessions. (RU: [Позволяй себя убедить](https://wisdomdice.com/w/gottman-7))
+- [Many arguments last forever](https://wisdomdice.com/w/gottman-8?lang=en): Most disagreements never get fully solved — you learn to live with them. (RU: [Многие споры — навсегда](https://wisdomdice.com/w/gottman-8))
+- [When you're flooded, take a break](https://wisdomdice.com/w/gottman-9?lang=en): When you're worked up, talking is useless. Take twenty minutes — then come back. (RU: [Когда захлестнуло — пауза](https://wisdomdice.com/w/gottman-9))
+- [Know how to make up mid-fight](https://wisdomdice.com/w/gottman-10?lang=en): A joke, 'sorry, let me start again', a hand on the shoulder — make repair attempts and accept them. (RU: [Умей мириться посреди ссоры](https://wisdomdice.com/w/gottman-10))
+- [Behind the fight: 'are you there for me?'](https://wisdomdice.com/w/johnson-1?lang=en): We argue about dishes and money, but we're really asking: do I matter to you? (RU: [За ссорой — вопрос «ты со мной?»](https://wisdomdice.com/w/johnson-1))
+- [The enemy is the dance, not the person](https://wisdomdice.com/w/johnson-2?lang=en): One pushes, the other withdraws — team up against the cycle, not against each other. (RU: [Враг — не человек, а танец](https://wisdomdice.com/w/johnson-2))
+- [Under anger lies fear](https://wisdomdice.com/w/johnson-3?lang=en): Anger often covers a fear of losing closeness. Show what's underneath. (RU: [Под злостью — страх](https://wisdomdice.com/w/johnson-3))
+- [Needing someone isn't weakness](https://wisdomdice.com/w/johnson-4?lang=en): A secure person to lean on makes you braver, not more helpless. (RU: [Нуждаться в другом — не слабость](https://wisdomdice.com/w/johnson-4))
+- [Be there, respond, engage](https://wisdomdice.com/w/johnson-5?lang=en): We feel loved when the person close to us is reachable, responsive and engaged with our feelings. (RU: [Будь рядом, отзывайся, участвуй](https://wisdomdice.com/w/johnson-5))
+- [A hurt heals when it's seen](https://wisdomdice.com/w/johnson-6?lang=en): Forgiveness starts not with explanations but with seeing the other person's pain. (RU: [Обиду лечит то, что её увидели](https://wisdomdice.com/w/johnson-6))
+- [Love is a verb](https://wisdomdice.com/w/hooks-1?lang=en): Love isn't only a feeling but actions: care, respect, honesty, responsibility. (RU: [Любовь — это глагол](https://wisdomdice.com/w/hooks-1))
+- [Where there's cruelty, there's no love](https://wisdomdice.com/w/hooks-2?lang=en): You can feel strongly and still hurt someone. But love and cruelty don't live together. (RU: [Где жестокость — там не любовь](https://wisdomdice.com/w/hooks-2))
+- [No honesty, no closeness](https://wisdomdice.com/w/hooks-3?lang=en): Even small habitual lies put up a wall between people. (RU: [Без честности нет близости](https://wisdomdice.com/w/hooks-3))
+- [Loving yourself isn't selfish](https://wisdomdice.com/w/hooks-4?lang=en): Someone who cares for themselves can love others without demanding they fill an emptiness. (RU: [Любить себя — не эгоизм](https://wisdomdice.com/w/hooks-4))
+- [Love is bigger than a couple](https://wisdomdice.com/w/hooks-5?lang=en): Love lives in friendship, family and community — don't stake everything on one person. (RU: [Любовь шире пары](https://wisdomdice.com/w/hooks-5))
+- [To love is to take a risk](https://wisdomdice.com/w/hooks-6?lang=en): Fear of being vulnerable keeps people at a distance. Love takes courage. (RU: [Любить — значит рисковать](https://wisdomdice.com/w/hooks-6))
 
 ## Sources
 
@@ -241,3 +272,7 @@
 - Nonviolent Communication (book) by Marshall B. Rosenberg
 - Four Thousand Weeks (book) by Oliver Burkeman
 - How to Talk So Kids Will Listen & Listen So Kids Will Talk (book) by Adele Faber, Elaine Mazlish
+- Platonic (book) by Marisa G. Franco
+- The Seven Principles for Making Marriage Work (book) by John Gottman, Nan Silver
+- Hold Me Tight (book) by Sue Johnson
+- All About Love (book) by Bell Hooks

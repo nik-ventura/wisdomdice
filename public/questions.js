@@ -948,5 +948,160 @@ const QUESTIONS = {
     {"t": "check", "ru": "Где ты ставишь ультиматум, хотя мог бы дать выбор?", "en": "Where do you give an ultimatum when you could offer a choice?"},
     {"t": "recall", "ru": "Вспомни, как тебе дали выбор — и спорить расхотелось.", "en": "Remember being given a choice — and losing the urge to argue."},
     {"t": "argue", "ru": "Когда выбор — это манипуляция, а не уважение?", "en": "When is offering a choice manipulation rather than respect?"}
+  ],
+  "franco-1": [
+    {"t": "check", "ru": "Кого ты давно ждёшь, что он позовёт тебя первым?", "en": "Who have you been waiting to reach out to you first?"},
+    {"t": "recall", "ru": "Вспомни дружбу, которая началась с твоего приглашения.", "en": "Remember a friendship that began with your invitation."},
+    {"t": "argue", "ru": "Когда инициатива становится навязчивостью?", "en": "When does taking the initiative become being pushy?"}
+  ],
+  "franco-2": [
+    {"t": "recall", "ru": "Вспомни знакомство, после которого ты думал «я ему не понравился» — а вышло иначе.", "en": "Remember thinking 'they didn't like me' after meeting someone — and being wrong."},
+    {"t": "check", "ru": "Кому ты не пишешь, потому что решил, что «не зашло»?", "en": "Who aren't you contacting because you decided it 'didn't click'?"},
+    {"t": "together", "ru": "Расскажите друг другу, какое было первое впечатление друг о друге.", "en": "Tell each other what your first impression of the other was."}
+  ],
+  "franco-3": [
+    {"t": "check", "ru": "Где ты сейчас заранее ждёшь отказа?", "en": "Where are you expecting rejection in advance right now?"},
+    {"t": "recall", "ru": "Вспомни, как твоя настороженность оттолкнула кого-то.", "en": "Remember your guardedness pushing someone away."},
+    {"t": "argue", "ru": "Не делает ли такое ожидание человека наивным?", "en": "Doesn't expecting acceptance make a person naive?"}
+  ],
+  "franco-4": [
+    {"t": "check", "ru": "С кем ты общаешься годами, но так и не открылся?", "en": "Who have you known for years but never really opened up to?"},
+    {"t": "recall", "ru": "Вспомни момент, после которого вы с кем-то стали по-настоящему близки.", "en": "Remember the moment you and someone became truly close."},
+    {"t": "together", "ru": "Расскажите друг другу то, чего раньше не рассказывали.", "en": "Tell each other something you've never shared before."}
+  ],
+  "franco-5": [
+    {"t": "recall", "ru": "Вспомни маленький поступок друга, который ты помнишь до сих пор.", "en": "Remember a small act by a friend you still remember."},
+    {"t": "check", "ru": "В какой дружбе ты сейчас больше берёшь, чем даёшь?", "en": "In which friendship are you taking more than giving right now?"},
+    {"t": "argue", "ru": "Как понять, что щедрость стала односторонней?", "en": "How do you know when generosity has become one-sided?"}
+  ],
+  "franco-6": [
+    {"t": "check", "ru": "Кому ты давно не говорил, что он для тебя значит?", "en": "Who haven't you told in a long time what they mean to you?"},
+    {"t": "recall", "ru": "Вспомни тёплые слова друга, которые ты помнишь до сих пор.", "en": "Remember a friend's kind words you still remember."},
+    {"t": "together", "ru": "Скажите друг другу по одной вещи, за которую благодарны.", "en": "Each say one thing you're grateful to the other for."}
+  ],
+  "franco-7": [
+    {"t": "check", "ru": "Где ты бываешь регулярно — и с кем там мог бы подружиться?", "en": "Where do you go regularly — and who there could become a friend?"},
+    {"t": "recall", "ru": "Вспомни, где появились твои самые близкие друзья.", "en": "Remember where your closest friends came from."},
+    {"t": "together", "ru": "Придумайте встречу, которая будет повторяться каждую неделю.", "en": "Come up with a meet-up that happens every week."}
+  ],
+  "franco-8": [
+    {"t": "recall", "ru": "Вспомни дружбу, которая угасла из-за несказанной обиды.", "en": "Remember a friendship that faded over an unspoken hurt."},
+    {"t": "check", "ru": "Какую обиду на друга ты сейчас носишь молча?", "en": "What hurt are you silently carrying about a friend right now?"},
+    {"t": "argue", "ru": "Бывают ли обиды, о которых лучше промолчать?", "en": "Are there hurts it's better to keep quiet about?"}
+  ],
+  "franco-9": [
+    {"t": "check", "ru": "Ты чаще тревожишься в дружбе или держишь дистанцию?", "en": "In friendships, do you tend to worry or keep your distance?"},
+    {"t": "recall", "ru": "Вспомни, когда ты додумал за друга то, чего не было.", "en": "Remember imagining something about a friend that wasn't true."},
+    {"t": "together", "ru": "Расскажите друг другу, что вас тревожит в дружбе.", "en": "Tell each other what makes you anxious in friendships."}
+  ],
+  "gottman-1": [
+    {"t": "check", "ru": "Какой из четырёх разрушителей у тебя самый привычный?", "en": "Which of the four destroyers is your usual one?"},
+    {"t": "recall", "ru": "Вспомни ссору, которая испортилась из-за тона, а не из-за темы.", "en": "Remember an argument that went wrong because of tone, not topic."},
+    {"t": "together", "ru": "Назовите друг другу свой «любимый» разрушитель — без обид.", "en": "Each name your go-to destroyer — no offence taken."}
+  ],
+  "gottman-2": [
+    {"t": "check", "ru": "Над кем из близких ты стал часто подшучивать?", "en": "Which person close to you have you started teasing a lot?"},
+    {"t": "recall", "ru": "Вспомни, что тебя когда-то восхитило в близком человеке.", "en": "Remember what once impressed you about someone close."},
+    {"t": "together", "ru": "Назовите друг другу по три качества, которыми восхищаетесь.", "en": "Each name three qualities you admire in the other."}
+  ],
+  "gottman-3": [
+    {"t": "recall", "ru": "Вспомни спор, который испортился с первой фразы.", "en": "Remember an argument ruined by its first sentence."},
+    {"t": "check", "ru": "С какой фразы ты обычно начинаешь, когда недоволен?", "en": "What phrase do you usually open with when you're unhappy?"},
+    {"t": "together", "ru": "Переделайте вместе одну вашу частую «стартовую» фразу.", "en": "Rewrite together one of your usual opening lines."}
+  ],
+  "gottman-4": [
+    {"t": "check", "ru": "Чьи маленькие заявки ты чаще всего пропускаешь?", "en": "Whose small bids do you miss most often?"},
+    {"t": "recall", "ru": "Вспомни, как тебе было, когда на твоё «смотри!» никто не ответил.", "en": "Remember how it felt when nobody answered your 'look!'."},
+    {"t": "together", "ru": "Понаблюдайте день: сколько заявок вы делаете друг другу?", "en": "Watch for a day: how many bids do you make to each other?"}
+  ],
+  "gottman-5": [
+    {"t": "check", "ru": "Какое соотношение хорошего и плохого у тебя с близким сейчас?", "en": "What's the ratio of good to bad with someone close right now?"},
+    {"t": "recall", "ru": "Вспомни, как запас тёплых моментов помог пережить ссору.", "en": "Remember a store of warm moments helping you get through a fight."},
+    {"t": "argue", "ru": "Не превращается ли счёт хорошего в притворство?", "en": "Doesn't counting good moments turn into pretending?"}
+  ],
+  "gottman-6": [
+    {"t": "check", "ru": "Знаешь ли ты, чего твой близкий сейчас больше всего боится?", "en": "Do you know what the person closest to you fears most right now?"},
+    {"t": "recall", "ru": "Вспомни, когда ты узнал о близком что-то совсем новое.", "en": "Remember learning something completely new about someone close."},
+    {"t": "together", "ru": "Задайте друг другу три вопроса, ответов на которые не знаете.", "en": "Ask each other three questions you don't know the answers to."}
+  ],
+  "gottman-7": [
+    {"t": "check", "ru": "Когда ты последний раз поменял решение из-за мнения близкого?", "en": "When did you last change a decision because of someone close?"},
+    {"t": "recall", "ru": "Вспомни, каково было, когда твоё мнение не учли.", "en": "Remember how it felt when your opinion was ignored."},
+    {"t": "argue", "ru": "Где граница между гибкостью и тем, чтобы потерять себя?", "en": "Where's the line between being flexible and losing yourself?"}
+  ],
+  "gottman-8": [
+    {"t": "check", "ru": "Какой «вечный» спор у тебя есть с близким?", "en": "What 'eternal' argument do you have with someone close?"},
+    {"t": "recall", "ru": "Вспомни спор, который стал легче, когда вы перестали пытаться победить.", "en": "Remember an argument that eased once you stopped trying to win."},
+    {"t": "argue", "ru": "Какие разногласия всё-таки нельзя оставлять «вечными»?", "en": "Which disagreements must not be left 'eternal'?"}
+  ],
+  "gottman-9": [
+    {"t": "recall", "ru": "Вспомни, что ты сказал «на взводе» и о чём жалеешь.", "en": "Remember something you said when flooded that you regret."},
+    {"t": "check", "ru": "По каким признакам ты понимаешь, что тебя захлестнуло?", "en": "What signs tell you that you're flooded?"},
+    {"t": "together", "ru": "Договоритесь о слове, которое будет значить «нужна пауза».", "en": "Agree on a word that means 'I need a break'."}
+  ],
+  "gottman-10": [
+    {"t": "recall", "ru": "Вспомни попытку помириться, которую ты оттолкнул из гордости.", "en": "Remember a repair attempt you rejected out of pride."},
+    {"t": "check", "ru": "Как ты обычно пытаешься помириться — и замечают ли это?", "en": "How do you usually try to make up — and do people notice?"},
+    {"t": "together", "ru": "Расскажите друг другу, какой жест примирения на вас действует.", "en": "Tell each other which peace-making gesture works on you."}
+  ],
+  "johnson-1": [
+    {"t": "recall", "ru": "Вспомни ссору, которая на деле была про «я тебе важен?».", "en": "Remember a fight that was really about 'do I matter to you?'."},
+    {"t": "check", "ru": "Какой вопрос стоит за твоими частыми упрёками близким?", "en": "What question sits behind your frequent complaints to loved ones?"},
+    {"t": "together", "ru": "Спросите друг друга: когда ты чувствуешь, что я рядом?", "en": "Ask each other: when do you feel I'm there for you?"}
+  ],
+  "johnson-2": [
+    {"t": "check", "ru": "В каком «танце» ты застрял с кем-то из близких?", "en": "What 'dance' are you stuck in with someone close?"},
+    {"t": "recall", "ru": "Вспомни, кто ты обычно в ссоре: тот, кто давит, или тот, кто уходит?", "en": "Remember: in fights, are you usually the pusher or the one who withdraws?"},
+    {"t": "together", "ru": "Опишите вместе ваш повторяющийся круг и придумайте ему имя.", "en": "Describe your recurring loop together and give it a name."}
+  ],
+  "johnson-3": [
+    {"t": "recall", "ru": "Вспомни свою злость на близкого. Какой страх был под ней?", "en": "Remember being angry with someone close. What fear was beneath it?"},
+    {"t": "check", "ru": "Какое чувство ты прячешь за раздражением?", "en": "What feeling are you hiding behind irritation?"},
+    {"t": "argue", "ru": "Бывает ли злость, под которой нет никакого страха?", "en": "Is there anger with no fear underneath at all?"}
+  ],
+  "johnson-4": [
+    {"t": "check", "ru": "В чём тебе сейчас нужна поддержка, о которой ты молчишь?", "en": "What support do you need right now but aren't asking for?"},
+    {"t": "recall", "ru": "Вспомни, как чья-то поддержка дала тебе смелость.", "en": "Remember someone's support giving you courage."},
+    {"t": "argue", "ru": "Где здоровая опора на другого превращается в зависимость?", "en": "Where does healthy reliance on someone become dependence?"}
+  ],
+  "johnson-5": [
+    {"t": "check", "ru": "Для кого из близких ты сейчас недоступен?", "en": "Who close to you finds you unreachable right now?"},
+    {"t": "recall", "ru": "Вспомни, когда кто-то по-настоящему откликнулся на тебя в трудную минуту.", "en": "Remember someone truly responding to you in a hard moment."},
+    {"t": "together", "ru": "Спросите друг друга: когда я бываю недоступен для тебя?", "en": "Ask each other: when am I unreachable for you?"}
+  ],
+  "johnson-6": [
+    {"t": "check", "ru": "Чью старую обиду на тебя ты так и не признал по-настоящему?", "en": "Whose old hurt about you have you never truly acknowledged?"},
+    {"t": "recall", "ru": "Вспомни извинение, после которого тебе действительно стало легче.", "en": "Remember an apology that truly made you feel better."},
+    {"t": "argue", "ru": "Обязан ли человек простить, если перед ним искренне извинились?", "en": "Must you forgive someone who has sincerely apologised?"}
+  ],
+  "hooks-1": [
+    {"t": "check", "ru": "Кого ты любишь на словах больше, чем на деле?", "en": "Who do you love more in words than in deeds?"},
+    {"t": "recall", "ru": "Вспомни поступок, в котором ты почувствовал любовь сильнее любых слов.", "en": "Remember an act that showed you love more than any words."},
+    {"t": "argue", "ru": "Можно ли любить делом, если чувства уже нет?", "en": "Can you love in deeds when the feeling is gone?"}
+  ],
+  "hooks-2": [
+    {"t": "check", "ru": "Какое обидное поведение ты оправдываешь словами «это же любя»?", "en": "What hurtful behaviour do you excuse with 'it's out of love'?"},
+    {"t": "recall", "ru": "Вспомни, когда ты сам обидел близкого и прикрылся своими чувствами.", "en": "Remember hurting someone close and hiding behind your feelings."},
+    {"t": "together", "ru": "Обсудите, где для вас граница между заботой и контролем.", "en": "Discuss where you each draw the line between care and control."}
+  ],
+  "hooks-3": [
+    {"t": "check", "ru": "Какую маленькую неправду ты привычно говоришь близким?", "en": "What small untruth do you habitually tell people close to you?"},
+    {"t": "recall", "ru": "Вспомни, как честный разговор сблизил тебя с кем-то.", "en": "Remember an honest conversation bringing you closer to someone."},
+    {"t": "argue", "ru": "Бывает ли ложь, которая действительно бережёт близость?", "en": "Is there a lie that truly protects closeness?"}
+  ],
+  "hooks-4": [
+    {"t": "check", "ru": "Чего ты ждёшь от других, что мог бы дать себе сам?", "en": "What do you expect from others that you could give yourself?"},
+    {"t": "recall", "ru": "Вспомни, как ты относился к себе в трудный момент — как к другу или как к врагу?", "en": "Remember how you treated yourself in a hard moment — like a friend or an enemy?"},
+    {"t": "argue", "ru": "Где забота о себе превращается в эгоизм?", "en": "Where does self-care turn into selfishness?"}
+  ],
+  "hooks-5": [
+    {"t": "check", "ru": "На кого одного у тебя сейчас легла вся потребность в близости?", "en": "Who alone carries all your need for closeness right now?"},
+    {"t": "recall", "ru": "Вспомни, кто был рядом, когда рухнули важные отношения.", "en": "Remember who was there when an important relationship fell apart."},
+    {"t": "together", "ru": "Назовите людей вне вашей пары, которые для вас важны.", "en": "Name people outside the two of you who matter to you."}
+  ],
+  "hooks-6": [
+    {"t": "check", "ru": "От кого ты закрылся, чтобы больше не было больно?", "en": "Who have you closed yourself off from so it won't hurt again?"},
+    {"t": "recall", "ru": "Вспомни риск открыться, который того стоил.", "en": "Remember a risk to open up that was worth it."},
+    {"t": "argue", "ru": "Когда осторожность в любви — мудрость, а не страх?", "en": "When is caution in love wisdom rather than fear?"}
   ]
 };

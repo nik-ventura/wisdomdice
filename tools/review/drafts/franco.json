@@ -1,118 +1,388 @@
 [
-{"id":"franco-1","tags":["friendship","relationships","habits"],"related":["cheatcodes-11","weeks-5"],
-"ru":{"title":"Дружба не случается сама","essence":"Взрослым друзья не достаются «сами» — кто-то должен позвать первым.",
-"why":"В детстве дружба возникала почти без усилий: один класс, один двор, много свободного времени. Многие взрослые так и ждут, что друзья появятся сами, а когда этого не происходит, решают, что с ними что-то не так. Но исследования показывают другое: те, кто верит, что дружба требует усилий, со временем оказываются менее одинокими, чем те, кто верит в удачу. Инициатива — не навязчивость и не признак отчаяния: почти все вокруг тоже ждут, что позовут их. Поэтому позвать первым — это не риск выглядеть глупо, а услуга, которую ты оказываешь обоим.",
-"example":"После переезда ты полгода ждёшь, что коллеги позовут тебя куда-нибудь. Позови сам двоих на обед в пятницу — скорее всего, они тоже этого ждали.",
-"exampleTeen":"В новой секции ты ни с кем не общаешься, потому что «они уже все дружат». Предложи после тренировки одному из ребят пойти вместе до остановки."},
-"en":{"title":"Friendship doesn't just happen","essence":"Adults don't get friends 'naturally' — someone has to reach out first.",
-"why":"In childhood friendship formed almost without effort: the same class, the same street, lots of free time. Many adults keep waiting for friends to appear on their own, and when it doesn't happen, decide something is wrong with them. But research suggests otherwise: people who believe friendship takes effort end up less lonely over time than those who believe in luck. Reaching out isn't being pushy or desperate: nearly everyone around you is also waiting to be asked. So asking first isn't a risk of looking silly — it's a favour you do for both of you.",
-"example":"Six months after moving you're still waiting for colleagues to invite you somewhere. Invite two of them to lunch on Friday — they were probably waiting too.",
-"exampleTeen":"At your new club you don't talk to anyone because 'they're all friends already'. After practice, ask one of them to walk to the bus stop together."},
-"q":[{"t":"check","ru":"Кого ты давно ждёшь, что он позовёт тебя первым?","en":"Who have you been waiting to reach out to you first?"},
-{"t":"recall","ru":"Вспомни дружбу, которая началась с твоего приглашения.","en":"Remember a friendship that began with your invitation."},
-{"t":"argue","ru":"Когда инициатива становится навязчивостью?","en":"When does taking the initiative become being pushy?"}]},
-
-{"id":"franco-2","tags":["friendship","self-worth","mindset"],"related":["placethem-5","housel-6"],
-"ru":{"title":"Ты нравишься людям больше, чем думаешь","essence":"После разговора мы почти всегда занижаем, насколько понравились собеседнику.",
-"why":"Психологи называют это «разрывом симпатии»: после знакомства люди систематически недооценивают, насколько они понравились другому. Мы прокручиваем свои неловкие паузы и неудачные шутки, а собеседник их почти не заметил — он был занят своими. Эта ошибка дорого стоит: решив, что «не зашло», мы не пишем второй раз, и возможная дружба обрывается в самом начале. Полезно помнить, что твой внутренний критик — плохой свидетель того, как тебя видят другие. Скорее всего, тебя запомнили теплее, чем ты сам себя.",
-"example":"Ты познакомился с интересным человеком на конференции, но решил, что был скучным, и не пишешь. Напиши: «Было приятно поговорить — продолжим за кофе?»",
-"exampleTeen":"На дне рождения ты болтал с новым парнем, а потом весь вечер думал, что сказал глупость. Скорее всего, он думает о тебе хорошо — добавь его и напиши."},
-"en":{"title":"People like you more than you think","essence":"After a conversation we almost always underestimate how much the other person liked us.",
-"why":"Psychologists call this the 'liking gap': after meeting someone, people consistently underestimate how much the other person liked them. We replay our awkward pauses and failed jokes, while the other person barely noticed — they were busy with their own. The mistake is costly: deciding 'it didn't click', we don't follow up, and a possible friendship ends before it starts. It's worth remembering that your inner critic is a poor witness to how others see you. Most likely, they remember you more warmly than you remember yourself.",
-"example":"You met someone interesting at a conference but decided you were boring and haven't written. Write: 'Great talking to you — coffee sometime?'",
-"exampleTeen":"At a party you chatted with a new kid, then spent all evening thinking you'd said something stupid. They probably think well of you — add them and say hi."},
-"q":[{"t":"recall","ru":"Вспомни знакомство, после которого ты думал «я ему не понравился» — а вышло иначе.","en":"Remember thinking 'they didn't like me' after meeting someone — and being wrong."},
-{"t":"check","ru":"Кому ты не пишешь, потому что решил, что «не зашло»?","en":"Who aren't you contacting because you decided it 'didn't click'?"},
-{"t":"together","ru":"Расскажите друг другу, какое было первое впечатление друг о друге.","en":"Tell each other what your first impression of the other was."}]},
-
-{"id":"franco-3","tags":["friendship","mindset","emotions"],"related":["franco-2","psy-4"],
-"ru":{"title":"Жди, что тебя примут","essence":"Ожидание отказа делает тебя холоднее — и отказ сбывается.",
-"why":"Когда мы заранее уверены, что нас отвергнут, мы ведём себя иначе: меньше улыбаемся, меньше спрашиваем, держимся настороженно. Люди считывают эту холодность и отвечают тем же — и наш страх подтверждается. Исследования показывают и обратное: если человек входит в разговор с ожиданием, что его примут, он становится теплее и открытее, а окружающие действительно лучше к нему относятся. Это не самообман и не гарантия, что понравишься всем. Это выбор исходной позиции, которая чаще всего оказывается правдой.",
-"example":"Ты идёшь на родительское собрание и заранее уверен, что все там уже знакомы и тебе не рады. Попробуй войти с мыслью «здесь есть с кем поговорить» — и сам начни разговор.",
-"exampleTeen":"Ты переходишь в новую школу и боишься, что класс не примет. Если идти с ожиданием, что найдутся свои люди, ты будешь улыбаться и спрашивать — и они найдутся быстрее."},
-"en":{"title":"Expect to be accepted","essence":"Expecting rejection makes you colder — and the rejection comes true.",
-"why":"When we're sure in advance that we'll be rejected, we act differently: we smile less, ask fewer questions, stay guarded. People pick up on that coldness and respond in kind — and our fear is confirmed. Research shows the reverse too: when people go into a conversation expecting acceptance, they become warmer and more open, and others really do respond better to them. This isn't self-deception or a guarantee that everyone will like you. It's choosing a starting point that most often turns out to be true.",
-"example":"You're going to a school parents' evening, sure everyone there knows each other and won't welcome you. Go in thinking 'there's someone here to talk to' — and start a conversation yourself.",
-"exampleTeen":"You're moving to a new school and afraid the class won't accept you. If you go in expecting to find your people, you'll smile and ask questions — and you'll find them faster."},
-"q":[{"t":"check","ru":"Где ты сейчас заранее ждёшь отказа?","en":"Where are you expecting rejection in advance right now?"},
-{"t":"recall","ru":"Вспомни, как твоя настороженность оттолкнула кого-то.","en":"Remember your guardedness pushing someone away."},
-{"t":"argue","ru":"Не делает ли такое ожидание человека наивным?","en":"Doesn't expecting acceptance make a person naive?"}]},
-
-{"id":"franco-4","tags":["friendship","emotions","communication"],"related":["surrender-2","hooks-6"],
-"ru":{"title":"Открывайся постепенно","essence":"Дружба растёт, когда оба по шагу открывают о себе чуть больше.",
-"why":"Близость не появляется от количества встреч — можно годами общаться и так и не узнать друг друга. Она растёт, когда люди понемногу делятся тем, что для них правда важно: сомнениями, радостями, ошибками. Ключ — во взаимности и темпе: открылся ты, открылся другой, и каждый шаг чуть глубже предыдущего. Если вывалить всё сразу, человек может растеряться; если держаться за стеной, дружба останется поверхностной. Уязвимость пугает, но именно её люди обычно воспринимают как смелость, а не слабость.",
-"example":"С коллегой вы два года обсуждаете только работу. В следующий раз расскажи, что тебя сейчас по-настоящему волнует, — и спроси, как у него.",
-"exampleTeen":"С другом вы всегда только играете и шутите. Расскажи ему, что переживаешь из-за экзамена, — возможно, он переживает о том же."},
-"en":{"title":"Open up step by step","essence":"Friendship grows when both people share a little more of themselves, step by step.",
-"why":"Closeness doesn't come from the number of meetings — you can spend years together and never really know each other. It grows when people gradually share what truly matters to them: doubts, joys, mistakes. The key is reciprocity and pace: you open up, they open up, each step a little deeper than the last. Dump everything at once and the other person may feel lost; stay behind a wall and the friendship stays shallow. Vulnerability is scary, but people usually see it as courage, not weakness.",
-"example":"You and a colleague have talked only about work for two years. Next time, tell them what's really on your mind lately — and ask how they are.",
-"exampleTeen":"You and a friend only ever play games and joke around. Tell them you're worried about an exam — they might be worried about the same thing."},
-"q":[{"t":"check","ru":"С кем ты общаешься годами, но так и не открылся?","en":"Who have you known for years but never really opened up to?"},
-{"t":"recall","ru":"Вспомни момент, после которого вы с кем-то стали по-настоящему близки.","en":"Remember the moment you and someone became truly close."},
-{"t":"together","ru":"Расскажите друг другу то, чего раньше не рассказывали.","en":"Tell each other something you've never shared before."}]},
-
-{"id":"franco-5","tags":["friendship","relationships"],"related":["aurelius-7","excitement-4"],
-"ru":{"title":"Дружба держится на щедрости","essence":"Время, помощь и внимание к мелочам — не долг, а материал дружбы.",
-"why":"Дружбу легко воспринимать как то, что даёт нам: поддержку, веселье, компанию. Но исследования показывают, что держится она на обратном — на том, что друзья отдают друг другу. Помочь с переездом, запомнить важный для друга день, принести суп, когда он болеет, — такие поступки говорят «ты мне важен» громче любых слов. Щедрость не про большие жертвы, а про регулярные маленькие проявления внимания. И важно не вести счёт: дружба, где каждый проверяет, кто кому больше должен, быстро превращается в сделку.",
-"example":"У друга завтра собеседование. Напиши утром «держу кулаки» и вечером спроси, как прошло, — это займёт минуту, а запомнится надолго.",
-"exampleTeen":"Друг пропустил неделю из-за болезни. Скинь ему конспекты и расскажи, что было, — не потому что надо, а потому что вы друзья."},
-"en":{"title":"Friendship runs on generosity","essence":"Time, help and attention to small things aren't a duty — they're what friendship is made of.",
-"why":"It's easy to see friendship as what it gives us: support, fun, company. But research suggests it rests on the opposite — on what friends give each other. Helping with a move, remembering a day that matters to a friend, bringing soup when they're ill — acts like these say 'you matter to me' louder than any words. Generosity isn't about big sacrifices but regular small acts of attention. And it's important not to keep score: a friendship where everyone checks who owes whom quickly turns into a transaction.",
-"example":"Your friend has a job interview tomorrow. Text 'fingers crossed' in the morning and ask how it went in the evening — it takes a minute and they'll remember it.",
-"exampleTeen":"Your friend missed a week being ill. Send them your notes and tell them what happened — not because you have to, but because you're friends."},
-"q":[{"t":"recall","ru":"Вспомни маленький поступок друга, который ты помнишь до сих пор.","en":"Remember a small act by a friend you still remember."},
-{"t":"check","ru":"В какой дружбе ты сейчас больше берёшь, чем даёшь?","en":"In which friendship are you taking more than giving right now?"},
-{"t":"argue","ru":"Как понять, что щедрость стала односторонней?","en":"How do you know when generosity has become one-sided?"}]},
-
-{"id":"franco-6","tags":["friendship","communication","love"],"related":["faber-5","gottman-2"],
-"ru":{"title":"Скажи другу, что ценишь его","essence":"Мы сильно недооцениваем, как важно человеку услышать тёплые слова.",
-"why":"Нам кажется, что друзья и так знают, как мы к ним относимся, а говорить это вслух — неловко и лишне. Исследования показывают обратное: люди, получившие письмо с благодарностью, радуются гораздо сильнее, чем ожидал автор, а неловкость, которой он боялся, почти не ощущается. Слова привязанности делают дружбу надёжнее: человек знает, что он важен, и меньше сомневается в паузах и ссорах. Особенно ценно, когда похвала конкретная: не «ты классный», а «помню, как ты приехал ко мне ночью». Тёплые слова почти ничего не стоят тому, кто говорит, и очень много значат для того, кто слышит.",
-"example":"Старый друг двадцать лет рядом, но ты ни разу не сказал, что он для тебя значит. Напиши ему сегодня три предложения о том, за что ты ему благодарен.",
-"exampleTeen":"Друг поддержал тебя, когда ты проиграл важный матч. Скажи ему: «Спасибо, что тогда был рядом, мне это правда помогло»."},
-"en":{"title":"Tell your friend you value them","essence":"We greatly underestimate how much people want to hear warm words.",
-"why":"We assume our friends already know how we feel about them, and that saying it out loud would be awkward and unnecessary. Research shows the opposite: people who receive a thank-you letter are far happier than the writer expected, and the awkwardness the writer feared is barely felt. Words of affection make friendships more secure: the person knows they matter and doubts less during silences and fights. It's especially valuable when the praise is specific: not 'you're great' but 'I remember you coming over in the middle of the night'. Warm words cost the speaker almost nothing and mean a great deal to the listener.",
-"example":"An old friend has been there for twenty years, but you've never told them what they mean to you. Write them three sentences today about what you're grateful for.",
-"exampleTeen":"A friend backed you up when you lost a big match. Tell them: 'Thanks for being there that day — it really helped.'"},
-"q":[{"t":"check","ru":"Кому ты давно не говорил, что он для тебя значит?","en":"Who haven't you told in a long time what they mean to you?"},
-{"t":"recall","ru":"Вспомни тёплые слова друга, которые ты помнишь до сих пор.","en":"Remember a friend's kind words you still remember."},
-{"t":"together","ru":"Скажите друг другу по одной вещи, за которую благодарны.","en":"Each say one thing you're grateful to the other for."}]},
-
-{"id":"franco-7","tags":["friendship","habits","time"],"related":["weeks-5","franco-1"],
-"ru":{"title":"Дружба рождается из повторения","essence":"Близость растёт из регулярных встреч в одном и том же месте.",
-"why":"Психологи давно заметили: нам больше нравятся люди, которых мы видим часто, даже если поначалу мы почти не общаемся. Поэтому большинство дружб рождаются не из одной яркой встречи, а из повторения — общий класс, команда, хор, кружок, соседи. Одна вечеринка редко даёт друга, а десять тренировок с одними и теми же людьми — часто. Если хочешь новых друзей, ищи не разовые события, а то, что повторяется каждую неделю, и приходи туда снова и снова. Дружба растёт из привычки быть рядом.",
-"example":"Ты ходишь на разные мероприятия и ни с кем не сближаешься. Выбери одно — бег по субботам или книжный клуб — и ходи туда три месяца подряд.",
-"exampleTeen":"Ты пробуешь новую секцию каждый месяц и везде новенький. Останься в одной на полгода — там и появятся друзья."},
-"en":{"title":"Friendship grows from repetition","essence":"Closeness grows from meeting regularly in the same place.",
-"why":"Psychologists noticed long ago that we like people more the more often we see them, even if at first we barely talk. That's why most friendships come not from one exciting meeting but from repetition — a shared class, a team, a choir, a club, neighbours. One party rarely brings a friend; ten practices with the same people often do. If you want new friends, look not for one-off events but for something that happens every week, and keep coming back. Friendship grows from the habit of being around.",
-"example":"You go to lots of different events and never get close to anyone. Pick one — Saturday running or a book club — and go for three months straight.",
-"exampleTeen":"You try a new club every month and you're always the new kid. Stay in one for half a year — that's where friends will appear."},
-"q":[{"t":"check","ru":"Где ты бываешь регулярно — и с кем там мог бы подружиться?","en":"Where do you go regularly — and who there could become a friend?"},
-{"t":"recall","ru":"Вспомни, где появились твои самые близкие друзья.","en":"Remember where your closest friends came from."},
-{"t":"together","ru":"Придумайте встречу, которая будет повторяться каждую неделю.","en":"Come up with a meet-up that happens every week."}]},
-
-{"id":"franco-8","tags":["friendship","communication","emotions"],"related":["nvc-2","gottman-3"],
-"ru":{"title":"Конфликт — не конец дружбы","essence":"Сказать, что тебя задело, — знак, что дружба тебе важна.",
-"why":"Многие избегают трудных разговоров с друзьями: кажется, что любое недовольство разрушит дружбу. Поэтому обиды копятся молча, человек отдаляется, и однажды дружба просто тихо заканчивается — без ссоры, но и без шанса всё исправить. Исследования показывают, что дружбы, где умеют говорить о проблемах, оказываются крепче, а не слабее. Сказать «мне было обидно, давай разберёмся» — значит сказать «ты мне достаточно важен, чтобы за нас бороться». Важно говорить о своём чувстве и конкретной ситуации, а не обвинять и не перечислять старые грехи.",
-"example":"Подруга третий раз отменяет встречу в последний момент, и ты уже думаешь просто перестать звать. Лучше скажи: «Мне грустно, когда планы срываются, — что происходит?»",
-"exampleTeen":"Друг рассказал твой секрет другим, и ты молча от него отдалился. Скажи прямо, что тебя это задело, — у него будет шанс извиниться."},
-"en":{"title":"Conflict isn't the end of a friendship","essence":"Saying that something hurt you shows the friendship matters to you.",
-"why":"Many people avoid difficult conversations with friends: it feels like any complaint will destroy the friendship. So hurts pile up in silence, the person drifts away, and one day the friendship quietly ends — without a fight, but also without a chance to fix it. Research suggests friendships where people can talk about problems are stronger, not weaker. Saying 'that hurt, let's sort it out' means 'you matter enough to me to fight for us'. The key is to talk about your feeling and the specific situation, not to blame or list old sins.",
-"example":"A friend has cancelled at the last minute for the third time, and you're thinking of just not inviting her anymore. Instead say: 'I feel sad when plans fall through — what's going on?'",
-"exampleTeen":"A friend told others your secret, and you've silently pulled away. Tell them straight that it hurt — they'll get a chance to apologise."},
-"q":[{"t":"recall","ru":"Вспомни дружбу, которая угасла из-за несказанной обиды.","en":"Remember a friendship that faded over an unspoken hurt."},
-{"t":"check","ru":"Какую обиду на друга ты сейчас носишь молча?","en":"What hurt are you silently carrying about a friend right now?"},
-{"t":"argue","ru":"Бывают ли обиды, о которых лучше промолчать?","en":"Are there hurts it's better to keep quiet about?"}]},
-
-{"id":"franco-9","tags":["friendship","emotions","self-worth"],"related":["psy-6","psy-5"],
-"ru":{"title":"Твоя тревога решает за тебя","essence":"Заметь свой стиль в дружбе — и действуй надёжно, а не по привычке.",
-"why":"У каждого из нас есть привычный способ держаться в отношениях, который сложился ещё в детстве. Тревожный видит подвох в каждой паузе: друг не ответил — значит, обиделся или разлюбил. Избегающий держит дистанцию и уходит, как только становится слишком близко. Эти реакции кажутся правдой о других, но чаще это эхо нашего прошлого. Стиль — не приговор: заметив его, можно сознательно поступать так, как поступает надёжный человек, — спрашивать, а не додумывать, оставаться, а не убегать. Со временем такое поведение меняет и сам стиль.",
-"example":"Друг два дня не отвечает, и ты уже уверен, что он на тебя злится. Заметь знакомую тревогу и просто спроси: «Всё в порядке? Как ты?»",
-"exampleTeen":"Когда новый друг зовёт тебя чаще, тебе хочется исчезнуть. Заметь это желание и не убегай — попробуй согласиться хотя бы на одну встречу."},
-"en":{"title":"Your anxiety decides for you","essence":"Notice your friendship style — and act securely, not out of habit.",
-"why":"Each of us has a habitual way of relating that took shape in childhood. The anxious person sees a threat in every silence: a friend didn't reply, so they must be upset or have gone off us. The avoidant person keeps their distance and leaves as soon as things get too close. These reactions feel like the truth about others, but more often they're an echo of our past. Style isn't destiny: once you notice it, you can deliberately do what a secure person does — ask instead of imagining, stay instead of running. Over time, acting that way changes the style itself.",
-"example":"A friend hasn't replied for two days and you're already sure they're angry with you. Notice the familiar worry and simply ask: 'Everything OK? How are you?'",
-"exampleTeen":"When a new friend invites you more often, you feel like disappearing. Notice that urge and don't run — try saying yes to at least one meet-up."},
-"q":[{"t":"check","ru":"Ты чаще тревожишься в дружбе или держишь дистанцию?","en":"In friendships, do you tend to worry or keep your distance?"},
-{"t":"recall","ru":"Вспомни, когда ты додумал за друга то, чего не было.","en":"Remember imagining something about a friend that wasn't true."},
-{"t":"together","ru":"Расскажите друг другу, что вас тревожит в дружбе.","en":"Tell each other what makes you anxious in friendships."}]}
+ {
+  "id": "franco-1",
+  "tags": [
+   "friendship",
+   "relationships",
+   "habits"
+  ],
+  "related": [
+   "cheatcodes-11",
+   "weeks-5"
+  ],
+  "ru": {
+   "title": "Дружба не случается сама",
+   "essence": "Взрослым друзья не достаются «сами» — кто-то должен позвать первым.",
+   "why": "В детстве дружба возникала почти без усилий: один класс, один двор, много свободного времени. Многие взрослые так и ждут, что друзья появятся сами, а когда этого не происходит, решают, что с ними что-то не так. Но исследования показывают другое: те, кто верит, что дружба требует усилий, со временем оказываются менее одинокими, чем те, кто верит в удачу. Инициатива — не навязчивость и не признак отчаяния: почти все вокруг тоже ждут, что позовут их. Поэтому позвать первым — это не риск выглядеть глупо, а услуга, которую ты оказываешь обоим.",
+   "example": "После переезда ты полгода ждёшь, что коллеги позовут тебя куда-нибудь. Позови сам двоих на обед в пятницу — скорее всего, они тоже этого ждали.",
+   "exampleTeen": "В новой секции ты ни с кем не общаешься, потому что «они уже все дружат». Предложи после тренировки одному из ребят пойти вместе до остановки."
+  },
+  "en": {
+   "title": "Friendship doesn't just happen",
+   "essence": "Adults don't get friends 'naturally' — someone has to reach out first.",
+   "why": "In childhood friendship formed almost without effort: the same class, the same street, lots of free time. Many adults keep waiting for friends to appear on their own, and when it doesn't happen, decide something is wrong with them. But research suggests otherwise: people who believe friendship takes effort end up less lonely over time than those who believe in luck. Reaching out isn't being pushy or desperate: nearly everyone around you is also waiting to be asked. So asking first isn't a risk of looking silly — it's a favour you do for both of you.",
+   "example": "Six months after moving you're still waiting for colleagues to invite you somewhere. Invite two of them to lunch on Friday — they were probably waiting too.",
+   "exampleTeen": "At your new club you don't talk to anyone because 'they're all friends already'. After practice, ask one of them to walk to the bus stop together."
+  },
+  "q": [
+   {
+    "t": "check",
+    "ru": "Кого ты давно ждёшь, что он позовёт тебя первым?",
+    "en": "Who have you been waiting to reach out to you first?"
+   },
+   {
+    "t": "recall",
+    "ru": "Вспомни дружбу, которая началась с твоего приглашения.",
+    "en": "Remember a friendship that began with your invitation."
+   },
+   {
+    "t": "argue",
+    "ru": "Когда инициатива становится навязчивостью?",
+    "en": "When does taking the initiative become being pushy?"
+   }
+  ]
+ },
+ {
+  "id": "franco-2",
+  "tags": [
+   "friendship",
+   "self-worth",
+   "mindset"
+  ],
+  "related": [
+   "placethem-5",
+   "housel-6"
+  ],
+  "ru": {
+   "title": "Ты нравишься людям больше, чем думаешь",
+   "essence": "После разговора мы почти всегда занижаем, насколько понравились собеседнику.",
+   "why": "Психологи называют это «разрывом симпатии»: после знакомства люди систематически недооценивают, насколько они понравились другому. Мы прокручиваем свои неловкие паузы и неудачные шутки, а собеседник их почти не заметил — он был занят своими. Эта ошибка дорого стоит: решив, что «не зашло», мы не пишем второй раз, и возможная дружба обрывается в самом начале. Полезно помнить, что твой внутренний критик — плохой свидетель того, как тебя видят другие. Скорее всего, тебя запомнили теплее, чем ты сам себя.",
+   "example": "Ты познакомился с интересным человеком на конференции, но решил, что был скучным, и не пишешь. Напиши: «Было приятно поговорить — продолжим за кофе?»",
+   "exampleTeen": "На дне рождения ты болтал с новым парнем, а потом весь вечер думал, что сказал глупость. Скорее всего, он думает о тебе хорошо — добавь его и напиши."
+  },
+  "en": {
+   "title": "People like you more than you think",
+   "essence": "After a conversation we almost always underestimate how much the other person liked us.",
+   "why": "Psychologists call this the 'liking gap': after meeting someone, people consistently underestimate how much the other person liked them. We replay our awkward pauses and failed jokes, while the other person barely noticed — they were busy with their own. The mistake is costly: deciding 'it didn't click', we don't follow up, and a possible friendship ends before it starts. It's worth remembering that your inner critic is a poor witness to how others see you. Most likely, they remember you more warmly than you remember yourself.",
+   "example": "You met someone interesting at a conference but decided you were boring and haven't written. Write: 'Great talking to you — coffee sometime?'",
+   "exampleTeen": "At a party you chatted with a new kid, then spent all evening thinking you'd said something stupid. They probably think well of you — add them and say hi."
+  },
+  "q": [
+   {
+    "t": "recall",
+    "ru": "Вспомни знакомство, после которого ты думал «я ему не понравился» — а вышло иначе.",
+    "en": "Remember thinking 'they didn't like me' after meeting someone — and being wrong."
+   },
+   {
+    "t": "check",
+    "ru": "Кому ты не пишешь, потому что решил, что «не зашло»?",
+    "en": "Who aren't you contacting because you decided it 'didn't click'?"
+   },
+   {
+    "t": "together",
+    "ru": "Расскажите друг другу, какое было первое впечатление друг о друге.",
+    "en": "Tell each other what your first impression of the other was."
+   }
+  ]
+ },
+ {
+  "id": "franco-3",
+  "tags": [
+   "friendship",
+   "mindset",
+   "emotions"
+  ],
+  "related": [
+   "franco-2",
+   "psy-4"
+  ],
+  "ru": {
+   "title": "Жди, что тебя примут",
+   "essence": "Ожидание отказа делает тебя холоднее — и отказ сбывается.",
+   "why": "Когда мы заранее уверены, что нас отвергнут, мы ведём себя иначе: меньше улыбаемся, меньше спрашиваем, держимся настороженно. Люди считывают эту холодность и отвечают тем же — и наш страх подтверждается. Исследования показывают и обратное: если человек входит в разговор с ожиданием, что его примут, он становится теплее и открытее, а окружающие действительно лучше к нему относятся. Это не самообман и не гарантия, что понравишься всем. Это выбор исходной позиции, которая чаще всего оказывается правдой.",
+   "example": "Ты идёшь на родительское собрание и заранее уверен, что все там уже знакомы и тебе не рады. Попробуй войти с мыслью «здесь есть с кем поговорить» — и сам начни разговор.",
+   "exampleTeen": "Ты переходишь в новую школу и боишься, что класс не примет. Если идти с ожиданием, что найдутся свои люди, ты будешь улыбаться и спрашивать — и они найдутся быстрее."
+  },
+  "en": {
+   "title": "Expect to be accepted",
+   "essence": "Expecting rejection makes you colder — and the rejection comes true.",
+   "why": "When we're sure in advance that we'll be rejected, we act differently: we smile less, ask fewer questions, stay guarded. People pick up on that coldness and respond in kind — and our fear is confirmed. Research shows the reverse too: when people go into a conversation expecting acceptance, they become warmer and more open, and others really do respond better to them. This isn't self-deception or a guarantee that everyone will like you. It's choosing a starting point that most often turns out to be true.",
+   "example": "You're going to a school parents' evening, sure everyone there knows each other and won't welcome you. Go in thinking 'there's someone here to talk to' — and start a conversation yourself.",
+   "exampleTeen": "You're moving to a new school and afraid the class won't accept you. If you go in expecting to find your people, you'll smile and ask questions — and you'll find them faster."
+  },
+  "q": [
+   {
+    "t": "check",
+    "ru": "Где ты сейчас заранее ждёшь отказа?",
+    "en": "Where are you expecting rejection in advance right now?"
+   },
+   {
+    "t": "recall",
+    "ru": "Вспомни, как твоя настороженность оттолкнула кого-то.",
+    "en": "Remember your guardedness pushing someone away."
+   },
+   {
+    "t": "argue",
+    "ru": "Не делает ли такое ожидание человека наивным?",
+    "en": "Doesn't expecting acceptance make a person naive?"
+   }
+  ]
+ },
+ {
+  "id": "franco-4",
+  "tags": [
+   "friendship",
+   "emotions",
+   "communication"
+  ],
+  "related": [
+   "surrender-2",
+   "hooks-6"
+  ],
+  "ru": {
+   "title": "Открывайся постепенно",
+   "essence": "Дружба растёт, когда оба по шагу открывают о себе чуть больше.",
+   "why": "Близость не появляется от количества встреч — можно годами общаться и так и не узнать друг друга. Она растёт, когда люди понемногу делятся тем, что для них правда важно: сомнениями, радостями, ошибками. Ключ — во взаимности и темпе: открылся ты, открылся другой, и каждый шаг чуть глубже предыдущего. Если вывалить всё сразу, человек может растеряться; если держаться за стеной, дружба останется поверхностной. Уязвимость пугает, но именно её люди обычно воспринимают как смелость, а не слабость.",
+   "example": "С коллегой вы два года обсуждаете только работу. В следующий раз расскажи, что тебя сейчас по-настоящему волнует, — и спроси, как у него.",
+   "exampleTeen": "С другом вы всегда только играете и шутите. Расскажи ему, что переживаешь из-за экзамена, — возможно, он переживает о том же."
+  },
+  "en": {
+   "title": "Open up step by step",
+   "essence": "Friendship grows when both people share a little more of themselves, step by step.",
+   "why": "Closeness doesn't come from the number of meetings — you can spend years together and never really know each other. It grows when people gradually share what truly matters to them: doubts, joys, mistakes. The key is reciprocity and pace: you open up, they open up, each step a little deeper than the last. Dump everything at once and the other person may feel lost; stay behind a wall and the friendship stays shallow. Vulnerability is scary, but people usually see it as courage, not weakness.",
+   "example": "You and a colleague have talked only about work for two years. Next time, tell them what's really on your mind lately — and ask how they are.",
+   "exampleTeen": "You and a friend only ever play games and joke around. Tell them you're worried about an exam — they might be worried about the same thing."
+  },
+  "q": [
+   {
+    "t": "check",
+    "ru": "С кем ты общаешься годами, но так и не открылся?",
+    "en": "Who have you known for years but never really opened up to?"
+   },
+   {
+    "t": "recall",
+    "ru": "Вспомни момент, после которого вы с кем-то стали по-настоящему близки.",
+    "en": "Remember the moment you and someone became truly close."
+   },
+   {
+    "t": "together",
+    "ru": "Расскажите друг другу то, чего раньше не рассказывали.",
+    "en": "Tell each other something you've never shared before."
+   }
+  ]
+ },
+ {
+  "id": "franco-5",
+  "tags": [
+   "friendship",
+   "relationships"
+  ],
+  "related": [
+   "aurelius-7",
+   "excitement-4"
+  ],
+  "ru": {
+   "title": "Дружба держится на щедрости",
+   "essence": "Время, помощь и внимание к мелочам — не долг, а материал дружбы.",
+   "why": "Дружбу легко воспринимать как то, что даёт нам: поддержку, веселье, компанию. Но исследования показывают, что держится она на обратном — на том, что друзья отдают друг другу. Помочь с переездом, запомнить важный для друга день, принести суп, когда он болеет, — такие поступки говорят «ты мне важен» громче любых слов. Щедрость не про большие жертвы, а про регулярные маленькие проявления внимания. И важно не вести счёт: дружба, где каждый проверяет, кто кому больше должен, быстро превращается в сделку.",
+   "example": "У друга завтра собеседование. Напиши утром «держу кулаки» и вечером спроси, как прошло, — это займёт минуту, а запомнится надолго.",
+   "exampleTeen": "Друг пропустил неделю из-за болезни. Скинь ему конспекты и расскажи, что было, — не потому что надо, а потому что вы друзья."
+  },
+  "en": {
+   "title": "Friendship runs on generosity",
+   "essence": "Time, help and attention to small things aren't a duty — they're what friendship is made of.",
+   "why": "It's easy to see friendship as what it gives us: support, fun, company. But research suggests it rests on the opposite — on what friends give each other. Helping with a move, remembering a day that matters to a friend, bringing soup when they're ill — acts like these say 'you matter to me' louder than any words. Generosity isn't about big sacrifices but regular small acts of attention. And it's important not to keep score: a friendship where everyone checks who owes whom quickly turns into a transaction.",
+   "example": "Your friend has a job interview tomorrow. Text 'fingers crossed' in the morning and ask how it went in the evening — it takes a minute and they'll remember it.",
+   "exampleTeen": "Your friend missed a week being ill. Send them your notes and tell them what happened — not because you have to, but because you're friends."
+  },
+  "q": [
+   {
+    "t": "recall",
+    "ru": "Вспомни маленький поступок друга, который ты помнишь до сих пор.",
+    "en": "Remember a small act by a friend you still remember."
+   },
+   {
+    "t": "check",
+    "ru": "В какой дружбе ты сейчас больше берёшь, чем даёшь?",
+    "en": "In which friendship are you taking more than giving right now?"
+   },
+   {
+    "t": "argue",
+    "ru": "Как понять, что щедрость стала односторонней?",
+    "en": "How do you know when generosity has become one-sided?"
+   }
+  ]
+ },
+ {
+  "id": "franco-6",
+  "tags": [
+   "friendship",
+   "communication",
+   "love"
+  ],
+  "related": [
+   "faber-5",
+   "gottman-2"
+  ],
+  "ru": {
+   "title": "Скажи другу, что ценишь его",
+   "essence": "Мы сильно недооцениваем, как важно человеку услышать тёплые слова.",
+   "why": "Нам кажется, что друзья и так знают, как мы к ним относимся, а говорить это вслух — неловко и лишне. Исследования показывают обратное: люди, получившие письмо с благодарностью, радуются гораздо сильнее, чем ожидал автор, а неловкость, которой он боялся, почти не ощущается. Слова привязанности делают дружбу надёжнее: человек знает, что он важен, и меньше сомневается в паузах и ссорах. Особенно ценно, когда похвала конкретная: не «ты классный», а «помню, как ты приехал ко мне ночью». Тёплые слова почти ничего не стоят тому, кто говорит, и очень много значат для того, кто слышит.",
+   "example": "Старый друг двадцать лет рядом, но ты ни разу не сказал, что он для тебя значит. Напиши ему сегодня три предложения о том, за что ты ему благодарен.",
+   "exampleTeen": "Друг поддержал тебя, когда ты проиграл важный матч. Скажи ему: «Спасибо, что тогда был рядом, мне это правда помогло»."
+  },
+  "en": {
+   "title": "Tell your friend you value them",
+   "essence": "We greatly underestimate how much people want to hear warm words.",
+   "why": "We assume our friends already know how we feel about them, and that saying it out loud would be awkward and unnecessary. Research shows the opposite: people who receive a thank-you letter are far happier than the writer expected, and the awkwardness the writer feared is barely felt. Words of affection make friendships more secure: the person knows they matter and doubts less during silences and fights. It's especially valuable when the praise is specific: not 'you're great' but 'I remember you coming over in the middle of the night'. Warm words cost the speaker almost nothing and mean a great deal to the listener.",
+   "example": "An old friend has been there for twenty years, but you've never told them what they mean to you. Write them three sentences today about what you're grateful for.",
+   "exampleTeen": "A friend backed you up when you lost a big match. Tell them: 'Thanks for being there that day — it really helped.'"
+  },
+  "q": [
+   {
+    "t": "check",
+    "ru": "Кому ты давно не говорил, что он для тебя значит?",
+    "en": "Who haven't you told in a long time what they mean to you?"
+   },
+   {
+    "t": "recall",
+    "ru": "Вспомни тёплые слова друга, которые ты помнишь до сих пор.",
+    "en": "Remember a friend's kind words you still remember."
+   },
+   {
+    "t": "together",
+    "ru": "Скажите друг другу по одной вещи, за которую благодарны.",
+    "en": "Each say one thing you're grateful to the other for."
+   }
+  ]
+ },
+ {
+  "id": "franco-7",
+  "tags": [
+   "friendship",
+   "habits",
+   "time"
+  ],
+  "related": [
+   "weeks-5",
+   "franco-1"
+  ],
+  "ru": {
+   "title": "Дружба рождается из повторения",
+   "essence": "Близость растёт из регулярных встреч в одном и том же месте.",
+   "why": "Психологи давно заметили: нам больше нравятся люди, которых мы видим часто, даже если поначалу мы почти не общаемся. Поэтому большинство дружб рождаются не из одной яркой встречи, а из повторения — общий класс, команда, хор, кружок, соседи. Одна вечеринка редко даёт друга, а десять тренировок с одними и теми же людьми — часто. Если хочешь новых друзей, ищи не разовые события, а то, что повторяется каждую неделю, и приходи туда снова и снова. Дружба растёт из привычки быть рядом.",
+   "example": "Ты ходишь на разные мероприятия и ни с кем не сближаешься. Выбери одно — бег по субботам или книжный клуб — и ходи туда три месяца подряд.",
+   "exampleTeen": "Ты пробуешь новую секцию каждый месяц и везде новенький. Останься в одной на полгода — там и появятся друзья."
+  },
+  "en": {
+   "title": "Friendship grows from repetition",
+   "essence": "Closeness grows from meeting regularly in the same place.",
+   "why": "Psychologists noticed long ago that we like people more the more often we see them, even if at first we barely talk. That's why most friendships come not from one exciting meeting but from repetition — a shared class, a team, a choir, a club, neighbours. One party rarely brings a friend; ten practices with the same people often do. If you want new friends, look not for one-off events but for something that happens every week, and keep coming back. Friendship grows from the habit of being around.",
+   "example": "You go to lots of different events and never get close to anyone. Pick one — Saturday running or a book club — and go for three months straight.",
+   "exampleTeen": "You try a new club every month and you're always the new kid. Stay in one for half a year — that's where friends will appear."
+  },
+  "q": [
+   {
+    "t": "check",
+    "ru": "Где ты бываешь регулярно — и с кем там мог бы подружиться?",
+    "en": "Where do you go regularly — and who there could become a friend?"
+   },
+   {
+    "t": "recall",
+    "ru": "Вспомни, где появились твои самые близкие друзья.",
+    "en": "Remember where your closest friends came from."
+   },
+   {
+    "t": "together",
+    "ru": "Придумайте встречу, которая будет повторяться каждую неделю.",
+    "en": "Come up with a meet-up that happens every week."
+   }
+  ]
+ },
+ {
+  "id": "franco-8",
+  "tags": [
+   "friendship",
+   "communication",
+   "emotions"
+  ],
+  "related": [
+   "nvc-2",
+   "gottman-3"
+  ],
+  "ru": {
+   "title": "Конфликт — не конец дружбы",
+   "essence": "Сказать, что тебя задело, — знак, что дружба тебе важна.",
+   "why": "Многие избегают трудных разговоров с друзьями: кажется, что любое недовольство разрушит дружбу. Поэтому обиды копятся молча, человек отдаляется, и однажды дружба просто тихо заканчивается — без ссоры, но и без шанса всё исправить. Исследования показывают, что дружбы, где умеют говорить о проблемах, оказываются крепче, а не слабее. Сказать «мне было обидно, давай разберёмся» — значит сказать «ты мне достаточно важен, чтобы за нас бороться». Важно говорить о своём чувстве и конкретной ситуации, а не обвинять и не перечислять старые грехи.",
+   "example": "Подруга третий раз отменяет встречу в последний момент, и ты уже думаешь просто перестать звать. Лучше скажи: «Мне грустно, когда планы срываются, — что происходит?»",
+   "exampleTeen": "Друг рассказал твой секрет другим, и ты молча от него отдалился. Скажи прямо, что тебя это задело, — у него будет шанс извиниться."
+  },
+  "en": {
+   "title": "Conflict isn't the end of a friendship",
+   "essence": "Saying that something hurt you shows the friendship matters to you.",
+   "why": "Many people avoid difficult conversations with friends: it feels like any complaint will destroy the friendship. So hurts pile up in silence, the person drifts away, and one day the friendship quietly ends — without a fight, but also without a chance to fix it. Research suggests friendships where people can talk about problems are stronger, not weaker. Saying 'that hurt, let's sort it out' means 'you matter enough to me to fight for us'. The key is to talk about your feeling and the specific situation, not to blame or list old sins.",
+   "example": "A friend has cancelled at the last minute for the third time, and you're thinking of just not inviting her anymore. Instead say: 'I feel sad when plans fall through — what's going on?'",
+   "exampleTeen": "A friend told others your secret, and you've silently pulled away. Tell them straight that it hurt — they'll get a chance to apologise."
+  },
+  "q": [
+   {
+    "t": "recall",
+    "ru": "Вспомни дружбу, которая угасла из-за несказанной обиды.",
+    "en": "Remember a friendship that faded over an unspoken hurt."
+   },
+   {
+    "t": "check",
+    "ru": "Какую обиду на друга ты сейчас носишь молча?",
+    "en": "What hurt are you silently carrying about a friend right now?"
+   },
+   {
+    "t": "argue",
+    "ru": "Бывают ли обиды, о которых лучше промолчать?",
+    "en": "Are there hurts it's better to keep quiet about?"
+   }
+  ]
+ },
+ {
+  "id": "franco-9",
+  "tags": [
+   "friendship",
+   "emotions",
+   "self-worth"
+  ],
+  "related": [
+   "psy-6",
+   "psy-5"
+  ],
+  "ru": {
+   "title": "Твоя тревога решает за тебя",
+   "essence": "Заметь свой стиль в дружбе — и действуй надёжно, а не по привычке.",
+   "why": "У каждого из нас есть привычный способ держаться в отношениях, который сложился ещё в детстве. Тревожный видит подвох в каждой паузе: друг не ответил — значит, обиделся или разлюбил. Избегающий держит дистанцию и уходит, как только становится слишком близко. Эти реакции кажутся правдой о других, но чаще это эхо нашего прошлого. Стиль — не приговор: заметив его, можно сознательно поступать так, как поступает надёжный человек, — спрашивать, а не додумывать, оставаться, а не убегать. Со временем такое поведение меняет и сам стиль.",
+   "example": "Друг два дня не отвечает, и ты уже уверен, что он на тебя злится. Заметь знакомую тревогу и просто спроси: «Всё в порядке? Как ты?»",
+   "exampleTeen": "Когда новый друг зовёт тебя чаще, тебе хочется исчезнуть. Заметь это желание и не убегай — попробуй согласиться хотя бы на одну встречу."
+  },
+  "en": {
+   "title": "Your anxiety decides for you",
+   "essence": "Notice your friendship style — and act securely, not out of habit.",
+   "why": "Each of us has a habitual way of relating that took shape in childhood. The anxious person sees a threat in every silence: a friend didn't reply, so they must be upset or have gone off us. The avoidant person keeps their distance and leaves as soon as things get too close. These reactions feel like the truth about others, but more often they're an echo of our past. Style isn't destiny: once you notice it, you can deliberately do what a secure person does — ask instead of imagining, stay instead of running. Over time, acting that way changes the style itself.",
+   "example": "A friend hasn't replied for two days and you're already sure they're angry with you. Notice the familiar worry and simply ask: 'Everything OK? How are you?'",
+   "exampleTeen": "When a new friend invites you more often, you feel like disappearing. Notice that urge and don't run — try saying yes to at least one meet-up."
+  },
+  "q": [
+   {
+    "t": "check",
+    "ru": "Ты чаще тревожишься в дружбе или держишь дистанцию?",
+    "en": "In friendships, do you tend to worry or keep your distance?"
+   },
+   {
+    "t": "recall",
+    "ru": "Вспомни, когда ты додумал за друга то, чего не было.",
+    "en": "Remember imagining something about a friend that wasn't true."
+   },
+   {
+    "t": "together",
+    "ru": "Расскажите друг другу, что вас тревожит в дружбе.",
+    "en": "Tell each other what makes you anxious in friendships."
+   }
+  ]
+ }
 ]

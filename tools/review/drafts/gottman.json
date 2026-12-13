@@ -1,131 +1,432 @@
 [
-{"id":"gottman-1","tags":["love","communication","relationships"],"related":["nvc-1","gottman-2"],
-"ru":{"title":"Четыре разрушителя","essence":"Критика, презрение, оборона и глухая стена разрушают любые отношения.",
-"why":"Готтман десятилетиями наблюдал за парами и заметил, что ссоры сами по себе не опасны — опасно то, как люди ссорятся. Четыре привычки предсказывают разрыв надёжнее всего: критика (нападать на личность, а не на поступок), презрение (насмешка, сарказм, закатывание глаз), оборона (оправдываться и переводить стрелки вместо того, чтобы услышать) и глухая стена (замолчать и отгородиться). У каждой есть противоядие: жалоба вместо критики, уважение вместо презрения, ответственность за свою часть вместо обороны и пауза вместо стены. Узнать их в себе — уже половина дела: они появляются у всех, важно вовремя заметить.",
-"example":"Партнёр забыл оплатить счёт. Вместо «ты вечно всё забываешь» (критика) скажи: «Счёт не оплачен, а срок завтра — сможешь сегодня?» И не уходи молча, если разговор пошёл не так.",
-"exampleTeen":"Друг опоздал, и ты закатил глаза и замолчал. Это два разрушителя сразу. Скажи прямо: «Я ждал 20 минут, мне было неприятно»."},
-"en":{"title":"The four destroyers","essence":"Criticism, contempt, defensiveness and stonewalling wreck any relationship.",
-"why":"Gottman spent decades watching couples and noticed that arguments themselves aren't dangerous — how people argue is. Four habits predict a break-up most reliably: criticism (attacking the person rather than the act), contempt (mockery, sarcasm, eye-rolling), defensiveness (making excuses and shifting blame instead of listening) and stonewalling (going silent and shutting the other person out). Each has an antidote: a complaint instead of criticism, respect instead of contempt, owning your part instead of defending, and a break instead of a wall. Recognising them in yourself is half the battle: everyone does them sometimes; what matters is catching them in time.",
-"example":"Your partner forgot to pay a bill. Instead of 'you always forget everything' (criticism), say: 'The bill isn't paid and it's due tomorrow — can you do it today?' And don't walk off in silence if the talk goes badly.",
-"exampleTeen":"A friend was late, so you rolled your eyes and went quiet. That's two destroyers at once. Say it straight: 'I waited 20 minutes and it annoyed me.'"},
-"q":[{"t":"check","ru":"Какой из четырёх разрушителей у тебя самый привычный?","en":"Which of the four destroyers is your usual one?"},
-{"t":"recall","ru":"Вспомни ссору, которая испортилась из-за тона, а не из-за темы.","en":"Remember an argument that went wrong because of tone, not topic."},
-{"t":"together","ru":"Назовите друг другу свой «любимый» разрушитель — без обид.","en":"Each name your go-to destroyer — no offence taken."}]},
-
-{"id":"gottman-2","tags":["love","relationships","family"],"related":["franco-6","faber-5"],
-"ru":{"title":"Восхищение — противоядие от презрения","essence":"Привычка замечать хорошее в близком защищает от насмешки и снисходительности.",
-"why":"Из четырёх разрушителей Готтман считал презрение самым опасным: насмешка и снисходительность говорят «я выше тебя», и это ранит глубже любой критики. Презрение растёт незаметно — из накопленных обид и привычки замечать в человеке только недостатки. Противоядие — обратная привычка: каждый день замечать, что тебе нравится и за что ты уважаешь близкого, и иногда говорить это вслух. Это не притворство: в любом человеке, которого ты когда-то выбрал, есть то, что тебя восхищало. Пары, которые сохраняют нежность и восхищение, переживают кризисы, которые ломают другие.",
-"example":"Ты привык подшучивать над тем, как жена водит машину. Замени одну шутку в день на искреннее: «Как здорово ты договорилась с мастером»",
-"exampleTeen":"Ты постоянно подкалываешь младшую сестру. Попробуй неделю каждый день замечать, что у неё хорошо получается, — и скажи об этом хотя бы раз."},
-"en":{"title":"Admiration is the antidote to contempt","essence":"The habit of noticing the good in someone close protects against mockery and condescension.",
-"why":"Of the four destroyers, Gottman considered contempt the most dangerous: mockery and condescension say 'I'm above you', and that wounds deeper than any criticism. Contempt grows quietly — out of piled-up grievances and the habit of noticing only someone's flaws. The antidote is the opposite habit: every day, notice what you like and respect in the person, and sometimes say it out loud. This isn't pretending: in anyone you once chose there's something that impressed you. Couples who keep their fondness and admiration survive crises that break others.",
-"example":"You've got into the habit of joking about how your wife drives. Swap one joke a day for something sincere: 'You handled that repairman brilliantly.'",
-"exampleTeen":"You're always teasing your little sister. For one week, notice every day something she's good at — and tell her at least once."},
-"q":[{"t":"check","ru":"Над кем из близких ты стал часто подшучивать?","en":"Which person close to you have you started teasing a lot?"},
-{"t":"recall","ru":"Вспомни, что тебя когда-то восхитило в близком человеке.","en":"Remember what once impressed you about someone close."},
-{"t":"together","ru":"Назовите друг другу по три качества, которыми восхищаетесь.","en":"Each name three qualities you admire in the other."}]},
-
-{"id":"gottman-3","tags":["communication","love","relationships"],"related":["nvc-1","nvc-2"],
-"ru":{"title":"Как начнёшь — так и закончишь","essence":"Разговор, начатый с упрёка, почти всегда кончается ссорой.",
-"why":"Готтман заметил удивительную вещь: по первым трём минутам спора можно с большой точностью предсказать, чем он закончится. Если начать с нападения — «ты опять…», «сколько можно…» — другой сразу защищается, и разговор уходит в оборону и встречные обвинения. Мягкий старт звучит иначе: говоришь о себе и о ситуации, а не о характере другого, и заканчиваешь просьбой. «Я устал и мне нужна помощь с ужином» вместо «ты вообще ничего не делаешь». Мягко — не значит молчать о проблеме: просто ты выбираешь начало, после которого человек способен тебя услышать.",
-"example":"Партнёр снова допоздна в телефоне. Вместо «тебе телефон важнее меня» начни: «Я соскучился по нашим вечерам — давай сегодня без экранов?»",
-"exampleTeen":"Брат без спроса взял твои наушники. Вместо «ты вор!» начни: «Мне нужны наушники, и я хочу, чтобы ты спрашивал, прежде чем брать»."},
-"en":{"title":"How you start is how you finish","essence":"A conversation that opens with blame almost always ends in a fight.",
-"why":"Gottman noticed something remarkable: the first three minutes of an argument predict with high accuracy how it will end. Open with an attack — 'you always…', 'how many times…' — and the other person immediately gets defensive, and the talk turns into counter-accusations. A gentle start sounds different: you talk about yourself and the situation rather than the other person's character, and end with a request. 'I'm tired and need help with dinner' instead of 'you never do anything'. Gentle doesn't mean staying silent about the problem: you're choosing a start after which the other person can actually hear you.",
-"example":"Your partner is on their phone late again. Instead of 'your phone matters more than me', start with: 'I miss our evenings — shall we go screen-free tonight?'",
-"exampleTeen":"Your brother took your headphones without asking. Instead of 'you thief!', start with: 'I need my headphones, and I want you to ask before taking them.'"},
-"q":[{"t":"recall","ru":"Вспомни спор, который испортился с первой фразы.","en":"Remember an argument ruined by its first sentence."},
-{"t":"check","ru":"С какой фразы ты обычно начинаешь, когда недоволен?","en":"What phrase do you usually open with when you're unhappy?"},
-{"t":"together","ru":"Переделайте вместе одну вашу частую «стартовую» фразу.","en":"Rewrite together one of your usual opening lines."}]},
-
-{"id":"gottman-4","tags":["love","relationships","friendship"],"related":["nvc-5","kabatzinn-6"],
-"ru":{"title":"Отвечай на маленькие заявки","essence":"Из мелких «посмотри!» и ответов на них складываются отношения.",
-"why":"Готтман назвал «заявками» маленькие попытки привлечь внимание близкого: «смотри, какая птица», вздох, шутка, вопрос о погоде. На каждую можно ответить тремя способами: повернуться (откликнуться, заинтересоваться), отвернуться (не заметить) или пойти против (огрызнуться). В его исследовании пары, которые остались вместе спустя годы, поворачивались к заявкам почти всегда, а распавшиеся — гораздо реже. Отношения строятся не на больших жестах раз в год, а на сотнях маленьких откликов каждый день. Особенно легко пропустить заявки, когда смотришь в экран.",
-"example":"Муж за ужином говорит: «Странную статью сегодня прочитал». Это заявка. Отложи телефон и спроси: «Какую? Расскажи».",
-"exampleTeen":"Мама показывает тебе видео, которое её рассмешило, а ты буркнул «угу». Посмотри и засмейся вместе — для неё это больше, чем кажется."},
-"en":{"title":"Respond to small bids","essence":"Relationships are built from little 'look!'s and how we answer them.",
-"why":"Gottman called them 'bids': small attempts to get someone's attention — 'look at that bird', a sigh, a joke, a comment about the weather. Each can be answered in three ways: turn towards (respond, show interest), turn away (not notice) or turn against (snap). In his research, couples still together years later turned towards bids almost all the time; those who split up did so far less often. Relationships are built not on grand gestures once a year but on hundreds of small responses every day. Bids are especially easy to miss when you're looking at a screen.",
-"example":"At dinner your husband says, 'I read a strange article today.' That's a bid. Put your phone down and ask, 'Which one? Tell me.'",
-"exampleTeen":"Your mum shows you a video that made her laugh, and you mumble 'mm'. Watch it and laugh with her — it means more to her than you think."},
-"q":[{"t":"check","ru":"Чьи маленькие заявки ты чаще всего пропускаешь?","en":"Whose small bids do you miss most often?"},
-{"t":"recall","ru":"Вспомни, как тебе было, когда на твоё «смотри!» никто не ответил.","en":"Remember how it felt when nobody answered your 'look!'."},
-{"t":"together","ru":"Понаблюдайте день: сколько заявок вы делаете друг другу?","en":"Watch for a day: how many bids do you make to each other?"}]},
-
-{"id":"gottman-5","tags":["love","habits","relationships"],"related":["unfair-3","happy7-1"],
-"ru":{"title":"Пять хороших на одно плохое","essence":"В крепких отношениях на каждый трудный момент приходится примерно пять тёплых.",
-"why":"Наблюдая за спорами пар, Готтман заметил: у счастливых пар во время конфликта на одно негативное действие (упрёк, раздражение) приходится около пяти позитивных — шутка, улыбка, согласие, прикосновение, интерес. У пар, которые шли к разрыву, соотношение было близко к один к одному. Это не значит, что ссориться нельзя: негатив неизбежен и даже полезен. Но плохое весит больше хорошего, и его нужно уравновешивать с запасом. Тёплые моменты — это как сбережения: если их накоплено много, одна ссора не разорит отношения.",
-"example":"Ты заметил, что последние недели с партнёром общаешься в основном о делах и претензиях. Добавь в день пару тёплых мелочей: обнять, поблагодарить, вспомнить смешное.",
-"exampleTeen":"С отцом вы в последнее время только спорите об оценках. Найди повод для хорошего: позови вместе посмотреть матч или помоги ему с чем-нибудь."},
-"en":{"title":"Five good for every bad","essence":"In strong relationships, every hard moment is balanced by about five warm ones.",
-"why":"Watching couples argue, Gottman noticed that happy couples had around five positive moves — a joke, a smile, agreement, a touch, interest — for every negative one, even during conflict. Couples heading for a break-up were closer to one to one. This doesn't mean you can't argue: negativity is inevitable and even useful. But bad weighs more than good, so it has to be outweighed generously. Warm moments are like savings: if you've built up plenty, one fight won't bankrupt the relationship.",
-"example":"You notice that for weeks you and your partner have mostly talked about chores and complaints. Add a couple of small warm things a day: a hug, a thank-you, a shared joke.",
-"exampleTeen":"Lately you and your dad only argue about grades. Find a reason for something good: invite him to watch a match together or help him with something."},
-"q":[{"t":"check","ru":"Какое соотношение хорошего и плохого у тебя с близким сейчас?","en":"What's the ratio of good to bad with someone close right now?"},
-{"t":"recall","ru":"Вспомни, как запас тёплых моментов помог пережить ссору.","en":"Remember a store of warm moments helping you get through a fight."},
-{"t":"argue","ru":"Не превращается ли счёт хорошего в притворство?","en":"Doesn't counting good moments turn into pretending?"}]},
-
-{"id":"gottman-6","tags":["love","family","relationships"],"related":["gottman-4","nvc-5"],
-"ru":{"title":"Знай мир близкого","essence":"Чем он сейчас живёт, чего боится, о чём мечтает? Эта «карта» спасает в трудные времена.",
-"why":"Готтман называл это «картой любви» — тем, как подробно ты знаешь внутренний мир близкого: кто его раздражает на работе, чего он сейчас боится, о чём мечтает, какие у него планы на следующий год. Пары с подробными картами гораздо легче переживают большие перемены — рождение ребёнка, переезд, потерю работы, — потому что не теряют друг друга из виду. Карта устаревает: люди меняются, и то, что было правдой пять лет назад, может уже не быть. Поэтому её нужно обновлять — задавать открытые вопросы и по-настоящему слушать ответы.",
-"example":"Ты знаешь, какой кофе пьёт жена, но не знаешь, о чём она сейчас мечтает. Спроси за ужином: «Если бы ты могла поменять в своей жизни одну вещь — что бы это было?»",
-"exampleTeen":"Ты давно живёшь с родителями, но знаешь ли ты, о чём мечтал папа в твоём возрасте? Спроси — ответ может удивить."},
-"en":{"title":"Know their world","essence":"What are they living with now, what do they fear, what do they dream of? That 'map' carries you through hard times.",
-"why":"Gottman called it a 'love map' — how well you know the inner world of the person close to you: who annoys them at work, what they're afraid of right now, what they dream of, what their plans are for next year. Couples with detailed maps cope far better with big changes — a new baby, a move, a lost job — because they don't lose sight of each other. The map goes out of date: people change, and what was true five years ago may not be now. So it needs updating — by asking open questions and really listening to the answers.",
-"example":"You know how your wife takes her coffee but not what she dreams about these days. Ask at dinner: 'If you could change one thing in your life, what would it be?'",
-"exampleTeen":"You've lived with your parents your whole life, but do you know what your dad dreamed of at your age? Ask — the answer might surprise you."},
-"q":[{"t":"check","ru":"Знаешь ли ты, чего твой близкий сейчас больше всего боится?","en":"Do you know what the person closest to you fears most right now?"},
-{"t":"recall","ru":"Вспомни, когда ты узнал о близком что-то совсем новое.","en":"Remember learning something completely new about someone close."},
-{"t":"together","ru":"Задайте друг другу три вопроса, ответов на которые не знаете.","en":"Ask each other three questions you don't know the answers to."}]},
-
-{"id":"gottman-7","tags":["love","relationships","leadership"],"related":["nvc-4","ownership-13"],
-"ru":{"title":"Позволяй себя убедить","essence":"Отношения крепче, когда оба готовы учитывать мнение другого, а не только ждать уступок.",
-"why":"В исследованиях Готтмана одним из самых сильных признаков прочного брака оказалась готовность «принимать влияние» — всерьёз учитывать мнение и чувства партнёра при решениях. Когда один всегда настаивает на своём, а другой вынужден уступать, второй постепенно перестаёт чувствовать себя партнёром и отдаляется. Принимать влияние — не значит всегда соглашаться. Это значит искать в позиции другого то, что разумно, и позволять ей менять твоё решение. Такой человек кажется не слабее, а сильнее: с ним можно договориться.",
-"example":"Ты уже выбрал, куда ехать в отпуск, а жена сомневается. Вместо того чтобы убеждать, спроси, что её смущает, — и будь готов поменять план.",
-"exampleTeen":"Ты всегда решаешь, во что вы с друзьями играете. В следующий раз спроси, что хотят они, и согласись на их вариант, даже если он не твой любимый."},
-"en":{"title":"Let yourself be persuaded","essence":"Relationships are stronger when both are willing to take in the other's view, not just wait for concessions.",
-"why":"In Gottman's research, one of the strongest signs of a lasting marriage was a willingness to 'accept influence' — to take your partner's opinions and feelings seriously when making decisions. When one person always insists and the other has to give way, the second gradually stops feeling like a partner and pulls back. Accepting influence doesn't mean always agreeing. It means looking for what's reasonable in the other's position and letting it change your decision. A person like that seems not weaker but stronger: you can reach an agreement with them.",
-"example":"You've already picked where to go on holiday, but your wife has doubts. Instead of persuading her, ask what's bothering her — and be ready to change the plan.",
-"exampleTeen":"You always decide what game you and your friends play. Next time, ask what they want and go with their choice, even if it's not your favourite."},
-"q":[{"t":"check","ru":"Когда ты последний раз поменял решение из-за мнения близкого?","en":"When did you last change a decision because of someone close?"},
-{"t":"recall","ru":"Вспомни, каково было, когда твоё мнение не учли.","en":"Remember how it felt when your opinion was ignored."},
-{"t":"argue","ru":"Где граница между гибкостью и тем, чтобы потерять себя?","en":"Where's the line between being flexible and losing yourself?"}]},
-
-{"id":"gottman-8","tags":["love","communication","mindset"],"related":["gottman-7","aurelius-8"],
-"ru":{"title":"Многие споры — навсегда","essence":"Большинство разногласий не решаются окончательно — с ними учатся жить.",
-"why":"Готтман обнаружил, что около двух третей конфликтов в парах — «вечные»: они вытекают из разницы характеров, привычек и ценностей и возвращаются снова и снова. Один любит порядок, другой — свободу; один экономит, другой тратит. Пытаться окончательно победить в таком споре — путь к тупику, где каждый окапывается и считает другого упрямым. Счастливые пары не решают такие споры, а научились о них разговаривать: с любопытством, юмором и пониманием, что стоит за позицией другого. Цель — не согласие, а диалог, в котором обоим не больно.",
-"example":"Вы десять лет спорите о том, когда приезжать в аэропорт. Перестаньте выяснять, кто прав, — договоритесь о компромиссе и шутите о своей «вечной теме».",
-"exampleTeen":"Ты аккуратный, а твой сосед по комнате — нет, и вы каждый день из-за этого ругаетесь. Его не переделать: договоритесь о минимальных правилах и не воюйте за остальное."},
-"en":{"title":"Many arguments last forever","essence":"Most disagreements never get fully solved — you learn to live with them.",
-"why":"Gottman found that about two-thirds of couples' conflicts are 'perpetual': they come from differences in personality, habits and values, and keep coming back. One likes order, the other freedom; one saves, the other spends. Trying to win such an argument once and for all leads to gridlock, where each digs in and sees the other as stubborn. Happy couples don't solve these arguments — they've learned to talk about them: with curiosity, humour and an understanding of what's behind the other's position. The goal isn't agreement but a dialogue that doesn't hurt either of you.",
-"example":"You've been arguing for ten years about when to leave for the airport. Stop deciding who's right — agree on a compromise and joke about your 'eternal topic'.",
-"exampleTeen":"You're tidy and your roommate isn't, and you fight about it every day. You can't remake them: agree on a few basic rules and stop battling over the rest."},
-"q":[{"t":"check","ru":"Какой «вечный» спор у тебя есть с близким?","en":"What 'eternal' argument do you have with someone close?"},
-{"t":"recall","ru":"Вспомни спор, который стал легче, когда вы перестали пытаться победить.","en":"Remember an argument that eased once you stopped trying to win."},
-{"t":"argue","ru":"Какие разногласия всё-таки нельзя оставлять «вечными»?","en":"Which disagreements must not be left 'eternal'?"}]},
-
-{"id":"gottman-9","tags":["emotions","communication","health"],"related":["lead-5","laotzu-1"],
-"ru":{"title":"Когда захлестнуло — пауза","essence":"Когда ты на взводе, разговор бесполезен. Возьми двадцать минут — и вернись.",
-"why":"В сильном споре тело переходит в режим тревоги: пульс подскакивает, дыхание сбивается, и мозг буквально хуже слышит и думает. Готтман называл это «затоплением». В таком состоянии люди говорят то, о чём потом жалеют, или каменеют и замолкают. Продолжать разговор бесполезно — нужна пауза минимум минут на двадцать, чтобы тело успокоилось. Важно не хлопнуть дверью, а договориться: «Мне нужно остыть, вернёмся к этому через полчаса». И в паузе не прокручивать обиды, а заняться чем-то успокаивающим.",
-"example":"Спор с мужем о деньгах накаляется, и ты чувствуешь, что сейчас сорвёшься. Скажи: «Я на взводе, давай продолжим через полчаса» — и выйди пройтись.",
-"exampleTeen":"Ссора с другом в переписке набирает обороты, руки уже дрожат. Напиши: «Давай договорим завтра, я сейчас злюсь» — и отложи телефон."},
-"en":{"title":"When you're flooded, take a break","essence":"When you're worked up, talking is useless. Take twenty minutes — then come back.",
-"why":"In a heated argument the body switches into alarm mode: your pulse jumps, your breathing goes ragged, and your brain literally hears and thinks less well. Gottman called this 'flooding'. In that state people say things they regret, or freeze and go silent. Carrying on is pointless — you need a break of at least twenty minutes for your body to calm down. The key is not to storm off but to agree: 'I need to cool down, let's come back to this in half an hour.' And during the break, don't replay the hurt — do something soothing.",
-"example":"An argument with your husband about money is heating up and you feel you're about to snap. Say: 'I'm worked up, let's continue in half an hour' — and go for a walk.",
-"exampleTeen":"A fight with a friend over text is escalating and your hands are shaking. Write: 'Let's finish this tomorrow, I'm angry right now' — and put the phone down."},
-"q":[{"t":"recall","ru":"Вспомни, что ты сказал «на взводе» и о чём жалеешь.","en":"Remember something you said when flooded that you regret."},
-{"t":"check","ru":"По каким признакам ты понимаешь, что тебя захлестнуло?","en":"What signs tell you that you're flooded?"},
-{"t":"together","ru":"Договоритесь о слове, которое будет значить «нужна пауза».","en":"Agree on a word that means 'I need a break'."}]},
-
-{"id":"gottman-10","tags":["love","communication","relationships"],"related":["gottman-9","johnson-6"],
-"ru":{"title":"Умей мириться посреди ссоры","essence":"Шутка, «прости, давай заново», рука на плече — попытки примириться важно делать и принимать.",
-"why":"Ссорятся все пары, но счастливые отличаются тем, что умеют остановить ссору, пока она не зашла далеко. Готтман называл это «попытками примирения»: шутка, извинение, «давай я начну сначала», улыбка, прикосновение, «ты прав в этом». Сами попытки делают почти все, разница — в том, принимает ли их другой. Если отношения полны обид, даже искреннее «прости» не слышат. Поэтому важно и самому чаще протягивать руку, и замечать, когда её протягивают тебе, — и не отталкивать из гордости.",
-"example":"Посреди спора партнёр вдруг улыбается: «Мы оба похожи на сердитых ежей». Не продолжай спор — улыбнись в ответ и сбавь тон.",
-"exampleTeen":"Ты поругался с другом, и он через час прислал смешной мем. Это попытка помириться — ответь, даже если ещё немного обижен."},
-"en":{"title":"Know how to make up mid-fight","essence":"A joke, 'sorry, let me start again', a hand on the shoulder — make repair attempts and accept them.",
-"why":"Every couple argues, but happy ones can stop an argument before it goes too far. Gottman called these 'repair attempts': a joke, an apology, 'let me start over', a smile, a touch, 'you're right about that'. Nearly everyone makes them; the difference is whether the other person accepts them. If a relationship is full of resentment, even a sincere 'sorry' goes unheard. So it matters both to reach out more often yourself and to notice when someone reaches out to you — and not push them away out of pride.",
-"example":"In the middle of an argument your partner suddenly smiles: 'We both look like grumpy hedgehogs.' Don't keep arguing — smile back and lower your tone.",
-"exampleTeen":"You fell out with a friend, and an hour later they sent a funny meme. That's an attempt to make up — reply, even if you're still a bit upset."},
-"q":[{"t":"recall","ru":"Вспомни попытку помириться, которую ты оттолкнул из гордости.","en":"Remember a repair attempt you rejected out of pride."},
-{"t":"check","ru":"Как ты обычно пытаешься помириться — и замечают ли это?","en":"How do you usually try to make up — and do people notice?"},
-{"t":"together","ru":"Расскажите друг другу, какой жест примирения на вас действует.","en":"Tell each other which peace-making gesture works on you."}]}
+ {
+  "id": "gottman-1",
+  "tags": [
+   "love",
+   "communication",
+   "relationships"
+  ],
+  "related": [
+   "nvc-1",
+   "gottman-2"
+  ],
+  "ru": {
+   "title": "Четыре разрушителя",
+   "essence": "Критика, презрение, оборона и глухая стена разрушают любые отношения.",
+   "why": "Готтман десятилетиями наблюдал за парами и заметил, что ссоры сами по себе не опасны — опасно то, как люди ссорятся. Четыре привычки предсказывают разрыв надёжнее всего: критика (нападать на личность, а не на поступок), презрение (насмешка, сарказм, закатывание глаз), оборона (оправдываться и переводить стрелки вместо того, чтобы услышать) и глухая стена (замолчать и отгородиться). У каждой есть противоядие: жалоба вместо критики, уважение вместо презрения, ответственность за свою часть вместо обороны и пауза вместо стены. Узнать их в себе — уже половина дела: они появляются у всех, важно вовремя заметить.",
+   "example": "Партнёр забыл оплатить счёт. Вместо «ты вечно всё забываешь» (критика) скажи: «Счёт не оплачен, а срок завтра — сможешь сегодня?» И не уходи молча, если разговор пошёл не так.",
+   "exampleTeen": "Друг опоздал, и ты закатил глаза и замолчал. Это два разрушителя сразу. Скажи прямо: «Я ждал 20 минут, мне было неприятно»."
+  },
+  "en": {
+   "title": "The four destroyers",
+   "essence": "Criticism, contempt, defensiveness and stonewalling wreck any relationship.",
+   "why": "Gottman spent decades watching couples and noticed that arguments themselves aren't dangerous — how people argue is. Four habits predict a break-up most reliably: criticism (attacking the person rather than the act), contempt (mockery, sarcasm, eye-rolling), defensiveness (making excuses and shifting blame instead of listening) and stonewalling (going silent and shutting the other person out). Each has an antidote: a complaint instead of criticism, respect instead of contempt, owning your part instead of defending, and a break instead of a wall. Recognising them in yourself is half the battle: everyone does them sometimes; what matters is catching them in time.",
+   "example": "Your partner forgot to pay a bill. Instead of 'you always forget everything' (criticism), say: 'The bill isn't paid and it's due tomorrow — can you do it today?' And don't walk off in silence if the talk goes badly.",
+   "exampleTeen": "A friend was late, so you rolled your eyes and went quiet. That's two destroyers at once. Say it straight: 'I waited 20 minutes and it annoyed me.'"
+  },
+  "q": [
+   {
+    "t": "check",
+    "ru": "Какой из четырёх разрушителей у тебя самый привычный?",
+    "en": "Which of the four destroyers is your usual one?"
+   },
+   {
+    "t": "recall",
+    "ru": "Вспомни ссору, которая испортилась из-за тона, а не из-за темы.",
+    "en": "Remember an argument that went wrong because of tone, not topic."
+   },
+   {
+    "t": "together",
+    "ru": "Назовите друг другу свой «любимый» разрушитель — без обид.",
+    "en": "Each name your go-to destroyer — no offence taken."
+   }
+  ]
+ },
+ {
+  "id": "gottman-2",
+  "tags": [
+   "love",
+   "relationships",
+   "family"
+  ],
+  "related": [
+   "franco-6",
+   "faber-5"
+  ],
+  "ru": {
+   "title": "Восхищение — противоядие от презрения",
+   "essence": "Привычка замечать хорошее в близком защищает от насмешки и снисходительности.",
+   "why": "Из четырёх разрушителей Готтман считал презрение самым опасным: насмешка и снисходительность говорят «я выше тебя», и это ранит глубже любой критики. Презрение растёт незаметно — из накопленных обид и привычки замечать в человеке только недостатки. Противоядие — обратная привычка: каждый день замечать, что тебе нравится и за что ты уважаешь близкого, и иногда говорить это вслух. Это не притворство: в любом человеке, которого ты когда-то выбрал, есть то, что тебя восхищало. Пары, которые сохраняют нежность и восхищение, переживают кризисы, которые ломают другие.",
+   "example": "Ты привык подшучивать над тем, как жена водит машину. Замени одну шутку в день на искреннее: «Как здорово ты договорилась с мастером».",
+   "exampleTeen": "Ты постоянно подкалываешь младшую сестру. Попробуй неделю каждый день замечать, что у неё хорошо получается, — и скажи об этом хотя бы раз."
+  },
+  "en": {
+   "title": "Admiration is the antidote to contempt",
+   "essence": "The habit of noticing the good in someone close protects against mockery and condescension.",
+   "why": "Of the four destroyers, Gottman considered contempt the most dangerous: mockery and condescension say 'I'm above you', and that wounds deeper than any criticism. Contempt grows quietly — out of piled-up grievances and the habit of noticing only someone's flaws. The antidote is the opposite habit: every day, notice what you like and respect in the person, and sometimes say it out loud. This isn't pretending: in anyone you once chose there's something that impressed you. Couples who keep their fondness and admiration survive crises that break others.",
+   "example": "You've got into the habit of joking about how your wife drives. Swap one joke a day for something sincere: 'You handled that repairman brilliantly.'",
+   "exampleTeen": "You're always teasing your little sister. For one week, notice every day something she's good at — and tell her at least once."
+  },
+  "q": [
+   {
+    "t": "check",
+    "ru": "Над кем из близких ты стал часто подшучивать?",
+    "en": "Which person close to you have you started teasing a lot?"
+   },
+   {
+    "t": "recall",
+    "ru": "Вспомни, что тебя когда-то восхитило в близком человеке.",
+    "en": "Remember what once impressed you about someone close."
+   },
+   {
+    "t": "together",
+    "ru": "Назовите друг другу по три качества, которыми восхищаетесь.",
+    "en": "Each name three qualities you admire in the other."
+   }
+  ]
+ },
+ {
+  "id": "gottman-3",
+  "tags": [
+   "communication",
+   "love",
+   "relationships"
+  ],
+  "related": [
+   "nvc-1",
+   "nvc-2"
+  ],
+  "ru": {
+   "title": "Как начнёшь — так и закончишь",
+   "essence": "Разговор, начатый с упрёка, почти всегда кончается ссорой.",
+   "why": "Готтман заметил удивительную вещь: по первым трём минутам спора можно с большой точностью предсказать, чем он закончится. Если начать с нападения — «ты опять…», «сколько можно…» — другой сразу защищается, и разговор уходит в оборону и встречные обвинения. Мягкий старт звучит иначе: говоришь о себе и о ситуации, а не о характере другого, и заканчиваешь просьбой. «Я устал и мне нужна помощь с ужином» вместо «ты вообще ничего не делаешь». Мягко — не значит молчать о проблеме: просто ты выбираешь начало, после которого человек способен тебя услышать.",
+   "example": "Партнёр снова допоздна в телефоне. Вместо «тебе телефон важнее меня» начни: «Я соскучился по нашим вечерам — давай сегодня без экранов?»",
+   "exampleTeen": "Брат без спроса взял твои наушники. Вместо «ты вор!» начни: «Мне нужны наушники, и я хочу, чтобы ты спрашивал, прежде чем брать»."
+  },
+  "en": {
+   "title": "How you start is how you finish",
+   "essence": "A conversation that opens with blame almost always ends in a fight.",
+   "why": "Gottman noticed something remarkable: the first three minutes of an argument predict with high accuracy how it will end. Open with an attack — 'you always…', 'how many times…' — and the other person immediately gets defensive, and the talk turns into counter-accusations. A gentle start sounds different: you talk about yourself and the situation rather than the other person's character, and end with a request. 'I'm tired and need help with dinner' instead of 'you never do anything'. Gentle doesn't mean staying silent about the problem: you're choosing a start after which the other person can actually hear you.",
+   "example": "Your partner is on their phone late again. Instead of 'your phone matters more than me', start with: 'I miss our evenings — shall we go screen-free tonight?'",
+   "exampleTeen": "Your brother took your headphones without asking. Instead of 'you thief!', start with: 'I need my headphones, and I want you to ask before taking them.'"
+  },
+  "q": [
+   {
+    "t": "recall",
+    "ru": "Вспомни спор, который испортился с первой фразы.",
+    "en": "Remember an argument ruined by its first sentence."
+   },
+   {
+    "t": "check",
+    "ru": "С какой фразы ты обычно начинаешь, когда недоволен?",
+    "en": "What phrase do you usually open with when you're unhappy?"
+   },
+   {
+    "t": "together",
+    "ru": "Переделайте вместе одну вашу частую «стартовую» фразу.",
+    "en": "Rewrite together one of your usual opening lines."
+   }
+  ]
+ },
+ {
+  "id": "gottman-4",
+  "tags": [
+   "love",
+   "relationships",
+   "friendship"
+  ],
+  "related": [
+   "nvc-5",
+   "kabatzinn-6"
+  ],
+  "ru": {
+   "title": "Отвечай на маленькие заявки",
+   "essence": "Из мелких «посмотри!» и ответов на них складываются отношения.",
+   "why": "Готтман назвал «заявками» маленькие попытки привлечь внимание близкого: «смотри, какая птица», вздох, шутка, вопрос о погоде. На каждую можно ответить тремя способами: повернуться (откликнуться, заинтересоваться), отвернуться (не заметить) или пойти против (огрызнуться). В его исследовании пары, которые остались вместе спустя годы, поворачивались к заявкам почти всегда, а распавшиеся — гораздо реже. Отношения строятся не на больших жестах раз в год, а на сотнях маленьких откликов каждый день. Особенно легко пропустить заявки, когда смотришь в экран.",
+   "example": "Муж за ужином говорит: «Странную статью сегодня прочитал». Это заявка. Отложи телефон и спроси: «Какую? Расскажи».",
+   "exampleTeen": "Мама показывает тебе видео, которое её рассмешило, а ты буркнул «угу». Посмотри и засмейся вместе — для неё это больше, чем кажется."
+  },
+  "en": {
+   "title": "Respond to small bids",
+   "essence": "Relationships are built from little 'look!'s and how we answer them.",
+   "why": "Gottman called them 'bids': small attempts to get someone's attention — 'look at that bird', a sigh, a joke, a comment about the weather. Each can be answered in three ways: turn towards (respond, show interest), turn away (not notice) or turn against (snap). In his research, couples still together years later turned towards bids almost all the time; those who split up did so far less often. Relationships are built not on grand gestures once a year but on hundreds of small responses every day. Bids are especially easy to miss when you're looking at a screen.",
+   "example": "At dinner your husband says, 'I read a strange article today.' That's a bid. Put your phone down and ask, 'Which one? Tell me.'",
+   "exampleTeen": "Your mum shows you a video that made her laugh, and you mumble 'mm'. Watch it and laugh with her — it means more to her than you think."
+  },
+  "q": [
+   {
+    "t": "check",
+    "ru": "Чьи маленькие заявки ты чаще всего пропускаешь?",
+    "en": "Whose small bids do you miss most often?"
+   },
+   {
+    "t": "recall",
+    "ru": "Вспомни, как тебе было, когда на твоё «смотри!» никто не ответил.",
+    "en": "Remember how it felt when nobody answered your 'look!'."
+   },
+   {
+    "t": "together",
+    "ru": "Понаблюдайте день: сколько заявок вы делаете друг другу?",
+    "en": "Watch for a day: how many bids do you make to each other?"
+   }
+  ]
+ },
+ {
+  "id": "gottman-5",
+  "tags": [
+   "love",
+   "habits",
+   "relationships"
+  ],
+  "related": [
+   "unfair-3",
+   "happy7-1"
+  ],
+  "ru": {
+   "title": "Пять хороших на одно плохое",
+   "essence": "В крепких отношениях на каждый трудный момент приходится примерно пять тёплых.",
+   "why": "Наблюдая за спорами пар, Готтман заметил: у счастливых пар во время конфликта на одно негативное действие (упрёк, раздражение) приходится около пяти позитивных — шутка, улыбка, согласие, прикосновение, интерес. У пар, которые шли к разрыву, соотношение было близко к один к одному. Это не значит, что ссориться нельзя: негатив неизбежен и даже полезен. Но плохое весит больше хорошего, и его нужно уравновешивать с запасом. Тёплые моменты — это как сбережения: если их накоплено много, одна ссора не разорит отношения.",
+   "example": "Ты заметил, что последние недели с партнёром общаешься в основном о делах и претензиях. Добавь в день пару тёплых мелочей: обнять, поблагодарить, вспомнить смешное.",
+   "exampleTeen": "С отцом вы в последнее время только спорите об оценках. Найди повод для хорошего: позови вместе посмотреть матч или помоги ему с чем-нибудь."
+  },
+  "en": {
+   "title": "Five good for every bad",
+   "essence": "In strong relationships, every hard moment is balanced by about five warm ones.",
+   "why": "Watching couples argue, Gottman noticed that happy couples had around five positive moves — a joke, a smile, agreement, a touch, interest — for every negative one, even during conflict. Couples heading for a break-up were closer to one to one. This doesn't mean you can't argue: negativity is inevitable and even useful. But bad weighs more than good, so it has to be outweighed generously. Warm moments are like savings: if you've built up plenty, one fight won't bankrupt the relationship.",
+   "example": "You notice that for weeks you and your partner have mostly talked about chores and complaints. Add a couple of small warm things a day: a hug, a thank-you, a shared joke.",
+   "exampleTeen": "Lately you and your dad only argue about grades. Find a reason for something good: invite him to watch a match together or help him with something."
+  },
+  "q": [
+   {
+    "t": "check",
+    "ru": "Какое соотношение хорошего и плохого у тебя с близким сейчас?",
+    "en": "What's the ratio of good to bad with someone close right now?"
+   },
+   {
+    "t": "recall",
+    "ru": "Вспомни, как запас тёплых моментов помог пережить ссору.",
+    "en": "Remember a store of warm moments helping you get through a fight."
+   },
+   {
+    "t": "argue",
+    "ru": "Не превращается ли счёт хорошего в притворство?",
+    "en": "Doesn't counting good moments turn into pretending?"
+   }
+  ]
+ },
+ {
+  "id": "gottman-6",
+  "tags": [
+   "love",
+   "family",
+   "relationships"
+  ],
+  "related": [
+   "gottman-4",
+   "nvc-5"
+  ],
+  "ru": {
+   "title": "Знай мир близкого",
+   "essence": "Чем он сейчас живёт, чего боится, о чём мечтает? Эта «карта» спасает в трудные времена.",
+   "why": "Готтман называл это «картой любви» — тем, как подробно ты знаешь внутренний мир близкого: кто его раздражает на работе, чего он сейчас боится, о чём мечтает, какие у него планы на следующий год. Пары с подробными картами гораздо легче переживают большие перемены — рождение ребёнка, переезд, потерю работы, — потому что не теряют друг друга из виду. Карта устаревает: люди меняются, и то, что было правдой пять лет назад, может уже не быть. Поэтому её нужно обновлять — задавать открытые вопросы и по-настоящему слушать ответы.",
+   "example": "Ты знаешь, какой кофе пьёт жена, но не знаешь, о чём она сейчас мечтает. Спроси за ужином: «Если бы ты могла поменять в своей жизни одну вещь — что бы это было?»",
+   "exampleTeen": "Ты давно живёшь с родителями, но знаешь ли ты, о чём мечтал папа в твоём возрасте? Спроси — ответ может удивить."
+  },
+  "en": {
+   "title": "Know their world",
+   "essence": "What are they living with now, what do they fear, what do they dream of? That 'map' carries you through hard times.",
+   "why": "Gottman called it a 'love map' — how well you know the inner world of the person close to you: who annoys them at work, what they're afraid of right now, what they dream of, what their plans are for next year. Couples with detailed maps cope far better with big changes — a new baby, a move, a lost job — because they don't lose sight of each other. The map goes out of date: people change, and what was true five years ago may not be now. So it needs updating — by asking open questions and really listening to the answers.",
+   "example": "You know how your wife takes her coffee but not what she dreams about these days. Ask at dinner: 'If you could change one thing in your life, what would it be?'",
+   "exampleTeen": "You've lived with your parents your whole life, but do you know what your dad dreamed of at your age? Ask — the answer might surprise you."
+  },
+  "q": [
+   {
+    "t": "check",
+    "ru": "Знаешь ли ты, чего твой близкий сейчас больше всего боится?",
+    "en": "Do you know what the person closest to you fears most right now?"
+   },
+   {
+    "t": "recall",
+    "ru": "Вспомни, когда ты узнал о близком что-то совсем новое.",
+    "en": "Remember learning something completely new about someone close."
+   },
+   {
+    "t": "together",
+    "ru": "Задайте друг другу три вопроса, ответов на которые не знаете.",
+    "en": "Ask each other three questions you don't know the answers to."
+   }
+  ]
+ },
+ {
+  "id": "gottman-7",
+  "tags": [
+   "love",
+   "relationships",
+   "leadership"
+  ],
+  "related": [
+   "nvc-4",
+   "ownership-13"
+  ],
+  "ru": {
+   "title": "Позволяй себя убедить",
+   "essence": "Отношения крепче, когда оба готовы учитывать мнение другого, а не только ждать уступок.",
+   "why": "В исследованиях Готтмана одним из самых сильных признаков прочного брака оказалась готовность «принимать влияние» — всерьёз учитывать мнение и чувства партнёра при решениях. Когда один всегда настаивает на своём, а другой вынужден уступать, второй постепенно перестаёт чувствовать себя партнёром и отдаляется. Принимать влияние — не значит всегда соглашаться. Это значит искать в позиции другого то, что разумно, и позволять ей менять твоё решение. Такой человек кажется не слабее, а сильнее: с ним можно договориться.",
+   "example": "Ты уже выбрал, куда ехать в отпуск, а жена сомневается. Вместо того чтобы убеждать, спроси, что её смущает, — и будь готов поменять план.",
+   "exampleTeen": "Ты всегда решаешь, во что вы с друзьями играете. В следующий раз спроси, что хотят они, и согласись на их вариант, даже если он не твой любимый."
+  },
+  "en": {
+   "title": "Let yourself be persuaded",
+   "essence": "Relationships are stronger when both are willing to take in the other's view, not just wait for concessions.",
+   "why": "In Gottman's research, one of the strongest signs of a lasting marriage was a willingness to 'accept influence' — to take your partner's opinions and feelings seriously when making decisions. When one person always insists and the other has to give way, the second gradually stops feeling like a partner and pulls back. Accepting influence doesn't mean always agreeing. It means looking for what's reasonable in the other's position and letting it change your decision. A person like that seems not weaker but stronger: you can reach an agreement with them.",
+   "example": "You've already picked where to go on holiday, but your wife has doubts. Instead of persuading her, ask what's bothering her — and be ready to change the plan.",
+   "exampleTeen": "You always decide what game you and your friends play. Next time, ask what they want and go with their choice, even if it's not your favourite."
+  },
+  "q": [
+   {
+    "t": "check",
+    "ru": "Когда ты последний раз поменял решение из-за мнения близкого?",
+    "en": "When did you last change a decision because of someone close?"
+   },
+   {
+    "t": "recall",
+    "ru": "Вспомни, каково было, когда твоё мнение не учли.",
+    "en": "Remember how it felt when your opinion was ignored."
+   },
+   {
+    "t": "argue",
+    "ru": "Где граница между гибкостью и тем, чтобы потерять себя?",
+    "en": "Where's the line between being flexible and losing yourself?"
+   }
+  ]
+ },
+ {
+  "id": "gottman-8",
+  "tags": [
+   "love",
+   "communication",
+   "mindset"
+  ],
+  "related": [
+   "gottman-7",
+   "aurelius-8"
+  ],
+  "ru": {
+   "title": "Многие споры — навсегда",
+   "essence": "Большинство разногласий не решаются окончательно — с ними учатся жить.",
+   "why": "Готтман обнаружил, что около двух третей конфликтов в парах — «вечные»: они вытекают из разницы характеров, привычек и ценностей и возвращаются снова и снова. Один любит порядок, другой — свободу; один экономит, другой тратит. Пытаться окончательно победить в таком споре — путь к тупику, где каждый окапывается и считает другого упрямым. Счастливые пары не решают такие споры, а научились о них разговаривать: с любопытством, юмором и пониманием, что стоит за позицией другого. Цель — не согласие, а диалог, в котором обоим не больно.",
+   "example": "Вы десять лет спорите о том, когда приезжать в аэропорт. Перестаньте выяснять, кто прав, — договоритесь о компромиссе и шутите о своей «вечной теме».",
+   "exampleTeen": "Ты аккуратный, а твой сосед по комнате — нет, и вы каждый день из-за этого ругаетесь. Его не переделать: договоритесь о минимальных правилах и не воюйте за остальное."
+  },
+  "en": {
+   "title": "Many arguments last forever",
+   "essence": "Most disagreements never get fully solved — you learn to live with them.",
+   "why": "Gottman found that about two-thirds of couples' conflicts are 'perpetual': they come from differences in personality, habits and values, and keep coming back. One likes order, the other freedom; one saves, the other spends. Trying to win such an argument once and for all leads to gridlock, where each digs in and sees the other as stubborn. Happy couples don't solve these arguments — they've learned to talk about them: with curiosity, humour and an understanding of what's behind the other's position. The goal isn't agreement but a dialogue that doesn't hurt either of you.",
+   "example": "You've been arguing for ten years about when to leave for the airport. Stop deciding who's right — agree on a compromise and joke about your 'eternal topic'.",
+   "exampleTeen": "You're tidy and your roommate isn't, and you fight about it every day. You can't remake them: agree on a few basic rules and stop battling over the rest."
+  },
+  "q": [
+   {
+    "t": "check",
+    "ru": "Какой «вечный» спор у тебя есть с близким?",
+    "en": "What 'eternal' argument do you have with someone close?"
+   },
+   {
+    "t": "recall",
+    "ru": "Вспомни спор, который стал легче, когда вы перестали пытаться победить.",
+    "en": "Remember an argument that eased once you stopped trying to win."
+   },
+   {
+    "t": "argue",
+    "ru": "Какие разногласия всё-таки нельзя оставлять «вечными»?",
+    "en": "Which disagreements must not be left 'eternal'?"
+   }
+  ]
+ },
+ {
+  "id": "gottman-9",
+  "tags": [
+   "emotions",
+   "communication",
+   "health"
+  ],
+  "related": [
+   "lead-5",
+   "laotzu-1"
+  ],
+  "ru": {
+   "title": "Когда захлестнуло — пауза",
+   "essence": "Когда ты на взводе, разговор бесполезен. Возьми двадцать минут — и вернись.",
+   "why": "В сильном споре тело переходит в режим тревоги: пульс подскакивает, дыхание сбивается, и мозг буквально хуже слышит и думает. Готтман называл это «затоплением». В таком состоянии люди говорят то, о чём потом жалеют, или каменеют и замолкают. Продолжать разговор бесполезно — нужна пауза минимум минут на двадцать, чтобы тело успокоилось. Важно не хлопнуть дверью, а договориться: «Мне нужно остыть, вернёмся к этому через полчаса». И в паузе не прокручивать обиды, а заняться чем-то успокаивающим.",
+   "example": "Спор с мужем о деньгах накаляется, и ты чувствуешь, что сейчас сорвёшься. Скажи: «Я на взводе, давай продолжим через полчаса» — и выйди пройтись.",
+   "exampleTeen": "Ссора с другом в переписке набирает обороты, руки уже дрожат. Напиши: «Давай договорим завтра, я сейчас злюсь» — и отложи телефон."
+  },
+  "en": {
+   "title": "When you're flooded, take a break",
+   "essence": "When you're worked up, talking is useless. Take twenty minutes — then come back.",
+   "why": "In a heated argument the body switches into alarm mode: your pulse jumps, your breathing goes ragged, and your brain literally hears and thinks less well. Gottman called this 'flooding'. In that state people say things they regret, or freeze and go silent. Carrying on is pointless — you need a break of at least twenty minutes for your body to calm down. The key is not to storm off but to agree: 'I need to cool down, let's come back to this in half an hour.' And during the break, don't replay the hurt — do something soothing.",
+   "example": "An argument with your husband about money is heating up and you feel you're about to snap. Say: 'I'm worked up, let's continue in half an hour' — and go for a walk.",
+   "exampleTeen": "A fight with a friend over text is escalating and your hands are shaking. Write: 'Let's finish this tomorrow, I'm angry right now' — and put the phone down."
+  },
+  "q": [
+   {
+    "t": "recall",
+    "ru": "Вспомни, что ты сказал «на взводе» и о чём жалеешь.",
+    "en": "Remember something you said when flooded that you regret."
+   },
+   {
+    "t": "check",
+    "ru": "По каким признакам ты понимаешь, что тебя захлестнуло?",
+    "en": "What signs tell you that you're flooded?"
+   },
+   {
+    "t": "together",
+    "ru": "Договоритесь о слове, которое будет значить «нужна пауза».",
+    "en": "Agree on a word that means 'I need a break'."
+   }
+  ]
+ },
+ {
+  "id": "gottman-10",
+  "tags": [
+   "love",
+   "communication",
+   "relationships"
+  ],
+  "related": [
+   "gottman-9",
+   "johnson-6"
+  ],
+  "ru": {
+   "title": "Умей мириться посреди ссоры",
+   "essence": "Шутка, «прости, давай заново», рука на плече — попытки примириться важно делать и принимать.",
+   "why": "Ссорятся все пары, но счастливые отличаются тем, что умеют остановить ссору, пока она не зашла далеко. Готтман называл это «попытками примирения»: шутка, извинение, «давай я начну сначала», улыбка, прикосновение, «ты прав в этом». Сами попытки делают почти все, разница — в том, принимает ли их другой. Если отношения полны обид, даже искреннее «прости» не слышат. Поэтому важно и самому чаще протягивать руку, и замечать, когда её протягивают тебе, — и не отталкивать из гордости.",
+   "example": "Посреди спора партнёр вдруг улыбается: «Мы оба похожи на сердитых ежей». Не продолжай спор — улыбнись в ответ и сбавь тон.",
+   "exampleTeen": "Ты поругался с другом, и он через час прислал смешной мем. Это попытка помириться — ответь, даже если ещё немного обижен."
+  },
+  "en": {
+   "title": "Know how to make up mid-fight",
+   "essence": "A joke, 'sorry, let me start again', a hand on the shoulder — make repair attempts and accept them.",
+   "why": "Every couple argues, but happy ones can stop an argument before it goes too far. Gottman called these 'repair attempts': a joke, an apology, 'let me start over', a smile, a touch, 'you're right about that'. Nearly everyone makes them; the difference is whether the other person accepts them. If a relationship is full of resentment, even a sincere 'sorry' goes unheard. So it matters both to reach out more often yourself and to notice when someone reaches out to you — and not push them away out of pride.",
+   "example": "In the middle of an argument your partner suddenly smiles: 'We both look like grumpy hedgehogs.' Don't keep arguing — smile back and lower your tone.",
+   "exampleTeen": "You fell out with a friend, and an hour later they sent a funny meme. That's an attempt to make up — reply, even if you're still a bit upset."
+  },
+  "q": [
+   {
+    "t": "recall",
+    "ru": "Вспомни попытку помириться, которую ты оттолкнул из гордости.",
+    "en": "Remember a repair attempt you rejected out of pride."
+   },
+   {
+    "t": "check",
+    "ru": "Как ты обычно пытаешься помириться — и замечают ли это?",
+    "en": "How do you usually try to make up — and do people notice?"
+   },
+   {
+    "t": "together",
+    "ru": "Расскажите друг другу, какой жест примирения на вас действует.",
+    "en": "Tell each other which peace-making gesture works on you."
+   }
+  ]
+ }
 ]
