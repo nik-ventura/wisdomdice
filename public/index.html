@@ -1486,7 +1486,10 @@ function renderNow() {
     const shown = items[0] && items[0].id;
     // адрес в строке браузера всегда указывает на открытую мудрость — её можно скопировать и переслать
     if (shown && !items[0].ad && !isPreview()) {
-      const want = `/w/${shown}${lang === "en" ? "?lang=en" : ""}`;
+      // служебные параметры Google (?fc=alwaysshow&fctype=gdpr — проверка окна согласия) не теряем
+      const keep = new URLSearchParams(); if (lang === "en") keep.set("lang", "en");
+      for (const k of ["fc", "fctype"]) { const v = new URLSearchParams(location.search).get(k); if (v) keep.set(k, v); }
+      const want = `/w/${shown}${keep.toString() ? "?" + keep : ""}`;
       if (location.pathname + location.search !== want) history.replaceState(null, "", want + location.hash);
     }
     if (shown && shown !== edgeFor.id) {
