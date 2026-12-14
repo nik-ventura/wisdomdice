@@ -191,6 +191,7 @@ def write_seo(data):
     from xml.sax.saxutils import escape
     pub = ROOT / "public"
     urls = [("/", max((s.get("added", "") for s in data["SOURCES"].values()), default=""))]
+    urls += [("/welcome", ""), ("/contact", ""), ("/privacy", "")]
     urls += [(f"/w/{w['id']}", data["SOURCES"][w["source"]].get("added", "")) for w in data["WISDOMS"]]
     rows = []
     for path, added in urls:
