@@ -483,6 +483,16 @@ body.focus .gad-banner { height: 70px; border-radius: 16px; background-image: li
 @keyframes sup-pop { 0%, 22%, 100% { transform: none; } 8% { transform: translateY(-7px) scale(1.09); box-shadow: 0 14px 26px -8px rgba(255, 95, 138, .75); } 15% { transform: translateY(1px) scale(.98); } }
 @media (prefers-reduced-motion: reduce) { .sup-amt { animation: none; } }
 .pay-xp { min-height: 50px; margin: 6px 0 8px; }
+.pay-wait + .pay-xp { min-height: 0; }
+.pay-wait { display: flex; align-items: center; justify-content: center; gap: 10px; height: 50px; margin: 10px 0 8px; border-radius: 12px;
+  color: var(--muted); font-size: 14px; border: 1px solid var(--line);
+  background: linear-gradient(100deg, var(--card) 30%, color-mix(in srgb, #ff5f8a 12%, var(--card)) 50%, var(--card) 70%);
+  background-size: 250% 100%; animation: payShimmer 1.4s linear infinite; }
+.pay-spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: #ff5f8a;
+  animation: paySpin .8s linear infinite; flex: none; }
+@keyframes payShimmer { from { background-position: 125% 0; } to { background-position: -125% 0; } }
+@keyframes paySpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .pay-wait { animation: none; } .pay-spin { animation-duration: 2s; } }
 /* Шторки ♥ и ⤴ */
 .drawer-hero { height: 96px; border-radius: 20px; display: grid; place-items: center; margin-bottom: 14px; background: linear-gradient(135deg, #ff5f8a, #ff9a5a 55%, #ffc046); }
 .drawer-heart { font-size: 46px; color: #fff; line-height: 1; animation: heart-beat 2.4s ease-in-out infinite; text-shadow: 0 6px 18px rgba(0, 0, 0, .18); }
@@ -1120,6 +1130,9 @@ function supportThanks() {
   closeSheets(); toast(UI[lang].supThanks);
   if (ads.showing) { ads.showing = null; render(); }
 }
+// While Stripe loads the pay buttons: a live placeholder where the button will be (shimmer + spinner, "almost there" after 3 s)
+const payWait = txt => `<div class="pay-wait" role="status" aria-live="polite"><span class="pay-spin" aria-hidden="true"></span><span class="pay-wait-t">${txt}</span></div>`;
+function payWaitLonger() { setTimeout(() => { const el = document.querySelector(".pay-wait .pay-wait-t"); if (el) el.textContent = lang === "en" ? "Almost there…" : "Ещё секунду…"; }, 3000); }
 async function support(amount) {
   const t = UI[lang], cfg = await payCfg();
   if (!cfg) {
@@ -1133,11 +1146,12 @@ async function support(amount) {
   const look = { theme: dark ? "night" : "stripe", variables: { colorPrimary: "#ff5f8a", borderRadius: "12px", fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif" } };
   document.getElementById("pay-title").textContent = t.supMenu + " · " + cur;
   document.getElementById("pay-body").innerHTML = `<p class="note">${t.payIntro}</p>
-    <div class="pay-wait note">${t.payWait}</div><div id="pay-xp" class="pay-xp"></div>
+    ${payWait(t.payWait)}<div id="pay-xp" class="pay-xp"></div>
     <button type="button" class="rel pay-cardlink" id="pay-cardlink" hidden>${t.payCard}</button>
     <div id="pay-cardbox" class="pay-card" hidden><div id="pay-card"></div><button class="pz-next" type="button" id="pay-go">${t.payBtn} ${cur}</button></div>
     <p class="pay-err" aria-live="polite"></p><p class="note pay-fine">${t.payFine}</p>`;
   showSheet("pay-sheet");
+  payWaitLonger();
   const err = m => { const el = document.querySelector(".pay-err"); if (el) el.textContent = m || ""; const w = m && document.querySelector(".pay-wait"); if (w) w.remove(); };
   let stripe;
   try { stripe = await payStripe(); } catch (e) { err(e.message); return; }
@@ -1161,6 +1175,8 @@ async function support(amount) {
     box.hidden = false; const l = document.getElementById("pay-cardlink"); if (l) l.hidden = true;
     const cardEls = stripe.elements({ mode: "payment", amount: cents, currency: cfg.currency, appearance: look });
     const pe = cardEls.create("payment", { layout: "tabs", wallets: { applePay: "never", googlePay: "never" } });
+    document.getElementById("pay-card").insertAdjacentHTML("beforebegin", payWait(lang === "en" ? "Loading the card form…" : "Загружаю форму карты…")); payWaitLonger();
+    pe.on("ready", () => { const w = document.querySelector(".pay-wait"); if (w) w.remove(); });
     pe.on("loaderror", ev => err((ev && ev.error && ev.error.message) || t.payLoadErr));
     pe.mount("#pay-card");
     document.getElementById("pay-go").onclick = async () => { const b = document.getElementById("pay-go"); b.disabled = true; const r = await pay(cardEls); if (r.error) { err(r.error.message); b.disabled = false; } };
