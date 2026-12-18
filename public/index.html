@@ -483,6 +483,7 @@ body.focus .gad-banner { height: 70px; border-radius: 16px; background-image: li
 @keyframes sup-pop { 0%, 22%, 100% { transform: none; } 8% { transform: translateY(-7px) scale(1.09); box-shadow: 0 14px 26px -8px rgba(255, 95, 138, .75); } 15% { transform: translateY(1px) scale(.98); } }
 @media (prefers-reduced-motion: reduce) { .sup-amt { animation: none; } }
 .pay-xp { min-height: 50px; margin: 6px 0 8px; }
+.sheet.parked { display: block !important; visibility: hidden; pointer-events: none; transform: translateY(110%); }
 .pay-wait + .pay-xp { min-height: 0; }
 .pay-wait { display: flex; align-items: center; justify-content: center; gap: 10px; height: 50px; margin: 10px 0 8px; border-radius: 12px;
   color: var(--muted); font-size: 14px; border: 1px solid var(--line);
@@ -1086,6 +1087,7 @@ function applySupportOn() {
   document.querySelector(".sup-row").hidden = !supportOn;
 }
 function adCardHTML(item) {
+  setTimeout(warmPay, 0);   // карточка «Поддержать» на экране — готовим оплату заранее
   const t = UI[lang];
   return `<article class="card">
     <div class="stack">
@@ -1133,6 +1135,64 @@ function supportThanks() {
 // While Stripe loads the pay buttons: a live placeholder where the button will be (shimmer + spinner, "almost there" after 3 s)
 const payWait = txt => `<div class="pay-wait" role="status" aria-live="polite"><span class="pay-spin" aria-hidden="true"></span><span class="pay-wait-t">${txt}</span></div>`;
 function payWaitLonger() { setTimeout(() => { const el = document.querySelector(".pay-wait .pay-wait-t"); if (el) el.textContent = lang === "en" ? "Almost there…" : "Ещё секунду…"; }, 3000); }
+// Окно оплаты готовим заранее: как только человек открыл «Поддержать» (шторку или карточку), Stripe грузится и кнопки
+// Apple Pay / Google Pay и форма карты монтируются в спрятанное окно. Сумма ещё не выбрана — Stripe это позволяет
+// (PaymentIntent создаётся только при оплате), поэтому при выборе суммы просто меняем её, и окно открывается уже готовым.
+const PAYW = { p: null, amount: 5, xpEls: null, cardEls: null, xpReady: false, wallet: null };
+function warmPay() {
+  if (PAYW.p) return PAYW.p;
+  PAYW.p = (async () => {
+    const cfg = await payCfg(); if (!cfg) return false;
+    const t = UI[lang], stripe = await payStripe();
+    const dark = document.documentElement.dataset.skin === "dark";
+    const look = { theme: dark ? "night" : "stripe", variables: { colorPrimary: "#ff5f8a", borderRadius: "12px", fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif" } };
+    const sheet = document.getElementById("pay-sheet");
+    document.getElementById("pay-body").innerHTML = `<p class="note">${t.payIntro}</p>
+      ${payWait(t.payWait)}<div id="pay-xp" class="pay-xp"></div>
+      <button type="button" class="rel pay-cardlink" id="pay-cardlink" hidden>${t.payCard}</button>
+      <div id="pay-cardbox" class="pay-card" hidden><div id="pay-card"></div><button class="pz-next" type="button" id="pay-go">${t.payBtn}</button></div>
+      <p class="pay-err" aria-live="polite"></p><p class="note pay-fine">${t.payFine}</p>`;
+    sheet.classList.add("parked");   // смонтировано, но невидимо и не мешает
+    const err = m => { const el = document.querySelector(".pay-err"); if (el) el.textContent = m || ""; const w = m && document.querySelector(".pay-wait"); if (w) w.remove(); };
+    const cents = () => PAYW.amount * 100;
+    const pay = async elements => {
+      if (PAY.busy) return { error: { message: "" } }; PAY.busy = true; err("");
+      try {
+        const sub = await elements.submit(); if (sub.error) return { error: sub.error };
+        const r = await fetch("/api/support", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ a: PAYW.amount }) });
+        const d = await r.json().catch(() => ({}));
+        if (!d.clientSecret) return { error: { message: UI[lang].payStuck } };
+        const res = await stripe.confirmPayment({ elements, clientSecret: d.clientSecret, confirmParams: { return_url: location.origin + "/?support=" + PAYW.amount }, redirect: "if_required" });
+        if (!res.error) supportThanks();
+        return res;
+      } catch (e) { return { error: { message: UI[lang].payFail } }; }
+      finally { PAY.busy = false; }
+    };
+    // форма карты — тоже сразу, в скрытом блоке
+    PAYW.cardEls = stripe.elements({ mode: "payment", amount: cents(), currency: cfg.currency, appearance: look });
+    const pe = PAYW.cardEls.create("payment", { layout: "tabs", wallets: { applePay: "never", googlePay: "never" } });
+    pe.on("loaderror", ev => err((ev && ev.error && ev.error.message) || UI[lang].payLoadErr));
+    pe.mount("#pay-card");
+    document.getElementById("pay-go").onclick = async () => { const b = document.getElementById("pay-go"); b.disabled = true; const r = await pay(PAYW.cardEls); if (r.error) { err(r.error.message); b.disabled = false; } };
+    const showCard = () => { const box = document.getElementById("pay-cardbox"); if (box) box.hidden = false; const l = document.getElementById("pay-cardlink"); if (l) l.hidden = true; };
+    PAYW.showCard = showCard;
+    // Apple Pay / Google Pay
+    PAYW.xpEls = stripe.elements({ mode: "payment", amount: cents(), currency: cfg.currency, appearance: look });
+    const xp = PAYW.xpEls.create("expressCheckout", { buttonHeight: 50, buttonType: { applePay: "donate", googlePay: "donate" }, paymentMethods: { link: "never", paypal: "never", amazonPay: "never", klarna: "never" } });
+    const noWallet = why => { PAYW.xpReady = true; PAYW.wallet = false; const w = document.querySelector(".pay-wait"); if (w) w.remove(); const x = document.getElementById("pay-xp"); if (x) x.hidden = true; showCard(); if (why) err(why); };
+    xp.on("ready", ({ availablePaymentMethods }) => {
+      PAYW.xpReady = true; const w = document.querySelector(".pay-wait"); if (w) w.remove();
+      if (!availablePaymentMethods) return noWallet();
+      PAYW.wallet = true; const l = document.getElementById("pay-cardlink"); if (l) { l.hidden = false; l.onclick = showCard; }
+    });
+    xp.on("loaderror", ev => noWallet(ev && ev.error && ev.error.message));
+    setTimeout(() => { if (!PAYW.xpReady) noWallet(); }, 9000);   // никогда не оставляем пустое окно
+    xp.on("confirm", async ev => { const r = await pay(PAYW.xpEls); if (r.error) { ev.paymentFailed({ reason: "fail" }); err(r.error.message); } });
+    xp.mount("#pay-xp");
+    return true;
+  })().catch(e => { PAYW.p = null; PAYW.loadErr = e && e.message; return false; });
+  return PAYW.p;
+}
 async function support(amount) {
   const t = UI[lang], cfg = await payCfg();
   if (!cfg) {
@@ -1141,57 +1201,21 @@ async function support(amount) {
     store.set("wisdom-supported", Date.now()); ads.free = true;
     window.open(url, "_blank", "noopener"); toast(t.supThanks); return;
   }
-  const cents = amount * 100, cur = SUPPORT.currency + amount;
-  const dark = document.documentElement.dataset.skin === "dark";
-  const look = { theme: dark ? "night" : "stripe", variables: { colorPrimary: "#ff5f8a", borderRadius: "12px", fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif" } };
+  const cur = SUPPORT.currency + amount;
+  PAYW.amount = amount;
   document.getElementById("pay-title").textContent = t.supMenu + " · " + cur;
-  document.getElementById("pay-body").innerHTML = `<p class="note">${t.payIntro}</p>
-    ${payWait(t.payWait)}<div id="pay-xp" class="pay-xp"></div>
-    <button type="button" class="rel pay-cardlink" id="pay-cardlink" hidden>${t.payCard}</button>
-    <div id="pay-cardbox" class="pay-card" hidden><div id="pay-card"></div><button class="pz-next" type="button" id="pay-go">${t.payBtn} ${cur}</button></div>
-    <p class="pay-err" aria-live="polite"></p><p class="note pay-fine">${t.payFine}</p>`;
-  showSheet("pay-sheet");
-  payWaitLonger();
-  const err = m => { const el = document.querySelector(".pay-err"); if (el) el.textContent = m || ""; const w = m && document.querySelector(".pay-wait"); if (w) w.remove(); };
-  let stripe;
-  try { stripe = await payStripe(); } catch (e) { err(e.message); return; }
-  const pay = async elements => {
-    if (PAY.busy) return { error: { message: "" } }; PAY.busy = true; err("");
-    try {
-      const sub = await elements.submit(); if (sub.error) return { error: sub.error };
-      const r = await fetch("/api/support", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ a: amount }) });
-      const d = await r.json().catch(() => ({}));
-      if (!d.clientSecret) return { error: { message: t.payStuck } };
-      const res = await stripe.confirmPayment({ elements, clientSecret: d.clientSecret, confirmParams: { return_url: location.origin + "/?support=" + amount }, redirect: "if_required" });
-      if (!res.error) supportThanks();
-      return res;
-    } catch (e) { return { error: { message: t.payFail } }; }
-    finally { PAY.busy = false; }
-  };
-  const xpEls = stripe.elements({ mode: "payment", amount: cents, currency: cfg.currency, appearance: look });
-  const xp = xpEls.create("expressCheckout", { buttonHeight: 50, buttonType: { applePay: "donate", googlePay: "donate" }, paymentMethods: { link: "never", paypal: "never", amazonPay: "never", klarna: "never" } });
-  const showCard = () => {
-    const box = document.getElementById("pay-cardbox"); if (!box || !box.hidden) return;
-    box.hidden = false; const l = document.getElementById("pay-cardlink"); if (l) l.hidden = true;
-    const cardEls = stripe.elements({ mode: "payment", amount: cents, currency: cfg.currency, appearance: look });
-    const pe = cardEls.create("payment", { layout: "tabs", wallets: { applePay: "never", googlePay: "never" } });
-    document.getElementById("pay-card").insertAdjacentHTML("beforebegin", payWait(lang === "en" ? "Loading the card form…" : "Загружаю форму карты…")); payWaitLonger();
-    pe.on("ready", () => { const w = document.querySelector(".pay-wait"); if (w) w.remove(); });
-    pe.on("loaderror", ev => err((ev && ev.error && ev.error.message) || t.payLoadErr));
-    pe.mount("#pay-card");
-    document.getElementById("pay-go").onclick = async () => { const b = document.getElementById("pay-go"); b.disabled = true; const r = await pay(cardEls); if (r.error) { err(r.error.message); b.disabled = false; } };
-  };
-  let settled = false;
-  const noWallet = why => { settled = true; const w = document.querySelector(".pay-wait"); if (w) w.remove(); const x = document.getElementById("pay-xp"); if (x) x.hidden = true; showCard(); if (why) err(why); };
-  xp.on("ready", ({ availablePaymentMethods }) => {
-    settled = true; const w = document.querySelector(".pay-wait"); if (w) w.remove();
-    if (!availablePaymentMethods) noWallet();
-    else { const l = document.getElementById("pay-cardlink"); if (l) { l.hidden = false; l.onclick = showCard; } }
-  });
-  xp.on("loaderror", ev => noWallet(ev && ev.error && ev.error.message));
-  setTimeout(() => { if (!settled && document.getElementById("pay-xp")) noWallet(); }, 7000);   // никогда не оставляем пустое окно
-  xp.on("confirm", async ev => { const r = await pay(xpEls); if (r.error) { ev.paymentFailed({ reason: "fail" }); err(r.error.message); } });
-  xp.mount("#pay-xp");
+  const first = !PAYW.p;
+  const warm = warmPay();
+  if (first) payWaitLonger();   // если не успели подготовить заранее — покажем ожидание, как раньше
+  const ok = await warm;
+  if (!ok) { document.getElementById("pay-body").innerHTML = `<p class="pay-err">${PAYW.loadErr || t.payLoadErr}</p>`; }
+  else {
+    try { PAYW.xpEls.update({ amount: amount * 100 }); PAYW.cardEls.update({ amount: amount * 100 }); } catch (e) {}
+    const go = document.getElementById("pay-go"); if (go) { go.textContent = `${t.payBtn} ${cur}`; go.disabled = false; }
+    const e = document.querySelector(".pay-err"); if (e) e.textContent = "";
+  }
+  const sheet = document.getElementById("pay-sheet");
+  showSheet("pay-sheet"); sheet.classList.remove("parked");
 }
 // Вернулись после проверки банка (3-D Secure): Stripe приводит обратно с ?support=…&redirect_status=…
 (function payReturn() {
@@ -1776,7 +1800,7 @@ function openSupport() { setMenu(false); ads.showing = "ad-" + Date.now(); view 
 document.getElementById("sup-toggle").onclick = openSupport;
 // ♥ слева и ⤴ справа открывают одинаковые нижние шторки: «Поддержать проект» и «Поделиться колодой» (с картинкой-превью ссылки)
 function openSupportSheet() {
-  const t = UI[lang];
+  const t = UI[lang]; warmPay();
   document.getElementById("support-title").textContent = t.supMenu;
   document.getElementById("support-body").innerHTML = `<div class="drawer-hero sup-hero"><span class="drawer-heart" aria-hidden="true">♥</span></div>
     <h3 class="drawer-h">${t.supTitle}</h3><p class="note">${t.supText}</p>
