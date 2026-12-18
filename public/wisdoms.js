@@ -24,7 +24,9 @@ const BOOKS = {
   "hold-me-tight": { ru: "Обними меня крепче", en: "Hold Me Tight", authorRu: "Сью Джонсон", authorEn: "Sue Johnson", q: "Hold Me Tight Sue Johnson", isbn: ["9780316113007"], hue: 340 },
   "all-about-love": { ru: "Всё о любви", en: "All About Love", authorRu: "Белл Хукс", authorEn: "Bell Hooks", q: "All About Love bell hooks", isbn: ["9780060959470"], hue: 300 },
   "friends-dunbar": { ru: "Друзья", en: "Friends: Understanding the Power of our Most Important Relationships", authorRu: "Робин Данбар", authorEn: "Robin Dunbar", q: "Friends Robin Dunbar", isbn: ["9780349143576"], hue: 45 },
-  "plays-well": { ru: "Ладить с людьми", en: "Plays Well with Others", authorRu: "Эрик Баркер", authorEn: "Eric Barker", q: "Plays Well with Others Eric Barker", hue: 265 }
+  "plays-well": { ru: "Ладить с людьми", en: "Plays Well with Others", authorRu: "Эрик Баркер", authorEn: "Eric Barker", q: "Plays Well with Others Eric Barker", hue: 265 },
+  "letters-stoic": { ru: "Нравственные письма к Луцилию", en: "Letters from a Stoic", authorRu: "Сенека", authorEn: "Seneca", q: "Letters from a Stoic Seneca", hue: 25 },
+  "franklin-autobiography": { ru: "Автобиография", en: "The Autobiography of Benjamin Franklin", authorRu: "Бенджамин Франклин", authorEn: "Benjamin Franklin", q: "Autobiography of Benjamin Franklin", hue: 210 }
 };
 
 const SOURCES = {
@@ -376,6 +378,20 @@ const SOURCES = {
       { kind: "person", ru: "Артур Арон", en: "Arthur Aron" }
     ],
     added: "2026-12-13"
+  },
+  evenings: {
+    title: "The Most Profitable Things You Can Do After 6 PM",
+    author: "Thomas Oppong",
+    url: "https://medium.com/personal-growth/the-most-profitable-things-you-can-do-after-6-pm-e6c568f07393",
+    refs: [
+      { kind: "person", ru: "Бенджамин Франклин", en: "Benjamin Franklin" },
+      { kind: "person", ru: "Сенека", en: "Seneca the Younger" },
+      { kind: "person", ru: "Марк Аврелий", en: "Marcus Aurelius" },
+      { kind: "book", ru: "«Нравственные письма к Луцилию»", en: "Letters from a Stoic", book: "letters-stoic" },
+      { kind: "book", ru: "«Автобиография» Франклина", en: "The Autobiography of Benjamin Franklin", book: "franklin-autobiography" },
+      { kind: "idea", ru: "Хунто", en: "Junto (club)" }
+    ],
+    added: "2026-12-18"
   }
 };
 
@@ -4595,6 +4611,74 @@ const WISDOMS = [
       example: "You have a good family and a couple of friends, but something's still missing. Join a group with a shared purpose — a running club, volunteering, an amateur choir.",
       exampleTeen: "You're friends with two kids but still feel lonely. Try a team, a club or a school project — that's where the feeling of 'us' comes from."
     }
+  },
+  {
+    id: "evenings-1", source: "evenings", tags: ["habits","growth","mindset"],
+    ru: {
+      title: "Вечерний разбор дня",
+      essence: "Пять минут вечером: что получилось, что нет и что завтра сделаю иначе.",
+      why: "Сенека каждый вечер мысленно «судил» свой день: какую слабость я сегодня одолел, где удержался, в чём стал лучше. Бенджамин Франклин заканчивал день вопросом «что хорошего я сегодня сделал?». Смысл такой привычки не в самокритике, а в том, чтобы опыт превращался в выводы. Без разбора можно прожить один и тот же день тысячу раз и ничему не научиться: ошибки повторяются, удачи забываются. Короткий честный взгляд назад — без оправданий и без самобичевания — делает каждый день уроком. Чтобы привычка прижилась, держи её маленькой: три вопроса, пять минут.",
+      example: "Перед сном спроси себя: что сегодня сработало на работе, где я сорвался на близких, что сделаю завтра по-другому. Запиши по одной строчке.",
+      exampleTeen: "Вечером вспомни: что сегодня получилось в школе или на тренировке, где ты был неправ, и что попробуешь завтра. Хватит трёх строчек в заметках."
+    },
+    en: {
+      title: "An evening review of the day",
+      essence: "Five minutes in the evening: what worked, what didn't, and what I'll do differently tomorrow.",
+      why: "Every evening Seneca mentally put his day on trial: what weakness did I overcome today, where did I hold back, how did I improve? Benjamin Franklin ended each day with the question 'what good have I done today?'. The point of such a habit isn't self-criticism but turning experience into lessons. Without a review you can live the same day a thousand times and learn nothing: mistakes repeat, successes are forgotten. A short, honest look back — no excuses and no beating yourself up — makes every day a lesson. To make it stick, keep it small: three questions, five minutes.",
+      example: "Before bed, ask yourself: what worked at work today, where did I snap at my family, what will I do differently tomorrow? Write one line for each.",
+      exampleTeen: "In the evening, think back: what went well at school or practice today, where were you wrong, and what will you try tomorrow? Three lines in your notes is enough."
+    }
+  },
+  {
+    id: "evenings-2", source: "evenings", tags: ["growth","habits","time"],
+    ru: {
+      title: "Вечер решает, кем ты станешь",
+      essence: "День зарабатывает на жизнь, а полчаса вечером на своё дело меняют её направление.",
+      why: "Рабочий день обычно принадлежит другим: начальнику, клиентам, расписанию. Вечер — единственное время, которое по-настоящему твоё, и чаще всего оно уходит в ленту и телевизор. Если отдавать хотя бы полчаса вечером одному своему делу — навыку, тексту, проекту, инструменту, — через год это сотни часов, а через три года ты уже не новичок. Для этого не нужна мотивация: нужны время, место и привычка начинать в одно и то же время. Бывают усталые вечера, когда диван побеждает, — это нормально. Важна не идеальность, а повторяемость.",
+      example: "Ты давно хочешь сменить профессию, но «нет времени». Выдели полчаса после ужина четыре вечера в неделю на курс — через год у тебя будет портфолио.",
+      exampleTeen: "Ты мечтаешь научиться монтировать видео. Полчаса каждый вечер вместо листания — и к лету ты будешь делать ролики, которые не стыдно показать."
+    },
+    en: {
+      title: "Your evenings decide who you become",
+      essence: "The day earns your living; half an hour each evening on something of your own changes its direction.",
+      why: "The workday usually belongs to other people: your boss, clients, the schedule. The evening is the only time that's truly yours, and most often it disappears into feeds and TV. If you give even half an hour each evening to one thing of your own — a skill, some writing, a project, an instrument — in a year that's hundreds of hours, and in three years you're no longer a beginner. It doesn't take motivation: it takes time, a place and the habit of starting at the same hour. There'll be tired evenings when the sofa wins — that's normal. What matters isn't perfection but repetition.",
+      example: "You've long wanted to change careers but 'have no time'. Give half an hour after dinner four evenings a week to a course — in a year you'll have a portfolio.",
+      exampleTeen: "You dream of learning video editing. Half an hour every evening instead of scrolling — and by summer you'll make videos you're proud to show."
+    }
+  },
+  {
+    id: "evenings-3", source: "evenings", tags: ["growth","mindset","relationships"],
+    ru: {
+      title: "Проводи вечера с великими умами",
+      essence: "Ты становишься похож на тех, с кем проводишь вечера, — в том числе на авторов, которых читаешь.",
+      why: "Мы перенимаем привычки, взгляды и даже представление о «нормальном» у тех, с кем проводим время. Если вечера занимает бесконечная лента, наши мысли собираются из чужих обрывков и споров. Чтение хороших книг — способ проводить время с самыми мудрыми людьми, которые когда-либо жили, даже если рядом таких нет. Марк Аврелий называл досуг школой для души, а не способом убить время. Полчаса чтения перед сном не только учат, но и успокаивают: ты видишь, как люди мудрее тебя справлялись с худшим. Речь не о количестве книг, а о том, чем ты кормишь свой ум.",
+      example: "Перед сном ты час листаешь новости и засыпаешь встревоженным. Замени последние полчаса книгой — даже по десять страниц в вечер это двадцать книг в год.",
+      exampleTeen: "Вместо коротких видео перед сном возьми книгу о том, что тебе интересно, — про космос, спорт или великих людей. Ты будешь знать то, чего не знают в классе."
+    },
+    en: {
+      title: "Spend your evenings with great minds",
+      essence: "You become like those you spend your evenings with — including the authors you read.",
+      why: "We absorb habits, views and even our sense of what's 'normal' from the people we spend time with. If an endless feed fills our evenings, our thoughts are assembled from other people's fragments and arguments. Reading good books is a way of spending time with the wisest people who ever lived, even when none are around. Marcus Aurelius called leisure a school for the soul, not a way to kill time. Half an hour of reading before bed doesn't just teach — it calms: you see how people wiser than you dealt with worse. It's not about how many books, but about what you feed your mind.",
+      example: "Before bed you scroll the news for an hour and fall asleep anxious. Swap the last half hour for a book — even ten pages a night adds up to twenty books a year.",
+      exampleTeen: "Instead of short videos before bed, pick up a book about something you're curious about — space, sport or great people. You'll know things nobody else in class does."
+    }
+  },
+  {
+    id: "evenings-4", source: "evenings", tags: ["friendship","growth","relationships"],
+    ru: {
+      title: "Круг взаимного роста",
+      essence: "Собери несколько людей, которые регулярно встречаются, чтобы помогать друг другу становиться лучше.",
+      why: "В двадцать один год у Бенджамина Франклина не было ни денег, ни связей. Он собрал небольшой клуб друзей — «Хунто», — которые каждую пятничную ночь встречались, чтобы обсуждать вопросы морали, науки и жизни и помогать друг другу расти. Клуб просуществовал почти сорок лет, и Франклин называл его лучшей школой, какая тогда была. Главное в таком кругу — общая цель: не просто проводить время, а делать друг друга лучше. Каждый приносит вопрос, идею или проблему, и все вместе думают над ней. Такой круг даёт то, чего не дают ни книги, ни одиночная работа: честный взгляд со стороны и людей, которые растут рядом.",
+      example: "Позови трёх знакомых, которые тоже что-то строят, и встречайтесь раз в две недели: каждый рассказывает о задаче, а остальные помогают советом.",
+      exampleTeen: "Собери пару друзей, которые тоже хотят чему-то научиться, и раз в неделю показывайте друг другу, что сделали: рисунки, код, трюки на скейте."
+    },
+    en: {
+      title: "A circle for growing together",
+      essence: "Gather a few people who meet regularly to help each other become better.",
+      why: "At twenty-one, Benjamin Franklin had neither money nor connections. He gathered a small club of friends — the Junto — who met every Friday night to discuss questions of morality, science and life and to help each other grow. The club lasted nearly forty years, and Franklin called it the best school of its time. What matters in such a circle is a shared purpose: not just spending time together, but making each other better. Everyone brings a question, an idea or a problem, and the group thinks it through together. A circle like this gives what neither books nor working alone can: an honest outside view, and people who grow alongside you.",
+      example: "Invite three acquaintances who are also building something, and meet every two weeks: each describes a challenge, and the others help with advice.",
+      exampleTeen: "Gather a couple of friends who also want to learn something, and once a week show each other what you've made: drawings, code, skateboard tricks."
+    }
   }
 ];
 
@@ -4710,7 +4794,8 @@ const RELATED_PAIRS = [
   ["undergoing-1", "buddha-5"], ["undergoing-1", "lastman-4"], ["undergoing-1", "buddha-4"], ["undergoing-2", "dostoevsky-3"], ["undergoing-2", "surrender-3"], ["undergoing-2", "lastman-6"],
   ["aurelius-1", "lead-5"], ["aurelius-1", "buddha-3"], ["aurelius-2", "dostoevsky-1"], ["aurelius-2", "happy7-4"], ["aurelius-3", "unfair-8"], ["aurelius-3", "lastman-6"], ["aurelius-4", "buddha-4"], ["aurelius-4", "kabatzinn-3"], ["aurelius-5", "placethem-5"], ["aurelius-5", "psy-4"], ["aurelius-6", "psy-8"], ["aurelius-6", "buddha-4"], ["aurelius-7", "excitement-4"], ["aurelius-7", "kabatzinn-9"], ["aurelius-8", "placethem-4"], ["aurelius-8", "gita-1"], ["housel-1", "laotzu-3"], ["housel-1", "abundance-3"], ["housel-2", "kabatzinn-10"], ["housel-2", "housel-6"], ["housel-3", "housel-1"], ["housel-3", "weeks-2"], ["housel-4", "ownership-11"], ["housel-4", "hill-3"], ["housel-5", "cheatcodes-7"], ["housel-5", "psy-17"], ["housel-6", "placethem-5"], ["housel-6", "quiet-1"], ["housel-7", "unfair-3"], ["housel-7", "hill-7"], ["housel-8", "hill-5"], ["housel-8", "excitement-6"], ["nvc-1", "kabatzinn-7"], ["nvc-1", "faber-2"], ["nvc-2", "psy-2"], ["nvc-2", "nvc-3"], ["nvc-3", "nvc-2"], ["nvc-3", "psy-2"], ["nvc-4", "unfair-5"], ["nvc-4", "lead-3"], ["nvc-5", "psy-19"], ["nvc-5", "kabatzinn-6"], ["nvc-6", "hill-9"], ["nvc-6", "lead-5"], ["nvc-7", "ownership-1"], ["nvc-7", "nietzsche-3"], ["weeks-1", "aurelius-2"], ["weeks-1", "cheatcodes-12"], ["weeks-2", "unfair-5"], ["weeks-2", "unfair-6"], ["weeks-3", "rules20-4"], ["weeks-3", "abundance-1"], ["weeks-4", "happy7-6"], ["weeks-4", "excitement-1"], ["weeks-5", "kabatzinn-12"], ["weeks-5", "excitement-7"], ["weeks-6", "aurelius-4"], ["weeks-6", "surrender-5"], ["faber-1", "nvc-5"], ["faber-1", "psy-2"], ["faber-2", "nvc-1"], ["faber-2", "ownership-9"], ["faber-3", "ownership-6"], ["faber-3", "nvc-4"], ["faber-4", "psy-11"], ["faber-4", "oneskill-2"], ["faber-5", "rules20-5"], ["faber-5", "psy-7"], ["faber-6", "nvc-4"], ["faber-6", "lead-3"],
   ["franco-1", "cheatcodes-11"], ["franco-1", "weeks-5"], ["franco-2", "placethem-5"], ["franco-2", "housel-6"], ["franco-3", "franco-2"], ["franco-3", "psy-4"], ["franco-4", "surrender-2"], ["franco-4", "hooks-6"], ["franco-5", "aurelius-7"], ["franco-5", "excitement-4"], ["franco-6", "faber-5"], ["franco-6", "gottman-2"], ["franco-7", "weeks-5"], ["franco-7", "franco-1"], ["franco-8", "nvc-2"], ["franco-8", "gottman-3"], ["franco-9", "psy-6"], ["franco-9", "psy-5"], ["gottman-1", "nvc-1"], ["gottman-1", "gottman-2"], ["gottman-2", "franco-6"], ["gottman-2", "faber-5"], ["gottman-3", "nvc-1"], ["gottman-3", "nvc-2"], ["gottman-4", "nvc-5"], ["gottman-4", "kabatzinn-6"], ["gottman-5", "unfair-3"], ["gottman-5", "happy7-1"], ["gottman-6", "gottman-4"], ["gottman-6", "nvc-5"], ["gottman-7", "nvc-4"], ["gottman-7", "ownership-13"], ["gottman-8", "gottman-7"], ["gottman-8", "aurelius-8"], ["gottman-9", "lead-5"], ["gottman-9", "laotzu-1"], ["gottman-10", "gottman-9"], ["gottman-10", "johnson-6"], ["johnson-1", "nvc-3"], ["johnson-1", "psy-6"], ["johnson-2", "johnson-1"], ["johnson-2", "gottman-8"], ["johnson-3", "nvc-6"], ["johnson-3", "hill-9"], ["johnson-4", "surrender-4"], ["johnson-4", "psy-6"], ["johnson-5", "gottman-4"], ["johnson-5", "nvc-5"], ["johnson-6", "gottman-10"], ["johnson-6", "nvc-5"], ["hooks-1", "gottman-4"], ["hooks-1", "franco-5"], ["hooks-2", "lead-7"], ["hooks-2", "ownership-3"], ["hooks-3", "unfair-1"], ["hooks-3", "dostoevsky-5"], ["hooks-4", "psy-7"], ["hooks-4", "lead-6"], ["hooks-5", "lead-6"], ["hooks-5", "franco-1"], ["hooks-6", "franco-4"], ["hooks-6", "surrender-2"],
-  ["dunbar-1", "weeks-2"], ["dunbar-1", "dunbar-3"], ["dunbar-2", "franco-7"], ["dunbar-2", "weeks-5"], ["dunbar-3", "dunbar-1"], ["dunbar-3", "weeks-2"], ["dunbar-4", "happy7-6"], ["dunbar-4", "weeks-4"], ["dunbar-5", "psy-6"], ["dunbar-5", "johnson-4"], ["dunbar-6", "franco-3"], ["dunbar-6", "barker-2"], ["dunbar-7", "hooks-5"], ["dunbar-7", "dunbar-2"], ["dunbar-8", "weeks-5"], ["dunbar-8", "faber-3"], ["barker-1", "aurelius-5"], ["barker-1", "housel-7"], ["barker-2", "franco-5"], ["barker-2", "dunbar-3"], ["barker-3", "dunbar-5"], ["barker-3", "franco-3"], ["barker-4", "gottman-2"], ["barker-4", "faber-4"], ["barker-5", "excitement-1"], ["barker-5", "gottman-5"], ["barker-6", "nvc-5"], ["barker-6", "gottman-6"], ["barker-7", "hooks-5"], ["barker-7", "dunbar-4"]
+  ["dunbar-1", "weeks-2"], ["dunbar-1", "dunbar-3"], ["dunbar-2", "franco-7"], ["dunbar-2", "weeks-5"], ["dunbar-3", "dunbar-1"], ["dunbar-3", "weeks-2"], ["dunbar-4", "happy7-6"], ["dunbar-4", "weeks-4"], ["dunbar-5", "psy-6"], ["dunbar-5", "johnson-4"], ["dunbar-6", "franco-3"], ["dunbar-6", "barker-2"], ["dunbar-7", "hooks-5"], ["dunbar-7", "dunbar-2"], ["dunbar-8", "weeks-5"], ["dunbar-8", "faber-3"], ["barker-1", "aurelius-5"], ["barker-1", "housel-7"], ["barker-2", "franco-5"], ["barker-2", "dunbar-3"], ["barker-3", "dunbar-5"], ["barker-3", "franco-3"], ["barker-4", "gottman-2"], ["barker-4", "faber-4"], ["barker-5", "excitement-1"], ["barker-5", "gottman-5"], ["barker-6", "nvc-5"], ["barker-6", "gottman-6"], ["barker-7", "hooks-5"], ["barker-7", "dunbar-4"],
+  ["evenings-1", "happy7-1"], ["evenings-1", "rules20-6"], ["evenings-2", "housel-5"], ["evenings-2", "weeks-4"], ["evenings-3", "rules20-7"], ["evenings-3", "buddha-2"], ["evenings-4", "barker-7"], ["evenings-4", "dunbar-4"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });

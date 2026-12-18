@@ -1178,5 +1178,25 @@ const QUESTIONS = {
     {"t": "check", "ru": "К какой группе ты по-настоящему принадлежишь сейчас?", "en": "What group do you truly belong to right now?"},
     {"t": "recall", "ru": "Вспомни, когда ты чувствовал себя частью чего-то большего.", "en": "Remember feeling part of something bigger."},
     {"t": "argue", "ru": "Может ли «племя» мешать человеку думать своей головой?", "en": "Can a 'tribe' stop a person from thinking for themselves?"}
+  ],
+  "evenings-1": [
+    {"t": "check", "ru": "Что из сегодняшнего дня стоит запомнить как урок?", "en": "What from today is worth keeping as a lesson?"},
+    {"t": "recall", "ru": "Вспомни ошибку, которую ты повторил, потому что не остановился подумать.", "en": "Remember a mistake you repeated because you never stopped to reflect."},
+    {"t": "argue", "ru": "Когда разбор дня превращается в бессонное самокопание?", "en": "When does reviewing your day turn into sleepless self-scrutiny?"}
+  ],
+  "evenings-2": [
+    {"t": "check", "ru": "Куда уходят твои вечера на этой неделе?", "en": "Where did your evenings go this week?"},
+    {"t": "recall", "ru": "Вспомни навык, который вырос из маленьких регулярных усилий.", "en": "Remember a skill that grew from small, regular effort."},
+    {"t": "argue", "ru": "Не нужен ли вечер просто для отдыха, без всякой пользы?", "en": "Isn't the evening for plain rest, with no purpose at all?"}
+  ],
+  "evenings-3": [
+    {"t": "check", "ru": "Чьи мысли ты чаще всего «слушаешь» по вечерам?", "en": "Whose thoughts do you 'listen to' most in the evenings?"},
+    {"t": "recall", "ru": "Вспомни книгу, после которой ты стал смотреть на что-то иначе.", "en": "Remember a book that changed how you see something."},
+    {"t": "together", "ru": "Посоветуйте друг другу по одной книге, которая на вас повлияла.", "en": "Recommend each other one book that shaped you."}
+  ],
+  "evenings-4": [
+    {"t": "check", "ru": "Есть ли рядом люди, с которыми вы помогаете друг другу расти?", "en": "Do you have people around you who help each other grow?"},
+    {"t": "recall", "ru": "Вспомни компанию, рядом с которой ты становился лучше.", "en": "Remember a group that made you better."},
+    {"t": "together", "ru": "Придумайте, кого бы вы позвали в свой «круг роста».", "en": "Think about who you'd invite to your own 'growth circle'."}
   ]
 };
