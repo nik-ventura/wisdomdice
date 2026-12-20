@@ -1,6 +1,6 @@
 # Кубик Мудростей — Wisdom Dice
 
-> A curated deck of 252 life wisdoms, distilled by hand from 35 articles on psychology, philosophy and personal growth.
+> A curated deck of 254 life wisdoms, distilled by hand from 36 articles on psychology, philosophy and personal growth.
 > One card at a time: the essence, why it works, a real-life example (for adults and for teens) and questions to discuss.
 > Russian by default, English at ?lang=en. Free, no account. Each wisdom credits and links its source article.
 
@@ -260,6 +260,8 @@
 - [Your evenings decide who you become](https://wisdomdice.com/w/evenings-2?lang=en): The day earns your living; half an hour each evening on something of your own changes its direction. (RU: [Вечер решает, кем ты станешь](https://wisdomdice.com/w/evenings-2))
 - [Spend your evenings with great minds](https://wisdomdice.com/w/evenings-3?lang=en): You become like those you spend your evenings with — including the authors you read. (RU: [Проводи вечера с великими умами](https://wisdomdice.com/w/evenings-3))
 - [A circle for growing together](https://wisdomdice.com/w/evenings-4?lang=en): Gather a few people who meet regularly to help each other become better. (RU: [Круг взаимного роста](https://wisdomdice.com/w/evenings-4))
+- [Choose what to regret](https://wisdomdice.com/w/regret-1?lang=en): Every choice comes with regret. The question isn't how to avoid mistakes but which regret you're willing to live with. (RU: [Выбери, о чём жалеть](https://wisdomdice.com/w/regret-1))
+- [The unlived life always looks better](https://wisdomdice.com/w/regret-2?lang=en): The road not taken is alluring because you only see its beauty, not its hardships. (RU: [Непрожитая жизнь всегда кажется лучше](https://wisdomdice.com/w/regret-2))
 
 ## Sources
 
@@ -298,3 +300,4 @@
 - Friends (book) by Robin Dunbar
 - Plays Well with Others (book) by Eric Barker
 - [The Most Profitable Things You Can Do After 6 PM](https://medium.com/personal-growth/the-most-profitable-things-you-can-do-after-6-pm-e6c568f07393) by Thomas Oppong
+- [A Paragraph That Rivals Any Self-Help Book On the Market](https://medium.com/zenite/a-paragraph-that-rivals-any-self-help-book-on-the-market-18822ef67962) by Andy Murphy

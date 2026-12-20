@@ -392,6 +392,16 @@ const SOURCES = {
       { kind: "idea", ru: "Хунто", en: "Junto (club)" }
     ],
     added: "2026-12-18"
+  },
+  regret: {
+    title: "A Paragraph That Rivals Any Self-Help Book On the Market",
+    author: "Andy Murphy",
+    url: "https://medium.com/zenite/a-paragraph-that-rivals-any-self-help-book-on-the-market-18822ef67962",
+    refs: [
+      { kind: "person", ru: "Сёрен Кьеркегор", en: "Søren Kierkegaard" },
+      { kind: "person", ru: "Марк Твен", en: "Mark Twain" }
+    ],
+    added: "2026-12-20"
   }
 };
 
@@ -4679,6 +4689,40 @@ const WISDOMS = [
       example: "Invite three acquaintances who are also building something, and meet every two weeks: each describes a challenge, and the others help with advice.",
       exampleTeen: "Gather a couple of friends who also want to learn something, and once a week show each other what you've made: drawings, code, skateboard tricks."
     }
+  },
+  {
+    id: "regret-1", source: "regret", tags: ["mindset","growth","emotions"],
+    ru: {
+      title: "Выбери, о чём жалеть",
+      essence: "Сожаление будет при любом выборе. Вопрос не «как не ошибиться», а «с каким сожалением я готов жить».",
+      why: "Мысль, которую приписывают Кьеркегору, звучит жёстко: что бы ты ни выбрал, ты будешь об этом жалеть — женишься или нет, переедешь или останешься. Это не повод опускать руки, а наоборот — освобождение. Если сожаление неизбежно, бессмысленно ждать «правильного» варианта без потерь и откладывать решение годами. Остаётся честный вопрос: какое сожаление легче нести? Чаще всего люди жалеют сильнее не о том, что попробовали и не получилось, а о том, на что так и не решились. Поэтому сожаление о попытке обычно переносится легче, чем сожаление о бездействии.",
+      example: "Ты третий год думаешь, уйти ли в своё дело. Останешься — будешь жалеть, что не попробовал; уйдёшь — иногда будешь скучать по стабильности. Спроси себя, какое из двух сожалений ты готов носить через десять лет.",
+      exampleTeen: "Ты боишься пробоваться в школьный спектакль, вдруг не возьмут. Не пойдёшь — будешь жалеть весь год, что даже не попытался; не возьмут — пожалеешь пару дней. Что ты выберешь?"
+    },
+    en: {
+      title: "Choose what to regret",
+      essence: "Every choice comes with regret. The question isn't how to avoid mistakes but which regret you're willing to live with.",
+      why: "A thought attributed to Kierkegaard sounds harsh: whatever you choose, you'll regret it — marry or don't, move or stay. That's not a reason to give up; it's a release. If regret is unavoidable, there's no point waiting years for the 'right' option with nothing lost. What's left is an honest question: which regret is easier to carry? Most people regret not what they tried and failed at, but what they never dared to do. So the regret of having tried is usually lighter than the regret of having done nothing.",
+      example: "For three years you've wondered whether to start your own business. Stay and you'll regret never trying; go and you'll sometimes miss the security. Ask which of the two regrets you're willing to carry ten years from now.",
+      exampleTeen: "You're scared to audition for the school play in case you don't get in. Skip it and you'll regret not even trying all year; get turned down and you'll regret it for a couple of days. Which do you pick?"
+    }
+  },
+  {
+    id: "regret-2", source: "regret", tags: ["mindset","emotions","self-worth"],
+    ru: {
+      title: "Непрожитая жизнь всегда кажется лучше",
+      essence: "Неизбранная дорога манит, потому что ты видишь только её красоту, а не её трудности.",
+      why: "Когда мы сомневаемся в своём выборе, мы сравниваем настоящую жизнь — со скукой, проблемами и усталостью — с воображаемой, где всё сложилось идеально. Это нечестное сравнение: у непрожитой жизни нет ни счетов, ни плохих дней, ни скучных понедельников, потому что мы их просто не прожили. Кьеркегор замечал, что непройденный путь всегда кажется загадочным и привлекательным. Проблема не в выборе, а в том, что мы романтизируем то, чего не знаем. Полезно напоминать себе: у другого варианта были бы свои трудности — просто ты их не видишь.",
+      example: "Тебе кажется, что если бы ты остался в другом городе, жизнь была бы ярче. Вспомни, почему ты уехал, — и что у той жизни тоже были бы будни и проблемы.",
+      exampleTeen: "Ты жалеешь, что выбрал футбол, а не баскетбол, где играют твои друзья. Скорее всего, там тоже были бы тяжёлые тренировки и обидные проигрыши — ты просто их не видишь."
+    },
+    en: {
+      title: "The unlived life always looks better",
+      essence: "The road not taken is alluring because you only see its beauty, not its hardships.",
+      why: "When we doubt our choices, we compare our real life — with its boredom, problems and tiredness — to an imagined one where everything worked out perfectly. That's an unfair comparison: the unlived life has no bills, no bad days and no dull Mondays, simply because we never lived it. Kierkegaard noted that the untravelled path always looks mysterious and attractive. The problem isn't the choice but that we romanticise what we don't know. It helps to remind yourself: the other option would have had its own difficulties — you just can't see them.",
+      example: "You feel that if you'd stayed in another city, life would be more exciting. Remember why you left — and that that life would also have had its routines and problems.",
+      exampleTeen: "You regret choosing football over basketball, where your friends play. Most likely there'd be tough practices and painful losses there too — you just don't see them."
+    }
   }
 ];
 
@@ -4795,7 +4839,8 @@ const RELATED_PAIRS = [
   ["aurelius-1", "lead-5"], ["aurelius-1", "buddha-3"], ["aurelius-2", "dostoevsky-1"], ["aurelius-2", "happy7-4"], ["aurelius-3", "unfair-8"], ["aurelius-3", "lastman-6"], ["aurelius-4", "buddha-4"], ["aurelius-4", "kabatzinn-3"], ["aurelius-5", "placethem-5"], ["aurelius-5", "psy-4"], ["aurelius-6", "psy-8"], ["aurelius-6", "buddha-4"], ["aurelius-7", "excitement-4"], ["aurelius-7", "kabatzinn-9"], ["aurelius-8", "placethem-4"], ["aurelius-8", "gita-1"], ["housel-1", "laotzu-3"], ["housel-1", "abundance-3"], ["housel-2", "kabatzinn-10"], ["housel-2", "housel-6"], ["housel-3", "housel-1"], ["housel-3", "weeks-2"], ["housel-4", "ownership-11"], ["housel-4", "hill-3"], ["housel-5", "cheatcodes-7"], ["housel-5", "psy-17"], ["housel-6", "placethem-5"], ["housel-6", "quiet-1"], ["housel-7", "unfair-3"], ["housel-7", "hill-7"], ["housel-8", "hill-5"], ["housel-8", "excitement-6"], ["nvc-1", "kabatzinn-7"], ["nvc-1", "faber-2"], ["nvc-2", "psy-2"], ["nvc-2", "nvc-3"], ["nvc-3", "nvc-2"], ["nvc-3", "psy-2"], ["nvc-4", "unfair-5"], ["nvc-4", "lead-3"], ["nvc-5", "psy-19"], ["nvc-5", "kabatzinn-6"], ["nvc-6", "hill-9"], ["nvc-6", "lead-5"], ["nvc-7", "ownership-1"], ["nvc-7", "nietzsche-3"], ["weeks-1", "aurelius-2"], ["weeks-1", "cheatcodes-12"], ["weeks-2", "unfair-5"], ["weeks-2", "unfair-6"], ["weeks-3", "rules20-4"], ["weeks-3", "abundance-1"], ["weeks-4", "happy7-6"], ["weeks-4", "excitement-1"], ["weeks-5", "kabatzinn-12"], ["weeks-5", "excitement-7"], ["weeks-6", "aurelius-4"], ["weeks-6", "surrender-5"], ["faber-1", "nvc-5"], ["faber-1", "psy-2"], ["faber-2", "nvc-1"], ["faber-2", "ownership-9"], ["faber-3", "ownership-6"], ["faber-3", "nvc-4"], ["faber-4", "psy-11"], ["faber-4", "oneskill-2"], ["faber-5", "rules20-5"], ["faber-5", "psy-7"], ["faber-6", "nvc-4"], ["faber-6", "lead-3"],
   ["franco-1", "cheatcodes-11"], ["franco-1", "weeks-5"], ["franco-2", "placethem-5"], ["franco-2", "housel-6"], ["franco-3", "franco-2"], ["franco-3", "psy-4"], ["franco-4", "surrender-2"], ["franco-4", "hooks-6"], ["franco-5", "aurelius-7"], ["franco-5", "excitement-4"], ["franco-6", "faber-5"], ["franco-6", "gottman-2"], ["franco-7", "weeks-5"], ["franco-7", "franco-1"], ["franco-8", "nvc-2"], ["franco-8", "gottman-3"], ["franco-9", "psy-6"], ["franco-9", "psy-5"], ["gottman-1", "nvc-1"], ["gottman-1", "gottman-2"], ["gottman-2", "franco-6"], ["gottman-2", "faber-5"], ["gottman-3", "nvc-1"], ["gottman-3", "nvc-2"], ["gottman-4", "nvc-5"], ["gottman-4", "kabatzinn-6"], ["gottman-5", "unfair-3"], ["gottman-5", "happy7-1"], ["gottman-6", "gottman-4"], ["gottman-6", "nvc-5"], ["gottman-7", "nvc-4"], ["gottman-7", "ownership-13"], ["gottman-8", "gottman-7"], ["gottman-8", "aurelius-8"], ["gottman-9", "lead-5"], ["gottman-9", "laotzu-1"], ["gottman-10", "gottman-9"], ["gottman-10", "johnson-6"], ["johnson-1", "nvc-3"], ["johnson-1", "psy-6"], ["johnson-2", "johnson-1"], ["johnson-2", "gottman-8"], ["johnson-3", "nvc-6"], ["johnson-3", "hill-9"], ["johnson-4", "surrender-4"], ["johnson-4", "psy-6"], ["johnson-5", "gottman-4"], ["johnson-5", "nvc-5"], ["johnson-6", "gottman-10"], ["johnson-6", "nvc-5"], ["hooks-1", "gottman-4"], ["hooks-1", "franco-5"], ["hooks-2", "lead-7"], ["hooks-2", "ownership-3"], ["hooks-3", "unfair-1"], ["hooks-3", "dostoevsky-5"], ["hooks-4", "psy-7"], ["hooks-4", "lead-6"], ["hooks-5", "lead-6"], ["hooks-5", "franco-1"], ["hooks-6", "franco-4"], ["hooks-6", "surrender-2"],
   ["dunbar-1", "weeks-2"], ["dunbar-1", "dunbar-3"], ["dunbar-2", "franco-7"], ["dunbar-2", "weeks-5"], ["dunbar-3", "dunbar-1"], ["dunbar-3", "weeks-2"], ["dunbar-4", "happy7-6"], ["dunbar-4", "weeks-4"], ["dunbar-5", "psy-6"], ["dunbar-5", "johnson-4"], ["dunbar-6", "franco-3"], ["dunbar-6", "barker-2"], ["dunbar-7", "hooks-5"], ["dunbar-7", "dunbar-2"], ["dunbar-8", "weeks-5"], ["dunbar-8", "faber-3"], ["barker-1", "aurelius-5"], ["barker-1", "housel-7"], ["barker-2", "franco-5"], ["barker-2", "dunbar-3"], ["barker-3", "dunbar-5"], ["barker-3", "franco-3"], ["barker-4", "gottman-2"], ["barker-4", "faber-4"], ["barker-5", "excitement-1"], ["barker-5", "gottman-5"], ["barker-6", "nvc-5"], ["barker-6", "gottman-6"], ["barker-7", "hooks-5"], ["barker-7", "dunbar-4"],
-  ["evenings-1", "happy7-1"], ["evenings-1", "rules20-6"], ["evenings-2", "housel-5"], ["evenings-2", "weeks-4"], ["evenings-3", "rules20-7"], ["evenings-3", "buddha-2"], ["evenings-4", "barker-7"], ["evenings-4", "dunbar-4"]
+  ["evenings-1", "happy7-1"], ["evenings-1", "rules20-6"], ["evenings-2", "housel-5"], ["evenings-2", "weeks-4"], ["evenings-3", "rules20-7"], ["evenings-3", "buddha-2"], ["evenings-4", "barker-7"], ["evenings-4", "dunbar-4"],
+  ["regret-1", "lastman-6"], ["regret-1", "weeks-2"], ["regret-2", "nietzsche-1"], ["regret-2", "nietzsche-3"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });

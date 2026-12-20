@@ -1,0 +1,27 @@
+[
+{"id":"regret-1","tags":["mindset","growth","emotions"],"related":["lastman-6","weeks-2"],
+"ru":{"title":"Выбери, о чём жалеть","essence":"Сожаление будет при любом выборе. Вопрос не «как не ошибиться», а «с каким сожалением я готов жить».",
+"why":"Мысль, которую приписывают Кьеркегору, звучит жёстко: что бы ты ни выбрал, ты будешь об этом жалеть — женишься или нет, переедешь или останешься. Это не повод опускать руки, а наоборот — освобождение. Если сожаление неизбежно, бессмысленно ждать «правильного» варианта без потерь и откладывать решение годами. Остаётся честный вопрос: какое сожаление легче нести? Чаще всего люди жалеют сильнее не о том, что попробовали и не получилось, а о том, на что так и не решились. Поэтому сожаление о попытке обычно переносится легче, чем сожаление о бездействии.",
+"example":"Ты третий год думаешь, уйти ли в своё дело. Останешься — будешь жалеть, что не попробовал; уйдёшь — иногда будешь скучать по стабильности. Спроси себя, какое из двух сожалений ты готов носить через десять лет.",
+"exampleTeen":"Ты боишься пробоваться в школьный спектакль, вдруг не возьмут. Не пойдёшь — будешь жалеть весь год, что даже не попытался; не возьмут — пожалеешь пару дней. Что ты выберешь?"},
+"en":{"title":"Choose what to regret","essence":"Every choice comes with regret. The question isn't how to avoid mistakes but which regret you're willing to live with.",
+"why":"A thought attributed to Kierkegaard sounds harsh: whatever you choose, you'll regret it — marry or don't, move or stay. That's not a reason to give up; it's a release. If regret is unavoidable, there's no point waiting years for the 'right' option with nothing lost. What's left is an honest question: which regret is easier to carry? Most people regret not what they tried and failed at, but what they never dared to do. So the regret of having tried is usually lighter than the regret of having done nothing.",
+"example":"For three years you've wondered whether to start your own business. Stay and you'll regret never trying; go and you'll sometimes miss the security. Ask which of the two regrets you're willing to carry ten years from now.",
+"exampleTeen":"You're scared to audition for the school play in case you don't get in. Skip it and you'll regret not even trying all year; get turned down and you'll regret it for a couple of days. Which do you pick?"},
+"q":[{"t":"check","ru":"Какое решение ты откладываешь в надежде найти вариант без сожалений?","en":"Which decision are you putting off, hoping for an option with no regrets?"},
+{"t":"recall","ru":"Вспомни, о чём ты жалеешь сильнее: о сделанном или несделанном?","en":"Remember: do you regret more what you did or what you didn't do?"},
+{"t":"argue","ru":"Бывает ли, что «не сделать» — как раз лучший выбор?","en":"Is not doing something sometimes the best choice after all?"}]},
+
+{"id":"regret-2","tags":["mindset","emotions","self-worth"],"related":["botton-1","nietzsche-3"],
+"ru":{"title":"Непрожитая жизнь всегда кажется лучше","essence":"Неизбранная дорога манит, потому что ты видишь только её красоту, а не её трудности.",
+"why":"Когда мы сомневаемся в своём выборе, мы сравниваем настоящую жизнь — со скукой, проблемами и усталостью — с воображаемой, где всё сложилось идеально. Это нечестное сравнение: у непрожитой жизни нет ни счетов, ни плохих дней, ни скучных понедельников, потому что мы их просто не прожили. Кьеркегор замечал, что непройденный путь всегда кажется загадочным и привлекательным. Проблема не в выборе, а в том, что мы романтизируем то, чего не знаем. Полезно напоминать себе: у другого варианта были бы свои трудности — просто ты их не видишь.",
+"example":"Тебе кажется, что если бы ты остался в другом городе, жизнь была бы ярче. Вспомни, почему ты уехал, — и что у той жизни тоже были бы будни и проблемы.",
+"exampleTeen":"Ты жалеешь, что выбрал футбол, а не баскетбол, где играют твои друзья. Скорее всего, там тоже были бы тяжёлые тренировки и обидные проигрыши — ты просто их не видишь."},
+"en":{"title":"The unlived life always looks better","essence":"The road not taken is alluring because you only see its beauty, not its hardships.",
+"why":"When we doubt our choices, we compare our real life — with its boredom, problems and tiredness — to an imagined one where everything worked out perfectly. That's an unfair comparison: the unlived life has no bills, no bad days and no dull Mondays, simply because we never lived it. Kierkegaard noted that the untravelled path always looks mysterious and attractive. The problem isn't the choice but that we romanticise what we don't know. It helps to remind yourself: the other option would have had its own difficulties — you just can't see them.",
+"example":"You feel that if you'd stayed in another city, life would be more exciting. Remember why you left — and that that life would also have had its routines and problems.",
+"exampleTeen":"You regret choosing football over basketball, where your friends play. Most likely there'd be tough practices and painful losses there too — you just don't see them."},
+"q":[{"t":"check","ru":"Какую непрожитую жизнь ты сейчас романтизируешь?","en":"Which unlived life are you romanticising right now?"},
+{"t":"recall","ru":"Вспомни, как то, о чём ты мечтал, оказалось обычным, когда случилось.","en":"Remember something you dreamed of turning out ordinary once it happened."},
+{"t":"together","ru":"Расскажите друг другу о «другой жизни», которую иногда представляете.","en":"Tell each other about the 'other life' you sometimes imagine."}]}
+]

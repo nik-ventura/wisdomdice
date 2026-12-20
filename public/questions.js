@@ -1198,5 +1198,15 @@ const QUESTIONS = {
     {"t": "check", "ru": "Есть ли рядом люди, с которыми вы помогаете друг другу расти?", "en": "Do you have people around you who help each other grow?"},
     {"t": "recall", "ru": "Вспомни компанию, рядом с которой ты становился лучше.", "en": "Remember a group that made you better."},
     {"t": "together", "ru": "Придумайте, кого бы вы позвали в свой «круг роста».", "en": "Think about who you'd invite to your own 'growth circle'."}
+  ],
+  "regret-1": [
+    {"t": "check", "ru": "Какое решение ты откладываешь в надежде найти вариант без сожалений?", "en": "Which decision are you putting off, hoping for an option with no regrets?"},
+    {"t": "recall", "ru": "Вспомни, о чём ты жалеешь сильнее: о сделанном или несделанном?", "en": "Remember: do you regret more what you did or what you didn't do?"},
+    {"t": "argue", "ru": "Бывает ли, что «не сделать» — как раз лучший выбор?", "en": "Is not doing something sometimes the best choice after all?"}
+  ],
+  "regret-2": [
+    {"t": "check", "ru": "Какую непрожитую жизнь ты сейчас романтизируешь?", "en": "Which unlived life are you romanticising right now?"},
+    {"t": "recall", "ru": "Вспомни, как то, о чём ты мечтал, оказалось обычным, когда случилось.", "en": "Remember something you dreamed of turning out ordinary once it happened."},
+    {"t": "together", "ru": "Расскажите друг другу о «другой жизни», которую иногда представляете.", "en": "Tell each other about the 'other life' you sometimes imagine."}
   ]
 };
