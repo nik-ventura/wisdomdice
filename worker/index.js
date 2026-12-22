@@ -14,7 +14,7 @@
 //
 // Anonymous usage counters (Stats, one Durable Object): only "how many times per day", no cookies, ids or IPs stored.
 //   /api/e               POST { e: <event>, … }  → adds one (or k, for "cards") to that day's total
-//   /stats?k=<STATS_KEY> the numbers as a page (&days=7|30|90); /stats.json?k=… the same as data
+//   /stats               the numbers as a page, open to anyone (?days=7|30|90); /stats.json the same as data
 //
 // :key is a long random code made on the device (the personal link wisdomdice.com/#k-<key>). Whoever has the key
 // can read and change that list, and nothing else: no accounts, no emails, only wisdom ids and a timestamp.
@@ -301,17 +301,13 @@ async function track(request, env, url) {
   await env.STATS.get(env.STATS.idFromName("v1")).fetch("https://s/add", { method: "POST", body: JSON.stringify(row) });
   return json({ ok: true });
 }
-const sameKey = (a, b) => { if (!a || a.length !== b.length) return false; let x = 0; for (let i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i); return x === 0; };
 async function statsPage(env, url, asJson) {
-  const key = String(env.STATS_KEY || "").trim(), closed = t => new Response(t, { status: 403, headers: { "cache-control": "no-store", "x-robots-tag": "noindex" } });
-  if (!key) return closed("Stats are closed: add the Cloudflare Secret STATS_KEY to the wisdomdice Worker.");
-  if (!sameKey(url.searchParams.get("k") || "", key)) return closed("Wrong or missing ?k=");
   const days = Math.min(90, Math.max(1, Math.floor(Number(url.searchParams.get("days"))) || 30));
   const rows = await (await env.STATS.get(env.STATS.idFromName("v1")).fetch("https://s/rows?days=" + days)).json();
   if (asJson) return json({ days, rows });
-  return new Response(statsHTML(rows, days, key, await meta(env, url.origin)), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", "referrer-policy": "no-referrer" } });
+  return new Response(statsHTML(rows, days, await meta(env, url.origin)), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", "referrer-policy": "no-referrer" } });
 }
-function statsHTML(rows, days, k, m) {
+function statsHTML(rows, days, m) {
   const sum = f => rows.reduce((a, x) => f(x) ? a + x.n : a, 0), ev = (e, f) => sum(x => x.e === e && (!f || f(x)));
   const pct = (a, b) => b ? Math.round(a / b * 100) + "%" : "—", avg = (a, b) => b ? (a / b).toFixed(1) : "—";
   const table = (head, list) => list.length ? `<div class="scroll"><table><tr>${head.map(h => `<th>${text(h)}</th>`).join("")}</tr>${list.map(r => `<tr>${r.map((c, i) => `<td${i ? ' class="n"' : ""}>${text(c)}</td>`).join("")}</tr>`).join("")}</table></div>` : '<p class="muted">Пока пусто.</p>';
@@ -330,7 +326,7 @@ function statsHTML(rows, days, k, m) {
   const ids = [...new Set(rows.filter(x => x.w !== "-").map(x => x.w))];
   const top = ids.map(id => { const c = e => ev(e, x => x.w === id); return [(m[id] && m[id].ru.title) || id, c("fav"), c("share"), c("ask"), c("ai")]; })
     .sort((a, b) => (b[1] + b[2] + b[3] + b[4]) - (a[1] + a[2] + a[3] + a[4])).slice(0, 20);
-  const link = d => `<a href="?k=${encodeURIComponent(k)}&days=${d}"${d === days ? ' class="on"' : ""}>${d}</a>`;
+  const link = d => `<a href="?days=${d}"${d === days ? ' class="on"' : ""}>${d}</a>`;
   return `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Статистика — Кубик Мудростей</title><style>body{font:15px/1.5 system-ui,sans-serif;background:#efe7d8;color:#2e261b;margin:0;padding:18px}h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:26px 0 8px}
 .wrap{max-width:900px;margin:0 auto}.big{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.big div{background:#faf5ea;border:1px solid #ddd0b9;border-radius:14px;padding:10px 14px}.big b{display:block;font-size:26px;line-height:1.2}.big small{color:#7b6c57}

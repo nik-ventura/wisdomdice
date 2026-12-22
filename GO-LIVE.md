@@ -89,7 +89,7 @@ Zero budget until the numbers show the ritual works.
 
 **Week 1 — make the ritual part of the product**
 - [x] **Claude** — Own anonymous counters: visits, returning people, cards per visit, shares; page `/stats` (see CLAUDE.md)
-- [ ] **Nik** — Add the Cloudflare Secret `STATS_KEY` to the `wisdomdice` Worker; open `wisdomdice.com/?me=1` on own devices
+- [ ] **Nik** — Open `wisdomdice.com/?me=1` on own devices
 - [ ] **Claude** — «Утро / Вечер» mode: morning = one wisdom + intention for the day; evening = the same wisdom with a «Вспомни» question
 - [ ] **Claude** — Daily reminders at a chosen time (web push for the installed app, iPhone included)
 - [ ] **Claude** — One shared «Мудрость дня» for everyone, plus a «Поспорь» vote with percentages after answering
