@@ -8,12 +8,13 @@
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/", "/w/*", "/a/*"]
+    "run_worker_first": ["/api/*", "/", "/w/*", "/a/*", "/stats", "/stats.json"]
   },
   "durable_objects": {
-    "bindings": [{ "name": "VAULT", "class_name": "Vault" }, { "name": "THREAD", "class_name": "Thread" }]
+    "bindings": [{ "name": "VAULT", "class_name": "Vault" }, { "name": "THREAD", "class_name": "Thread" }, { "name": "STATS", "class_name": "Stats" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Vault"] }, { "tag": "v2", "new_sqlite_classes": ["Thread"] }],
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Vault"] }, { "tag": "v2", "new_sqlite_classes": ["Thread"] }, { "tag": "v3", "new_sqlite_classes": ["Stats"] }],
+  // STATS: anonymous usage counters; the /stats page needs the Cloudflare Secret STATS_KEY
   // the real address; pages on any other host (workers.dev) redirect here
   "vars": { "CANONICAL_HOST": "wisdomdice.com" },
   "observability": { "enabled": true }

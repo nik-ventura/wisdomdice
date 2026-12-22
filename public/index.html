@@ -793,6 +793,68 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
+// ===== Анонимные счётчики =====
+// /api/e → Worker → Stats: только «сколько раз за день», без cookies, идентификаторов и IP. В превью Claude, у роботов и на
+// устройствах с пометкой «не считать меня» (один раз открыть wisdomdice.com/?me=1, вернуть — ?me=0) выключены.
+// Устройство само помнит день первого визита (wisdom-first) и само сообщает «вернулся на следующий день / через неделю».
+// Визит = открыли колоду или вернулись к ней после 30 минут паузы (установленное приложение часто не перезагружается).
+const TRK = (() => {
+  const q = new URLSearchParams(location.search), slug = v => String(v || "").toLowerCase().replace(/^www\./, "").replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 24);
+  let from = "", host = "";
+  try { from = sessionStorage.getItem("wisdom-ref") || ""; sessionStorage.removeItem("wisdom-ref"); } catch (e) {}   // метка с лендинга /welcome
+  try { host = new URL(document.referrer).hostname; } catch (e) {}
+  const ref = slug(q.get("ref") || q.get("utm_source")) || from || (location.pathname.startsWith("/a/") ? "ask" : host && host !== location.hostname ? slug(host) : location.pathname.startsWith("/w/") && !store.get("wisdom-seen", null) ? "card-link" : "");
+  if (q.has("me")) {
+    store.set("wisdom-nocount", q.get("me") !== "0");
+    q.delete("me"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
+    setTimeout(() => toast(store.get("wisdom-nocount", false) ? (lang === "en" ? "This device isn't counted" : "Это устройство не считается") : (lang === "en" ? "This device is counted" : "Это устройство считается")), 600);
+  }
+  return { ref, known: !!store.get("wisdom-seen", null), sent: {}, cards: 0, unsent: 0, last: null, at: 0,
+    off: /claude/i.test(location.hostname) || window.top !== window || !/^https?:$/.test(location.protocol) || navigator.webdriver === true || /bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent) };
+})();
+const localDay = (d = new Date()) => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+function track(e, extra) {
+  try {
+    if (TRK.off || store.get("wisdom-nocount", false)) return;
+    const h = new Date().getHours(), first = store.get("wisdom-first", null);
+    const body = JSON.stringify(Object.assign({ e, l: lang, r: TRK.ref, s: matchMedia("(display-mode: standalone)").matches || navigator.standalone === true ? 1 : 0,
+      n: first && first.l === localDay() ? 1 : 0, t: h >= 5 && h < 12 ? "morning" : h >= 12 && h < 18 ? "day" : h >= 18 ? "evening" : "night" }, extra || {}));
+    if (!(navigator.sendBeacon && navigator.sendBeacon("/api/e", new Blob([body], { type: "text/plain" })))) fetch("/api/e", { method: "POST", body, keepalive: true }).catch(() => {});
+  } catch (err) {}
+}
+const trackOnce = e => { if (!TRK.sent[e]) { TRK.sent[e] = 1; track(e); } };   // не чаще раза за визит
+function trackVisit() {
+  const now = Date.now(), idle = now - TRK.at; TRK.at = now;
+  if (TRK.off || store.get("wisdom-nocount", false) || idle < 30 * 6e4) return;
+  // перезагрузка страницы — тот же визит
+  if (now - store.get("wisdom-last", 0) < 30 * 6e4) { TRK.sent = { visit: 1, cards3: 1, cards10: 1 }; return; }
+  store.set("wisdom-last", now);
+  if (TRK.sent.visit) TRK.ref = "";                       // вернулись в уже открытую вкладку: источник прошлого визита не повторяем
+  TRK.sent = { visit: 1 }; TRK.cards = TRK.last ? 1 : 0;
+  const today = localDay();
+  let first = store.get("wisdom-first", null);
+  // l — день по часам человека, u — тот же день по UTC (по нему считает сервер); old — пользовался колодой ещё до счётчиков
+  if (!first) { first = TRK.known ? { l: "old" } : { l: today, u: new Date().toISOString().slice(0, 10) }; store.set("wisdom-first", first); if (!TRK.known) track("new"); }
+  track("visit");
+  if (store.get("wisdom-day", "") !== today) { store.set("wisdom-day", today); track("day"); }
+  if (first.u) {
+    const age = Math.round((new Date(today + "T12:00") - new Date(first.l + "T12:00")) / 864e5);
+    if (age === 1 && !first.b1) { first.b1 = 1; store.set("wisdom-first", first); track("back1", { c: first.u }); }
+    if (age >= 7 && age <= 13 && !first.b7) { first.b7 = 1; store.set("wisdom-first", first); track("back7", { c: first.u }); }
+  }
+}
+function trackCard(id) {
+  if (!id || id === TRK.last) return;
+  TRK.last = id; TRK.cards++; TRK.unsent++;
+  if (TRK.cards === 3) trackOnce("cards3"); if (TRK.cards === 10) trackOnce("cards10");
+}
+function trackLeave() {   // число открытых карточек уходит одним сообщением, когда страницу прячут или закрывают
+  if (!TRK.off && !store.get("wisdom-nocount", false) && TRK.sent.visit) store.set("wisdom-last", Date.now());
+  TRK.at = Date.now();
+  if (TRK.unsent) { track("cards", { k: Math.min(TRK.unsent, 300) }); TRK.unsent = 0; }
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") trackLeave(); else trackVisit(); });
+addEventListener("pagehide", trackLeave);
 // Merged/removed wisdoms (MOVED in wisdoms.js): favorites and links follow the new id
 const moved = id => (typeof MOVED !== "undefined" && id in MOVED) ? MOVED[id] : id;
 let favs = new Set(store.get("wisdom-favs", []).map(moved).filter(Boolean));
@@ -984,6 +1046,7 @@ function render() {
   const oldId = edgeFor.id;
   renderNow();
   if (view === "today") trackSeen(currentId);
+  if (view === "favs") trackCard((favList()[favIdx] || {}).id); else if (view === "today" && !ads.showing) trackCard(currentId);
   if ((view === "today" || view === "favs") && view !== hintShownFor) setTimeout(() => showHint(view), 500);
   if (!motion) return;
   animateDock(before);
@@ -1129,7 +1192,7 @@ function payStripe() {
 }
 function supportThanks() {
   store.set("wisdom-supported", Date.now()); ads.free = true;
-  closeSheets(); toast(UI[lang].supThanks);
+  closeSheets(); toast(UI[lang].supThanks); track("sup_paid");
   if (ads.showing) { ads.showing = null; render(); }
 }
 // While Stripe loads the pay buttons: a live placeholder where the button will be (shimmer + spinner, "almost there" after 3 s)
@@ -1194,6 +1257,7 @@ function warmPay() {
   return PAYW.p;
 }
 async function support(amount) {
+  track("sup_pick");
   const t = UI[lang], cfg = await payCfg();
   if (!cfg) {
     const url = SUPPORT.links[amount];
@@ -1224,7 +1288,7 @@ async function support(amount) {
     if (!a || !st) return;
     q.delete("support"); q.delete("redirect_status"); q.delete("payment_intent"); q.delete("payment_intent_client_secret");
     history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
-    setTimeout(() => { if (st === "succeeded") { store.set("wisdom-supported", Date.now()); ads.free = true; toast(UI[lang].supThanks); } else if (st === "failed") toast(UI[lang].payFail); }, 800);
+    setTimeout(() => { if (st === "succeeded") { store.set("wisdom-supported", Date.now()); ads.free = true; toast(UI[lang].supThanks); track("sup_paid"); } else if (st === "failed") toast(UI[lang].payFail); }, 800);
   } catch (e) {}
 })();
 function openCheckout() {
@@ -1290,8 +1354,8 @@ function toast(text) {
 async function shareWisdom(id) {
   const w = WISDOMS.find(x => x.id === id); if (!w) return;
   const url = wisdomURL(id), title = w[lang].title, text = w[lang].essence;
-  if (navigator.share) { try { await navigator.share({ title, text, url }); return; } catch (err) { if (err && err.name === "AbortError") return; } }
-  try { await navigator.clipboard.writeText(`${title} — ${url}`); toast(UI[lang].linkCopied); } catch (err) { prompt(UI[lang].share, url); }
+  if (navigator.share) { try { await navigator.share({ title, text, url }); track("share", { w: id }); return; } catch (err) { if (err && err.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(`${title} — ${url}`); track("share", { w: id }); toast(UI[lang].linkCopied); } catch (err) { prompt(UI[lang].share, url); }
 }
 
 // ── Вопросы к мудрости ─────────────────────────────────────────────────────
@@ -1374,6 +1438,7 @@ function bookFindURL(key) {
 }
 function openBook(key) {
   const b = BOOKS[key], t = UI[lang]; if (!b) return;
+  track("book");
   const srcKeys = Object.keys(SOURCES).filter(sk => bookKeysOf(SOURCES[sk]).includes(key));
   const ws = WISDOMS.filter(w => srcKeys.includes(w.source));
   const aff = lang === "ru" ? !!AFFILIATES.litres : !!AFFILIATES.bookshop;
@@ -1704,7 +1769,7 @@ function maybeOfferInstall() {
   openInstall();
 }
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); install.evt = e; fillInstall(); });
-addEventListener("appinstalled", () => { install.evt = null; closeInstall(false); fillInstall(); });
+addEventListener("appinstalled", () => { track("install"); install.evt = null; closeInstall(false); fillInstall(); });
 document.getElementById("install-go").onclick = async () => {
   if (!install.evt) return;
   install.evt.prompt();
@@ -1796,11 +1861,11 @@ document.getElementById("list").addEventListener("click", e => {
 document.getElementById("co-pay").onclick = () => { closeCheckout(); setAdFree(true); };
 document.getElementById("co-later").onclick = closeCheckout;
 document.getElementById("checkout").addEventListener("click", e => { if (e.target.id === "checkout") closeCheckout(); });
-function openSupport() { setMenu(false); ads.showing = "ad-" + Date.now(); view = "today"; slideDir = 1; render(); window.scrollTo({ top: 0 }); }
+function openSupport() { track("sup_open"); setMenu(false); ads.showing = "ad-" + Date.now(); view = "today"; slideDir = 1; render(); window.scrollTo({ top: 0 }); }
 document.getElementById("sup-toggle").onclick = openSupport;
 // ♥ слева и ⤴ справа открывают одинаковые нижние шторки: «Поддержать проект» и «Поделиться колодой» (с картинкой-превью ссылки)
 function openSupportSheet() {
-  const t = UI[lang]; warmPay();
+  const t = UI[lang]; warmPay(); track("sup_open");
   document.getElementById("support-title").textContent = t.supMenu;
   document.getElementById("support-body").innerHTML = `<div class="drawer-hero sup-hero"><span class="drawer-heart" aria-hidden="true">♥</span></div>
     <h3 class="drawer-h">${t.supTitle}</h3><p class="note">${t.supText}</p>
@@ -1827,8 +1892,8 @@ document.getElementById("deckshare-body").addEventListener("click", async e => {
   const b = e.target.closest("[data-dshare]"); if (!b) return;
   const t = UI[lang], url = deckURL();
   // на телефоне — системное меню «Поделиться»; где его нет (компьютер) — копируем ссылку
-  if (navigator.share) { try { await navigator.share({ title: t.title, text: t.deckShareText, url }); } catch (err) {} return; }
-  try { await navigator.clipboard.writeText(`${t.deckShareText} ${url}`); toast(t.linkCopied); } catch (err) { prompt(t.share, url); }
+  if (navigator.share) { try { await navigator.share({ title: t.title, text: t.deckShareText, url }); track("share"); } catch (err) {} return; }
+  try { await navigator.clipboard.writeText(`${t.deckShareText} ${url}`); track("share"); toast(t.linkCopied); } catch (err) { prompt(t.share, url); }
 });
 document.getElementById("edge-support").onclick = openSupportSheet;
 applySupportOn();
@@ -1914,6 +1979,8 @@ document.getElementById("filter-chips").addEventListener("click", e => {
 });
 document.getElementById("filter-pill").onclick = () => setFilter(new Set());
 document.getElementById("list").addEventListener("click", e => {
+  const ai = e.target.closest("[data-ai]");
+  if (ai) track("ai", { w: ai.closest(".card")?.querySelector(".fav")?.dataset.id });
   const rel = e.target.closest(".rel");
   if (rel) { currentId = rel.dataset.rel; store.set("wisdom-current", currentId); view = "today"; render(); window.scrollTo({ top: 0 }); return; }
   const tagBtn = e.target.closest(".tag"); if (tagBtn) { toggleTag(tagBtn.dataset.tag); return; }
@@ -1960,7 +2027,7 @@ document.getElementById("list").addEventListener("click", e => {
     return;
   }
   const id = b.dataset.id;
-  favs.has(id) ? favs.delete(id) : favs.add(id);
+  favs.has(id) ? favs.delete(id) : (favs.add(id), track("fav", { w: id }));
   saveFavs();
   render();
 });
@@ -2198,7 +2265,7 @@ function openAsk(wid, qi) {
     const nm = document.getElementById("ask-name").value.trim(), own = document.getElementById("ask-own").value.trim();
     store.set("wisdom-name", nm); go.disabled = true; go.textContent = t.askSending; err.hidden = true;
     try {
-      const d = await askApi("", { wid, qi, lang, teen, name: nm, answer: own });
+      const d = await askApi("", { wid, qi, lang, teen, name: nm, answer: own }); track("ask", { w: wid });
       asks.push({ id: d.id, k: d.k, wid, qi, lang, teen, ts: Date.now(), seen: 0 }); saveAsks();
       await shareAskLink(d.id, nm, q, !!own);
       closeSheets(); toast(t.askSent); renderAnswersRow();
@@ -2250,7 +2317,7 @@ function threadView(id, d) {
       if (act === "answer") {
         const nm = (document.getElementById("th-name").value || "").trim(); if (nm) store.set("wisdom-name", nm);
         r = await askApi(`/${id}/answer`, { name: nm, answer: text });
-        if (r.k) { replies.push({ id, k: r.k, ts: Date.now() }); saveAsks(); }
+        if (r.k) { replies.push({ id, k: r.k, ts: Date.now() }); saveAsks(); track("answer", { w: d.wid }); }
       } else {
         const a = asks.find(x => x.id === id);
         r = await askApi(`/${id}/owner`, { k: a.k, answer: text });
@@ -2309,6 +2376,7 @@ async function askBoot() {
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refreshAsks(); });
 
 initSync().then(askBoot);
+trackVisit();
 </script>
 </body>
 </html>

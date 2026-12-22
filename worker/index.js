@@ -12,6 +12,10 @@
 //   /api/ask/:id/owner   POST { k, answer } → thread   (the asker adds their answer later)
 // One Durable Object per question (Thread). Stored: wisdom id, question number, two names, two answers, times.
 //
+// Anonymous usage counters (Stats, one Durable Object): only "how many times per day", no cookies, ids or IPs stored.
+//   /api/e               POST { e: <event>, … }  → adds one (or k, for "cards") to that day's total
+//   /stats?k=<STATS_KEY> the numbers as a page (&days=7|30|90); /stats.json?k=… the same as data
+//
 // :key is a long random code made on the device (the personal link wisdomdice.com/#k-<key>). Whoever has the key
 // can read and change that list, and nothing else: no accounts, no emails, only wisdom ids and a timestamp.
 // One Durable Object per key (SQLite-backed, created automatically on first deploy).
@@ -267,6 +271,84 @@ async function createPayment(request, env) {
   return json({ clientSecret: d.client_secret });
 }
 
+// ===== Anonymous usage counters =====
+// One row per (day, event, wisdom, lang, ref, src, who, tod) with a count. Nothing about who the person is.
+// back1 / back7 are filed under the day the person FIRST came (sent by the device), so each day's newcomers
+// can be compared with how many of them returned the next day / on days 7–13.
+const EVENTS = new Set(["landing", "new", "visit", "day", "back1", "back7", "cards", "cards3", "cards10", "fav", "share", "ask", "answer", "ai", "book", "install", "sup_open", "sup_pick", "sup_paid"]);
+const tok = (v, re, dflt = "-") => (typeof v === "string" && re.test(v) ? v : dflt);
+const dayStr = ms => new Date(ms).toISOString().slice(0, 10);
+const statHits = new Map();   // ip → [count, window start], in memory only: a script can't flood the counters
+async function track(request, env, url) {
+  if (!env.STATS) return json({ ok: false }, 503);
+  if (Number(request.headers.get("content-length") || 0) > 2048) return bad("too large", 413);
+  const origin = request.headers.get("origin");
+  if (origin && origin !== url.origin) return bad("bad origin", 403);
+  const ip = request.headers.get("cf-connecting-ip") || "-", now = Date.now(), h = statHits.get(ip);
+  if (h && now - h[1] < 6e5) { if (++h[0] > 200) return json({ ok: false }, 429); }
+  else { if (statHits.size > 5000) statHits.clear(); statHits.set(ip, [1, now]); }
+  let b; try { b = JSON.parse(await request.text()); } catch { return bad("invalid json"); }
+  if (!b || !EVENTS.has(b.e)) return bad("bad event");
+  let day = dayStr(now), n = 1, w = "-";
+  if (b.e === "back1" || b.e === "back7") {
+    const c = tok(b.c, /^\d{4}-\d{2}-\d{2}$/, ""), age = c ? Math.round((Date.parse(day) - Date.parse(c)) / 864e5) : NaN;
+    if (!(b.e === "back1" ? age >= 0 && age <= 2 : age >= 6 && age <= 14)) return bad("bad day");
+    day = c;
+  }
+  if (b.e === "cards") { if (!Number.isInteger(b.k) || b.k < 1 || b.k > 300) return bad("bad count"); n = b.k; }
+  if (typeof b.w === "string" && ID_RE.test(b.w)) { const m = await meta(env, url.origin); if (Object.hasOwn(m, b.w) && m[b.w].ru) w = b.w; }
+  const row = [day, b.e, w, tok(b.l, /^(ru|en)$/), tok(b.r, /^[a-z0-9_-]{1,24}$/), b.s ? "app" : "web", b.n ? "new" : "back", tok(b.t, /^(morning|day|evening|night)$/), n];
+  await env.STATS.get(env.STATS.idFromName("v1")).fetch("https://s/add", { method: "POST", body: JSON.stringify(row) });
+  return json({ ok: true });
+}
+const sameKey = (a, b) => { if (!a || a.length !== b.length) return false; let x = 0; for (let i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i); return x === 0; };
+async function statsPage(env, url, asJson) {
+  const key = String(env.STATS_KEY || "").trim(), closed = t => new Response(t, { status: 403, headers: { "cache-control": "no-store", "x-robots-tag": "noindex" } });
+  if (!key) return closed("Stats are closed: add the Cloudflare Secret STATS_KEY to the wisdomdice Worker.");
+  if (!sameKey(url.searchParams.get("k") || "", key)) return closed("Wrong or missing ?k=");
+  const days = Math.min(90, Math.max(1, Math.floor(Number(url.searchParams.get("days"))) || 30));
+  const rows = await (await env.STATS.get(env.STATS.idFromName("v1")).fetch("https://s/rows?days=" + days)).json();
+  if (asJson) return json({ days, rows });
+  return new Response(statsHTML(rows, days, key, await meta(env, url.origin)), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", "referrer-policy": "no-referrer" } });
+}
+function statsHTML(rows, days, k, m) {
+  const sum = f => rows.reduce((a, x) => f(x) ? a + x.n : a, 0), ev = (e, f) => sum(x => x.e === e && (!f || f(x)));
+  const pct = (a, b) => b ? Math.round(a / b * 100) + "%" : "—", avg = (a, b) => b ? (a / b).toFixed(1) : "—";
+  const table = (head, list) => list.length ? `<div class="scroll"><table><tr>${head.map(h => `<th>${text(h)}</th>`).join("")}</tr>${list.map(r => `<tr>${r.map((c, i) => `<td${i ? ' class="n"' : ""}>${text(c)}</td>`).join("")}</tr>`).join("")}</table></div>` : '<p class="muted">Пока пусто.</p>';
+  const visits = ev("visit"), today = Date.now();
+  // возвращаемость считаем только по тем дням, у которых срок уже прошёл
+  const ripe = d => x => x.day <= dayStr(today - d * 864e5), n1 = ev("new", ripe(2)), n7 = ev("new", ripe(15));
+  const big = [["Визиты", visits, `${pct(ev("visit", x => x.who === "back"), visits)} — вернувшиеся`], ["Новые люди", ev("new"), "устройства, впервые"],
+    ["Карточек за визит", avg(ev("cards"), visits), `${ev("cards")} всего`], ["Дошли до 3 карточек", pct(ev("cards3"), visits), `до 10 — ${pct(ev("cards10"), visits)}`],
+    ["Вернулись назавтра", pct(ev("back1", ripe(2)), n1), `${ev("back1", ripe(2))} из ${n1} новых`], ["Вернулись через неделю", pct(ev("back7", ripe(15)), n7), `${ev("back7", ripe(15))} из ${n7} · цель ~20%`]];
+  const COLS = [["visit", "Визиты"], ["day", "Устройств"], ["new", "Новые"], ["back1", "…назавтра"], ["back7", "…через неделю"], ["cards", "Карточки"], ["fav", "★"], ["share", "Поделились"], ["ask", "Спросили близкого"],
+    ["answer", "Ответили"], ["ai", "Открыли ИИ"], ["book", "Книги"], ["install", "Установили"], ["landing", "Лендинг"], ["sup_open", "♥ открыли"], ["sup_pick", "♥ сумма"], ["sup_paid", "♥ оплатили"]];
+  const dayList = [...new Set(rows.map(x => x.day))].sort().reverse();
+  const split = (field, label, names = {}) => { const keys = [...new Set(rows.map(x => x[field]))];
+    return table([label, "Визиты", "Новые", "Карточек за визит", "3+ карточки", "★", "Поделились"], keys.map(v => { const f = x => x[field] === v, vis = ev("visit", f);
+      return [names[v] || v, vis, ev("new", f), avg(ev("cards", f), vis), pct(ev("cards3", f), vis), ev("fav", f), ev("share", f)]; }).sort((a, b) => b[1] - a[1])); };
+  const ids = [...new Set(rows.filter(x => x.w !== "-").map(x => x.w))];
+  const top = ids.map(id => { const c = e => ev(e, x => x.w === id); return [(m[id] && m[id].ru.title) || id, c("fav"), c("share"), c("ask"), c("ai")]; })
+    .sort((a, b) => (b[1] + b[2] + b[3] + b[4]) - (a[1] + a[2] + a[3] + a[4])).slice(0, 20);
+  const link = d => `<a href="?k=${encodeURIComponent(k)}&days=${d}"${d === days ? ' class="on"' : ""}>${d}</a>`;
+  return `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Статистика — Кубик Мудростей</title><style>body{font:15px/1.5 system-ui,sans-serif;background:#efe7d8;color:#2e261b;margin:0;padding:18px}h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:26px 0 8px}
+.wrap{max-width:900px;margin:0 auto}.big{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.big div{background:#faf5ea;border:1px solid #ddd0b9;border-radius:14px;padding:10px 14px}.big b{display:block;font-size:26px;line-height:1.2}.big small{color:#7b6c57}
+table{border-collapse:collapse;width:100%;background:#faf5ea;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid #ddd0b9;text-align:left;white-space:nowrap}td.n{text-align:right}th{background:#ece1cd}
+.scroll{overflow-x:auto;border-radius:12px}.muted{color:#7b6c57;font-size:13px}a{color:#2e261b;padding:4px}a.on{font-weight:700;text-decoration:none}</style></head><body><div class="wrap">
+<h1>Кубик Мудростей — статистика</h1><p class="muted">Последние дни: ${[7, 30, 90].map(link).join(" · ")} · дни по UTC · без cookies и личных данных</p>
+<div class="big">${big.map(([t, n, s]) => `<div>${text(t)}<b>${text(n)}</b><small>${text(s)}</small></div>`).join("")}</div>
+<h2>По дням</h2>${table(["День", ...COLS.map(c => c[1])], dayList.map(d => [d, ...COLS.map(([e]) => ev(e, x => x.day === d))]))}
+<p class="muted">«Назавтра» и «через неделю» стоят в строке дня, когда человек пришёл впервые.</p>
+<h2>Откуда пришли</h2>${split("ref", "Источник", { "-": "напрямую", ask: "«Спросить близкого»", "card-link": "ссылка на карточку", landing: "лендинг" })}
+<h2>Время суток</h2>${split("tod", "Когда", { morning: "утро 5–12", day: "день 12–18", evening: "вечер 18–24", night: "ночь 0–5" })}
+<h2>Мудрости, на которые откликаются</h2>${table(["Мудрость", "★", "Поделились", "Спросили", "ИИ"], top)}
+<h2>Язык</h2>${split("lang", "Язык")}
+<h2>Новые и вернувшиеся</h2>${split("who", "Кто", { new: "первый день", back: "вернулись" })}
+<h2>Приложение или браузер</h2>${split("src", "Где", { app: "приложение", web: "браузер" })}
+</div></body></html>`;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -280,9 +362,11 @@ export default {
       return Response.redirect("https://" + home + path + url.search, 301);
     }
 
+    if (path === "/stats" || path === "/stats.json") return statsPage(env, url, path.endsWith(".json"));
     if (path === "/" || path.startsWith("/w/") || path.startsWith("/a/")) return page(request, env, url);
     if (!path.startsWith("/api/")) return env.ASSETS.fetch(request);
     if (path === "/api/health") return json({ ok: true });
+    if (path === "/api/e") return request.method === "POST" ? track(request, env, url) : bad("method", 405);
 
     if (path === "/api/ask" || path.startsWith("/api/ask/")) return ask(request, env, path);
     if (path.startsWith("/api/cover/")) return cover(request, env, url, ctx);
@@ -377,6 +461,28 @@ export class Thread {
       if (b.k !== t.k) return bad("bad key", 403);
       this.sql.exec("UPDATE t SET answer = ? WHERE id = 1", b.answer);
       return json(this.view(this.row(), b.k));
+    }
+    return bad("not found", 404);
+  }
+}
+
+// Anonymous counters: see track() above.
+export class Stats {
+  constructor(ctx) {
+    this.sql = ctx.storage.sql;
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS c (day TEXT, e TEXT, w TEXT, lang TEXT, ref TEXT, src TEXT, who TEXT, tod TEXT, n INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (day, e, w, lang, ref, src, who, tod))`);
+  }
+  async fetch(request) {
+    const url = new URL(request.url);
+    if (url.pathname === "/add") {
+      this.sql.exec(`INSERT INTO c (day, e, w, lang, ref, src, who, tod, n) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT (day, e, w, lang, ref, src, who, tod) DO UPDATE SET n = n + excluded.n`, ...(await request.json()));
+      return json({ ok: true });
+    }
+    if (url.pathname === "/rows") {
+      const since = dayStr(Date.now() - (Number(url.searchParams.get("days")) - 1) * 864e5);
+      return json(this.sql.exec("SELECT * FROM c WHERE day >= ? ORDER BY day", since).toArray());
     }
     return bad("not found", 404);
   }
