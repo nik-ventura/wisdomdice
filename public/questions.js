@@ -1208,5 +1208,20 @@ const QUESTIONS = {
     {"t": "check", "ru": "Какую непрожитую жизнь ты сейчас романтизируешь?", "en": "Which unlived life are you romanticising right now?"},
     {"t": "recall", "ru": "Вспомни, как то, о чём ты мечтал, оказалось обычным, когда случилось.", "en": "Remember something you dreamed of turning out ordinary once it happened."},
     {"t": "together", "ru": "Расскажите друг другу о «другой жизни», которую иногда представляете.", "en": "Tell each other about the 'other life' you sometimes imagine."}
+  ],
+  "jung-1": [
+    {"t": "check", "ru": "Какое чувство ты в себе стараешься не замечать?", "en": "Which feeling in yourself do you try not to notice?"},
+    {"t": "recall", "ru": "Вспомни вспышку из-за мелочи. Что на самом деле было под ней?", "en": "Remember an outburst over something small. What was really underneath?"},
+    {"t": "argue", "ru": "Не лучше ли иногда просто не копаться в себе?", "en": "Isn't it sometimes better not to dig into yourself at all?"}
+  ],
+  "jung-2": [
+    {"t": "check", "ru": "Какую свою сторону ты стараешься «отрезать»?", "en": "Which side of yourself are you trying to 'cut off'?"},
+    {"t": "recall", "ru": "Вспомни, когда твоя «неправильная» черта вдруг оказалась полезной.", "en": "Remember when a 'wrong' trait of yours suddenly proved useful."},
+    {"t": "together", "ru": "Назовите друг другу по одной противоположности, которая в вас уживается.", "en": "Each name one pair of opposites that lives in you."}
+  ],
+  "jung-3": [
+    {"t": "check", "ru": "В какой маске ты ходишь чаще всего — и где?", "en": "Which mask do you wear most often — and where?"},
+    {"t": "recall", "ru": "Вспомни, когда ты снял маску и тебя приняли.", "en": "Remember taking off a mask and being accepted."},
+    {"t": "argue", "ru": "Может ли маска со временем стать твоим настоящим «я»?", "en": "Can a mask become your real self over time?"}
   ]
 };

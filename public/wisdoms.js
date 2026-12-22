@@ -402,6 +402,18 @@ const SOURCES = {
       { kind: "person", ru: "Марк Твен", en: "Mark Twain" }
     ],
     added: "2026-12-20"
+  },
+  jung: {
+    title: "There Are Only Five Rules In Life (According to Carl Jung)",
+    author: "Andy Murphy",
+    url: "https://andycmurphy1.medium.com/there-are-only-five-rules-in-life-according-to-carl-jung-e9c740d8ee1a",
+    refs: [
+      { kind: "person", ru: "Карл Юнг", en: "Carl Jung" },
+      { kind: "idea", ru: "Тень (психология)", en: "Shadow (psychology)" },
+      { kind: "idea", ru: "Персона (психология)", en: "Persona (psychology)" },
+      { kind: "idea", ru: "Индивидуация", en: "Individuation" }
+    ],
+    added: "2026-12-22"
   }
 };
 
@@ -4723,6 +4735,57 @@ const WISDOMS = [
       example: "You feel that if you'd stayed in another city, life would be more exciting. Remember why you left — and that that life would also have had its routines and problems.",
       exampleTeen: "You regret choosing football over basketball, where your friends play. Most likely there'd be tough practices and painful losses there too — you just don't see them."
     }
+  },
+  {
+    id: "jung-1", source: "jung", tags: ["emotions","self-worth","growth"],
+    ru: {
+      title: "Подружись со своей тенью",
+      essence: "То, что ты в себе прячешь, не исчезает — оно всплывает там, где не ждёшь.",
+      why: "Карл Юнг называл тенью всё, что мы в себе отрицаем, подавляем или не замечаем: страхи, зависть, злость, старые привычки защищаться, даже чужие убеждения, взятые без проверки. Подавленное чувство похоже на мяч, который держишь под водой: стоит отвлечься — и он выстреливает на поверхность. Это может быть вспышка из-за мелочи, плохой сон или тревога без причины. Юнг советовал не воевать с тенью, а знакомиться с ней: с любопытством спросить себя, откуда это во мне и что оно пытается защитить. Сначала это страшно, но то, что ты осознал, перестаёт управлять тобой исподтишка.",
+      example: "Тебя бесит коллега, который громко хвастается успехами. Спроси себя честно: может, ты сам хочешь, чтобы твою работу замечали, но запрещаешь себе об этом говорить?",
+      exampleTeen: "Ты вдруг сорвался на друга из-за ерунды. Остановись и подумай, что на самом деле копилось внутри: может, обида на кого-то другого или страх перед контрольной?"
+    },
+    en: {
+      title: "Befriend your shadow",
+      essence: "What you hide in yourself doesn't disappear — it surfaces where you least expect it.",
+      why: "Carl Jung called the shadow everything we deny, suppress or fail to notice in ourselves: fears, envy, anger, old defensive habits, even other people's beliefs taken on without question. A suppressed feeling is like a ball held underwater: the moment you relax, it shoots to the surface. It can show up as an outburst over something small, poor sleep or anxiety for no clear reason. Jung advised not fighting the shadow but getting to know it: asking with curiosity where this comes from in me and what it's trying to protect. It's scary at first, but what you've become aware of stops steering you from behind.",
+      example: "A colleague who loudly boasts about his wins drives you mad. Ask yourself honestly: maybe you want your own work to be noticed but won't let yourself say so?",
+      exampleTeen: "You suddenly snapped at a friend over nothing. Stop and think about what had really been building up: maybe hurt about someone else, or fear of a test?"
+    }
+  },
+  {
+    id: "jung-2", source: "jung", tags: ["self-worth","growth","emotions"],
+    ru: {
+      title: "Цельность, а не идеальность",
+      essence: "Не отрезай в себе «неправильные» части — собери их вместе.",
+      why: "Попытка стать идеальным требует постоянно избавляться от того, что в себе не нравится, и это изматывает: ты будто всё время сломан и нуждаешься в ремонте. Юнг предлагал другую цель — цельность. Разбитый горшок можно склеить, только если собрать все осколки, даже самые некрасивые. Так и с человеком: мягкость и твёрдость, логика и чувства, светлое и тёмное — не враги, а части одного целого. Задача не в том, чтобы задушить одну сторону ради другой, а в том, чтобы научить их работать вместе: например, оставаясь добрым, научиться говорить «нет».",
+      example: "Ты привык быть «удобным» и никогда не спорить. Цельность — не стать жёстким, а добавить к своей мягкости умение спокойно отстаивать своё мнение.",
+      exampleTeen: "Ты считаешь себя «серьёзным» и стесняешься дурачиться. Можно быть и тем, и другим: умным на уроке и смешным с друзьями — это всё ты."
+    },
+    en: {
+      title: "Whole, not perfect",
+      essence: "Don't cut off the 'wrong' parts of yourself — bring them together.",
+      why: "Trying to be perfect means constantly getting rid of what you dislike in yourself, and that's exhausting: it's as if you're always broken and in need of repair. Jung offered a different goal — wholeness. A broken pot can be glued back together only if you gather all the pieces, even the ugly ones. People are the same: softness and firmness, logic and feelings, light and dark aren't enemies but parts of one whole. The task isn't to smother one side for the sake of the other, but to teach them to work together: for example, staying kind while learning to say 'no'.",
+      example: "You're used to being 'easy-going' and never arguing. Wholeness doesn't mean becoming harsh — it means adding to your gentleness the ability to calmly stand your ground.",
+      exampleTeen: "You see yourself as 'serious' and feel shy about being silly. You can be both: clever in class and funny with friends — that's all you."
+    }
+  },
+  {
+    id: "jung-3", source: "jung", tags: ["self-worth","relationships","mindset"],
+    ru: {
+      title: "Знай свои маски",
+      essence: "Маски — это нормально. Важно замечать, когда ты их носишь, и не путать с собой настоящим.",
+      why: "Никто не бывает одинаковым везде: на работе мы вежливее, чем хочется, с незнакомцами говорим «всё хорошо», даже когда плохо, при одних людях сдержанны, при других — шумны. Юнг называл эту социальную оболочку персоной, от латинского «маска». Маски полезны: они помогают в трудных разговорах и берегут личное от посторонних. Опасность в другом — однажды забыть, где кончается маска и начинаешься ты. Поэтому полезно замечать: сейчас я в маске? зачем она мне здесь? Юнг считал, что главная задача жизни — стать тем, кто ты есть на самом деле.",
+      example: "На работе ты всегда «железный» руководитель, и дома тоже перестал показывать усталость. Позволь себе снять эту маску с близкими — им нужен ты, а не роль.",
+      exampleTeen: "В компании ты играешь роль «крутого, которому всё равно», хотя тебе не всё равно. Попробуй хотя бы с одним другом быть собой — и посмотри, что изменится."
+    },
+    en: {
+      title: "Know your masks",
+      essence: "Masks are fine. What matters is noticing when you wear them and not mistaking them for the real you.",
+      why: "Nobody is the same everywhere: at work we're more polite than we'd like, with strangers we say 'I'm fine' even when we're not, with some people we're reserved, with others loud. Jung called this social shell the persona, from the Latin for 'mask'. Masks are useful: they help in difficult conversations and protect what's private from outsiders. The danger lies elsewhere — forgetting one day where the mask ends and you begin. So it helps to notice: am I wearing a mask right now? why do I need it here? Jung believed the great task of life is to become who you truly are.",
+      example: "At work you're always the 'iron' manager, and at home you've stopped showing that you're tired too. Let yourself take that mask off with your family — they need you, not the role.",
+      exampleTeen: "With your friends you play the role of someone 'too cool to care', even though you do care. Try being yourself with at least one friend — and see what changes."
+    }
   }
 ];
 
@@ -4840,7 +4903,8 @@ const RELATED_PAIRS = [
   ["franco-1", "cheatcodes-11"], ["franco-1", "weeks-5"], ["franco-2", "placethem-5"], ["franco-2", "housel-6"], ["franco-3", "franco-2"], ["franco-3", "psy-4"], ["franco-4", "surrender-2"], ["franco-4", "hooks-6"], ["franco-5", "aurelius-7"], ["franco-5", "excitement-4"], ["franco-6", "faber-5"], ["franco-6", "gottman-2"], ["franco-7", "weeks-5"], ["franco-7", "franco-1"], ["franco-8", "nvc-2"], ["franco-8", "gottman-3"], ["franco-9", "psy-6"], ["franco-9", "psy-5"], ["gottman-1", "nvc-1"], ["gottman-1", "gottman-2"], ["gottman-2", "franco-6"], ["gottman-2", "faber-5"], ["gottman-3", "nvc-1"], ["gottman-3", "nvc-2"], ["gottman-4", "nvc-5"], ["gottman-4", "kabatzinn-6"], ["gottman-5", "unfair-3"], ["gottman-5", "happy7-1"], ["gottman-6", "gottman-4"], ["gottman-6", "nvc-5"], ["gottman-7", "nvc-4"], ["gottman-7", "ownership-13"], ["gottman-8", "gottman-7"], ["gottman-8", "aurelius-8"], ["gottman-9", "lead-5"], ["gottman-9", "laotzu-1"], ["gottman-10", "gottman-9"], ["gottman-10", "johnson-6"], ["johnson-1", "nvc-3"], ["johnson-1", "psy-6"], ["johnson-2", "johnson-1"], ["johnson-2", "gottman-8"], ["johnson-3", "nvc-6"], ["johnson-3", "hill-9"], ["johnson-4", "surrender-4"], ["johnson-4", "psy-6"], ["johnson-5", "gottman-4"], ["johnson-5", "nvc-5"], ["johnson-6", "gottman-10"], ["johnson-6", "nvc-5"], ["hooks-1", "gottman-4"], ["hooks-1", "franco-5"], ["hooks-2", "lead-7"], ["hooks-2", "ownership-3"], ["hooks-3", "unfair-1"], ["hooks-3", "dostoevsky-5"], ["hooks-4", "psy-7"], ["hooks-4", "lead-6"], ["hooks-5", "lead-6"], ["hooks-5", "franco-1"], ["hooks-6", "franco-4"], ["hooks-6", "surrender-2"],
   ["dunbar-1", "weeks-2"], ["dunbar-1", "dunbar-3"], ["dunbar-2", "franco-7"], ["dunbar-2", "weeks-5"], ["dunbar-3", "dunbar-1"], ["dunbar-3", "weeks-2"], ["dunbar-4", "happy7-6"], ["dunbar-4", "weeks-4"], ["dunbar-5", "psy-6"], ["dunbar-5", "johnson-4"], ["dunbar-6", "franco-3"], ["dunbar-6", "barker-2"], ["dunbar-7", "hooks-5"], ["dunbar-7", "dunbar-2"], ["dunbar-8", "weeks-5"], ["dunbar-8", "faber-3"], ["barker-1", "aurelius-5"], ["barker-1", "housel-7"], ["barker-2", "franco-5"], ["barker-2", "dunbar-3"], ["barker-3", "dunbar-5"], ["barker-3", "franco-3"], ["barker-4", "gottman-2"], ["barker-4", "faber-4"], ["barker-5", "excitement-1"], ["barker-5", "gottman-5"], ["barker-6", "nvc-5"], ["barker-6", "gottman-6"], ["barker-7", "hooks-5"], ["barker-7", "dunbar-4"],
   ["evenings-1", "happy7-1"], ["evenings-1", "rules20-6"], ["evenings-2", "housel-5"], ["evenings-2", "weeks-4"], ["evenings-3", "rules20-7"], ["evenings-3", "buddha-2"], ["evenings-4", "barker-7"], ["evenings-4", "dunbar-4"],
-  ["regret-1", "lastman-6"], ["regret-1", "weeks-2"], ["regret-2", "nietzsche-1"], ["regret-2", "nietzsche-3"]
+  ["regret-1", "lastman-6"], ["regret-1", "weeks-2"], ["regret-2", "nietzsche-1"], ["regret-2", "nietzsche-3"],
+  ["jung-1", "psy-5"], ["jung-1", "psy-2"], ["jung-2", "surrender-2"], ["jung-2", "psy-7"], ["jung-3", "surrender-2"], ["jung-3", "faber-4"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });
