@@ -414,6 +414,16 @@ const SOURCES = {
       { kind: "idea", ru: "Индивидуация", en: "Individuation" }
     ],
     added: "2026-12-22"
+  },
+  dispenza: {
+    title: "8 Dr. Joe Dispenza Quotes That Get Harder and Harder to Believe",
+    author: "Andy Murphy",
+    url: "https://medium.com/zenite/8-dr-joe-dispenza-quotes-that-get-harder-and-harder-to-believe-0ad56839c833",
+    refs: [
+      { kind: "person", ru: "Джо Диспенза", en: "Joe Dispenza" },
+      { kind: "person", ru: "Карл Юнг", en: "Carl Jung" }
+    ],
+    added: "2026-12-23"
   }
 };
 
@@ -4786,6 +4796,23 @@ const WISDOMS = [
       example: "At work you're always the 'iron' manager, and at home you've stopped showing that you're tired too. Let yourself take that mask off with your family — they need you, not the role.",
       exampleTeen: "With your friends you play the role of someone 'too cool to care', even though you do care. Try being yourself with at least one friend — and see what changes."
     }
+  },
+  {
+    id: "dispenza-1", source: "dispenza", tags: ["self-worth","mindset","focus"],
+    ru: {
+      title: "Не знаешь, кто ты, — мир решит за тебя",
+      essence: "Кто сам не решил, чего хочет и что ценит, тот живёт по чужим ответам.",
+      why: "У мира всегда есть готовый ответ на вопрос «кто ты»: каким быть успешным, что носить, о чём мечтать, на что злиться. Пустое место не остаётся пустым: если своих ответов нет, их тихо подставят реклама, лента, компания и чужие ожидания. Джо Диспенза говорит о том же по-своему: если ты не управляешь своим умом, им будут управлять всё и все вокруг, а Юнгу приписывают слова о том, что мир спросит, кто ты, и если ты не знаешь — мир тебе скажет. Хуже всего, что человек при этом уверен, что выбирает сам. Знать себя — не значит один раз всё решить, а регулярно спрашивать: «это моё желание или его мне вложили?» Тот, кто знает свои ценности, тоже слышит мир, но решает сам.",
+      example: "Ты хочешь машину побольше, потому что такая у всех коллег. Спроси себя, что тебе на самом деле важно: комфорт, статус или просто не выделяться.",
+      exampleTeen: "Все в классе вдруг начали играть в одну игру, и ты тоже, хотя тебе не нравится. Попробуй понять, что нравится именно тебе, даже если это не модно."
+    },
+    en: {
+      title: "If you don't know who you are, the world will tell you",
+      essence: "Whoever hasn't decided what they want and value lives by other people's answers.",
+      why: "The world always has a ready answer to the question 'who are you': how to be successful, what to wear, what to dream of, what to be angry about. An empty space doesn't stay empty: if you have no answers of your own, ads, feeds, your crowd and other people's expectations quietly fill it. Joe Dispenza puts it his own way: if you can't control your mind, everything and everyone else will — and Jung is credited with saying that the world will ask who you are, and if you don't know, the world will tell you. Worst of all, people are sure they're choosing for themselves. Knowing yourself isn't deciding everything once; it's regularly asking: 'is this my desire, or was it put there?' Someone who knows their values still hears the world, but makes their own decisions.",
+      example: "You want a bigger car because all your colleagues have one. Ask yourself what really matters to you: comfort, status, or simply not standing out.",
+      exampleTeen: "Suddenly everyone in class is playing the same game, and so are you, even though you don't like it. Try to work out what you actually enjoy, even if it isn't trendy."
+    }
   }
 ];
 
@@ -4904,7 +4931,8 @@ const RELATED_PAIRS = [
   ["dunbar-1", "weeks-2"], ["dunbar-1", "dunbar-3"], ["dunbar-2", "franco-7"], ["dunbar-2", "weeks-5"], ["dunbar-3", "dunbar-1"], ["dunbar-3", "weeks-2"], ["dunbar-4", "happy7-6"], ["dunbar-4", "weeks-4"], ["dunbar-5", "psy-6"], ["dunbar-5", "johnson-4"], ["dunbar-6", "franco-3"], ["dunbar-6", "barker-2"], ["dunbar-7", "hooks-5"], ["dunbar-7", "dunbar-2"], ["dunbar-8", "weeks-5"], ["dunbar-8", "faber-3"], ["barker-1", "aurelius-5"], ["barker-1", "housel-7"], ["barker-2", "franco-5"], ["barker-2", "dunbar-3"], ["barker-3", "dunbar-5"], ["barker-3", "franco-3"], ["barker-4", "gottman-2"], ["barker-4", "faber-4"], ["barker-5", "excitement-1"], ["barker-5", "gottman-5"], ["barker-6", "nvc-5"], ["barker-6", "gottman-6"], ["barker-7", "hooks-5"], ["barker-7", "dunbar-4"],
   ["evenings-1", "happy7-1"], ["evenings-1", "rules20-6"], ["evenings-2", "housel-5"], ["evenings-2", "weeks-4"], ["evenings-3", "rules20-7"], ["evenings-3", "buddha-2"], ["evenings-4", "barker-7"], ["evenings-4", "dunbar-4"],
   ["regret-1", "lastman-6"], ["regret-1", "weeks-2"], ["regret-2", "nietzsche-1"], ["regret-2", "nietzsche-3"],
-  ["jung-1", "psy-5"], ["jung-1", "psy-2"], ["jung-2", "surrender-2"], ["jung-2", "psy-7"], ["jung-3", "surrender-2"], ["jung-3", "faber-4"]
+  ["jung-1", "psy-5"], ["jung-1", "psy-2"], ["jung-2", "surrender-2"], ["jung-2", "psy-7"], ["jung-3", "surrender-2"], ["jung-3", "faber-4"],
+  ["dispenza-1", "jung-3"], ["dispenza-1", "nietzsche-1"]
 ];
 const RELATED = {};
 RELATED_PAIRS.forEach(([a, b]) => { (RELATED[a] ||= []).push(b); (RELATED[b] ||= []).push(a); });

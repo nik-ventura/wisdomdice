@@ -1223,5 +1223,10 @@ const QUESTIONS = {
     {"t": "check", "ru": "В какой маске ты ходишь чаще всего — и где?", "en": "Which mask do you wear most often — and where?"},
     {"t": "recall", "ru": "Вспомни, когда ты снял маску и тебя приняли.", "en": "Remember taking off a mask and being accepted."},
     {"t": "argue", "ru": "Может ли маска со временем стать твоим настоящим «я»?", "en": "Can a mask become your real self over time?"}
+  ],
+  "dispenza-1": [
+    {"t": "check", "ru": "Какое твоё желание на самом деле пришло из ленты или от окружающих?", "en": "Which of your wants actually came from a feed or the people around you?"},
+    {"t": "recall", "ru": "Вспомни, как ты понял, что живёшь по чужому сценарию.", "en": "Remember realising you were living by someone else's script."},
+    {"t": "argue", "ru": "Можно ли вообще знать себя, не оглядываясь на других?", "en": "Can you ever know yourself without looking at others?"}
   ]
 };
