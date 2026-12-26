@@ -1,6 +1,6 @@
 # Кубик Мудростей — Wisdom Dice
 
-> A curated deck of 258 life wisdoms, distilled by hand from 38 articles on psychology, philosophy and personal growth.
+> A curated deck of 263 life wisdoms, distilled by hand from 39 articles on psychology, philosophy and personal growth.
 > One card at a time: the essence, why it works, a real-life example (for adults and for teens) and questions to discuss.
 > Russian by default, English at ?lang=en. Free, no account. Each wisdom credits and links its source article.
 
@@ -266,6 +266,11 @@
 - [Whole, not perfect](https://wisdomdice.com/w/jung-2?lang=en): Don't cut off the 'wrong' parts of yourself — bring them together. (RU: [Цельность, а не идеальность](https://wisdomdice.com/w/jung-2))
 - [Know your masks](https://wisdomdice.com/w/jung-3?lang=en): Masks are fine. What matters is noticing when you wear them and not mistaking them for the real you. (RU: [Знай свои маски](https://wisdomdice.com/w/jung-3))
 - [If you don't know who you are, the world will tell you](https://wisdomdice.com/w/dispenza-1?lang=en): Whoever hasn't decided what they want and value lives by other people's answers. (RU: [Не знаешь, кто ты, — мир решит за тебя](https://wisdomdice.com/w/dispenza-1))
+- [Ask why you do what you do](https://wisdomdice.com/w/wiselife-1?lang=en): Not 'what am I doing' but 'why' — and who decided: you today, or you ten years ago? (RU: [Спроси, зачем ты это делаешь](https://wisdomdice.com/w/wiselife-1))
+- [You become what you do](https://wisdomdice.com/w/wiselife-2?lang=en): We become brave by doing brave things and kind by doing kind ones. Character grows from repetition. (RU: [Ты становишься тем, что делаешь](https://wisdomdice.com/w/wiselife-2))
+- [Life is understood backwards but lived forwards](https://wisdomdice.com/w/wiselife-3?lang=en): Clarity comes after the step, not before it. Run a small experiment and you'll understand more. (RU: [Жизнь понимают назад, а живут вперёд](https://wisdomdice.com/w/wiselife-3))
+- [Life asks the questions, not you](https://wisdomdice.com/w/wiselife-4?lang=en): The question isn't 'what is the meaning of my life?' but 'what does life expect of me, here and now?' (RU: [Не ты спрашиваешь жизнь — она спрашивает тебя](https://wisdomdice.com/w/wiselife-4))
+- [Sisyphus can be happy](https://wisdomdice.com/w/wiselife-5?lang=en): Don't wait for a final victory to feel alive. Meaning can be found in the effort itself. (RU: [Сизиф может быть счастлив](https://wisdomdice.com/w/wiselife-5))
 
 ## Sources
 
@@ -307,3 +312,4 @@
 - [A Paragraph That Rivals Any Self-Help Book On the Market](https://medium.com/zenite/a-paragraph-that-rivals-any-self-help-book-on-the-market-18822ef67962) by Andy Murphy
 - [There Are Only Five Rules In Life (According to Carl Jung)](https://andycmurphy1.medium.com/there-are-only-five-rules-in-life-according-to-carl-jung-e9c740d8ee1a) by Andy Murphy
 - [8 Dr. Joe Dispenza Quotes That Get Harder and Harder to Believe](https://medium.com/zenite/8-dr-joe-dispenza-quotes-that-get-harder-and-harder-to-believe-0ad56839c833) by Andy Murphy
+- [What Should I Do With My Life? The Wisest Humans In History Had Surprising Answers](https://thomas-oppong.medium.com/what-should-i-do-with-my-life-the-wisest-humans-in-history-had-surprising-answers-92204589d25f) by Thomas Oppong

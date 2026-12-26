@@ -1228,5 +1228,30 @@ const QUESTIONS = {
     {"t": "check", "ru": "Какое твоё желание на самом деле пришло из ленты или от окружающих?", "en": "Which of your wants actually came from a feed or the people around you?"},
     {"t": "recall", "ru": "Вспомни, как ты понял, что живёшь по чужому сценарию.", "en": "Remember realising you were living by someone else's script."},
     {"t": "argue", "ru": "Можно ли вообще знать себя, не оглядываясь на других?", "en": "Can you ever know yourself without looking at others?"}
+  ],
+  "wiselife-1": [
+    {"t": "check", "ru": "Что ты делаешь по инерции, хотя давно не спрашивал себя зачем?", "en": "What are you doing out of inertia without asking why for ages?"},
+    {"t": "recall", "ru": "Вспомни, когда вопрос «зачем?» заставил тебя что-то бросить или изменить.", "en": "Remember when asking 'why?' made you drop or change something."},
+    {"t": "argue", "ru": "Не мешает ли постоянное «зачем?» просто жить?", "en": "Doesn't constantly asking 'why?' get in the way of simply living?"}
+  ],
+  "wiselife-2": [
+    {"t": "check", "ru": "Кем ты становишься, если судить по тому, что ты делаешь каждый день?", "en": "Judging by what you do every day, who are you becoming?"},
+    {"t": "recall", "ru": "Вспомни качество, которое выросло в тебе из повторяющихся поступков.", "en": "Remember a quality that grew in you from repeated actions."},
+    {"t": "argue", "ru": "Можно ли поступать смело и при этом оставаться трусом внутри?", "en": "Can you act bravely and still be a coward inside?"}
+  ],
+  "wiselife-3": [
+    {"t": "check", "ru": "Что ты пытаешься понять заранее, вместо того чтобы попробовать?", "en": "What are you trying to figure out in advance instead of trying it?"},
+    {"t": "recall", "ru": "Вспомни решение, смысл которого ты понял только спустя время.", "en": "Remember a decision whose meaning you only understood later."},
+    {"t": "argue", "ru": "Когда всё же стоит сначала всё обдумать, а потом действовать?", "en": "When is it better to think everything through before acting?"}
+  ],
+  "wiselife-4": [
+    {"t": "check", "ru": "Чего жизнь ждёт от тебя прямо сейчас?", "en": "What is life expecting of you right now?"},
+    {"t": "recall", "ru": "Вспомни, когда смысл появился, потому что ты кому-то был нужен.", "en": "Remember finding meaning because someone needed you."},
+    {"t": "together", "ru": "Обсудите, какое дело или человек сейчас придаёт смысл вашей жизни.", "en": "Talk about which task or person gives your lives meaning right now."}
+  ],
+  "wiselife-5": [
+    {"t": "check", "ru": "Какой «камень» ты катишь с раздражением, хотя мог бы выбрать его своим?", "en": "Which 'boulder' do you push resentfully that you could choose as your own?"},
+    {"t": "recall", "ru": "Вспомни, как рутинное дело вдруг стало приятным, когда ты изменил отношение.", "en": "Remember a routine task becoming enjoyable once your attitude changed."},
+    {"t": "argue", "ru": "Не оправдывает ли эта мысль то, что стоило бы изменить?", "en": "Doesn't this idea excuse things that should really be changed?"}
   ]
 };
